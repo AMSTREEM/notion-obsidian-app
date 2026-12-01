@@ -589,7 +589,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <div className="habits-checkin-panel">
             <div className="habits-panel-heading"><div><span className="panel-index">01 / DAILY PRACTICE</span><h2>Today's rhythm</h2></div><span>{today}</span></div>
             <div className="habits-checkin-list">{habits.map((habit,index) => <div className={`habits-checkin-row ${habit.done ? 'is-done' : ''}`} key={habit.id}>
-              <span className="habit-sequence">{String(index+1).padStart(2,'0')}</span>
+              <span className="habit-sequence">{goal.id.slice(0,5).toUpperCase()}</span>
               <button className={`habit-check ${habit.done ? 'checked' : ''}`} onClick={() => setHabits(list => list.map(h => h.id === habit.id ? { ...h, done: !h.done } : h))} aria-label={habit.done ? 'Unmark habit' : 'Mark habit complete'}>{habit.done && <Check size={15}/>}</button>
               <div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span></div>
               <span className="habit-status">{habit.done ? 'COMPLETED' : 'PENDING'}</span>
