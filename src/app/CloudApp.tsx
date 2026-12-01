@@ -149,10 +149,37 @@ export default function CloudApp() {
     }
   }, [session?.user?.id, workspaceId, workspaceReady])
 
+  const downloadLocalCopy = useCallback(() => {
+    const backup = {
+      format: 'forma-conflict-backup',
+      exportedAt: new Date().toISOString(),
+      workspaceId,
+      reason: 'Unsynced local workspace preserved after a cloud version conflict',
+      payload: readLocal()
+    }
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = `forma-local-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
+    document.body.appendChild(anchor)
+    anchor.click()
+    anchor.remove()
+    URL.revokeObjectURL(url)
+  }, [workspaceId])
+
   const reloadCloudVersion = useCallback(async () => {
     if (!supabase || !workspaceId || !session?.user) return
     const { data, error } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', workspaceId).maybeSingle()
     if (error || !data) { setMessage(error?.message || 'Could not retrieve the latest cloud version.'); return }
+    const localBackup = {
+      format: 'forma-conflict-backup',
+      exportedAt: new Date().toISOString(),
+      workspaceId,
+      reason: 'Automatic safety copy created before loading the latest cloud version',
+      payload: readLocal()
+    }
+    localStorage.setItem('forma.conflict-backup', JSON.stringify(localBackup))
     applyPayload(data.payload as WorkspacePayload)
     cloudVersion.current = Number(data.version)
     conflictRef.current = false
@@ -210,5 +237,5 @@ export default function CloudApp() {
     </div><div className="cloud-private">PRIVATE BY DEFAULT <i/> BUILT AROUND YOUR LIFE</div>
   </section></div>
   if (!workspaceReady) return <div className="cloud-loading">FORMA <span>{message || 'Preparing your private workspace…'}</span></div>
-  return <App accountEmail={session.user.email ?? ''} syncState={syncState} hasConflict={hasConflict} onReloadCloud={reloadCloudVersion} onSignOut={() => { void supabase.auth.signOut() }} />
+  return <App accountEmail={session.user.email ?? ''} syncState={syncState} hasConflict={hasConflict} onReloadCloud={reloadCloudVersion} onDownloadLocalCopy={downloadLocalCopy} onSignOut={() => { void supabase.auth.signOut() }} />
 }
