@@ -5,7 +5,9 @@ import {
   Settings2, Sparkles, Sun, Target, X, Zap, Trash2, Flag, NotebookPen
 } from 'lucide-react'
 
-type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal' }
+type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
+type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
+type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string }
 type Habit = { id: string; title: string; detail: string; done: boolean }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout'; content: string; checked?: boolean }
@@ -43,6 +45,9 @@ export default function App() {
   const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
+  const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
+  const [goals, setGoals] = useState<Goal[]>(() => readStored('forma.goals', []))
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
@@ -58,6 +63,8 @@ export default function App() {
   const [showSearch, setShowSearch] = useState(false)
 
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)) }, [tasks])
+  useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)) }, [projects])
+  useEffect(() => { localStorage.setItem('forma.goals', JSON.stringify(goals)) }, [goals])
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)) }, [habits])
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)) }, [notes])
   useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)) }, [pages])
@@ -130,6 +137,29 @@ export default function App() {
     selectedDatabase.properties.forEach(property => { values[property.id] = property.type === 'checkbox' ? false : property.type === 'number' ? 0 : property.type === 'select' ? (property.options?.[0] ?? '') : '' })
     updateDatabase(db => ({ ...db, records: [{ id: crypto.randomUUID(), title, values }, ...db.records] }))
   }
+  function createProject() {
+    const title = window.prompt('Project name')?.trim()
+    if (!title) return
+    const project: Project = { id: crypto.randomUUID(), title, description: '', status: 'Planning', dueDate: '' }
+    setProjects(current => [project, ...current]); setSelectedProjectId(project.id)
+  }
+  function createGoal() {
+    const title = window.prompt('What do you want to achieve?')?.trim()
+    if (!title) return
+    const goal: Goal = { id: crypto.randomUUID(), title, description: '', progress: 0, target: 100, unit: '%', dueDate: '' }
+    setGoals(current => [goal, ...current])
+  }
+  function updateProject(id: string, patch: Partial<Project>) {
+    setProjects(current => current.map(project => project.id === id ? { ...project, ...patch } : project))
+  }
+  function updateGoal(id: string, patch: Partial<Goal>) {
+    setGoals(current => current.map(goal => goal.id === id ? { ...goal, ...patch } : goal))
+  }
+  function addProjectTask(projectId: string) {
+    const title = window.prompt('Task to add to this project')?.trim()
+    if (!title) return
+    setTasks(current => [{ id: crypto.randomUUID(), title, area: 'Project', done: false, priority: 'Normal', projectId }, ...current])
+  }
   function createPage() {
     const page: Page = { id: crypto.randomUUID(), title: 'Untitled page', blocks: [{ id: crypto.randomUUID(), type: 'text', content: '' }], linkedPageIds: [], updatedAt: new Date().toISOString() }
     setPages(current => [page, ...current]); setSelectedPageId(page.id); setActive('Page')
@@ -143,6 +173,8 @@ export default function App() {
   function newForActive() {
     if (active === 'Workspace' || active === 'Page') createPage()
     else if (active === 'Database') addDatabaseRecord()
+    else if (active === 'Projects') createProject()
+    else if (active === 'Goals') createGoal()
     else if (active === 'Habits') openModal('habit')
     else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
     else openModal('task')
@@ -261,6 +293,26 @@ export default function App() {
         <div className="notes-grid">{notes.map(note => <article className="note-card" key={note.id}><div className="note-card-top"><NotebookPen size={15}/><span>{new Date(note.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><button className="task-delete" aria-label="Delete note" onClick={() => setNotes(list => list.filter(n => n.id !== note.id))}><Trash2 size={14}/></button></div><p>{note.text}</p></article>)}
           {!notes.length && <div className="module-empty">Your first idea can start here. Capture it before it disappears.</div>}
         </div>
+      </section>      : active === 'Projects' ? <section className="module-view life-module">
+        <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Projects<em>.</em></h1><p>Turn intentions into work you can move forward.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> New project</button></div>
+        <div className="module-stats"><div><b>{projects.length}</b><span>PROJECTS</span></div><div><b>{projects.filter(p => p.status === 'Active').length}</b><span>ACTIVE</span></div><div><b>{tasks.filter(t => t.projectId && !t.done).length}</b><span>OPEN PROJECT TASKS</span></div></div>
+        <div className="project-grid">{projects.map(project => { const linked = tasks.filter(task => task.projectId === project.id); const done = linked.filter(task => task.done).length; return <article className="project-card" key={project.id}>
+          <div className="project-card-top"><span>PROJECT / {project.status.toUpperCase()}</span><button aria-label="Delete project" onClick={() => { if (window.confirm('Delete this project? Its tasks will remain in your task list.')) { setProjects(list => list.filter(p => p.id !== project.id)); setTasks(list => list.map(t => t.projectId === project.id ? { ...t, projectId: undefined } : t)) } }}><Trash2 size={14}/></button></div>
+          <input className="project-title" value={project.title} onChange={e => updateProject(project.id,{title:e.target.value})}/>
+          <textarea className="project-description" value={project.description} onChange={e => updateProject(project.id,{description:e.target.value})} placeholder="What does this project make possible?"/>
+          <div className="project-controls"><select value={project.status} onChange={e => updateProject(project.id,{status:e.target.value as Project['status']})}><option>Planning</option><option>Active</option><option>Paused</option><option>Complete</option></select><input aria-label="Project due date" type="date" value={project.dueDate} onChange={e => updateProject(project.id,{dueDate:e.target.value})}/></div>
+          <div className="project-progress"><span>{done} / {linked.length} TASKS COMPLETE</span><div><i style={{width: linked.length ? (done/linked.length*100)+'%' : '0%'}}/></div></div>
+          <div className="project-task-list">{linked.slice(0,4).map(task => <button key={task.id} onClick={() => setTasks(list => list.map(t => t.id === task.id ? {...t,done:!t.done} : t))} className={task.done ? 'done' : ''}><Check size={13}/>{task.title}</button>)}{!linked.length && <small>No tasks linked yet.</small>}</div>
+          <button className="project-add-task" onClick={() => addProjectTask(project.id)}><Plus size={13}/> Add project task</button>
+        </article>})}{!projects.length && <div className="module-empty">Start with one meaningful project. Give it a name, a direction and its first task.</div>}</div>
+      </section> : active === 'Goals' ? <section className="module-view life-module">
+        <div className="module-eyebrow">LIFE / DIRECTION</div><div className="module-heading"><div><h1>Goals<em>.</em></h1><p>Keep the destination visible. Adjust the pace as life changes.</p></div><button className="module-primary" onClick={createGoal}><Plus size={14}/> New goal</button></div>
+        <div className="module-stats"><div><b>{goals.length}</b><span>GOALS</span></div><div><b>{goals.filter(g => g.progress >= g.target).length}</b><span>REACHED</span></div><div><b>{goals.length ? Math.round(goals.reduce((sum,g) => sum + Math.min(g.progress/g.target,1),0)/goals.length*100) : 0}%</b><span>AVERAGE PROGRESS</span></div></div>
+        <div className="goal-list">{goals.map(goal => <article className="goal-row" key={goal.id}>
+          <div className="goal-main"><span>GOAL / {goal.dueDate ? 'TARGET '+goal.dueDate : 'NO DEADLINE'}</span><input value={goal.title} onChange={e => updateGoal(goal.id,{title:e.target.value})}/><textarea value={goal.description} onChange={e => updateGoal(goal.id,{description:e.target.value})} placeholder="Why does this matter?"/></div>
+          <div className="goal-measure"><div><input aria-label="Current progress" type="number" min="0" max={goal.target} value={goal.progress} onChange={e => updateGoal(goal.id,{progress:Math.max(0,Math.min(goal.target,Number(e.target.value)))})}/><span>/ {goal.target} {goal.unit}</span></div><input aria-label="Goal target date" type="date" value={goal.dueDate} onChange={e => updateGoal(goal.id,{dueDate:e.target.value})}/><div className="goal-progress-track"><i style={{width:Math.min(goal.progress/goal.target*100,100)+'%'}}/></div><small>{Math.round(Math.min(goal.progress/goal.target,1)*100)}% COMPLETE</small></div>
+          <button className="goal-delete" aria-label="Delete goal" onClick={() => setGoals(list => list.filter(g => g.id !== goal.id))}><Trash2 size={14}/></button>
+        </article>)}{!goals.length && <div className="module-empty">A goal gives your effort a direction. Add one when you're ready.</div>}</div>
       </section> : <section className="territory-view">
         <div className="territory-back" onClick={() => setActive('Atlas')}>← BACK TO YOUR WORLD</div><div className="territory-index">TERRITORY / {String(places.findIndex(p => p.name === active) + 1).padStart(2, '0')}</div>
         <h1>{activePlace?.name ?? active}<em>.</em></h1><p>{activePlace?.note ?? 'A space for your life to take shape.'}</p>
