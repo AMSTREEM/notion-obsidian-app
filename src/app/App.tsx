@@ -375,17 +375,27 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
 
   return <div className={`forma-app ${dark ? 'night' : ''}`}>
     <aside className="icon-rail">
-      <button className="forma-symbol" onClick={() => setActive('Atlas')} aria-label="FORMA home">f.</button>
+      <button className="forma-symbol" onClick={() => setActive('Atlas')} aria-label="FORMA home"><span className="brand-mark">f.</span><span className="brand-word">FORMA<small>PERSONAL SYSTEM</small></span></button>
       <div className="rail-rule" />
-      <button className={active === 'Atlas' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Atlas')} aria-label="Life atlas"><Compass size={19}/></button>
-      <button className={active === 'Calendar' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Calendar')} aria-label="Calendar"><CalendarDays size={18}/></button>
-      <button className={active === 'Workspace' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')} aria-label="Workspace"><Grid2X2 size={18}/></button>
-      <button className={active === 'Knowledge' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')} aria-label="Knowledge"><BookOpen size={18}/></button>
-      <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')} aria-label="Knowledge graph"><Network size={18}/></button>
+      <div className="rail-group"><span className="rail-group-label">YOUR LIFE</span>
+        <button className={active === 'Atlas' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Atlas')}><Compass size={17}/><span>Life Atlas</span><kbd>01</kbd></button>
+        <button className={active === 'Tasks' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Tasks')}><Check size={17}/><span>Tasks</span></button>
+        <button className={active === 'Calendar' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Calendar')}><CalendarDays size={17}/><span>Calendar</span></button>
+        <button className={active === 'Habits' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Habits')}><Activity size={17}/><span>Habits</span></button>
+        <button className={active === 'Goals' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Goals')}><Target size={17}/><span>Goals</span></button>
+        <button className={active === 'Projects' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Projects')}><FolderKanban size={17}/><span>Projects</span></button>
+      </div>
+      <div className="rail-group"><span className="rail-group-label">THINK & CREATE</span>
+        <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Workspace</span></button>
+        <button className={active === 'Knowledge' || active === 'Journal' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')}><BookOpen size={17}/><span>Knowledge</span></button>
+        <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')}><Network size={17}/><span>Connections</span></button>
+      </div>
       <div className="rail-spacer" />
-      <button className="rail-button" onClick={() => setDark(v => !v)} aria-label="Toggle appearance">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
-      <button className={active === 'Settings' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Settings')} aria-label="Settings"><Settings2 size={18}/></button>
-      <div className="rail-avatar">A</div>
+      <div className="rail-bottom">
+        <button className="rail-button" onClick={() => setDark(v => !v)}><span className="rail-theme-icon">{dark ? <Sun size={17}/> : <Moon size={17}/>}</span><span>{dark ? 'Light appearance' : 'Dark appearance'}</span></button>
+        <button className={active === 'Settings' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Settings')}><Settings2 size={17}/><span>Settings</span></button>
+      </div>
+      <div className="rail-profile"><div className="rail-avatar">A</div><span><b>{profile?.name || 'Your space'}</b><small>{accountEmail || 'PERSONAL WORKSPACE'}</small></span><span className="profile-more">···</span></div>
     </aside>
 
     <main className="atlas-main">
