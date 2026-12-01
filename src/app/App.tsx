@@ -683,7 +683,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <div className="goals-overview-note">Progress is a signal, not a judgement. Update it when the work moves.</div>
         </div>
         <div className="goals-section-head"><div><span>THE OUTCOMES</span><h2>Your goals</h2></div><span>{goals.length} TOTAL</span></div>
-        <div className="goals-grid">{goals.map((goal,index)=>{
+        <div className="goals-grid">{goals.map((goal)=>{
           const pct=goal.target>0?Math.round(Math.min(goal.progress/goal.target,1)*100):0;
           const remaining=Math.max(goal.target-goal.progress,0);
           return <article className="goal-focus-card" key={goal.id}>
