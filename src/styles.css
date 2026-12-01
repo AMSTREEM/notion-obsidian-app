@@ -213,3 +213,25 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .goal-measure>small{display:block;margin-top:7px}
 .goal-progress-track{margin-top:4px}
 @media(max-width:700px){.project-grid{grid-template-columns:1fr}.goal-row{grid-template-columns:minmax(0,1fr) 30px;gap:10px}.goal-measure{grid-column:1;grid-row:2}.goal-delete{grid-column:2;grid-row:1}}
+
+
+/* Knowledge graph */
+.graph-summary{display:flex;gap:24px;flex-wrap:wrap;padding:18px 0;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px}
+.knowledge-graph{position:relative;height:clamp(420px,58vw,620px);min-height:420px;margin:8px 0 25px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at center,var(--paper-deep),var(--paper) 68%)}
+.knowledge-graph>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.knowledge-graph>svg line{stroke:var(--green);stroke-width:1.2;stroke-opacity:.36;stroke-dasharray:4 6}
+.graph-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:9px;border:0;background:transparent;color:var(--green)}
+.graph-core>span{display:grid;place-items:center;width:58px;height:58px;border:1px solid var(--green);border-radius:50%;font:26px 'Playfair Display',serif;box-shadow:0 0 0 9px color-mix(in srgb,var(--green) 8%,transparent),0 0 0 18px color-mix(in srgb,var(--green) 5%,transparent)}
+.graph-core small{font:7px/1.5 'DM Mono',monospace;letter-spacing:1px;text-align:center;color:var(--quiet)}
+.graph-node{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:6px;max-width:190px;padding:11px 15px;border:1px solid var(--line);background:var(--paper);color:var(--ink);box-shadow:0 5px 20px #00000008}
+.graph-node:hover{z-index:2;border-color:var(--green);background:var(--paper-deep)}
+.graph-node-dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 12%,transparent)}
+.graph-node b{max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:500 14px 'Playfair Display',serif}
+.graph-node small{white-space:nowrap;color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.6px}
+.graph-empty{display:flex;flex-direction:column;align-items:center;gap:13px;padding:75px 20px;border:1px solid var(--line);text-align:center;color:var(--green)}
+.graph-empty h2{margin:0;color:var(--ink);font:500 27px 'Playfair Display',serif}
+.graph-empty p{max-width:390px;margin:0 0 8px;color:var(--muted);font-size:11px;line-height:1.7}
+.graph-footer{display:grid;grid-template-columns:130px 1fr;gap:18px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.graph-footer span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px}
+.graph-footer p{max-width:570px;margin:0;color:var(--muted);font-size:10px;line-height:1.7}
+@media(max-width:650px){.knowledge-graph{height:440px;min-height:440px}.graph-node{max-width:125px;padding:9px 10px}.graph-node b{max-width:105px;font-size:12px}.graph-node small{font-size:6px}.graph-core>span{width:46px;height:46px}.graph-summary{gap:12px}.graph-footer{grid-template-columns:1fr;gap:9px}}
