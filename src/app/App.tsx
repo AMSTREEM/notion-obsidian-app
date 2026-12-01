@@ -10,6 +10,9 @@ type Habit = { id: string; title: string; detail: string; done: boolean }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout'; content: string; checked?: boolean }
 type Page = { id: string; title: string; blocks: Block[]; linkedPageIds: string[]; updatedAt: string }
+type Property = { id: string; name: string; type: 'text' | 'number' | 'select' | 'checkbox' | 'date'; options?: string[] }
+type DatabaseRecord = { id: string; title: string; values: Record<string, string | number | boolean> }
+type Database = { id: string; title: string; properties: Property[]; records: DatabaseRecord[]; updatedAt: string }
 
 const seedTasks: Task[] = [
   { id: 't1', title: 'Review weekly direction', area: 'Personal', done: false, priority: 'High' },
@@ -42,6 +45,8 @@ export default function App() {
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
+  const [databases, setDatabases] = useState<Database[]>(() => readStored('forma.databases', []))
+  const [selectedDatabaseId, setSelectedDatabaseId] = useState<string | null>(null)
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null)
   const [modal, setModal] = useState<'capture' | 'task' | 'habit' | null>(null)
   const [draft, setDraft] = useState('')
@@ -55,6 +60,7 @@ export default function App() {
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)) }, [habits])
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)) }, [notes])
   useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)) }, [pages])
+  useEffect(() => { localStorage.setItem('forma.databases', JSON.stringify(databases)) }, [databases])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -73,6 +79,8 @@ export default function App() {
   const visibleNotes = useMemo(() => notes.filter(n => n.text.toLowerCase().includes(search.toLowerCase())), [notes, search])
   const visiblePages = useMemo(() => pages.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.blocks.some(b => b.content.toLowerCase().includes(search.toLowerCase()))), [pages, search])
   const selectedPage = pages.find(p => p.id === selectedPageId)
+  const selectedDatabase = databases.find(db => db.id === selectedDatabaseId)
+  const visibleDatabases = useMemo(() => databases.filter(db => db.title.toLowerCase().includes(search.toLowerCase()) || db.records.some(record => record.title.toLowerCase().includes(search.toLowerCase()) || Object.values(record.values).some(value => String(value).toLowerCase().includes(search.toLowerCase())))), [databases, search])
   const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
 
   function openModal(kind: 'task' | 'capture' | 'habit') {
@@ -86,6 +94,32 @@ export default function App() {
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
     setDraft(''); setDetail(''); setModal(null)
   }
+  function createDatabase() {
+    const title = window.prompt('Name this collection')?.trim()
+    if (!title) return
+    const database: Database = { id: crypto.randomUUID(), title, properties: [{ id: crypto.randomUUID(), name: 'Status', type: 'select', options: ['Not started', 'In progress', 'Done'] }, { id: crypto.randomUUID(), name: 'Notes', type: 'text' }], records: [], updatedAt: new Date().toISOString() }
+    setDatabases(current => [database, ...current]); setSelectedDatabaseId(database.id); setActive('Database')
+  }
+  function updateDatabase(updater: (database: Database) => Database) {
+    setDatabases(current => current.map(db => db.id === selectedDatabaseId ? updater({ ...db, updatedAt: new Date().toISOString() }) : db))
+  }
+  function addDatabaseProperty() {
+    const name = window.prompt('Property name')?.trim()
+    if (!name || !selectedDatabase) return
+    const choice = window.prompt('Property type: text, number, select, checkbox, date', 'text')?.toLowerCase().trim()
+    if (!choice || !['text','number','select','checkbox','date'].includes(choice)) return
+    const type = choice as Property['type']
+    const options = type === 'select' ? (window.prompt('Options, separated by commas', 'Not started, In progress, Done') || '').split(',').map(v => v.trim()).filter(Boolean) : undefined
+    updateDatabase(db => ({ ...db, properties: [...db.properties, { id: crypto.randomUUID(), name, type, options }] }))
+  }
+  function addDatabaseRecord() {
+    if (!selectedDatabase) return
+    const title = window.prompt('Name this record')?.trim()
+    if (!title) return
+    const values: DatabaseRecord['values'] = {}
+    selectedDatabase.properties.forEach(property => { values[property.id] = property.type === 'checkbox' ? false : property.type === 'number' ? 0 : property.type === 'select' ? (property.options?.[0] ?? '') : '' })
+    updateDatabase(db => ({ ...db, records: [{ id: crypto.randomUUID(), title, values }, ...db.records] }))
+  }
   function createPage() {
     const page: Page = { id: crypto.randomUUID(), title: 'Untitled page', blocks: [{ id: crypto.randomUUID(), type: 'text', content: '' }], linkedPageIds: [], updatedAt: new Date().toISOString() }
     setPages(current => [page, ...current]); setSelectedPageId(page.id); setActive('Page')
@@ -98,6 +132,7 @@ export default function App() {
   }
   function newForActive() {
     if (active === 'Workspace' || active === 'Page') createPage()
+    else if (active === 'Database') addDatabaseRecord()
     else if (active === 'Habits') openModal('habit')
     else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
     else openModal('task')
@@ -173,9 +208,17 @@ export default function App() {
         </section>
         <footer className="atlas-footer"><span>FORMA <i>—</i> BUILT AROUND YOUR LIFE</span><span>MAKE SPACE FOR WHAT MATTERS.</span></footer>
       </div> : active === 'Workspace' ? <section className="module-view workspace-view">
-        <div className="module-eyebrow">WORKSPACE / CREATION</div><div className="module-heading"><div><h1>Workspace<em>.</em></h1><p>Pages are the flexible building blocks of your personal system.</p></div><button className="module-primary" onClick={createPage}><Plus size={15}/> New page</button></div>
-        <div className="workspace-intro"><div><span>YOUR LIBRARY</span><b>{String(pages.length).padStart(2, '0')}</b><small> PAGES CREATED</small></div><p>Start with a blank page. Add headings, notes, lists and connections as your thinking takes shape.</p></div>
+        <div className="module-eyebrow">WORKSPACE / CREATION</div><div className="module-heading"><div><h1>Workspace<em>.</em></h1><p>Pages and collections — two ways to shape your own system.</p></div><div className="workspace-actions"><button className="module-secondary" onClick={createDatabase}><Grid2X2 size={14}/> New collection</button><button className="module-primary" onClick={createPage}><Plus size={15}/> New page</button></div></div>
+        <div className="workspace-intro"><div><span>YOUR LIBRARY</span><b>{String(pages.length).padStart(2, '0')}</b><small> PAGES</small></div><div><span>COLLECTIONS</span><b>{String(databases.length).padStart(2, '0')}</b><small> DATABASES</small></div><p>Pages hold your thinking. Collections organise information you want to track.</p></div>
+        <div className="collection-library">{databases.map(db => <button className="collection-card" key={db.id} onClick={() => { setSelectedDatabaseId(db.id); setActive('Database') }}><Grid2X2 size={17}/><span><b>{db.title}</b><small>{db.records.length} RECORDS · {db.properties.length} PROPERTIES</small></span><ArrowUpRight size={14}/></button>)}{!databases.length && <div className="collection-empty">Collections you create will live here.</div>}</div>
+        <div className="library-label">PAGES / {pages.length}</div>
         <div className="page-library">{pages.map(page => <button className="page-library-card" key={page.id} onClick={() => { setSelectedPageId(page.id); setActive('Page') }}><FileText size={17}/><span><b>{page.title || 'Untitled page'}</b><small>{page.blocks.length} BLOCKS · UPDATED {new Date(page.updatedAt).toLocaleDateString()}</small></span><ArrowUpRight size={14}/></button>)}{!pages.length && <div className="module-empty">Your workspace is waiting for its first page.</div>}</div>
+      </section> : active === 'Database' && selectedDatabase ? <section className="database-view">
+        <div className="editor-topline"><button onClick={() => setActive('Workspace')}>← WORKSPACE</button><span>WORKSPACE / COLLECTION</span><span>SAVED LOCALLY</span></div>
+        <div className="database-heading"><div><span className="module-eyebrow">COLLECTION / {String(selectedDatabase.records.length).padStart(2, '0')} RECORDS</span><input value={selectedDatabase.title} onChange={e => updateDatabase(db => ({ ...db, title: e.target.value }))}/><p>Structured information, with properties you control.</p></div><button className="module-primary" onClick={addDatabaseRecord}><Plus size={14}/> New record</button></div>
+        <div className="database-toolbar"><span>{selectedDatabase.properties.length + 1} FIELDS · TABLE VIEW</span><button className="module-secondary" onClick={addDatabaseProperty}><Plus size={13}/> Add property</button></div>
+        <div className="database-table-wrap"><table className="database-table"><thead><tr><th>NAME</th>{selectedDatabase.properties.map(property => <th key={property.id}>{property.name.toUpperCase()} <small>{property.type}</small></th>)}<th></th></tr></thead><tbody>{selectedDatabase.records.map(record => <tr key={record.id}><td><input className="record-title" value={record.title} onChange={e => updateDatabase(db => ({ ...db, records: db.records.map(row => row.id === record.id ? { ...row, title: e.target.value } : row) }))}/></td>{selectedDatabase.properties.map(property => <td key={property.id}>{property.type === 'checkbox' ? <input type="checkbox" checked={!!record.values[property.id]} onChange={e => updateDatabase(db => ({ ...db, records: db.records.map(row => row.id === record.id ? { ...row, values: { ...row.values, [property.id]: e.target.checked } } : row) }))}/> : property.type === 'select' ? <select value={String(record.values[property.id] ?? '')} onChange={e => updateDatabase(db => ({ ...db, records: db.records.map(row => row.id === record.id ? { ...row, values: { ...row.values, [property.id]: e.target.value } } : row) }))}>{(property.options ?? []).map(option => <option key={option}>{option}</option>)}</select> : <input type={property.type === 'number' ? 'number' : property.type === 'date' ? 'date' : 'text'} value={String(record.values[property.id] ?? '')} onChange={e => updateDatabase(db => ({ ...db, records: db.records.map(row => row.id === record.id ? { ...row, values: { ...row.values, [property.id]: property.type === 'number' ? Number(e.target.value) : e.target.value } } : row) }))}/>}</td>)}<td><button className="task-delete" aria-label="Delete record" onClick={() => updateDatabase(db => ({ ...db, records: db.records.filter(row => row.id !== record.id) }))}><Trash2 size={13}/></button></td></tr>)}</tbody></table>{!selectedDatabase.records.length && <div className="database-empty">This collection is ready. Add your first record to give it shape.</div>}</div>
+        <div className="database-footer"><button onClick={() => { if (window.confirm('Delete this collection and all its records?')) { setDatabases(list => list.filter(db => db.id !== selectedDatabase.id)); setSelectedDatabaseId(null); setActive('Workspace') } }}><Trash2 size={13}/> Delete collection</button><span>Changes save in this browser automatically.</span></div>
       </section> : active === 'Page' && selectedPage ? <section className="page-editor">
         <div className="editor-topline"><button onClick={() => setActive('Workspace')}>← ALL PAGES</button><span>WORKSPACE / PAGE</span><span>SAVED LOCALLY</span></div>
         <input className="page-title-input" value={selectedPage.title} onChange={e => updatePage(page => ({ ...page, title: e.target.value }))} placeholder="Untitled page" />
@@ -219,11 +262,12 @@ export default function App() {
       {modal === 'task' && <div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div>}
       <div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div>
     </section></div>}
-    {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks and notes…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
+    {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks, pages, collections…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
       {visibleTasks.slice(0, 5).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}
       {visibleNotes.slice(0, 5).map(note => <button key={note.id} onClick={() => { setShowSearch(false); setActive('Knowledge') }}><span>{note.text}</span><small>NOTE</small></button>)}
+      {visibleDatabases.slice(0, 5).map(db => <button key={db.id} onClick={() => { setSelectedDatabaseId(db.id); setShowSearch(false); setActive('Database') }}><span>{db.title}</span><small>COLLECTION</small></button>)}
       {visiblePages.slice(0, 5).map(page => <button key={page.id} onClick={() => { setSelectedPageId(page.id); setShowSearch(false); setActive('Page') }}><span>{page.title || 'Untitled page'}</span><small>PAGE</small></button>)}
-      {!visibleTasks.length && !visibleNotes.length && !visiblePages.length && <p>No matching items yet.</p>}
+      {!visibleTasks.length && !visibleNotes.length && !visiblePages.length && !visibleDatabases.length && <p>No matching items yet.</p>}
     </div></section></div>}
   </div>
 }
