@@ -374,7 +374,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const visibleGraphIds = new Set(visibleGraphNodes.map(node => node.id))
   const visibleGraphEdges = graphEdges.filter(edge => visibleGraphIds.has(edge.from) && visibleGraphIds.has(edge.to))
   const selectedGraphNode = graphNodes.find(node => node.id === selectedGraphNodeId)
-  const visibleNotes = notes.filter(note => note.text.toLowerCase().includes(knowledgeQuery.toLowerCase())).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
+  const filteredKnowledgeNotes = notes.filter(note => note.text.toLowerCase().includes(knowledgeQuery.toLowerCase())).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
 
   return <div className={`forma-app ${dark ? 'night' : ''}`}>
     <aside className="icon-rail">
@@ -623,12 +623,12 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <button onClick={() => setActive('Graph')}><Network size={15}/><span>Explore your connections</span><ArrowUpRight size={13}/></button>
         </div>
         <div className="knowledge-library-head"><div><span>THE LIBRARY</span><h2>{active === 'Knowledge' ? 'Captured ideas' : 'Journal entries'}</h2></div><label><Search size={14}/><input value={knowledgeQuery} onChange={e=>setKnowledgeQuery(e.target.value)} placeholder="Find a thought..."/><kbd>/</kbd></label></div>
-        <div className="knowledge-note-library">{visibleNotes.map((note,index)=><article className="knowledge-note" key={note.id}>
+        <div className="knowledge-note-library">{filteredKnowledgeNotes.map((note,index)=><article className="knowledge-note" key={note.id}>
           <div className="knowledge-note-index">{String(index+1).padStart(2,'0')}</div>
           <div className="knowledge-note-body"><div className="knowledge-note-meta"><span>{new Date(note.createdAt).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</span><span>CAPTURE</span></div><p>{note.text}</p></div>
           <button className="knowledge-note-delete" aria-label="Delete note" onClick={()=>setNotes(list=>list.filter(n=>n.id!==note.id))}><Trash2 size={14}/></button>
         </article>)}
-        {!visibleNotes.length&&<div className="knowledge-empty"><NotebookPen size={23}/><h3>{notes.length?'No matching thoughts.':'Make room for a thought.'}</h3><p>{notes.length?'Try a different search.':'Capture an idea, a question or something you want to remember. Your library grows from what you choose to keep.'}</p>{!notes.length&&<button className="module-primary" onClick={()=>openModal('capture')}><Plus size={14}/> Capture your first idea</button>}</div>}</div>
+        {!filteredKnowledgeNotes.length&&<div className="knowledge-empty"><NotebookPen size={23}/><h3>{notes.length?'No matching thoughts.':'Make room for a thought.'}</h3><p>{notes.length?'Try a different search.':'Capture an idea, a question or something you want to remember. Your library grows from what you choose to keep.'}</p>{!notes.length&&<button className="module-primary" onClick={()=>openModal('capture')}><Plus size={14}/> Capture your first idea</button>}</div>}</div>
       </section> : active === 'Graph' ? <section className="module-view graph-view">
         <div className="module-eyebrow">KNOWLEDGE / CONNECTIONS</div>
         <div className="module-heading"><div><h1>Life<em> graph.</em></h1><p>One map of the things you’re building, learning and keeping — connected by real relationships.</p></div><button className="module-primary" onClick={() => { createPage(); setActive('Page') }}><Plus size={15}/> New page</button></div>
