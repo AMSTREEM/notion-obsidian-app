@@ -34,7 +34,10 @@ export default function CloudApp() {
   const [mode, setMode] = useState<'signin'|'signup'>('signin')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [syncState, setSyncState] = useState<'saved'|'saving'|'offline'|'error'>('saved')
+  const [syncState, setSyncState] = useState<'saved'|'saving'|'offline'|'error'|'conflict'>('saved')
+  const [hasConflict, setHasConflict] = useState(false)
+  const cloudVersion = useRef<number | null>(null)
+  const conflictRef = useRef(false)
   const syncInFlight = useRef(false)
   const syncRequested = useRef(false)
   const sessionUserId = useRef<string | null>(null)
@@ -48,6 +51,10 @@ export default function CloudApp() {
         sessionUserId.current = nextUserId
         setWorkspaceReady(false)
         setWorkspaceId(null)
+        cloudVersion.current = null
+        conflictRef.current = false
+        setHasConflict(false)
+        setSyncState('saved')
       }
       setSession(nextSession)
       setAuthReady(true)
@@ -77,15 +84,24 @@ export default function CloudApp() {
         if (error) { if (!cancelled) setMessage(error.message); return }
         id = created.id
       }
-      const { data: cloudState, error: stateError } = await supabase.from('workspace_state').select('payload').eq('workspace_id', id).maybeSingle()
+      let { data: cloudState, error: stateError } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', id).maybeSingle()
       if (stateError) { if (!cancelled) setMessage(stateError.message); return }
-      if (cloudState?.payload && Object.keys(cloudState.payload as object).length) {
-        applyPayload(cloudState.payload as WorkspacePayload)
-      } else {
+      if (!cloudState) {
         const initial = readLocal()
-        const { error: saveError } = await supabase.from('workspace_state').upsert({ workspace_id: id, owner_id: user.id, payload: initial, version: 1, updated_at: new Date().toISOString() })
-        if (saveError) { if (!cancelled) setMessage(saveError.message); return }
+        const { data: inserted, error: insertError } = await supabase.from('workspace_state').insert({
+          workspace_id: id, owner_id: user.id, payload: initial, version: 1, updated_at: new Date().toISOString()
+        }).select('payload,version').single()
+        if (insertError && insertError.code !== '23505') { if (!cancelled) setMessage(insertError.message); return }
+        if (inserted) cloudState = inserted
+        else {
+          const retry = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', id).maybeSingle()
+          if (retry.error || !retry.data) { if (!cancelled) setMessage(retry.error?.message || 'Could not load your cloud workspace.'); return }
+          cloudState = retry.data
+        }
       }
+      if (cancelled) return
+      cloudVersion.current = Number(cloudState.version)
+      applyPayload(cloudState.payload as WorkspacePayload)
       if (!cancelled && id) { setWorkspaceId(id); setWorkspaceReady(true); setMessage('') }
     }
     if (session?.user) void prepareWorkspace(session.user)
@@ -93,41 +109,68 @@ export default function CloudApp() {
   }, [session?.user?.id])
 
   const syncWorkspace = useCallback(async () => {
-    if (!supabase || !session?.user || !workspaceId || !workspaceReady) return
+    if (!supabase || !session?.user || !workspaceId || !workspaceReady || conflictRef.current) return
     if (!navigator.onLine) { setSyncState('offline'); return }
     if (syncInFlight.current) { syncRequested.current = true; return }
     syncInFlight.current = true
     try {
       do {
         syncRequested.current = false
+        if (conflictRef.current) break
         setSyncState('saving')
+        const expectedVersion = cloudVersion.current
+        if (expectedVersion === null) { setSyncState('error'); setMessage('Cloud version is unavailable. Please reload before editing.'); break }
         const payload = readLocal()
-        const { error } = await supabase.from('workspace_state').upsert({
-          workspace_id: workspaceId, owner_id: session.user.id, payload,
-          updated_at: new Date().toISOString()
-        })
+        const { data, error } = await supabase.from('workspace_state')
+          .update({ payload, version: expectedVersion + 1, updated_at: new Date().toISOString() })
+          .eq('workspace_id', workspaceId)
+          .eq('version', expectedVersion)
+          .select('version')
+          .maybeSingle()
         if (error) {
           setSyncState(navigator.onLine ? 'error' : 'offline')
           setMessage(error.message)
           break
         }
+        if (!data) {
+          conflictRef.current = true
+          syncRequested.current = false
+          setHasConflict(true)
+          setSyncState('conflict')
+          setMessage('A newer cloud version exists. Your changes on this device have been preserved.')
+          break
+        }
+        cloudVersion.current = Number(data.version)
         setSyncState('saved')
         setMessage('')
-      } while (syncRequested.current && navigator.onLine)
+      } while (syncRequested.current && navigator.onLine && !conflictRef.current)
     } finally {
       syncInFlight.current = false
     }
   }, [session?.user?.id, workspaceId, workspaceReady])
 
+  const reloadCloudVersion = useCallback(async () => {
+    if (!supabase || !workspaceId || !session?.user) return
+    const { data, error } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', workspaceId).maybeSingle()
+    if (error || !data) { setMessage(error?.message || 'Could not retrieve the latest cloud version.'); return }
+    applyPayload(data.payload as WorkspacePayload)
+    cloudVersion.current = Number(data.version)
+    conflictRef.current = false
+    setHasConflict(false)
+    setSyncState('saved')
+    window.location.reload()
+  }, [session?.user?.id, workspaceId])
+
   useLayoutEffect(() => {
     if (!workspaceReady) return
     let timer: ReturnType<typeof setTimeout> | undefined
     const handleChange = () => {
+      if (conflictRef.current) return
       if (timer) clearTimeout(timer)
       setSyncState(navigator.onLine ? 'saving' : 'offline')
       timer = setTimeout(() => { void syncWorkspace() }, 700)
     }
-    const handleOnline = () => { setSyncState('saving'); void syncWorkspace() }
+    const handleOnline = () => { if (!conflictRef.current) { setSyncState('saving'); void syncWorkspace() } }
     const handleOffline = () => setSyncState('offline')
     window.addEventListener('forma:local-change', handleChange)
     window.addEventListener('online', handleOnline)
@@ -167,5 +210,5 @@ export default function CloudApp() {
     </div><div className="cloud-private">PRIVATE BY DEFAULT <i/> BUILT AROUND YOUR LIFE</div>
   </section></div>
   if (!workspaceReady) return <div className="cloud-loading">FORMA <span>{message || 'Preparing your private workspace…'}</span></div>
-  return <App accountEmail={session.user.email ?? ''} syncState={syncState} onSignOut={() => { void supabase.auth.signOut() }} />
+  return <App accountEmail={session.user.email ?? ''} syncState={syncState} hasConflict={hasConflict} onReloadCloud={reloadCloudVersion} onSignOut={() => { void supabase.auth.signOut() }} />
 }
