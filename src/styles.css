@@ -527,3 +527,46 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .dialog-confirm:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 5px 15px color-mix(in srgb,var(--ink) 14%,transparent)}
 .dialog-confirm:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:650px){.workspace-dialog{padding:22px 18px}.dialog-actions button{flex:1}}
+
+
+/* Reference-led navigation system: labelled, grouped and always legible */
+.forma-app{--sidebar-width:238px}
+.icon-rail{width:var(--sidebar-width);flex:0 0 var(--sidebar-width);height:100vh;min-height:100vh;align-items:stretch;padding:22px 15px 14px;background:var(--paper);border-right:1px solid var(--line);gap:0}
+.forma-symbol{width:100%;height:47px;display:flex;align-items:center;justify-content:flex-start;gap:12px;padding:0 9px;border:0;border-radius:0;text-align:left;color:var(--ink)}
+.forma-symbol:hover{background:var(--paper-deep)}
+.brand-mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--green);border-radius:50%;font:italic 23px 'Playfair Display',serif;color:var(--green)}
+.brand-word{display:grid;gap:3px;font:700 12px Manrope,sans-serif;letter-spacing:2px}
+.brand-word small{font:7px 'DM Mono',monospace;letter-spacing:1.15px;color:var(--quiet)}
+.rail-rule{width:100%;height:1px;margin:19px 0 18px}
+.rail-group{display:grid;gap:3px;margin-bottom:22px}
+.rail-group-label{padding:0 11px 8px;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1.3px}
+.rail-button{width:100%;height:38px;display:flex;align-items:center;justify-content:flex-start;gap:11px;margin:0;padding:0 11px;border-radius:3px;color:var(--muted);font-size:11px;text-align:left}
+.rail-button>svg,.rail-button>.rail-theme-icon{flex:0 0 17px}
+.rail-button>span:not(.rail-theme-icon){flex:1}
+.rail-button:hover{background:var(--paper-deep);color:var(--ink)}
+.rail-button.active{background:var(--paper-deep);color:var(--ink);box-shadow:inset 2px 0 0 var(--green)}
+.rail-button kbd{color:var(--quiet);font:8px 'DM Mono',monospace}
+.rail-spacer{flex:1;min-height:24px}
+.rail-bottom{display:grid;gap:3px;padding-top:12px;border-top:1px solid var(--line)}
+.rail-profile{display:flex;align-items:center;gap:10px;margin-top:13px;padding:12px 6px 2px;border-top:1px solid var(--line);min-width:0}
+.rail-profile>span:nth-child(2){display:grid;gap:3px;min-width:0;flex:1}
+.rail-profile b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--ink);font-size:10px;font-weight:600}
+.rail-profile small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.4px}
+.rail-profile .rail-avatar{flex:0 0 29px;margin:0;background:var(--paper-deep);border:1px solid var(--line);color:var(--green)}
+.profile-more{color:var(--quiet);font-size:18px;letter-spacing:1px}
+.atlas-header{padding-left:clamp(22px,3.4vw,48px);padding-right:clamp(22px,3.4vw,48px)}
+.atlas-content,.module-view{max-width:1240px}
+@media(max-width:900px){.forma-app{--sidebar-width:205px}.icon-rail{padding-left:11px;padding-right:11px}}
+@media(max-width:650px){
+  .forma-app{--sidebar-width:56px}
+  .icon-rail{width:56px;flex-basis:56px;padding:13px 7px 10px;align-items:stretch}
+  .forma-symbol{height:40px;justify-content:center;padding:0}
+  .brand-mark{width:31px;height:31px}
+  .brand-word,.rail-group-label,.rail-button>span,.rail-button kbd,.rail-profile>span:not(.rail-avatar),.rail-bottom{display:none!important}
+  .rail-rule{margin:14px 0}
+  .rail-group{gap:5px;margin-bottom:14px}
+  .rail-button{width:40px;height:39px;justify-content:center;gap:0;padding:0;margin:0 auto}
+  .rail-button>svg{flex:0 0 auto}
+  .rail-profile{justify-content:center;margin-top:10px;padding:11px 0 0}
+  .rail-profile .rail-avatar{width:28px;height:28px;flex-basis:28px}
+}
