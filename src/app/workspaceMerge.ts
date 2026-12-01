@@ -1,4 +1,17 @@
-export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+export function same(a: unknown, b: unknown): boolean {
+  if (Object.is(a, b)) return true
+  if (Array.isArray(a) || Array.isArray(b)) {
+    return Array.isArray(a) && Array.isArray(b) && a.length === b.length && a.every((value, index) => same(value, b[index]))
+  }
+  const isRecord = (value: unknown): value is Record<string, unknown> =>
+    value !== null && typeof value === 'object'
+  if (isRecord(a) && isRecord(b)) {
+    const aKeys = Object.keys(a), bKeys = Object.keys(b)
+    return aKeys.length === bKeys.length &&
+      aKeys.every(key => Object.prototype.hasOwnProperty.call(b, key) && same(a[key], b[key]))
+  }
+  return false
+}
 export function mergeThreeWay(base: unknown, local: unknown, remote: unknown, path = 'workspace'): { value: unknown; conflicts: string[] } {
   const missing = Symbol('missing')
   const merge = (b: any, l: any, r: any, p: string): { value: any; conflicts: string[] } => {
