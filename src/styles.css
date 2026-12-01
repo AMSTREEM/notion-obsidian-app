@@ -153,3 +153,6 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .database-footer{display:flex;justify-content:space-between;gap:15px;padding-top:18px;color:var(--quiet);font:8px 'DM Mono',monospace}
 .database-footer button{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--clay);font:inherit}
 @media(max-width:650px){.collection-library{grid-template-columns:1fr}.database-heading{align-items:flex-start;flex-direction:column;padding-top:38px}.database-heading input{width:100%}.database-footer{flex-direction:column}.workspace-actions{width:100%}}
+
+.database-table td select{max-width:190px}
+.database-table th small{white-space:nowrap}
