@@ -311,3 +311,24 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 
 /* Database filtering and sorting controls */
 .database-controls{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:12px 0 15px;border-bottom:1px solid var(--line);margin-bottom:13px}.database-controls label{display:grid;gap:5px;min-width:135px}.database-controls label>span{font:8px 'DM Mono',monospace;letter-spacing:.8px;color:var(--quiet)}.database-controls select,.database-controls input{height:34px;min-width:0;padding:0 9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:10px 'DM Sans',sans-serif;outline:none}.database-controls select:focus,.database-controls input:focus{border-color:var(--green)}.database-controls .database-filter-value{min-width:160px;flex:1}.database-controls .database-filter-value input{width:100%}.database-sort-direction{height:34px;padding:0 10px;border:1px solid var(--line);background:transparent;color:var(--ink);font:9px 'DM Mono',monospace;cursor:pointer}.database-result-count{margin-left:auto;padding:0 2px 9px;color:var(--quiet);font:8px 'DM Mono',monospace;white-space:nowrap}@media(max-width:600px){.database-controls{align-items:stretch}.database-controls label{flex:1 1 42%}.database-controls .database-filter-value{flex:1 1 100%}.database-result-count{margin-left:0}}
+
+
+/* Expanded cross-workspace graph */
+.graph-toolbar{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.graph-filters{display:flex;gap:5px;flex-wrap:wrap}
+.graph-filters button{padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:8px 'DM Mono',monospace;letter-spacing:.6px;text-transform:uppercase}
+.graph-filters button.selected,.graph-filters button:hover{border-color:var(--green);background:var(--paper-deep);color:var(--green)}
+.graph-toolbar>span{color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.8px}
+.expanded-graph{height:clamp(520px,65vw,700px);min-height:520px}
+.expanded-graph>svg line{stroke-dasharray:none;stroke-opacity:.48}
+.graph-node{z-index:1;max-width:180px;min-width:105px}
+.graph-node-knowledge{border-style:dashed}
+.graph-node-life .graph-node-dot{background:#b78b49;box-shadow:0 0 0 5px color-mix(in srgb,#b78b49 13%,transparent)}
+.graph-node-knowledge .graph-node-dot{background:#7882a3;box-shadow:0 0 0 5px color-mix(in srgb,#7882a3 13%,transparent)}
+.graph-node small{max-width:155px;overflow:hidden;text-overflow:ellipsis}
+.graph-selection{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:14px 0 20px;padding:15px 17px;border:1px solid var(--line);background:var(--paper-deep)}
+.graph-selection>div{display:grid;gap:5px;min-width:0}
+.graph-selection span,.graph-selection small{color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.8px}
+.graph-selection b{overflow:hidden;text-overflow:ellipsis;color:var(--ink);font:500 17px 'Playfair Display',serif}
+.graph-selection button{display:flex;align-items:center;gap:7px;flex-shrink:0;padding:9px 11px;border:1px solid var(--green);background:transparent;color:var(--green);font:8px 'DM Mono',monospace}
+@media(max-width:650px){.expanded-graph{height:510px;min-height:510px}.graph-node{max-width:110px;min-width:0;padding:8px}.graph-node b{max-width:90px;font-size:10px}.graph-node small{max-width:90px;font-size:6px}.graph-selection{align-items:flex-start;flex-direction:column}.graph-toolbar>span{width:100%}}
