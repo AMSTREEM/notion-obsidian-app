@@ -20,11 +20,11 @@ jobs:
         with:
           node-version: 22
 
-      - name: Generate lockfile from pinned package manifest
-        run: npm install --package-lock-only --ignore-scripts --no-audit
+      - name: Update npm to current stable
+        run: npm install --global npm@latest
 
-      - name: Install exact locked dependency tree
-        run: npm ci
+      - name: Generate lockfile and install dependencies
+        run: npm install --ignore-scripts --no-audit
 
       - name: Capture complete dependency audit
         shell: bash
@@ -41,6 +41,9 @@ jobs:
           path: npm-audit.json
           if-no-files-found: error
           retention-days: 14
+
+      - name: Verify clean locked install
+        run: npm ci
 
       - name: Commit lockfile
         run: |
