@@ -647,7 +647,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <p>Keep each project small enough to move. The next action matters more than a perfect plan.</p>
         </div>
         <div className="projects-board">
-          {(['Active','Planning','Paused','Complete'] as const).map((status,index) => {
+          {(['Active','Planning','Paused','Complete'] as const).map((status) => {
             const items=projects.filter(project => project.status===status);
             return <section className={'projects-lane lane-'+status.toLowerCase()} key={status}>
               <div className="projects-lane-head"><span><i/>{status.toUpperCase()}</span><b>{String(items.length).padStart(2,'0')}</b></div>
