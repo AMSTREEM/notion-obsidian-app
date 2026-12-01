@@ -67,14 +67,14 @@ export default function App() {
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
 
-  useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)) }, [tasks])
-  useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)) }, [profile])
-  useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)) }, [projects])
-  useEffect(() => { localStorage.setItem('forma.goals', JSON.stringify(goals)) }, [goals])
-  useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)) }, [habits])
-  useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)) }, [notes])
-  useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)) }, [pages])
-  useEffect(() => { localStorage.setItem('forma.databases', JSON.stringify(databases)) }, [databases])
+  useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
+  useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
+  useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)); window.dispatchEvent(new Event('forma:local-change')) }, [projects])
+  useEffect(() => { localStorage.setItem('forma.goals', JSON.stringify(goals)); window.dispatchEvent(new Event('forma:local-change')) }, [goals])
+  useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)); window.dispatchEvent(new Event('forma:local-change')) }, [habits])
+  useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)); window.dispatchEvent(new Event('forma:local-change')) }, [notes])
+  useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)); window.dispatchEvent(new Event('forma:local-change')) }, [pages])
+  useEffect(() => { localStorage.setItem('forma.databases', JSON.stringify(databases)); window.dispatchEvent(new Event('forma:local-change')) }, [databases])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
