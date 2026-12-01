@@ -1,5 +1,5 @@
 import '../styles/cloud-auth.css'
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import type { Session, User } from '@supabase/supabase-js'
@@ -35,6 +35,8 @@ export default function CloudApp() {
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [syncState, setSyncState] = useState<'saved'|'saving'|'offline'|'error'>('saved')
+  const syncInFlight = useRef(false)
+  const syncRequested = useRef(false)
 
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return }
@@ -77,25 +79,50 @@ export default function CloudApp() {
 
   const syncWorkspace = useCallback(async () => {
     if (!supabase || !session?.user || !workspaceId || !workspaceReady) return
-    setSyncState('saving')
-    const payload = readLocal()
-    const { error } = await supabase.from('workspace_state').upsert({
-      workspace_id: workspaceId, owner_id: session.user.id, payload,
-      updated_at: new Date().toISOString()
-    })
-    setSyncState(error ? 'error' : 'saved')
+    if (!navigator.onLine) { setSyncState('offline'); return }
+    if (syncInFlight.current) { syncRequested.current = true; return }
+    syncInFlight.current = true
+    try {
+      do {
+        syncRequested.current = false
+        setSyncState('saving')
+        const payload = readLocal()
+        const { error } = await supabase.from('workspace_state').upsert({
+          workspace_id: workspaceId, owner_id: session.user.id, payload,
+          updated_at: new Date().toISOString()
+        })
+        if (error) {
+          setSyncState(navigator.onLine ? 'error' : 'offline')
+          setMessage(error.message)
+          break
+        }
+        setSyncState('saved')
+        setMessage('')
+      } while (syncRequested.current && navigator.onLine)
+    } finally {
+      syncInFlight.current = false
+    }
   }, [session?.user?.id, workspaceId, workspaceReady])
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!workspaceReady) return
     let timer: ReturnType<typeof setTimeout> | undefined
     const handleChange = () => {
       if (timer) clearTimeout(timer)
-      setSyncState('saving')
-      timer = setTimeout(() => { void syncWorkspace() }, 900)
+      setSyncState(navigator.onLine ? 'saving' : 'offline')
+      timer = setTimeout(() => { void syncWorkspace() }, 700)
     }
+    const handleOnline = () => { setSyncState('saving'); void syncWorkspace() }
+    const handleOffline = () => setSyncState('offline')
     window.addEventListener('forma:local-change', handleChange)
-    return () => { window.removeEventListener('forma:local-change', handleChange); if (timer) clearTimeout(timer) }
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+    return () => {
+      window.removeEventListener('forma:local-change', handleChange)
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+      if (timer) clearTimeout(timer)
+    }
   }, [workspaceReady, syncWorkspace])
 
   async function submitAuth(event: FormEvent) {
