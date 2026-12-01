@@ -15,7 +15,7 @@ const pendingKey = (workspaceId: string) => `forma.pending-sync.${workspaceId}`
 const baseKey = (workspaceId: string) => `forma.sync-base.${workspaceId}`
 const versionKey = (workspaceId: string) => `forma.cloud-version.${workspaceId}`
 const workspaceCacheKey = (userId: string) => `forma.workspace-id.${userId}`
-import { mergeThreeWay } from './workspaceMerge'
+import { mergeThreeWay, same } from './workspaceMerge'
 function readLocal(): WorkspacePayload {
   return Object.fromEntries(STORAGE_KEYS.flatMap(key => {
     const raw = localStorage.getItem(key)
