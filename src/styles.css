@@ -644,3 +644,87 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .dashboard-bottom-line{display:flex;justify-content:space-between;gap:15px;margin-top:24px;padding:14px 0 22px;border-top:1px solid var(--line);color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:1px}
 @media(max-width:850px){.dashboard-grid{grid-template-columns:minmax(0,1fr)}.dashboard-side-column{grid-template-columns:1fr 1fr}.focus-panel{grid-column:1/-1}}
 @media(max-width:600px){.dashboard-welcome{align-items:flex-start;flex-direction:column;padding:25px 0 19px}.dashboard-welcome h1{font-size:34px}.dashboard-capture{align-self:flex-start}.dashboard-metrics{grid-template-columns:1fr 1fr}.dashboard-metrics>button{padding:13px 10px 13px 0;border-bottom:1px solid var(--line)}.dashboard-metrics>button:not(:first-child){padding-left:12px}.dashboard-metrics>button:nth-child(2){border-right:0}.dashboard-metrics>button:nth-child(3){padding-left:0}.dashboard-metrics>button>b{font-size:24px}.dashboard-panel{padding:16px}.dashboard-side-column{grid-template-columns:1fr}.focus-panel{grid-column:auto}.dashboard-bottom-line{flex-direction:column}}
+
+
+/* Focused task register and habit check-in — reference-led screen layouts */
+.life-module{max-width:1280px}
+.tasks-overview{display:grid;grid-template-columns:minmax(0,1.6fr) repeat(3,minmax(110px,.65fr));align-items:stretch;margin:4px 0 22px;border:1px solid var(--line);background:var(--paper)}
+.tasks-overview-main{display:grid;align-content:center;gap:7px;padding:20px 24px;border-right:1px solid var(--line)}
+.overview-kicker{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1.2px}
+.tasks-overview-main strong,.habits-overview-copy strong{color:var(--ink);font:500 38px 'DM Mono',monospace;letter-spacing:-2px}
+.tasks-overview-main>span:last-child,.habits-overview-copy>span:last-child{color:var(--muted);font-size:10px}
+.tasks-overview-stat{display:grid;align-content:center;gap:10px;padding:18px;border-right:1px solid var(--line)}
+.tasks-overview-stat:last-child{border-right:0}
+.tasks-overview-stat span,.habits-overview-stat span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.tasks-overview-stat b,.habits-overview-stat b{color:var(--ink);font:500 24px 'DM Mono',monospace}
+.tasks-workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.tasks-list-panel,.tasks-side-panel,.habits-checkin-panel,.habits-side-card{min-width:0;border:1px solid var(--line);background:var(--paper)}
+.tasks-list-heading,.habits-panel-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:20px 21px 15px}
+.tasks-list-heading h2,.habits-panel-heading h2{margin:7px 0 0;color:var(--ink);font:500 22px 'Playfair Display',Georgia,serif}
+.tasks-count,.tasks-toolbar-note,.habits-panel-heading>span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.7px}
+.tasks-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--paper-deep)}
+.tasks-table-head,.tasks-register-row{display:grid;grid-template-columns:42px minmax(130px,1.5fr) minmax(65px,.65fr) minmax(90px,.9fr) 78px 32px;align-items:center;gap:8px;padding:0 17px}
+.tasks-table-head{min-height:34px;color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.8px}
+.tasks-register-row{min-height:58px;border-top:1px solid var(--line)}
+.tasks-register-row:hover{background:color-mix(in srgb,var(--paper-deep) 42%,transparent)}
+.tasks-register-title{display:grid;gap:4px;min-width:0}
+.tasks-register-title b{overflow:hidden;color:var(--ink);font-size:10px;font-weight:550;text-overflow:ellipsis;white-space:nowrap}
+.tasks-register-title small{color:var(--quiet);font:8px 'DM Mono',monospace}
+.tasks-register-row.is-done .tasks-register-title b{text-decoration:line-through;color:var(--quiet)}
+.tasks-register-row .task-area{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tasks-register-row .task-priority{justify-self:start;font-size:7px}
+.tasks-register-row .task-priority.high{color:#a66e45}
+.tasks-register-row .task-project-select{width:100%;min-width:0;max-width:100%;padding:5px 3px;border:0;background:transparent;color:var(--muted);font-size:9px}
+.tasks-register-row .task-check{justify-self:center}
+.tasks-side-panel{display:grid}
+.tasks-side-section{padding:19px 18px;border-bottom:1px solid var(--line)}
+.tasks-side-section:last-child{border-bottom:0}
+.tasks-side-section h3,.habits-library-card h3{margin:9px 0 7px;color:var(--ink);font:500 18px 'Playfair Display',Georgia,serif}
+.tasks-side-section>p,.habits-library-card>p{margin:0 0 14px;color:var(--muted);font-size:9px;line-height:1.7}
+.priority-summary{display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-top:1px solid var(--line);color:var(--muted);font-size:9px}
+.priority-summary>span{display:flex;align-items:center;gap:8px}
+.priority-summary>b{color:var(--ink);font:10px 'DM Mono',monospace}
+.priority-dot{width:7px;height:7px;border-radius:50%}
+.high-dot{background:#b47c53}.normal-dot{background:var(--quiet)}
+.task-project-link{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 0;border:0;border-top:1px solid var(--line);background:none;color:var(--muted);font-size:9px;text-align:left}
+.task-project-link:hover,.tasks-side-action:hover{color:var(--green)}
+.tasks-side-empty{display:block;padding:9px 0;color:var(--quiet);font-size:9px}
+.tasks-side-action{display:flex;align-items:center;gap:5px;margin-top:8px;padding:0;border:0;background:none;color:var(--muted);font-size:9px}
+.tasks-empty-state,.habits-empty-state{display:grid;justify-items:center;gap:9px;padding:45px 20px;text-align:center}
+.tasks-empty-state>span,.habits-empty-state>span{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;color:var(--green);font:14px 'DM Mono',monospace}
+.tasks-empty-state>b,.habits-empty-state>b{color:var(--ink);font:500 17px 'Playfair Display',Georgia,serif}
+.tasks-empty-state p,.habits-empty-state p{max-width:290px;margin:0;color:var(--muted);font-size:9px;line-height:1.7}
+.tasks-empty-state button,.habits-empty-state button,.habits-library-card button{display:flex;align-items:center;gap:7px;margin-top:5px;padding:9px 12px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:9px}
+.tasks-empty-state button:hover,.habits-empty-state button:hover,.habits-library-card button:hover{border-color:var(--green);color:var(--green)}
+.habits-overview{display:grid;grid-template-columns:minmax(190px,.9fr) minmax(240px,1.5fr) 110px;align-items:center;gap:22px;margin:4px 0 22px;padding:20px 23px;border:1px solid var(--line);background:var(--paper)}
+.habits-overview-copy{display:grid;gap:6px}
+.habits-overview-copy strong{font-size:34px}
+.habits-overview-copy strong i{color:var(--quiet);font-size:19px;font-style:normal}
+.habits-progress-wrap{display:grid;gap:9px}
+.habits-progress-label{display:flex;justify-content:space-between;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.habits-progress-label b{color:var(--green)}
+.habits-progress-track{height:5px;overflow:hidden;background:var(--paper-deep)}
+.habits-progress-track i{display:block;height:100%;background:var(--green);transition:width .25s ease}
+.habits-progress-wrap>small{color:var(--quiet);font-size:8px}
+.habits-overview-stat{display:grid;gap:9px;padding-left:20px;border-left:1px solid var(--line)}
+.habits-workspace{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:16px;align-items:start}
+.habits-panel-heading{align-items:center}
+.habits-checkin-row{display:grid;grid-template-columns:34px 28px minmax(0,1fr) 92px 28px;align-items:center;gap:10px;min-height:70px;padding:0 19px;border-top:1px solid var(--line)}
+.habit-sequence{color:var(--quiet);font:8px 'DM Mono',monospace}
+.habits-checkin-row .habit-check{width:22px;height:22px}
+.habits-checkin-row .habit-copy b{font-size:11px}
+.habits-checkin-row .habit-copy span{font-size:9px}
+.habits-checkin-row.is-done .habit-copy b{text-decoration:line-through;color:var(--muted)}
+.habits-checkin-row .habit-status{justify-self:end;color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.5px}
+.habits-checkin-row.is-done .habit-status{color:var(--green)}
+.habits-side-panel{display:grid;gap:13px}
+.habits-side-card{padding:19px}
+.habits-quote-mark{height:35px;margin-top:14px;color:var(--green);font:48px 'Playfair Display',Georgia,serif;line-height:1}
+.habits-side-card blockquote{margin:4px 0 16px;color:var(--ink);font:italic 19px/1.4 'Playfair Display',Georgia,serif}
+.habits-quote-rule{display:block;width:34px;height:2px;background:var(--green)}
+.habits-library-card h3{margin-top:13px}
+.habit-library-count{display:flex;align-items:baseline;gap:9px;padding:13px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.habit-library-count b{color:var(--ink);font:24px 'DM Mono',monospace}
+.habit-library-count span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+@media(max-width:980px){.tasks-workspace,.habits-workspace{grid-template-columns:minmax(0,1fr)}.tasks-side-panel{grid-template-columns:1fr 1fr}.tasks-side-section:first-child{border-right:1px solid var(--line);border-bottom:0}.habits-side-panel{grid-template-columns:1fr 1fr}}
+@media(max-width:700px){.tasks-overview{grid-template-columns:1fr 1fr}.tasks-overview-main{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}.tasks-overview-stat{padding:13px}.tasks-overview-stat:nth-child(3){border-right:0}.tasks-table-head{display:none}.tasks-register-row{grid-template-columns:28px minmax(0,1fr) 28px;gap:8px;padding:9px 13px}.tasks-register-row .task-area,.tasks-register-row .task-project-select,.tasks-register-row .task-priority{grid-column:2;justify-self:start}.tasks-register-row .task-area{font-size:8px}.tasks-register-row .task-project-select{max-width:150px}.tasks-register-row .task-priority{grid-row:2;grid-column:2;margin-left:155px}.tasks-register-row .task-delete{grid-row:1;grid-column:3}.tasks-toolbar{padding:10px 13px}.tasks-list-heading{padding:17px 14px 13px}.tasks-side-panel,.habits-side-panel{grid-template-columns:1fr}.tasks-side-section:first-child{border-right:0;border-bottom:1px solid var(--line)}.habits-overview{grid-template-columns:1fr 1fr;gap:14px;padding:17px}.habits-progress-wrap{grid-column:1/-1;grid-row:2}.habits-overview-stat{padding-left:15px}.habits-checkin-row{grid-template-columns:20px 25px minmax(0,1fr) 26px;gap:7px;padding:0 11px;min-height:65px}.habits-checkin-row .habit-status{display:none}.habits-panel-heading{padding:17px 14px 13px}.habits-panel-heading>span{font-size:7px}.habits-side-card{padding:17px}}
