@@ -7,7 +7,7 @@ import {
 
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
 type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
-type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string }
+type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string; startTime?: string; durationMinutes?: number }
 type Habit = { id: string; title: string; detail: string; done: boolean }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout'; content: string; checked?: boolean }
@@ -69,6 +69,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [priority, setPriority] = useState<'High' | 'Normal'>('Normal')
   const [taskProjectId, setTaskProjectId] = useState('')
   const [taskDueDate, setTaskDueDate] = useState('')
+  const [taskStartTime, setTaskStartTime] = useState('')
+  const [taskDuration, setTaskDuration] = useState(60)
   const [calendarDate, setCalendarDate] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()) })
   const [calendarMode, setCalendarMode] = useState<'day' | 'week' | 'month'>('month')
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
@@ -114,15 +116,15 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
 
   function openModal(kind: 'task' | 'capture' | 'habit') {
-    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setTaskDueDate('')
+    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setTaskDueDate(''); setTaskStartTime(''); setTaskDuration(60)
   }
   function addItem() {
     const value = draft.trim()
     if (!value || !modal) return
-    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority, ...(taskProjectId ? { projectId: taskProjectId } : {}), ...(taskDueDate ? { dueDate: taskDueDate } : {}) }, ...current])
+    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority, ...(taskProjectId ? { projectId: taskProjectId } : {}), ...(taskDueDate ? { dueDate: taskDueDate } : {}), ...(taskStartTime ? { startTime: taskStartTime, durationMinutes: taskDuration } : {}) }, ...current])
     if (modal === 'habit') setHabits(current => [{ id: crypto.randomUUID(), title: value, detail: detail.trim() || 'Daily practice', done: false }, ...current])
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
-    setDraft(''); setDetail(''); setModal(null)
+    setDraft(''); setDetail(''); setTaskStartTime(''); setTaskDuration(60); setModal(null)
   }
   function createDatabase() {
     const title = window.prompt('Name this collection')?.trim()
@@ -324,12 +326,29 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             ...projects.filter(p=>p.dueDate===date).map(p=>({id:p.id,title:p.title,kind:'project',done:p.status==='Complete',action:()=>setActive('Projects')})),
             ...goals.filter(g=>g.dueDate===date).map(g=>({id:g.id,title:g.title,kind:'goal',done:g.progress>=g.target,action:()=>setActive('Goals')}))
           ]
+          if (calendarMode === 'day') {
+            const dayTasks = tasks.filter(t => t.dueDate === key(calendarDate) && !t.done)
+            const scheduled = dayTasks.filter(t => t.startTime).sort((a,b) => (a.startTime || '').localeCompare(b.startTime || ''))
+            const allDay = dayTasks.filter(t => !t.startTime)
+            const unplanned = tasks.filter(t => !t.done && !t.dueDate)
+            const hours = Array.from({length:17},(_,i)=>i+6)
+            return <div className="day-planner">
+              <div className="planner-summary"><div><span>PLANNED</span><b>{scheduled.length}</b></div><div><span>UNSCHEDULED TODAY</span><b>{allDay.length}</b></div><div><span>OPEN IN INBOX</span><b>{unplanned.length}</b></div></div>
+              <div className="planner-columns">
+                <div className="planner-agenda"><div className="planner-section-heading"><span>THE DAY</span><small>{scheduled.length} TIME BLOCKS</small></div>
+                  {allDay.length>0 && <div className="planner-all-day"><span>ALL DAY</span>{allDay.map(task=><div className="planner-task" key={task.id}><button className="planner-check" onClick={()=>setTasks(list=>list.map(t=>t.id===task.id?{...t,done:true}:t))}><Circle size={13}/></button><b>{task.title}</b><button className="planner-time-action" onClick={()=>{setDraft(task.title);setTaskDueDate(key(calendarDate));setTaskStartTime('09:00');setTaskDuration(60);setPriority(task.priority);setTaskProjectId(task.projectId||'');setTasks(list=>list.filter(t=>t.id!==task.id));setModal('task')}}>Add time</button></div>)}</div>}
+                  <div className="planner-timeline">{hours.map(hour=>{const atHour=scheduled.filter(t=>Number((t.startTime||'00:00').slice(0,2))===hour);return <div className="planner-hour" key={hour}><time>{String(hour).padStart(2,'0')}:00</time><div className="planner-hour-content">{atHour.map(task=><div className={`planner-task timed ${task.priority==='High'?'high':''}`} key={task.id}><button className="planner-check" onClick={()=>setTasks(list=>list.map(t=>t.id===task.id?{...t,done:true}:t))}><Circle size={13}/></button><div><b>{task.title}</b><small>{task.startTime} · {task.durationMinutes||60} min{task.projectId?' · '+(projects.find(p=>p.id===task.projectId)?.title||'Project'):''}</small></div><button className="planner-edit" onClick={()=>{setDraft(task.title);setTaskDueDate(key(calendarDate));setTaskStartTime(task.startTime||'');setTaskDuration(task.durationMinutes||60);setPriority(task.priority);setTaskProjectId(task.projectId||'');setTasks(list=>list.filter(t=>t.id!==task.id));setModal('task')}}>Edit</button></div>)}</div></div>})}</div>
+                </div>
+                <aside className="planner-inbox"><div className="planner-section-heading"><span>OPEN INBOX</span><small>NO DATE YET</small></div>{unplanned.slice(0,12).map(task=><div className="planner-inbox-item" key={task.id}><span>{task.title}</span><button onClick={()=>{setDraft(task.title);setTaskDueDate(key(calendarDate));setTaskStartTime('');setTaskDuration(60);setPriority(task.priority);setTaskProjectId(task.projectId||'');setTasks(list=>list.filter(t=>t.id!==task.id));setModal('task')}}>Plan <ArrowUpRight size={11}/></button></div>)}{!unplanned.length&&<p className="planner-empty">Your inbox is clear. Add a task whenever something comes up.</p>}<button className="planner-add" onClick={()=>{setDraft('');setTaskDueDate(key(calendarDate));setTaskStartTime('');setTaskDuration(60);setPriority('Normal');setTaskProjectId('');setModal('task')}}><Plus size={13}/> Add to this day</button></aside>
+              </div>
+            </div>
+          }
           return <div className={`calendar-grid ${calendarMode}`}>
             {calendarMode!=='day' && ['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=><div className="calendar-weekday" key={d}>{d}</div>)}
             {days.map(day=>{const date=key(day);const events=eventFor(date);const todayKey=dateKey(new Date());return <div className={`calendar-day ${date===todayKey?'is-today':''} ${calendarMode==='month'&&!isCurrentMonth(day)?'outside-month':''}`} key={date}>
               <button className="calendar-date" onClick={()=>{setCalendarDate(day);setCalendarMode('day')}}>{day.getDate()}<span>{calendarMode==='day'?day.toLocaleDateString(undefined,{month:'long'}):''}</span></button>
-              <div className="calendar-events">{events.slice(0,calendarMode==='month'?3:20).map(event=><button key={event.kind+event.id} className={`calendar-event ${event.kind} ${event.done?'is-done':''}`} onClick={event.action} title={event.title}><i/>{event.title}</button>)}{events.length>(calendarMode==='month'?3:20)&&<small>+{events.length-(calendarMode==='month'?3:20)} more</small>}</div>
-              <button className="calendar-add" aria-label={`Schedule task on ${date}`} onClick={()=>{setCalendarDate(day);setTaskDueDate(date);setDraft('');setDetail('');setPriority('Normal');setTaskProjectId('');setModal('task')}}>+</button>
+              <div className="calendar-events">{events.slice(0,3).map(event=><button key={event.kind+event.id} className={`calendar-event ${event.kind} ${event.done?'is-done':''}`} onClick={event.action} title={event.title}><i/>{event.title}</button>)}{events.length>3&&<small>+{events.length-3} more</small>}</div>
+              <button className="calendar-add" aria-label={`Schedule task on ${date}`} onClick={()=>{setCalendarDate(day);setTaskDueDate(date);setDraft('');setTaskStartTime('');setTaskDuration(60);setPriority('Normal');setTaskProjectId('');setModal('task')}}>+</button>
             </div>})}
           </div>
         })()}
@@ -425,7 +444,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <div className="modal-title">{modal === 'task' ? 'What needs doing?' : modal === 'habit' ? 'What do you want to practise?' : 'What’s on your mind?'}</div>
       <textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'Give it a name…' : modal === 'habit' ? 'Name your habit…' : 'Start anywhere…'}/>
       {modal === 'habit' && <input className="modal-detail" value={detail} onChange={e => setDetail(e.target.value)} placeholder="A small description (optional)"/>}
-      {modal === 'task' && <><label className="task-modal-project">DUE DATE <input type="date" value={taskDueDate} onChange={e => setTaskDueDate(e.target.value)}/></label><div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div><label className="task-modal-project">PROJECT <select value={taskProjectId} onChange={e => setTaskProjectId(e.target.value)}><option value="">Keep unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select></label></>}
+      {modal === 'task' && <><label className="task-modal-project">DUE DATE <input type="date" value={taskDueDate} onChange={e => setTaskDueDate(e.target.value)}/></label><label className="task-modal-project">START TIME <input type="time" value={taskStartTime} onChange={e => setTaskStartTime(e.target.value)}/></label>{taskStartTime && <label className="task-modal-project">DURATION <select value={taskDuration} onChange={e => setTaskDuration(Number(e.target.value))}><option value={15}>15 minutes</option><option value={30}>30 minutes</option><option value={45}>45 minutes</option><option value={60}>1 hour</option><option value={90}>1.5 hours</option><option value={120}>2 hours</option><option value={180}>3 hours</option></select></label>}<div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div><label className="task-modal-project">PROJECT <select value={taskProjectId} onChange={e => setTaskProjectId(e.target.value)}><option value="">Keep unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select></label></>}
       <div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div>
     </section></div>}
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search across your system…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
