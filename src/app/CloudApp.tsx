@@ -37,16 +37,31 @@ export default function CloudApp() {
   const [syncState, setSyncState] = useState<'saved'|'saving'|'offline'|'error'>('saved')
   const syncInFlight = useRef(false)
   const syncRequested = useRef(false)
+  const sessionUserId = useRef<string | null>(null)
 
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return }
-    supabase.auth.getSession().then(({ data }) => { setSession(data.session); setAuthReady(true) })
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+    let active = true
+    const applySession = (nextSession: Session | null) => {
+      const nextUserId = nextSession?.user.id ?? null
+      if (sessionUserId.current !== nextUserId) {
+        sessionUserId.current = nextUserId
+        setWorkspaceReady(false)
+        setWorkspaceId(null)
+      }
       setSession(nextSession)
-      setWorkspaceReady(false)
-      setWorkspaceId(null)
+      setAuthReady(true)
+    }
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      // Token refreshes and tab-focus session checks must not unload an already-open workspace.
+      applySession(nextSession)
     })
-    return () => listener.subscription.unsubscribe()
+    supabase.auth.getSession().then(({ data, error }) => {
+      if (!active) return
+      if (error) setMessage(error.message)
+      applySession(data.session)
+    })
+    return () => { active = false; listener.subscription.unsubscribe() }
   }, [])
 
   useEffect(() => {
