@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Activity, ArrowUpRight, Bell, BookOpen, CalendarDays, Check, ChevronDown,
-  FileText, FolderKanban, LayoutDashboard, Menu, Moon, Plus, Search, Settings2,
-  Sparkles, Sun, Target, X, Command, CircleHelp, Inbox, PanelLeftClose
+  Activity, ArrowDownRight, ArrowUpRight, BookOpen, CalendarDays, Check,
+  Circle, Command, Compass, FileText, FolderKanban, Goal, Grid2X2,
+  Moon, Plus, Search, Settings2, Sparkles, Sun, Target, X, Zap
 } from 'lucide-react'
 
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal' }
@@ -20,9 +20,13 @@ const seedHabits: Habit[] = [
   { id: 'h3', title: 'Focused work', detail: 'One deep-work block', done: false },
   { id: 'h4', title: 'Reflect', detail: 'Evening journal', done: false },
 ]
-const navigation = [
-  { title: 'PERSONAL', items: [['Overview', LayoutDashboard], ['Tasks', Check], ['Calendar', CalendarDays], ['Goals', Target], ['Habits', Activity], ['Projects', FolderKanban]] },
-  { title: 'YOUR SPACE', items: [['Workspace', PanelLeftClose], ['Knowledge', BookOpen], ['Journal', FileText]] },
+const places = [
+  { name: 'Tasks', note: 'Things that move', icon: Check, x: '17%', y: '24%', tone: 'ochre' },
+  { name: 'Projects', note: 'Work in progress', icon: FolderKanban, x: '72%', y: '18%', tone: 'moss' },
+  { name: 'Goals', note: 'Where you are going', icon: Target, x: '79%', y: '63%', tone: 'clay' },
+  { name: 'Habits', note: 'What shapes your days', icon: Activity, x: '18%', y: '70%', tone: 'blue' },
+  { name: 'Knowledge', note: 'Ideas worth keeping', icon: BookOpen, x: '48%', y: '87%', tone: 'violet' },
+  { name: 'Journal', note: 'A record of becoming', icon: FileText, x: '88%', y: '88%', tone: 'sand' },
 ] as const
 
 function readStored<T,>(key: string, fallback: T): T {
@@ -30,22 +34,32 @@ function readStored<T,>(key: string, fallback: T): T {
 }
 
 export default function App() {
-  const [active, setActive] = useState('Overview')
+  const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
-  const [menuOpen, setMenuOpen] = useState(false)
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [modal, setModal] = useState<'capture' | 'task' | null>(null)
   const [draft, setDraft] = useState('')
   const [search, setSearch] = useState('')
+  const [showSearch, setShowSearch] = useState(false)
 
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)) }, [tasks])
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)) }, [habits])
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)) }, [notes])
 
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setShowSearch(v => !v) }
+      if (event.key === 'Escape') { setShowSearch(false); setModal(null) }
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [])
+
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
-  const completed = habits.filter(h => h.done).length
+  const openTasks = tasks.filter(t => !t.done)
+  const completedHabits = habits.filter(h => h.done).length
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
 
   function addItem() {
@@ -57,38 +71,100 @@ export default function App() {
     setModal(null)
   }
 
-  return <div className={`app-shell ${dark ? 'dark' : 'light'}`}>
-    {menuOpen && <button className="scrim" aria-label="Close navigation" onClick={() => setMenuOpen(false)} />}
-    <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
-      <div className="brand"><div className="brand-mark">F</div><span>forma</span><button className="icon-button close-menu" onClick={() => setMenuOpen(false)} aria-label="Close menu"><X size={17}/></button></div>
-      <button className="space-switch"><span className="space-avatar">P</span><span><b>Personal space</b><small>Free workspace</small></span><ChevronDown size={15}/></button>
-      <label className="search-box"><Search size={15}/><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks..." /><kbd><Command size={10}/> K</kbd></label>
-      <nav>{navigation.map(group => <div className="nav-group" key={group.title}><div className="nav-label">{group.title}</div>{group.items.map(([label, Icon]) => <button key={label} onClick={() => { setActive(label); setMenuOpen(false) }} className={`nav-item ${active === label ? 'selected' : ''}`}><Icon size={17}/><span>{label}</span>{label === 'Tasks' && <small>{tasks.filter(t => !t.done).length}</small>}</button>)}</div>)}</nav>
-      <div className="sidebar-bottom"><div className="sidebar-quote"><Sparkles size={15}/><span>Make room for what matters.</span></div><button className="nav-item"><Settings2 size={17}/><span>Settings</span></button><div className="profile"><div className="profile-avatar">P</div><span><b>Your account</b><small>Local preview · not synced</small></span><CircleHelp size={16}/></div></div>
+  const activePlace = places.find(p => p.name === active)
+
+  return <div className={`forma-app ${dark ? 'night' : ''}`}>
+    <aside className="icon-rail">
+      <button className="forma-symbol" onClick={() => setActive('Atlas')} aria-label="FORMA home">f.</button>
+      <div className="rail-rule" />
+      <button className={active === 'Atlas' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Atlas')} aria-label="Life atlas"><Compass size={19}/></button>
+      <button className={active === 'Calendar' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Calendar')} aria-label="Calendar"><CalendarDays size={18}/></button>
+      <button className={active === 'Workspace' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')} aria-label="Workspace"><Grid2X2 size={18}/></button>
+      <button className={active === 'Knowledge' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')} aria-label="Knowledge"><BookOpen size={18}/></button>
+      <div className="rail-spacer" />
+      <button className="rail-button" onClick={() => setDark(v => !v)} aria-label="Toggle appearance">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
+      <button className="rail-button" aria-label="Settings"><Settings2 size={18}/></button>
+      <div className="rail-avatar">A</div>
     </aside>
-    <main className="main">
-      <header className="topbar"><div className="crumb"><button className="icon-button mobile-toggle" onClick={() => setMenuOpen(true)} aria-label="Open navigation"><Menu size={19}/></button><span>Personal space</span><i>/</i><b>{active}</b></div><div className="top-actions"><span className="save-state"><i/>Saved on this device</span><button className="icon-button" aria-label="Notifications"><Bell size={17}/></button><button className="icon-button" aria-label="Toggle theme" onClick={() => setDark(v => !v)}>{dark ? <Sun size={17}/> : <Moon size={17}/>}</button><button className="primary-button" onClick={() => { setModal('task'); setDraft('') }}><Plus size={16}/> New task</button></div></header>
-      <div className="content">
-        {active === 'Overview' ? <>
-          <div className="welcome"><div><div className="eyebrow">{today}</div><h1>A little more <em>intentional.</em></h1><p>A clear space to think, make progress, and keep life moving.</p></div><div className="edition"><span>◈</span> YOUR SPACE<br/><b>NO. 001</b></div></div>
-          <section className="direction"><div className="direction-copy"><div className="eyebrow">YOUR DAILY DIRECTION <i className="live-dot"/></div><h2>What deserves your attention today?</h2><p>Start with one meaningful thing. The rest can find its place.</p><button className="inline-action" onClick={() => { setModal('capture'); setDraft('') }}>Capture an intention <ArrowUpRight size={15}/></button></div><div className="orbit-art"><div className="orbit o1"/><div className="orbit o2"/><div className="orbit-center">F</div><small>BEGIN<br/>WHERE YOU ARE</small></div></section>
-          <div className="grid">
-            <section className="panel"><div className="panel-heading"><div><div className="eyebrow">MAKE IT COUNT</div><h2>Today's priorities</h2></div><button className="quiet-button" onClick={() => setActive('Tasks')}>View all</button></div>
-              <div className="task-list">{visibleTasks.slice(0,5).map(task => <div className={`task-row ${task.done ? 'done' : ''}`} key={task.id}><span className="task-time">{task.priority === 'High' ? 'HIGH' : 'TODAY'}</span><button className={`check ${task.done ? 'checked' : ''}`} aria-label={task.done ? 'Mark incomplete' : 'Mark complete'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done && <Check size={12}/>}</button><span className="task-copy"><b>{task.title}</b><small>{task.area}</small></span></div>)}</div>
-              <button className="add-line" onClick={() => { setModal('task'); setDraft('') }}><Plus size={14}/> Add a task</button>
-            </section>
-            <section className="panel"><div className="panel-heading"><div><div className="eyebrow">SMALL, REPEATED</div><h2>Daily rhythm</h2></div><button className="quiet-button" onClick={() => setActive('Habits')}>All habits</button></div>
-              <div className="habit-total"><strong>{completed}<span> / {habits.length}</span></strong><small>completed today</small><div className="progress"><i style={{ width: habits.length ? `${completed / habits.length * 100}%` : '0%' }}/></div></div>
-              <div className="habit-list">{habits.map(habit => <button className="habit-row" key={habit.id} onClick={() => setHabits(list => list.map(h => h.id === habit.id ? { ...h, done: !h.done } : h))}><span className={`check ${habit.done ? 'checked' : ''}`}>{habit.done && <Check size={12}/>}</span><span className="task-copy"><b>{habit.title}</b><small>{habit.detail}</small></span><small className={habit.done ? 'habit-done' : 'habit-pending'}>{habit.done ? 'Done' : 'To do'}</small></button>)}</div>
-            </section>
+
+    <main className="atlas-main">
+      <header className="atlas-header">
+        <div className="header-brand"><span>FORMA</span><i>PERSONAL SYSTEM / 01</i></div>
+        <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active.toUpperCase()}</div>
+        <div className="header-tools">
+          <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Find anything</span><kbd>⌘ K</kbd></button>
+          <button className="header-add" onClick={() => { setModal('task'); setDraft('') }}><Plus size={15}/><span>New</span></button>
+        </div>
+      </header>
+
+      {active === 'Atlas' ? <div className="atlas-content">
+        <section className="atlas-intro">
+          <div>
+            <div className="date-line">{today.toUpperCase()} <span>—</span> A MOMENT TO BEGIN</div>
+            <h1>Your life,<br/><em>in perspective.</em></h1>
+            <p>One place for everything you’re building, learning and becoming.</p>
           </div>
-          <div className="grid lower"><section className="panel"><div className="panel-heading"><div><div className="eyebrow">IN MOTION</div><h2>Active projects</h2></div><button className="quiet-button" onClick={() => setActive('Projects')}>All projects</button></div><div className="empty-row"><span className="empty-icon"><FolderKanban size={18}/></span><div><b>Your next chapter starts here.</b><p>Projects give your bigger ideas a place to move forward.</p></div></div></section>
-            <section className="panel"><div className="panel-heading"><div><div className="eyebrow">THOUGHTS & IDEAS</div><h2>Quick capture</h2></div><button className="quiet-button" onClick={() => setActive('Knowledge')}>Knowledge</button></div>{notes.length ? <div className="note-list">{notes.slice(0,3).map(n => <div className="note-row" key={n.id}><FileText size={15}/><span>{n.text}</span></div>)}</div> : <div className="empty-row"><span className="empty-icon"><Inbox size={18}/></span><div><b>Catch a thought before it disappears.</b><p>Your notes stay on this device in this preview.</p></div></div>}<button className="add-line" onClick={() => { setModal('capture'); setDraft('') }}><Plus size={14}/> Capture a thought</button></section></div>
-        </> : <section className="module-panel"><div className="eyebrow">FORMA / {active.toUpperCase()}</div><h1>{active}</h1><p>This space is part of the FORMA foundation. Its full workspace is being built next.</p><div className="module-placeholder"><Sparkles size={20}/><b>Designed to connect with the rest of your life.</b><span>Pages, records, relationships and views will share one underlying system.</span></div><button className="primary-button" onClick={() => setActive('Overview')}>Back to overview</button></section>}
-        <footer className="footer"><span>FORMA <i>·</i> A SPACE TO BECOME</span><span>FOUNDATION PREVIEW</span></footer>
-      </div>
+          <div className="intro-index"><span>ATLAS</span><b>001</b><i>THE PERSONAL EDITION</i></div>
+        </section>
+
+        <section className="map-section">
+          <div className="map-heading"><span>01 / YOUR WORLD</span><span>SELECT A TERRITORY <ArrowDownRight size={13}/></span></div>
+          <div className="life-map">
+            <svg className="map-lines" viewBox="0 0 1000 510" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M500 245 L170 115 M500 245 L750 95 M500 245 L800 335 M500 245 L180 360 M500 245 L500 445 M500 245 L900 450"/>
+              <path d="M170 115 Q440 -5 750 95 M180 360 Q430 500 500 445" className="line-secondary"/>
+              <circle cx="500" cy="245" r="4"/><circle cx="170" cy="115" r="3"/><circle cx="750" cy="95" r="3"/><circle cx="800" cy="335" r="3"/><circle cx="180" cy="360" r="3"/><circle cx="500" cy="445" r="3"/><circle cx="900" cy="450" r="3"/>
+            </svg>
+            <div className="map-center">
+              <div className="center-orbit orbit-a"/><div className="center-orbit orbit-b"/>
+              <div className="center-core"><span>F</span></div>
+              <small>THE WHOLE<br/>OF YOU</small>
+            </div>
+            {places.map(place => {
+              const Icon = place.icon
+              return <button key={place.name} className={`map-node node-${place.tone}`} style={{ left: place.x, top: place.y }} onClick={() => setActive(place.name)}>
+                <span className="node-icon"><Icon size={17}/></span><span className="node-label">{place.name}</span><span className="node-note">{place.note}</span><ArrowUpRight className="node-arrow" size={13}/>
+              </button>
+            })}
+            <div className="map-caption">A connected system <span>·</span> many ways to move</div>
+          </div>
+        </section>
+
+        <section className="field-notes">
+          <div className="field-title"><span>02 / IN THE FIELD</span><span>RIGHT NOW</span></div>
+          <div className="field-grid">
+            <div className="field-block focus-block">
+              <div className="field-kicker"><Zap size={13}/> THE NEXT FEW THINGS</div>
+              <div className="focus-count">{String(openTasks.length).padStart(2, '0')}<span> OPEN</span></div>
+              <div className="field-description">Keep your attention on what can move today.</div>
+              <div className="mini-task-list">{tasks.filter(t => !t.done).slice(0, 3).map(task => <button key={task.id} className="mini-task" onClick={() => setActive('Tasks')}><Circle size={12}/><span>{task.title}</span><ArrowUpRight size={12}/></button>)}</div>
+              <button className="text-action" onClick={() => { setModal('task'); setDraft('') }}>Add something to the list <Plus size={13}/></button>
+            </div>
+            <div className="field-block rhythm-block">
+              <div className="field-kicker"><Activity size={13}/> DAILY RHYTHM</div>
+              <div className="rhythm-number">{completedHabits}<span> / {habits.length}</span></div>
+              <div className="field-description">Small actions, repeated with intention.</div>
+              <div className="rhythm-track">{habits.map(h => <button key={h.id} title={h.title} aria-label={`Toggle ${h.title}`} className={h.done ? 'rhythm-mark done' : 'rhythm-mark'} onClick={() => setHabits(list => list.map(item => item.id === h.id ? { ...item, done: !item.done } : item))}/>)}</div>
+              <div className="rhythm-foot"><span>{completedHabits} completed</span><button onClick={() => setActive('Habits')}>View rhythm <ArrowUpRight size={12}/></button></div>
+            </div>
+            <div className="field-block capture-block">
+              <div className="field-kicker"><Sparkles size={13}/> A THOUGHT TO KEEP</div>
+              {notes.length ? <><blockquote>{notes[0].text}</blockquote><small className="capture-meta">LATEST CAPTURE</small></> : <><blockquote className="empty-thought">An idea, a question, a thing you don’t want to lose.</blockquote><small className="capture-meta">YOUR KNOWLEDGE SPACE</small></>}
+              <button className="text-action" onClick={() => { setModal('capture'); setDraft('') }}>Capture a thought <ArrowUpRight size={13}/></button>
+            </div>
+          </div>
+        </section>
+        <footer className="atlas-footer"><span>FORMA <i>—</i> BUILT AROUND YOUR LIFE</span><span>MAKE SPACE FOR WHAT MATTERS.</span></footer>
+      </div> : <section className="territory-view">
+        <div className="territory-back" onClick={() => setActive('Atlas')}>← BACK TO YOUR WORLD</div>
+        <div className="territory-index">TERRITORY / {String(places.findIndex(p => p.name === active) + 1).padStart(2, '0')}</div>
+        <h1>{activePlace?.name ?? active}<em>.</em></h1>
+        <p>{activePlace?.note ?? 'A space for your life to take shape.'}</p>
+        <div className="territory-placeholder"><Compass size={24}/><b>This territory is taking shape.</b><span>Its tools will connect to the same living system as the rest of your world.</span><button onClick={() => setActive('Atlas')}>Return to the atlas <ArrowUpRight size={14}/></button></div>
+      </section>}
     </main>
-    {modal && <div className="modal-backdrop" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="modal"><div className="modal-head"><div><div className="eyebrow">{modal === 'task' ? 'MAKE IT COUNT' : 'QUICK CAPTURE'}</div><h2>{modal === 'task' ? 'Add a task' : 'Save a thought'}</h2></div><button className="icon-button" onClick={() => setModal(null)} aria-label="Close"><X size={17}/></button></div><textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'What needs to get done?' : 'Write it down while it is here...'} /><div className="modal-foot"><span>Saved locally · Ctrl/⌘ + Enter</span><button className="primary-button" disabled={!draft.trim()} onClick={addItem}><Plus size={14}/> Save</button></div></section></div>}
-    <div className="sr-only" aria-live="polite">{tasks.filter(t => !t.done).length} tasks remaining</div>
+
+    {modal && <div className="forma-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="forma-modal"><div className="modal-overline">{modal === 'task' ? 'ADD TO YOUR WORLD / TASK' : 'SAVE TO YOUR WORLD / NOTE'}</div><div className="modal-title">{modal === 'task' ? 'What needs doing?' : 'What’s on your mind?'}</div><textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'Give it a name…' : 'Start anywhere…'}/><div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div></section></div>}
+    {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search your tasks…"/><button onClick={() => setShowSearch(false)}><X size={17}/></button><div className="search-results">{visibleTasks.slice(0, 6).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}{!visibleTasks.length && <p>No matching tasks yet.</p>}</div></section></div>}
   </div>
 }
