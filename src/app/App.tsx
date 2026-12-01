@@ -16,6 +16,7 @@ type Property = { id: string; name: string; type: 'text' | 'number' | 'select' |
 type DatabaseRecord = { id: string; title: string; values: Record<string, string | number | boolean> }
 type DatabaseView = 'table' | 'board' | 'list' | 'calendar'
 type Database = { id: string; title: string; properties: Property[]; records: DatabaseRecord[]; view?: DatabaseView; updatedAt: string }
+type Profile = { name: string; focus: string[]; companion: boolean }
 
 const seedTasks: Task[] = [
   { id: 't1', title: 'Review weekly direction', area: 'Personal', done: false, priority: 'High' },
@@ -44,6 +45,10 @@ function readStored<T,>(key: string, fallback: T): T {
 export default function App() {
   const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
+  const [profile, setProfile] = useState<Profile | null>(() => readStored('forma.profile', null))
+  const [setupName, setSetupName] = useState('')
+  const [setupFocus, setSetupFocus] = useState<string[]>([])
+  const [setupCompanion, setSetupCompanion] = useState(false)
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
   const [goals, setGoals] = useState<Goal[]>(() => readStored('forma.goals', []))
@@ -62,6 +67,7 @@ export default function App() {
   const [showSearch, setShowSearch] = useState(false)
 
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)) }, [tasks])
+  useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)) }, [profile])
   useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)) }, [projects])
   useEffect(() => { localStorage.setItem('forma.goals', JSON.stringify(goals)) }, [goals])
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)) }, [habits])
@@ -82,6 +88,11 @@ export default function App() {
   const openTasks = tasks.filter(t => !t.done)
   const completedHabits = habits.filter(h => h.done).length
   const activePlace = places.find(p => p.name === active)
+  const focusPlaces = (profile?.focus.length ? places.filter(place => profile.focus.includes(place.name)) : places.slice(0, 3))
+  function toggleSetupFocus(name: string) { setSetupFocus(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]) }
+  function finishSetup() {
+    setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion })
+  }
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
   const visibleProjects = useMemo(() => projects.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())), [projects, search])
   const visibleGoals = useMemo(() => goals.filter(g => g.title.toLowerCase().includes(search.toLowerCase()) || g.description.toLowerCase().includes(search.toLowerCase())), [goals, search])
@@ -209,11 +220,15 @@ export default function App() {
 
       {active === 'Atlas' ? <div className="atlas-content">
         <section className="atlas-intro"><div>
-          <div className="date-line">{today.toUpperCase()} <span>—</span> A MOMENT TO BEGIN</div>
-          <h1>Your life,<br/><em>in perspective.</em></h1>
-          <p>One place for everything you’re building, learning and becoming.</p>
+          <div className="date-line">{today.toUpperCase()} <span>—</span> {profile?.name ? 'WELCOME BACK, ' + profile.name.toUpperCase() : 'A MOMENT TO BEGIN'}</div>
+          <h1>{profile?.name ? 'Make room for' : 'Your life,'}<br/><em>{profile?.name ? 'what matters.' : 'in perspective.'}</em></h1>
+          <p>{profile?.focus.length ? 'Your space, shaped around ' + profile.focus.slice(0, 3).join(', ').toLowerCase() + '.' : 'One place for everything you’re building, learning and becoming.'}</p>
         </div><div className="intro-index"><span>ATLAS</span><b>001</b><i>THE PERSONAL EDITION</i></div></section>
 
+        <section className="personal-focus">
+          <div className="focus-personal-heading"><span>YOUR CURRENT FOCUS</span><button onClick={() => { setSetupName(profile?.name ?? ''); setSetupFocus(profile?.focus ?? []); setSetupCompanion(profile?.companion ?? false); setProfile(null) }}>PERSONALISE <ArrowUpRight size={11}/></button></div>
+          <div className="focus-personal-grid">{focusPlaces.map(place => { const Icon = place.icon; return <button key={place.name} onClick={() => setActive(place.name)}><Icon size={15}/><span>{place.name}</span><ArrowUpRight size={12}/></button> })}</div>
+        </section>
         <section className="map-section">
           <div className="map-heading"><span>01 / YOUR WORLD</span><span>SELECT A TERRITORY <ArrowDownRight size={13}/></span></div>
           <div className="life-map">
@@ -350,6 +365,19 @@ export default function App() {
       </section>}
     </main>
 
+    {!profile && <div className="forma-overlay setup-overlay"><section className="setup-panel">
+      <div className="setup-kicker">FORMA / FIRST ARRIVAL</div>
+      <div className="setup-progress"><i/></div>
+      <h2>Let’s make this<br/><em>feel like yours.</em></h2>
+      <p className="setup-intro">A few choices help shape the space around the parts of life you want to give attention to. You can change everything later.</p>
+      <label className="setup-label" htmlFor="setup-name">WHAT SHOULD WE CALL YOU? <span>OPTIONAL</span></label>
+      <input id="setup-name" className="setup-name" value={setupName} onChange={e => setSetupName(e.target.value)} placeholder="Your name"/>
+      <div className="setup-label">WHAT MATTERS MOST RIGHT NOW? <span>CHOOSE ANY</span></div>
+      <div className="setup-focus-options">{places.map(place => { const Icon = place.icon; const selected = setupFocus.includes(place.name); return <button key={place.name} className={selected ? 'selected' : ''} onClick={() => toggleSetupFocus(place.name)}><Icon size={15}/>{place.name}<span>{selected ? '✓' : '+'}</span></button> })}</div>
+      <button className={setupCompanion ? 'setup-companion selected' : 'setup-companion'} onClick={() => setSetupCompanion(v => !v)}><span><Sparkles size={16}/><b>A little guidance along the way</b><small>{setupCompanion ? 'Optional companion is enabled.' : 'Enable optional prompts and reflections. You stay in control.'}</small></span><i>{setupCompanion ? 'ON' : 'OFF'}</i></button>
+      <button className="setup-finish" onClick={finishSetup}>Build my space <ArrowUpRight size={15}/></button>
+      <small className="setup-footnote">YOUR CHOICES STAY IN THIS BROWSER · CHANGE THEM ANYTIME</small>
+    </section></div>}
     {modal && <div className="forma-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="forma-modal">
       <div className="modal-overline">{modal === 'task' ? 'ADD TO YOUR WORLD / TASK' : modal === 'habit' ? 'ADD TO YOUR WORLD / HABIT' : 'SAVE TO YOUR WORLD / NOTE'}</div>
       <div className="modal-title">{modal === 'task' ? 'What needs doing?' : modal === 'habit' ? 'What do you want to practise?' : 'What’s on your mind?'}</div>
