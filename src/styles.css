@@ -347,3 +347,162 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .settings-account{display:flex;flex-direction:column;gap:7px;margin-top:auto;color:var(--ink);font-size:11px}
 .settings-account small{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px}
 @media(max-width:680px){.settings-grid{grid-template-columns:1fr}.settings-card{min-height:190px}}
+
+
+/* FORMA UI completion pass — shared interaction, hierarchy and responsive polish */
+.forma-app{font-feature-settings:"ss01" on,"cv11" on; -webkit-font-smoothing:antialiased}
+.forma-app button,.forma-app input,.forma-app textarea,.forma-app select{font-family:inherit}
+.forma-app button{transition:background-color .18s ease,border-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease}
+.forma-app button:focus-visible,.forma-app input:focus-visible,.forma-app textarea:focus-visible,.forma-app select:focus-visible,.territory-back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.atlas-main{min-width:0}
+.atlas-header{position:sticky;top:0;z-index:8;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(14px)}
+.header-account{display:flex;align-items:center;gap:9px;min-width:0;padding-left:10px;border-left:1px solid var(--line)}
+.account-sync-dot{width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:var(--green)}
+.account-sync-dot.issue{background:var(--clay)}
+.account-sync-label{color:var(--quiet);font:8px 'DM Mono',monospace;white-space:nowrap}
+.account-email{max-width:145px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:9px;white-space:nowrap}
+.sync-conflict-banner{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:14px clamp(18px,4vw,60px) 0;padding:13px 15px;border:1px solid color-mix(in srgb,var(--clay) 50%,var(--line));background:color-mix(in srgb,var(--clay) 7%,var(--paper));color:var(--ink);font-size:10px}
+.sync-conflict-actions{display:flex;gap:7px;flex-wrap:wrap}
+.sync-conflict-actions button{padding:7px 10px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font-size:9px}
+.module-view,.workspace-view,.graph-view,.calendar-view{animation:forma-enter .28s ease both}
+@keyframes forma-enter{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.module-heading{align-items:flex-end}
+.module-heading p{max-width:540px;line-height:1.65}
+.module-primary,.header-add,.setup-finish,.modal-actions button{box-shadow:0 3px 12px color-mix(in srgb,var(--ink) 10%,transparent)}
+.module-primary:hover,.header-add:hover,.setup-finish:hover,.modal-actions button:hover{transform:translateY(-1px);box-shadow:0 7px 18px color-mix(in srgb,var(--ink) 14%,transparent)}
+.module-secondary{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:9px}
+.module-secondary:hover{border-color:var(--green);color:var(--green);background:var(--paper-deep)}
+.module-stats{gap:0}
+.module-stats>div{min-width:0;flex:1}
+.module-stats b{font-variant-numeric:tabular-nums}
+.filter-tabs{flex-wrap:wrap}
+.filter-tabs button{border-radius:2px}
+.filter-tabs button:hover{color:var(--green)}
+.task-row,.habit-row{transition:background-color .16s ease}
+.task-row:hover,.habit-row:hover{background:color-mix(in srgb,var(--paper-deep) 55%,transparent)}
+.task-check,.task-delete,.goal-delete,.block-remove{border-radius:4px}
+.task-check:hover,.task-delete:hover,.goal-delete:hover,.block-remove:hover{background:var(--paper-deep)}
+.notes-grid{align-items:stretch}
+.note-card,.collection-card,.page-library-card,.project-card,.settings-card,.database-board-column{transition:border-color .18s ease,background-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.note-card:hover,.collection-card:hover,.page-library-card:hover,.project-card:hover{border-color:color-mix(in srgb,var(--green) 60%,var(--line));box-shadow:0 8px 24px color-mix(in srgb,var(--ink) 6%,transparent);transform:translateY(-2px)}
+.note-card p{line-height:1.6}
+.workspace-view,.graph-view,.calendar-view{max-width:1200px;margin:0 auto;padding:clamp(38px,6vw,76px) clamp(22px,5vw,68px)}
+.workspace-intro{margin-bottom:25px}
+.workspace-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.collection-library{gap:12px}
+.collection-card{min-width:0}
+.collection-card button,.page-library-card button{cursor:pointer}
+.page-editor{min-width:0}
+.page-title-input{max-width:100%;font-family:'Playfair Display',serif}
+.block-stack{display:grid;gap:9px}
+.editor-block{position:relative;border:1px solid transparent;border-radius:3px;transition:border-color .16s ease,background .16s ease}
+.editor-block:focus-within{border-color:var(--line);background:color-mix(in srgb,var(--paper-deep) 35%,transparent)}
+.block-input{line-height:1.7}
+.block-insert{display:flex;align-items:center;gap:7px;min-height:34px;padding:7px 10px;border:1px dashed var(--line);background:transparent;color:var(--quiet);font-size:9px}
+.block-insert:hover{border-color:var(--green);color:var(--green);background:var(--paper-deep)}
+.page-relations{margin-top:28px;padding-top:18px;border-top:1px solid var(--line)}
+.relation-chips{display:flex;gap:7px;flex-wrap:wrap}
+.relation-chips>*{max-width:100%;padding:6px 9px;border:1px solid var(--line);background:var(--paper-deep);color:var(--muted);font-size:9px}
+.database-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.database-view-switch{display:flex;gap:4px;flex-wrap:wrap}
+.database-view-switch button{padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:9px}
+.database-view-switch button.active,.database-view-switch button[aria-pressed=true]{border-color:var(--green);background:var(--paper-deep);color:var(--green)}
+.database-table-wrap{max-width:100%;overflow-x:auto;border:1px solid var(--line);border-radius:3px}
+.database-table{min-width:620px}
+.database-table th{position:sticky;top:0;background:var(--paper-deep);color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.7px}
+.database-table td{border-top:1px solid var(--line)}
+.database-table tr:hover td{background:color-mix(in srgb,var(--paper-deep) 45%,transparent)}
+.database-board{align-items:start}
+.database-board-column{min-width:0;border:1px solid var(--line);background:color-mix(in srgb,var(--paper-deep) 38%,transparent)}
+.database-record-card{overflow-wrap:anywhere}
+.database-list-row{border-bottom:1px solid var(--line)}
+.project-grid{align-items:stretch}
+.project-card{min-width:0;border:1px solid var(--line);background:var(--paper)}
+.project-title,.goal-main input{max-width:100%;min-width:0}
+.project-description,.goal-main textarea{line-height:1.65}
+.project-progress>div,.goal-progress-track{overflow:hidden;border-radius:99px}
+.project-progress i,.goal-progress-track i{transition:width .35s ease}
+.goal-row{position:relative}
+.goal-main input,.goal-main textarea,.project-title,.project-description{background:transparent}
+.goal-main input:focus,.goal-main textarea:focus,.project-title:focus,.project-description:focus{outline:0;border-color:var(--green)}
+.graph-toolbar{position:relative}
+.graph-filters button{border-radius:2px}
+.graph-node{box-shadow:0 4px 18px color-mix(in srgb,var(--ink) 8%,transparent)}
+.graph-node:hover{border-color:var(--green);transform:translate(-50%,-50%) scale(1.035)}
+.calendar-toolbar{gap:12px}
+.calendar-nav,.calendar-modes{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.calendar-nav button,.calendar-modes button,.calendar-today{min-height:34px;padding:7px 10px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:9px}
+.calendar-nav button:hover,.calendar-modes button:hover,.calendar-today:hover{border-color:var(--green);color:var(--green)}
+.calendar-day{transition:background-color .15s ease}
+.calendar-day:hover{background:color-mix(in srgb,var(--paper-deep) 60%,transparent)}
+.calendar-day.is-today{box-shadow:inset 0 0 0 1px var(--green)}
+.planner-inbox{border-radius:3px}
+.planner-task{border-radius:2px}
+.settings-card{border-radius:3px}
+.settings-card:hover{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.settings-card p{line-height:1.8}
+.settings-account{overflow-wrap:anywhere}
+.forma-modal,.forma-search,.setup-panel{border-radius:4px}
+.forma-modal textarea,.modal-detail,.task-modal-project input,.task-modal-project select,.setup-name{border-radius:2px}
+.forma-overlay{overscroll-behavior:contain}
+.setup-panel{max-height:min(90vh,900px);overflow-y:auto;overscroll-behavior:contain}
+.setup-focus-options button{min-height:42px}
+.setup-focus-options button:hover{border-color:var(--green)}
+.setup-finish{min-height:44px}
+.territory-back{cursor:pointer;transition:color .16s ease}
+.territory-back:hover{color:var(--green)}
+.forma-app ::selection{background:color-mix(in srgb,var(--green) 25%,transparent);color:var(--ink)}
+.forma-app :disabled{cursor:not-allowed}
+.forma-app input::placeholder,.forma-app textarea::placeholder{color:var(--quiet);opacity:.8}
+.forma-app input[type="date"],.forma-app input[type="time"],.forma-app input[type="number"],.forma-app select{accent-color:var(--green);color-scheme:light}
+.forma-app.night input[type="date"],.forma-app.night input[type="time"],.forma-app.night input[type="number"],.forma-app.night select{color-scheme:dark}
+@media(max-width:900px){
+ .account-email{max-width:105px}
+ .workspace-view,.graph-view,.calendar-view{padding-left:26px;padding-right:26px}
+}
+@media(max-width:760px){
+ .header-account{gap:6px;padding-left:7px}
+ .account-email{display:none}
+ .workspace-view,.graph-view,.calendar-view{padding:38px 18px 28px}
+ .module-heading{gap:15px}
+ .module-stats>div{padding-left:14px;padding-right:14px}
+ .sync-conflict-banner{align-items:flex-start;flex-direction:column;margin:10px 14px 0}
+ .project-grid{grid-template-columns:1fr}
+ .goal-row{grid-template-columns:minmax(0,1fr) 28px}
+ .goal-measure{grid-column:1}
+ .goal-delete{grid-column:2;grid-row:1}
+ .planner-inbox{width:100%}
+}
+@media(max-width:650px){
+ .icon-rail{position:fixed;z-index:30;inset:auto 0 0;width:100%;height:62px;min-height:0;flex:0 0 62px;flex-direction:row;justify-content:space-around;gap:2px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));border-right:0;border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(16px)}
+ .forma-symbol{width:31px;height:31px;flex:0 0 31px;font-size:22px}
+ .rail-rule,.rail-spacer,.rail-avatar{display:none}
+ .rail-button{width:38px;height:38px;flex:0 1 42px;margin:0;border-radius:10px}
+ .atlas-main{padding-bottom:70px}
+ .atlas-header{padding-left:14px;padding-right:14px}
+ .header-brand span{font-size:11px;letter-spacing:1.8px}
+ .header-tools{gap:4px}
+ .header-account{border:0;padding-left:2px}
+ .account-sync-label{font-size:7px}
+ .workspace-actions{width:100%}
+ .workspace-actions>*{flex:1}
+ .collection-library{grid-template-columns:1fr}
+ .notes-grid{grid-template-columns:1fr}
+ .database-toolbar{align-items:flex-start;flex-direction:column}
+ .database-view-switch{max-width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:4px}
+ .database-view-switch button{white-space:nowrap}
+ .database-board{overflow-x:auto;grid-auto-columns:minmax(230px,80vw);grid-auto-flow:column;grid-template-columns:none}
+ .graph-view .graph-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .calendar-toolbar{align-items:stretch}
+ .calendar-nav{width:100%}
+ .calendar-nav strong{flex:1}
+ .settings-grid{grid-template-columns:1fr}
+ .setup-panel{width:min(100%,520px);padding:22px 18px}
+ .forma-modal{max-height:calc(100dvh - 32px);overflow-y:auto}
+ .modal-actions{gap:12px}
+ .modal-actions>span{line-height:1.5}
+}
+@media(prefers-reduced-motion:reduce){
+ .module-view,.workspace-view,.graph-view,.calendar-view{animation:none}
+ .forma-app button{transition:none}
+}
