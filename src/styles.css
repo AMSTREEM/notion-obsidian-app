@@ -114,3 +114,10 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .page-delete-row{display:flex;justify-content:flex-end;padding-top:18px}
 .page-delete-row button{display:flex;align-items:center;gap:7px;border:0;background:none;color:var(--clay);font-size:9px}
 @media(max-width:650px){.workspace-intro{align-items:flex-start;flex-direction:column;gap:12px}.page-library{grid-template-columns:1fr}.page-editor{padding:22px 17px 60px}.page-title-input{margin-top:42px}.editor-topline{font-size:6px;gap:8px}.page-relations{grid-template-columns:1fr}.page-relations select{max-width:100%}.block-insert>span{width:100%}}
+
+.backlink-row{grid-column:1/-1;display:flex;align-items:flex-start;gap:18px;padding-top:8px}
+.backlink-row>span{flex:0 0 112px;padding-top:5px;font:8px 'DM Mono',monospace;letter-spacing:1px;color:var(--quiet)}
+.backlink-row>div{display:flex;flex-wrap:wrap;gap:7px}
+.backlink-row button{display:flex;align-items:center;gap:6px;padding:6px 9px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:9px}
+.backlink-row small{padding:6px 0;color:var(--quiet);font-size:9px}
+@media(max-width:650px){.backlink-row{flex-direction:column;gap:8px}}
