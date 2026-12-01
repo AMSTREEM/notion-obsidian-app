@@ -46,6 +46,7 @@ export default function App() {
   const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(() => readStored('forma.profile', null))
+  const [showSetup, setShowSetup] = useState(() => !readStored<Profile | null>('forma.profile', null))
   const [setupName, setSetupName] = useState('')
   const [setupFocus, setSetupFocus] = useState<string[]>([])
   const [setupCompanion, setSetupCompanion] = useState(false)
@@ -91,7 +92,7 @@ export default function App() {
   const focusPlaces = (profile?.focus.length ? places.filter(place => profile.focus.includes(place.name)) : places.slice(0, 3))
   function toggleSetupFocus(name: string) { setSetupFocus(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]) }
   function finishSetup() {
-    setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion })
+    setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion }); setShowSetup(false)
   }
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
   const visibleProjects = useMemo(() => projects.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())), [projects, search])
@@ -226,7 +227,7 @@ export default function App() {
         </div><div className="intro-index"><span>ATLAS</span><b>001</b><i>THE PERSONAL EDITION</i></div></section>
 
         <section className="personal-focus">
-          <div className="focus-personal-heading"><span>YOUR CURRENT FOCUS</span><button onClick={() => { setSetupName(profile?.name ?? ''); setSetupFocus(profile?.focus ?? []); setSetupCompanion(profile?.companion ?? false); setProfile(null) }}>PERSONALISE <ArrowUpRight size={11}/></button></div>
+          <div className="focus-personal-heading"><span>YOUR CURRENT FOCUS</span><button onClick={() => { setSetupName(profile?.name ?? ''); setSetupFocus(profile?.focus ?? []); setSetupCompanion(profile?.companion ?? false); setShowSetup(true) }}>PERSONALISE <ArrowUpRight size={11}/></button></div>
           <div className="focus-personal-grid">{focusPlaces.map(place => { const Icon = place.icon; return <button key={place.name} onClick={() => setActive(place.name)}><Icon size={15}/><span>{place.name}</span><ArrowUpRight size={12}/></button> })}</div>
         </section>
         <section className="map-section">
@@ -365,7 +366,7 @@ export default function App() {
       </section>}
     </main>
 
-    {!profile && <div className="forma-overlay setup-overlay"><section className="setup-panel">
+    {showSetup && <div className="forma-overlay setup-overlay"><section className="setup-panel">
       <div className="setup-kicker">FORMA / FIRST ARRIVAL</div>
       <div className="setup-progress"><i/></div>
       <h2>Let’s make this<br/><em>feel like yours.</em></h2>
