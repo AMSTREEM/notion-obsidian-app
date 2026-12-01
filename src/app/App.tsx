@@ -17,6 +17,8 @@ type DatabaseRecord = { id: string; title: string; values: Record<string, string
 type DatabaseView = 'table' | 'board' | 'list' | 'calendar'
 type Database = { id: string; title: string; properties: Property[]; records: DatabaseRecord[]; view?: DatabaseView; filterPropertyId?: string; filterValue?: string; sortPropertyId?: string; sortDirection?: 'asc' | 'desc'; updatedAt: string }
 type Profile = { name: string; focus: string[]; companion: boolean }
+type DialogField = { id: string; label: string; type: 'text' | 'select'; value?: string; placeholder?: string; options?: string[] }
+type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
 const seedTasks: Task[] = [
   { id: 't1', title: 'Review weekly direction', area: 'Personal', done: false, priority: 'High' },
@@ -64,6 +66,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [selectedDatabaseId, setSelectedDatabaseId] = useState<string | null>(null)
   const [selectedPageId, setSelectedPageId] = useState<string | null>(null)
   const [modal, setModal] = useState<'capture' | 'task' | 'habit' | null>(null)
+  const [workspaceDialog, setWorkspaceDialog] = useState<WorkspaceDialog | null>(null)
+  const [dialogValues, setDialogValues] = useState<Record<string, string>>({})
   const [draft, setDraft] = useState('')
   const [detail, setDetail] = useState('')
   const [priority, setPriority] = useState<'High' | 'Normal'>('Normal')
@@ -144,23 +148,64 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
     setDraft(''); setDetail(''); setTaskStartTime(''); setTaskDuration(60); setModal(null)
   }
+  function openWorkspaceDialog(dialog: WorkspaceDialog) {
+    setDialogValues(Object.fromEntries(dialog.fields.map(field => [field.id, field.value ?? ''])))
+    setWorkspaceDialog(dialog)
+  }
+  function submitWorkspaceDialog() {
+    if (!workspaceDialog) return
+    const values = dialogValues
+    const action = workspaceDialog.onConfirm
+    setWorkspaceDialog(null)
+    action(values)
+  }
   function createDatabase() {
-    const title = window.prompt('Name this collection')?.trim()
-    if (!title) return
-    const database: Database = { id: crypto.randomUUID(), title, properties: [{ id: crypto.randomUUID(), name: 'Status', type: 'select', options: ['Not started', 'In progress', 'Done'] }, { id: crypto.randomUUID(), name: 'Notes', type: 'text' }], records: [], updatedAt: new Date().toISOString() }
-    setDatabases(current => [database, ...current]); setSelectedDatabaseId(database.id); setActive('Database')
+    openWorkspaceDialog({
+      title: 'Create a collection',
+      description: 'Give this collection a clear name. You can add fields and records next.',
+      confirmLabel: 'Create collection',
+      fields: [{ id: 'title', label: 'COLLECTION NAME', placeholder: 'e.g. Reading list' }],
+      onConfirm: ({ title }) => {
+        const clean = title?.trim()
+        if (!clean) return
+        const database: Database = { id: crypto.randomUUID(), title: clean, properties: [{ id: crypto.randomUUID(), name: 'Status', type: 'select', options: ['Not started', 'In progress', 'Done'] }, { id: crypto.randomUUID(), name: 'Notes', type: 'text' }], records: [], updatedAt: new Date().toISOString() }
+        setDatabases(current => [database, ...current]); setSelectedDatabaseId(database.id); setActive('Database')
+      }
+    })
   }
   function updateDatabase(updater: (database: Database) => Database) {
     setDatabases(current => current.map(db => db.id === selectedDatabaseId ? updater({ ...db, updatedAt: new Date().toISOString() }) : db))
   }
   function addDatabaseProperty() {
-    const name = window.prompt('Property name')?.trim()
-    if (!name || !selectedDatabase) return
-    const choice = window.prompt('Property type: text, number, select, checkbox, date, page, task', 'text')?.toLowerCase().trim()
-    if (!choice || !['text','number','select','checkbox','date','page','task'].includes(choice)) return
-    const type = choice as Property['type']
-    const options = type === 'select' ? (window.prompt('Options, separated by commas', 'Not started, In progress, Done') || '').split(',').map(v => v.trim()).filter(Boolean) : undefined
-    updateDatabase(db => ({ ...db, properties: [...db.properties, { id: crypto.randomUUID(), name, type, options }] }))
+    if (!selectedDatabase) return
+    openWorkspaceDialog({
+      title: 'Add a property',
+      description: 'Choose a name and the kind of information this field should hold.',
+      confirmLabel: 'Continue',
+      fields: [{ id: 'name', label: 'PROPERTY NAME', placeholder: 'e.g. Status' }],
+      onConfirm: ({ name }) => {
+        const cleanName = name?.trim()
+        if (!cleanName) return
+        openWorkspaceDialog({
+          title: 'Choose a field type',
+          description: 'The field type determines how each record stores this information.',
+          confirmLabel: 'Next',
+          fields: [{ id: 'type', label: 'FIELD TYPE', type: 'select', value: 'text', options: ['text','number','select','checkbox','date','page','task'] }],
+          onConfirm: ({ type }) => {
+            const propertyType = type as Property['type']
+            const saveProperty = (options?: string[]) => updateDatabase(db => ({ ...db, properties: [...db.properties, { id: crypto.randomUUID(), name: cleanName, type: propertyType, options }] }))
+            if (propertyType !== 'select') { saveProperty(); return }
+            openWorkspaceDialog({
+              title: 'Set your options',
+              description: 'Separate each option with a comma. You can change these later.',
+              confirmLabel: 'Add property',
+              fields: [{ id: 'options', label: 'OPTIONS', value: 'Not started, In progress, Done', placeholder: 'Option one, Option two' }],
+              onConfirm: ({ options }) => saveProperty((options || '').split(',').map(value => value.trim()).filter(Boolean))
+            })
+          }
+        })
+      }
+    })
   }
   function setDatabaseView(view: DatabaseView) {
     updateDatabase(db => ({ ...db, view }))
@@ -173,23 +218,48 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   }
   function addDatabaseRecord() {
     if (!selectedDatabase) return
-    const title = window.prompt('Name this record')?.trim()
-    if (!title) return
-    const values: DatabaseRecord['values'] = {}
-    selectedDatabase.properties.forEach(property => { values[property.id] = property.type === 'checkbox' ? false : property.type === 'number' ? 0 : property.type === 'select' ? (property.options?.[0] ?? '') : '' })
-    updateDatabase(db => ({ ...db, records: [{ id: crypto.randomUUID(), title, values }, ...db.records] }))
+    const properties = selectedDatabase.properties
+    openWorkspaceDialog({
+      title: 'New record',
+      description: 'Give this item a name. You can fill in its properties in the collection.',
+      confirmLabel: 'Add record',
+      fields: [{ id: 'title', label: 'RECORD NAME', placeholder: 'e.g. The design of everyday things' }],
+      onConfirm: ({ title }) => {
+        const clean = title?.trim()
+        if (!clean) return
+        const values: DatabaseRecord['values'] = {}
+        properties.forEach(property => { values[property.id] = property.type === 'checkbox' ? false : property.type === 'number' ? 0 : property.type === 'select' ? (property.options?.[0] ?? '') : '' })
+        updateDatabase(db => ({ ...db, records: [{ id: crypto.randomUUID(), title: clean, values }, ...db.records] }))
+      }
+    })
   }
   function createProject() {
-    const title = window.prompt('Project name')?.trim()
-    if (!title) return
-    const project: Project = { id: crypto.randomUUID(), title, description: '', status: 'Planning', dueDate: '' }
-    setProjects(current => [project, ...current])
+    openWorkspaceDialog({
+      title: 'Start a project',
+      description: 'Projects give larger efforts a home. You can add tasks and a deadline after creating one.',
+      confirmLabel: 'Create project',
+      fields: [{ id: 'title', label: 'PROJECT NAME', placeholder: 'What are you working towards?' }],
+      onConfirm: ({ title }) => {
+        const clean = title?.trim()
+        if (!clean) return
+        const project: Project = { id: crypto.randomUUID(), title: clean, description: '', status: 'Planning', dueDate: '' }
+        setProjects(current => [project, ...current])
+      }
+    })
   }
   function createGoal() {
-    const title = window.prompt('What do you want to achieve?')?.trim()
-    if (!title) return
-    const goal: Goal = { id: crypto.randomUUID(), title, description: '', progress: 0, target: 100, unit: '%', dueDate: '' }
-    setGoals(current => [goal, ...current])
+    openWorkspaceDialog({
+      title: 'Set a goal',
+      description: 'Make the destination concrete. You can define its measure and target next.',
+      confirmLabel: 'Create goal',
+      fields: [{ id: 'title', label: 'GOAL', placeholder: 'What do you want to achieve?' }],
+      onConfirm: ({ title }) => {
+        const clean = title?.trim()
+        if (!clean) return
+        const goal: Goal = { id: crypto.randomUUID(), title: clean, description: '', progress: 0, target: 100, unit: '%', dueDate: '' }
+        setGoals(current => [goal, ...current])
+      }
+    })
   }
   function updateProject(id: string, patch: Partial<Project>) {
     setProjects(current => current.map(project => project.id === id ? { ...project, ...patch } : project))
@@ -198,9 +268,17 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     setGoals(current => current.map(goal => goal.id === id ? { ...goal, ...patch } : goal))
   }
   function addProjectTask(projectId: string) {
-    const title = window.prompt('Task to add to this project')?.trim()
-    if (!title) return
-    setTasks(current => [{ id: crypto.randomUUID(), title, area: 'Project', done: false, priority: 'Normal', projectId }, ...current])
+    openWorkspaceDialog({
+      title: 'Add a project task',
+      description: 'Capture the next concrete action for this project.',
+      confirmLabel: 'Add task',
+      fields: [{ id: 'title', label: 'TASK', placeholder: 'What is the next step?' }],
+      onConfirm: ({ title }) => {
+        const clean = title?.trim()
+        if (!clean) return
+        setTasks(current => [{ id: crypto.randomUUID(), title: clean, area: 'Project', done: false, priority: 'Normal', projectId }, ...current])
+      }
+    })
   }
   function createPage() {
     const page: Page = { id: crypto.randomUUID(), title: 'Untitled page', blocks: [{ id: crypto.randomUUID(), type: 'text', content: '' }], linkedPageIds: [], updatedAt: new Date().toISOString() }
@@ -234,17 +312,24 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       if (backup?.format !== 'forma-workspace-backup' || backup?.version !== 1 || !data ||
         !Array.isArray(data.tasks) || !Array.isArray(data.projects) || !Array.isArray(data.goals) ||
         !Array.isArray(data.habits) || !Array.isArray(data.notes) || !Array.isArray(data.pages) || !Array.isArray(data.databases)) {
-        window.alert('This file is not a valid FORMA workspace backup.')
+        openWorkspaceDialog({ title: 'Backup not recognised', description: 'This file is not a valid FORMA workspace backup. Your current workspace has not been changed.', confirmLabel: 'Close', fields: [], onConfirm: () => {} })
         return
       }
-      if (!window.confirm('Import this backup and replace the current workspace on this account? Export your current data first if you want to keep a separate copy.')) return
-      setProfile(data.profile ?? null)
-      setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
-      setHabits(data.habits); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases)
-      setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
-      window.alert('Backup imported. FORMA will sync the restored workspace.')
+      openWorkspaceDialog({
+        title: 'Replace this workspace?',
+        description: 'Importing this backup replaces the current workspace on this account. Export your current data first if you want to keep a separate copy.',
+        confirmLabel: 'Import backup',
+        fields: [],
+        onConfirm: () => {
+          setProfile(data.profile ?? null)
+          setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
+          setHabits(data.habits); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases)
+          setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
+          openWorkspaceDialog({ title: 'Backup restored', description: 'Your workspace has been imported. FORMA will sync the restored data.', confirmLabel: 'Done', fields: [], onConfirm: () => {} })
+        }
+      })
     } catch {
-      window.alert('Could not read this backup file. Your current workspace was not changed.')
+      openWorkspaceDialog({ title: 'Import failed', description: 'Could not read this backup file. Your current workspace was not changed.', confirmLabel: 'Close', fields: [], onConfirm: () => {} })
     }
   }
 
@@ -497,7 +582,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Projects<em>.</em></h1><p>Turn intentions into work you can move forward.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> New project</button></div>
         <div className="module-stats"><div><b>{projects.length}</b><span>PROJECTS</span></div><div><b>{projects.filter(p => p.status === 'Active').length}</b><span>ACTIVE</span></div><div><b>{tasks.filter(t => t.projectId && !t.done).length}</b><span>OPEN PROJECT TASKS</span></div></div>
         <div className="project-grid">{projects.map(project => { const linked = tasks.filter(task => task.projectId === project.id); const done = linked.filter(task => task.done).length; return <article className="project-card" key={project.id}>
-          <div className="project-card-top"><span>PROJECT / {project.status.toUpperCase()}</span><button aria-label="Delete project" onClick={() => { if (window.confirm('Delete this project? Its tasks will remain in your task list.')) { setProjects(list => list.filter(p => p.id !== project.id)); setTasks(list => list.map(t => t.projectId === project.id ? { ...t, projectId: undefined } : t)) } }}><Trash2 size={14}/></button></div>
+          <div className="project-card-top"><span>PROJECT / {project.status.toUpperCase()}</span><button aria-label="Delete project" onClick={() => openWorkspaceDialog({ title: 'Delete this project?', description: 'Its tasks will stay in your task list, but they will no longer be linked to this project.', confirmLabel: 'Delete project', fields: [], onConfirm: () => { setProjects(list => list.filter(p => p.id !== project.id)); setTasks(list => list.map(t => t.projectId === project.id ? { ...t, projectId: undefined } : t)) } })}><Trash2 size={14}/></button></div>
           <input className="project-title" value={project.title} onChange={e => updateProject(project.id,{title:e.target.value})}/>
           <textarea className="project-description" value={project.description} onChange={e => updateProject(project.id,{description:e.target.value})} placeholder="What does this project make possible?"/>
           <div className="project-controls"><select value={project.status} onChange={e => updateProject(project.id,{status:e.target.value as Project['status']})}><option>Planning</option><option>Active</option><option>Paused</option><option>Complete</option></select><input aria-label="Project due date" type="date" value={project.dueDate} onChange={e => updateProject(project.id,{dueDate:e.target.value})}/></div>
@@ -540,6 +625,13 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       {modal === 'habit' && <input className="modal-detail" value={detail} onChange={e => setDetail(e.target.value)} placeholder="A small description (optional)"/>}
       {modal === 'task' && <><label className="task-modal-project">DUE DATE <input type="date" value={taskDueDate} onChange={e => setTaskDueDate(e.target.value)}/></label><label className="task-modal-project">START TIME <input type="time" value={taskStartTime} onChange={e => setTaskStartTime(e.target.value)}/></label>{taskStartTime && <label className="task-modal-project">DURATION <select value={taskDuration} onChange={e => setTaskDuration(Number(e.target.value))}><option value={15}>15 minutes</option><option value={30}>30 minutes</option><option value={45}>45 minutes</option><option value={60}>1 hour</option><option value={90}>1.5 hours</option><option value={120}>2 hours</option><option value={180}>3 hours</option></select></label>}<div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div><label className="task-modal-project">PROJECT <select value={taskProjectId} onChange={e => setTaskProjectId(e.target.value)}><option value="">Keep unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select></label></>}
       <div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div>
+    </section></div>}
+    {workspaceDialog && <div className="forma-overlay workspace-dialog-overlay" onMouseDown={event => { if (event.target === event.currentTarget) setWorkspaceDialog(null) }}><section className="forma-modal workspace-dialog" role="dialog" aria-modal="true" aria-labelledby="workspace-dialog-title">
+      <div className="modal-overline">FORMA / WORKSPACE ACTION</div>
+      <h2 className="modal-title" id="workspace-dialog-title">{workspaceDialog.title}</h2>
+      {workspaceDialog.description && <p className="dialog-description">{workspaceDialog.description}</p>}
+      <div className="dialog-fields">{workspaceDialog.fields.map((field,index) => <label className="dialog-field" key={field.id}><span>{field.label}</span>{field.type === 'select' ? <select autoFocus={index===0} value={dialogValues[field.id] ?? ''} onChange={event => setDialogValues(values => ({...values,[field.id]:event.target.value}))}>{(field.options ?? []).map(option => <option key={option} value={option}>{option}</option>)}</select> : <input autoFocus={index===0} value={dialogValues[field.id] ?? ''} placeholder={field.placeholder ?? ''} onChange={event => setDialogValues(values => ({...values,[field.id]:event.target.value}))} onKeyDown={event => { if (event.key === 'Enter' && !workspaceDialog.fields.some(item => !dialogValues[item.id]?.trim())) submitWorkspaceDialog() }}/>}</label>)}</div>
+      <div className="dialog-actions"><button className="dialog-cancel" onClick={() => setWorkspaceDialog(null)}>Cancel</button><button className="dialog-confirm" disabled={workspaceDialog.fields.some(field => !dialogValues[field.id]?.trim())} onClick={submitWorkspaceDialog}>{workspaceDialog.confirmLabel}<ArrowUpRight size={14}/></button></div>
     </section></div>}
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search across your system…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
       {visibleTasks.slice(0, 5).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}
