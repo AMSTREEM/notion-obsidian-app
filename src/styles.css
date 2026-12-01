@@ -933,3 +933,13 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .database-record-card[role=button]{cursor:pointer;transition:border-color .15s,transform .15s}
 .database-record-card[role=button]:hover{border-color:var(--green);transform:translateY(-1px)}
 .database-record-card[role=button]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+
+
+/* Writing surface: let prose grow naturally as it is written */
+.block-input{min-height:34px;height:auto;overflow:hidden;resize:none;field-sizing:content;max-height:60vh;line-height:1.75}
+.block-input.heading{line-height:1.35}
+.block-input.bullet,.block-input.todo{min-height:30px}
+.block-actions .block-move{border-radius:4px}
+.block-actions .block-move:hover:not(:disabled){background:var(--paper);color:var(--green)}
+.editor-block:focus-within{border-color:color-mix(in srgb,var(--green) 34%,var(--line))}
+@media(max-width:650px){.block-input{max-height:45vh}}
