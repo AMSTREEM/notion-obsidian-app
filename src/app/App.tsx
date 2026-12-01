@@ -218,7 +218,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="header-tools">
           <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search</span><kbd>⌘ K</kbd></button>
           <button className="header-add" onClick={newForActive}><Plus size={15}/><span>New</span></button>
-          {accountEmail && <div className="header-account"><span className={syncState === 'error' || syncState === 'conflict' ? 'account-sync-dot issue' : 'account-sync-dot'}/><span className="account-sync-label">{syncState === 'saving' ? 'SAVING' : syncState === 'error' ? 'SYNC ISSUE' : syncState === 'conflict' ? 'CONFLICT' : syncState === 'offline' ? 'OFFLINE' : 'SYNCED'}</span><span className="account-email" title={accountEmail}>{accountEmail}</span><button onClick={onSignOut}>Sign out</button></div>}
+          {accountEmail && <div className="header-account"><span className={syncState === 'error' || syncState === 'conflict' ? 'account-sync-dot issue' : 'account-sync-dot'}/><span className="account-sync-label">{syncState === 'saving' ? 'SAVING' : syncState === 'error' ? 'SYNC ISSUE' : syncState === 'conflict' ? 'CONFLICT' : syncState === 'offline' ? 'OFFLINE · QUEUED' : 'SYNCED'}</span><span className="account-email" title={accountEmail}>{accountEmail}</span><button onClick={onSignOut}>Sign out</button></div>}
         </div>
       </header>
 
