@@ -83,6 +83,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [showSearch, setShowSearch] = useState(false)
   const [graphFilter, setGraphFilter] = useState<'All' | 'Pages' | 'Life' | 'Knowledge'>('All')
   const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null)
+  const [knowledgeQuery, setKnowledgeQuery] = useState('')
 
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
@@ -373,6 +374,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const visibleGraphIds = new Set(visibleGraphNodes.map(node => node.id))
   const visibleGraphEdges = graphEdges.filter(edge => visibleGraphIds.has(edge.from) && visibleGraphIds.has(edge.to))
   const selectedGraphNode = graphNodes.find(node => node.id === selectedGraphNodeId)
+  const visibleNotes = notes.filter(note => note.text.toLowerCase().includes(knowledgeQuery.toLowerCase())).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
 
   return <div className={`forma-app ${dark ? 'night' : ''}`}>
     <aside className="icon-rail">
@@ -611,12 +613,22 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             <div className="habits-side-card habits-library-card"><span className="panel-index">03 / YOUR PRACTICES</span><h3>Habit library</h3><p>{habits.length ? `You have ${habits.length} practice${habits.length === 1 ? '' : 's'} in your rhythm.` : 'Your habit library is ready for its first practice.'}</p><div className="habit-library-count"><b>{habits.length.toString().padStart(2,'0')}</b><span>ACTIVE HABITS</span></div><button onClick={() => openModal('habit')}><Plus size={13}/> Add another habit</button></div>
           </aside>
         </div>
-      </section> : active === 'Knowledge' || active === 'Journal' ? <section className="module-view">
-        <div className="module-eyebrow">WORKSPACE / MEMORY</div><div className="module-heading"><div><h1>{active}<em>.</em></h1><p>{active === 'Knowledge' ? 'Collect ideas. Keep what matters. Connect it later.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> New note</button></div>
-        <div className="module-stats"><div><b>{notes.length}</b><span>CAPTURES</span></div><div><b>{new Set(notes.map(n => new Date(n.createdAt).toDateString())).size}</b><span>ACTIVE DAYS</span></div></div>
-        <div className="notes-grid">{notes.map(note => <article className="note-card" key={note.id}><div className="note-card-top"><NotebookPen size={15}/><span>{new Date(note.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><button className="task-delete" aria-label="Delete note" onClick={() => setNotes(list => list.filter(n => n.id !== note.id))}><Trash2 size={14}/></button></div><p>{note.text}</p></article>)}
-          {!notes.length && <div className="module-empty">Your first idea can start here. Capture it before it disappears.</div>}
+      </section> : active === 'Knowledge' || active === 'Journal' ? <section className="module-view knowledge-view">
+        <div className="module-eyebrow">THINK / CAPTURE / RECALL</div>
+        <div className="module-heading"><div><h1>{active === 'Knowledge' ? <>Your second <em>mind.</em></> : <>Daily <em>journal.</em></>}</h1><p>{active === 'Knowledge' ? 'A quiet library for ideas worth keeping. Capture first; organise when it becomes useful.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> Capture an idea</button></div>
+        <div className="knowledge-overview">
+          <div className="knowledge-overview-main"><span>YOUR KNOWLEDGE BASE</span><b>{notes.length.toString().padStart(2,'0')}</b><small>captured thoughts and fragments</small></div>
+          <div><span>ACTIVE DAYS</span><b>{new Set(notes.map(n => new Date(n.createdAt).toDateString())).size.toString().padStart(2,'0')}</b></div>
+          <div><span>CONNECTED PAGES</span><b>{pages.length.toString().padStart(2,'0')}</b></div>
+          <button onClick={() => setActive('Graph')}><Network size={15}/><span>Explore your connections</span><ArrowUpRight size={13}/></button>
         </div>
+        <div className="knowledge-library-head"><div><span>THE LIBRARY</span><h2>{active === 'Knowledge' ? 'Captured ideas' : 'Journal entries'}</h2></div><label><Search size={14}/><input value={knowledgeQuery} onChange={e=>setKnowledgeQuery(e.target.value)} placeholder="Find a thought..."/><kbd>/</kbd></label></div>
+        <div className="knowledge-note-library">{visibleNotes.map((note,index)=><article className="knowledge-note" key={note.id}>
+          <div className="knowledge-note-index">{String(index+1).padStart(2,'0')}</div>
+          <div className="knowledge-note-body"><div className="knowledge-note-meta"><span>{new Date(note.createdAt).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</span><span>CAPTURE</span></div><p>{note.text}</p></div>
+          <button className="knowledge-note-delete" aria-label="Delete note" onClick={()=>setNotes(list=>list.filter(n=>n.id!==note.id))}><Trash2 size={14}/></button>
+        </article>)}
+        {!visibleNotes.length&&<div className="knowledge-empty"><NotebookPen size={23}/><h3>{notes.length?'No matching thoughts.':'Make room for a thought.'}</h3><p>{notes.length?'Try a different search.':'Capture an idea, a question or something you want to remember. Your library grows from what you choose to keep.'}</p>{!notes.length&&<button className="module-primary" onClick={()=>openModal('capture')}><Plus size={14}/> Capture your first idea</button>}</div>}</div>
       </section> : active === 'Graph' ? <section className="module-view graph-view">
         <div className="module-eyebrow">KNOWLEDGE / CONNECTIONS</div>
         <div className="module-heading"><div><h1>Life<em> graph.</em></h1><p>One map of the things you’re building, learning and keeping — connected by real relationships.</p></div><button className="module-primary" onClick={() => { createPage(); setActive('Page') }}><Plus size={15}/> New page</button></div>
