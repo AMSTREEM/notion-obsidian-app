@@ -1,4 +1,4 @@
-const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+export const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
 function mergeThreeWay(base: unknown, local: unknown, remote: unknown, path = 'workspace'): { value: unknown; conflicts: string[] } {
   const missing = Symbol('missing')
   const merge = (b: any, l: any, r: any, p: string): { value: any; conflicts: string[] } => {
