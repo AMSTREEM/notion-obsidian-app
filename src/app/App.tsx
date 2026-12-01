@@ -8,6 +8,8 @@ import {
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal' }
 type Habit = { id: string; title: string; detail: string; done: boolean }
 type Note = { id: string; text: string; createdAt: string }
+type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout'; content: string; checked?: boolean }
+type Page = { id: string; title: string; blocks: Block[]; linkedPageIds: string[]; updatedAt: string }
 
 const seedTasks: Task[] = [
   { id: 't1', title: 'Review weekly direction', area: 'Personal', done: false, priority: 'High' },
@@ -39,6 +41,8 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
+  const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
+  const [selectedPageId, setSelectedPageId] = useState<string | null>(null)
   const [modal, setModal] = useState<'capture' | 'task' | 'habit' | null>(null)
   const [draft, setDraft] = useState('')
   const [detail, setDetail] = useState('')
@@ -50,6 +54,7 @@ export default function App() {
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)) }, [tasks])
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)) }, [habits])
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)) }, [notes])
+  useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)) }, [pages])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -66,6 +71,8 @@ export default function App() {
   const activePlace = places.find(p => p.name === active)
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
   const visibleNotes = useMemo(() => notes.filter(n => n.text.toLowerCase().includes(search.toLowerCase())), [notes, search])
+  const visiblePages = useMemo(() => pages.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.blocks.some(b => b.content.toLowerCase().includes(search.toLowerCase()))), [pages, search])
+  const selectedPage = pages.find(p => p.id === selectedPageId)
   const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
 
   function openModal(kind: 'task' | 'capture' | 'habit') {
@@ -79,8 +86,19 @@ export default function App() {
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
     setDraft(''); setDetail(''); setModal(null)
   }
+  function createPage() {
+    const page: Page = { id: crypto.randomUUID(), title: 'Untitled page', blocks: [{ id: crypto.randomUUID(), type: 'text', content: '' }], linkedPageIds: [], updatedAt: new Date().toISOString() }
+    setPages(current => [page, ...current]); setSelectedPageId(page.id); setActive('Page')
+  }
+  function updatePage(updater: (page: Page) => Page) {
+    setPages(current => current.map(page => page.id === selectedPageId ? updater({ ...page, updatedAt: new Date().toISOString() }) : page))
+  }
+  function addBlock(type: Block['type']) {
+    updatePage(page => ({ ...page, blocks: [...page.blocks, { id: crypto.randomUUID(), type, content: '', checked: false }] }))
+  }
   function newForActive() {
-    if (active === 'Habits') openModal('habit')
+    if (active === 'Workspace') createPage()
+    else if (active === 'Habits') openModal('habit')
     else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
     else openModal('task')
   }
@@ -154,7 +172,20 @@ export default function App() {
           </div>
         </section>
         <footer className="atlas-footer"><span>FORMA <i>—</i> BUILT AROUND YOUR LIFE</span><span>MAKE SPACE FOR WHAT MATTERS.</span></footer>
-      </div> : active === 'Tasks' ? <section className="module-view">
+      </div> : active === 'Workspace' ? <section className="module-view workspace-view">
+        <div className="module-eyebrow">WORKSPACE / CREATION</div><div className="module-heading"><div><h1>Workspace<em>.</em></h1><p>Pages are the flexible building blocks of your personal system.</p></div><button className="module-primary" onClick={createPage}><Plus size={15}/> New page</button></div>
+        <div className="workspace-intro"><div><span>YOUR LIBRARY</span><b>{String(pages.length).padStart(2, '0')}</b><small> PAGES CREATED</small></div><p>Start with a blank page. Add headings, notes, lists and connections as your thinking takes shape.</p></div>
+        <div className="page-library">{pages.map(page => <button className="page-library-card" key={page.id} onClick={() => { setSelectedPageId(page.id); setActive('Page') }}><FileText size={17}/><span><b>{page.title || 'Untitled page'}</b><small>{page.blocks.length} BLOCKS · UPDATED {new Date(page.updatedAt).toLocaleDateString()}</small></span><ArrowUpRight size={14}/></button>)}{!pages.length && <div className="module-empty">Your workspace is waiting for its first page.</div>}</div>
+      </section> : active === 'Page' && selectedPage ? <section className="page-editor">
+        <div className="editor-topline"><button onClick={() => setActive('Workspace')}>← ALL PAGES</button><span>WORKSPACE / PAGE</span><span>SAVED LOCALLY</span></div>
+        <input className="page-title-input" value={selectedPage.title} onChange={e => updatePage(page => ({ ...page, title: e.target.value }))} placeholder="Untitled page" />
+        <div className="page-editor-meta"><span>LAST EDITED {new Date(selectedPage.updatedAt).toLocaleString()}</span><span>{selectedPage.blocks.length} CONTENT BLOCKS</span></div>
+        <div className="block-stack">{selectedPage.blocks.map((block, index) => <div className={`editor-block block-${block.type}`} key={block.id}><span className="block-kind">{block.type === 'text' ? '¶' : block.type === 'heading' ? 'H' : block.type === 'bullet' ? '•' : block.type === 'todo' ? '□' : '✳'}</span>{block.type === 'todo' && <input type="checkbox" checked={!!block.checked} onChange={e => updatePage(page => ({ ...page, blocks: page.blocks.map(b => b.id === block.id ? { ...b, checked: e.target.checked } : b) }))}/>}<textarea rows={block.type === 'heading' ? 1 : 2} className={`block-input ${block.type}`} value={block.content} onChange={e => updatePage(page => ({ ...page, blocks: page.blocks.map(b => b.id === block.id ? { ...b, content: e.target.value } : b) }))} placeholder={block.type === 'heading' ? 'Heading' : block.type === 'bullet' ? 'List item' : block.type === 'todo' ? 'To-do item' : block.type === 'callout' ? 'A thought worth highlighting…' : 'Start writing…'}/><button className="block-remove" aria-label="Remove block" onClick={() => updatePage(page => ({ ...page, blocks: page.blocks.filter(b => b.id !== block.id) }))}><X size={13}/></button></div>)}</div>
+        <div className="block-insert"><span>ADD TO PAGE</span>{(['text','heading','bullet','todo','callout'] as const).map(type => <button key={type} onClick={() => addBlock(type)}>{type === 'text' ? '¶ Text' : type === 'heading' ? 'H Heading' : type === 'bullet' ? '• List' : type === 'todo' ? '□ To-do' : '✳ Callout'}</button>)}</div>
+        <div className="page-relations"><div><span>CONNECTED PAGES</span><small>Link related ideas and keep context together.</small></div><select value="" onChange={e => { const id = e.target.value; if (id && !selectedPage.linkedPageIds.includes(id)) updatePage(page => ({ ...page, linkedPageIds: [...page.linkedPageIds, id] })) }}><option value="">+ Link a page</option>{pages.filter(p => p.id !== selectedPage.id && !selectedPage.linkedPageIds.includes(p.id)).map(p => <option key={p.id} value={p.id}>{p.title || 'Untitled page'}</option>)}</select>
+          <div className="relation-chips">{selectedPage.linkedPageIds.map(id => { const linked = pages.find(p => p.id === id); return linked ? <button key={id} onClick={() => setSelectedPageId(id)}>{linked.title || 'Untitled page'} <ArrowUpRight size={12}/><span onClick={e => { e.stopPropagation(); updatePage(page => ({ ...page, linkedPageIds: page.linkedPageIds.filter(x => x !== id) })) }}>×</span></button> : null })}</div></div>
+        <div className="page-delete-row"><button onClick={() => { setPages(list => list.filter(p => p.id !== selectedPage.id)); setSelectedPageId(null); setActive('Workspace') }}><Trash2 size={13}/> Delete this page</button></div>
+      </section> : active === 'Tasks' ? <section className="module-view">
         <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>Make progress visible. Keep the next step clear.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> New task</button></div>
         <div className="module-stats"><div><b>{openTasks.length}</b><span>OPEN</span></div><div><b>{tasks.filter(t => t.done).length}</b><span>COMPLETED</span></div><div><b>{tasks.length}</b><span>ALL TASKS</span></div></div>
         <div className="module-toolbar"><div className="filter-tabs">{(['Open','All','Done'] as const).map(value => <button key={value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{value}</button>)}</div><span>{filteredTasks.length} ITEMS</span></div>
@@ -191,6 +222,7 @@ export default function App() {
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks and notes…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
       {visibleTasks.slice(0, 5).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}
       {visibleNotes.slice(0, 5).map(note => <button key={note.id} onClick={() => { setShowSearch(false); setActive('Knowledge') }}><span>{note.text}</span><small>NOTE</small></button>)}
+      {visiblePages.slice(0, 5).map(page => <button key={page.id} onClick={() => { setSelectedPageId(page.id); setShowSearch(false); setActive('Page') }}><span>{page.title || 'Untitled page'}</span><small>PAGE</small></button>)}
       {!visibleTasks.length && !visibleNotes.length && <p>No matching items yet.</p>}
     </div></section></div>}
   </div>
