@@ -42,7 +42,9 @@ function readStored<T,>(key: string, fallback: T): T {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback } catch { return fallback }
 }
 
-export default function App() {
+type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|'error'; onSignOut?: () => void }
+
+export default function App({ accountEmail, syncState = 'saved', onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
@@ -211,11 +213,12 @@ export default function App() {
 
     <main className="atlas-main">
       <header className="atlas-header">
-        <div className="header-brand"><span>FORMA</span><i>PERSONAL SYSTEM / 01</i></div>
+        <div className="header-brand"><span>FORMA</span><i>PERSONAL SYSTEM</i></div>
         <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active.toUpperCase()}</div>
         <div className="header-tools">
-          <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Find anything</span><kbd>⌘ K</kbd></button>
+          <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search</span><kbd>⌘ K</kbd></button>
           <button className="header-add" onClick={newForActive}><Plus size={15}/><span>New</span></button>
+          {accountEmail && <div className="header-account"><span className={syncState === 'error' ? 'account-sync-dot issue' : 'account-sync-dot'}/><span className="account-sync-label">{syncState === 'saving' ? 'SAVING' : syncState === 'error' ? 'SYNC ISSUE' : 'SYNCED'}</span><span className="account-email" title={accountEmail}>{accountEmail}</span><button onClick={onSignOut}>Sign out</button></div>}
         </div>
       </header>
 
