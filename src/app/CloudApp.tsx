@@ -31,7 +31,7 @@ export default function CloudApp() {
   const [workspaceReady, setWorkspaceReady] = useState(false)
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [mode, setMode] = useState<'signin'|'signup'>('signup')
+  const [mode, setMode] = useState<'signin'|'signup'>('signin')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
   const [syncState, setSyncState] = useState<'saved'|'saving'|'offline'|'error'>('saved')
@@ -113,7 +113,17 @@ export default function CloudApp() {
 
   if (!authReady) return <div className="cloud-loading">FORMA <span>Preparing your space…</span></div>
   if (!supabase) return <div className="cloud-auth-shell"><section className="cloud-auth-card"><div className="cloud-brand">FORMA <span>/ ACCOUNT</span></div><h1>Cloud setup<br/><em>needs configuration.</em></h1><p>Add the public Supabase project URL and publishable key to the deployment environment.</p></section></div>
-  if (!session) return <div className="cloud-auth-shell"><section className="cloud-auth-card"><div className="cloud-brand">FORMA <span>/ YOUR SPACE</span></div><div className="cloud-eyebrow">A PERSONAL SYSTEM, READY WHEN YOU ARE</div><h1>{mode === 'signup' ? 'Make this space' : 'Welcome'}<br/><em>{mode === 'signup' ? 'your own.' : 'back.'}</em></h1><p>{mode === 'signup' ? 'Create an account to keep your workspace with you, across devices.' : 'Sign in to continue where you left off.'}</p><form onSubmit={submitAuth}><label>Email address</label><input type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="you@example.com"/><label>Password</label><input type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={8} required value={password} onChange={e => setPassword(e.target.value)} placeholder="At least 8 characters"/><button className="cloud-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : 'Sign in'} <span>↗</span></button></form>{message && <div className="cloud-message">{message}</div>}<button className="cloud-switch" onClick={() => { setMode(mode === 'signup' ? 'signin' : 'signup'); setMessage('') }}>{mode === 'signup' ? 'Already have an account? Sign in' : 'New to FORMA? Create an account'}</button><div className="cloud-private">PRIVATE BY DEFAULT · YOUR WORKSPACE IS YOURS</div></section></div>
+  if (!session) return <div className="cloud-auth-shell"><section className="cloud-auth-card">
+    <div className="cloud-brand">FORMA <span>PERSONAL SYSTEM</span></div>
+    <div className="cloud-auth-layout">
+      <div className="cloud-auth-copy"><div className="cloud-eyebrow">YOUR SPACE, IN SYNC</div><h1>{mode === 'signup' ? <>Start with<br/><em>your own space.</em></> : <>Good to have<br/><em>you back.</em></>}</h1><p>{mode === 'signup' ? 'Create your private FORMA account and keep your workspace with you.' : 'Sign in to pick up where you left off.'}</p><div className="cloud-auth-note"><span>01</span><div><b>One space for everything</b><small>Your plans, projects, notes and progress.</small></div></div><div className="cloud-auth-note"><span>02</span><div><b>Private by default</b><small>Your workspace belongs to you.</small></div></div></div>
+      <div className="cloud-auth-form-wrap"><div className="cloud-form-heading"><span>{mode === 'signup' ? 'CREATE ACCOUNT' : 'ACCOUNT ACCESS'}</span><small>EMAIL & PASSWORD</small></div>
+        <form onSubmit={submitAuth}><label htmlFor="forma-email">Email address</label><input id="forma-email" type="email" autoComplete="email" required value={email} onChange={e => setEmail(e.target.value)} placeholder="name@example.com"/><label htmlFor="forma-password">Password</label><input id="forma-password" type="password" autoComplete={mode === 'signup' ? 'new-password' : 'current-password'} minLength={mode === 'signup' ? 8 : undefined} required value={password} onChange={e => setPassword(e.target.value)} placeholder={mode === 'signup' ? 'At least 8 characters' : 'Enter your password'}/><button className="cloud-submit" disabled={busy}>{busy ? 'Please wait…' : mode === 'signup' ? 'Create account' : 'Sign in'} <span>↗</span></button></form>
+        {message && <div className="cloud-message" role="status">{message}</div>}
+        <div className="cloud-switch-row"><span>{mode === 'signup' ? 'Already have an account?' : 'New to FORMA?'}</span><button className="cloud-switch" onClick={() => { setMode(mode === 'signup' ? 'signin' : 'signup'); setMessage('') }}>{mode === 'signup' ? 'Sign in' : 'Create an account'}</button></div>
+      </div>
+    </div><div className="cloud-private">PRIVATE BY DEFAULT <i/> BUILT AROUND YOUR LIFE</div>
+  </section></div>
   if (!workspaceReady) return <div className="cloud-loading">FORMA <span>{message || 'Preparing your private workspace…'}</span></div>
-  return <><div className="cloud-account"><span className="cloud-dot"/> {syncState === 'saving' ? 'SAVING' : syncState === 'error' ? 'SYNC ISSUE' : 'CLOUD SAVED'} <span className="cloud-email">{session.user.email}</span><button onClick={() => supabase.auth.signOut()}>Sign out</button></div><App /></>
+  return <App accountEmail={session.user.email ?? ''} syncState={syncState} onSignOut={() => { void supabase.auth.signOut() }} />
 }
