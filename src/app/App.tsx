@@ -637,27 +637,65 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           {selectedGraphNode && <div className="graph-selection"><div><span>SELECTED NODE / {selectedGraphNode.type}</span><b>{selectedGraphNode.title}</b><small>{graphEdges.filter(edge => edge.from === selectedGraphNode.id || edge.to === selectedGraphNode.id).length} DIRECT CONNECTIONS</small></div><button onClick={() => { if (selectedGraphNode.route === 'Page') setSelectedPageId(selectedGraphNode.targetId); if (selectedGraphNode.route === 'Database') setSelectedDatabaseId(selectedGraphNode.targetId); setActive(selectedGraphNode.route) }}>OPEN ITEM <ArrowUpRight size={13}/></button></div>}
         </> : <div className="graph-empty"><Network size={28}/><h2>Your system is ready to connect.</h2><p>Add pages, tasks, projects, habits, notes or collections. They’ll appear here as you build your workspace.</p><button className="module-primary" onClick={createPage}><Plus size={14}/> Create your first page</button></div>}
         <div className="graph-footer"><span>RELATIONSHIPS</span><p>Lines represent links between pages, tasks assigned to projects, and collection records related to pages or tasks. Items without a saved relationship remain visible as independent nodes. No connections are invented.</p></div>
-            </section> : active === 'Projects' ? <section className="module-view life-module">
-        <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Projects<em>.</em></h1><p>Turn intentions into work you can move forward.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> New project</button></div>
-        <div className="module-stats"><div><b>{projects.length}</b><span>PROJECTS</span></div><div><b>{projects.filter(p => p.status === 'Active').length}</b><span>ACTIVE</span></div><div><b>{tasks.filter(t => t.projectId && !t.done).length}</b><span>OPEN PROJECT TASKS</span></div></div>
-        <div className="project-grid">{projects.map(project => { const linked = tasks.filter(task => task.projectId === project.id); const done = linked.filter(task => task.done).length; return <article className="project-card" key={project.id}>
-          <div className="project-card-top"><span>PROJECT / {project.status.toUpperCase()}</span><button aria-label="Delete project" onClick={() => openWorkspaceDialog({ title: 'Delete this project?', description: 'Its tasks will stay in your task list, but they will no longer be linked to this project.', confirmLabel: 'Delete project', fields: [], onConfirm: () => { setProjects(list => list.filter(p => p.id !== project.id)); setTasks(list => list.map(t => t.projectId === project.id ? { ...t, projectId: undefined } : t)) } })}><Trash2 size={14}/></button></div>
-          <input className="project-title" value={project.title} onChange={e => updateProject(project.id,{title:e.target.value})}/>
-          <textarea className="project-description" value={project.description} onChange={e => updateProject(project.id,{description:e.target.value})} placeholder="What does this project make possible?"/>
-          <div className="project-controls"><select value={project.status} onChange={e => updateProject(project.id,{status:e.target.value as Project['status']})}><option>Planning</option><option>Active</option><option>Paused</option><option>Complete</option></select><input aria-label="Project due date" type="date" value={project.dueDate} onChange={e => updateProject(project.id,{dueDate:e.target.value})}/></div>
-          <div className="project-progress"><span>{done} / {linked.length} TASKS COMPLETE</span><div><i style={{width: linked.length ? (done/linked.length*100)+'%' : '0%'}}/></div></div>
-          <div className="project-task-list">{linked.slice(0,4).map(task => <button key={task.id} onClick={() => setTasks(list => list.map(t => t.id === task.id ? {...t,done:!t.done} : t))} className={task.done ? 'done' : ''}><Check size={13}/>{task.title}</button>)}{!linked.length && <small>No tasks linked yet.</small>}</div>
-          <button className="project-add-task" onClick={() => addProjectTask(project.id)}><Plus size={13}/> Add project task</button>
-        </article>})}{!projects.length && <div className="module-empty">Start with one meaningful project. Give it a name, a direction and its first task.</div>}</div>
-      </section> : active === 'Goals' ? <section className="module-view life-module">
-        <div className="module-eyebrow">LIFE / DIRECTION</div><div className="module-heading"><div><h1>Goals<em>.</em></h1><p>Keep the destination visible. Adjust the pace as life changes.</p></div><button className="module-primary" onClick={createGoal}><Plus size={14}/> New goal</button></div>
-        <div className="module-stats"><div><b>{goals.length}</b><span>GOALS</span></div><div><b>{goals.filter(g => g.progress >= g.target).length}</b><span>REACHED</span></div><div><b>{goals.length ? Math.round(goals.reduce((sum,g) => sum + Math.min(g.progress/g.target,1),0)/goals.length*100) : 0}%</b><span>AVERAGE PROGRESS</span></div></div>
-        <div className="goal-list">{goals.map(goal => <article className="goal-row" key={goal.id}>
-          <div className="goal-main"><span>GOAL / {goal.dueDate ? 'TARGET '+goal.dueDate : 'NO DEADLINE'}</span><input value={goal.title} onChange={e => updateGoal(goal.id,{title:e.target.value})}/><textarea value={goal.description} onChange={e => updateGoal(goal.id,{description:e.target.value})} placeholder="Why does this matter?"/></div>
-          <div className="goal-measure"><div><input aria-label="Current progress" type="number" min="0" max={goal.target} value={goal.progress} onChange={e => updateGoal(goal.id,{progress:Math.max(0,Math.min(goal.target,Number(e.target.value)))})}/><span>/ {goal.target} {goal.unit}</span></div><input aria-label="Goal target date" type="date" value={goal.dueDate} onChange={e => updateGoal(goal.id,{dueDate:e.target.value})}/><div className="goal-progress-track"><i style={{width:Math.min(goal.progress/goal.target*100,100)+'%'}}/></div><small>{Math.round(Math.min(goal.progress/goal.target,1)*100)}% COMPLETE</small></div>
-          <button className="goal-delete" aria-label="Delete goal" onClick={() => setGoals(list => list.filter(g => g.id !== goal.id))}><Trash2 size={14}/></button>
-        </article>)}{!goals.length && <div className="module-empty">A goal gives your effort a direction. Add one when you're ready.</div>}</div>
-      </section> : <section className="territory-view">
+            </section> : active === 'Projects' ? <section className="module-view life-module projects-view">
+        <div className="module-eyebrow">LIFE / EXECUTION SYSTEM</div>
+        <div className="module-heading"><div><h1>Make things <em>real.</em></h1><p>A clear home for the work that takes more than one sitting.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> Start a project</button></div>
+        <div className="projects-command-strip">
+          <div><span>IN MOTION</span><b>{projects.filter(p => p.status === 'Active').length.toString().padStart(2,'0')}</b></div>
+          <div><span>OPEN ACTIONS</span><b>{tasks.filter(t => t.projectId && !t.done).length.toString().padStart(2,'0')}</b></div>
+          <div><span>COMPLETED WORK</span><b>{projects.filter(p => p.status === 'Complete').length.toString().padStart(2,'0')}</b></div>
+          <p>Keep each project small enough to move. The next action matters more than a perfect plan.</p>
+        </div>
+        <div className="projects-board">
+          {(['Active','Planning','Paused','Complete'] as const).map((status,index) => {
+            const items=projects.filter(project => project.status===status);
+            return <section className={'projects-lane lane-'+status.toLowerCase()} key={status}>
+              <div className="projects-lane-head"><span><i/>{status.toUpperCase()}</span><b>{String(items.length).padStart(2,'0')}</b></div>
+              <div className="projects-lane-body">
+                {items.map(project => {
+                  const linked=tasks.filter(task=>task.projectId===project.id);
+                  const done=linked.filter(task=>task.done).length;
+                  const pct=linked.length?Math.round(done/linked.length*100):0;
+                  const next=linked.find(task=>!task.done);
+                  return <article className="project-work-card" key={project.id}>
+                    <div className="project-work-top"><span>PROJECT / {project.id.slice(0,5).toUpperCase()}</span><button aria-label="Delete project" onClick={()=>openWorkspaceDialog({title:'Delete this project?',description:'Its tasks will stay in your task list, but they will no longer be linked to this project.',confirmLabel:'Delete project',fields:[],onConfirm:()=>{setProjects(list=>list.filter(p=>p.id!==project.id));setTasks(list=>list.map(t=>t.projectId===project.id?{...t,projectId:undefined}:t))}})}><Trash2 size={13}/></button></div>
+                    <input className="project-work-title" aria-label="Project title" value={project.title} onChange={e=>updateProject(project.id,{title:e.target.value})}/>
+                    <textarea className="project-work-description" aria-label="Project description" value={project.description} onChange={e=>updateProject(project.id,{description:e.target.value})} placeholder="What will this make possible?"/>
+                    <div className="project-work-meta"><select aria-label="Project status" value={project.status} onChange={e=>updateProject(project.id,{status:e.target.value as Project['status']})}><option>Planning</option><option>Active</option><option>Paused</option><option>Complete</option></select><label><CalendarDays size={12}/><input aria-label="Project deadline" type="date" value={project.dueDate} onChange={e=>updateProject(project.id,{dueDate:e.target.value})}/></label></div>
+                    <div className="project-work-progress"><div><span>DELIVERY</span><b>{pct}%</b></div><i><span style={{width:pct+'%'}}/></i><small>{done} of {linked.length} actions complete</small></div>
+                    <div className="project-next-action">{next?<><span>NEXT ACTION</span><button onClick={()=>setTasks(list=>list.map(t=>t.id===next.id?{...t,done:true}:t))}><Circle size={14}/>{next.title}</button></>:<span className="project-no-next">{linked.length?'All linked actions complete':'No actions defined yet'}</span>}</div>
+                    <button className="project-work-add" onClick={()=>addProjectTask(project.id)}><Plus size={13}/> Add an action</button>
+                  </article>
+                })}
+                {!items.length&&<div className="projects-lane-empty">Nothing here yet</div>}
+              </div>
+            </section>
+          })}
+        </div>
+        {!projects.length&&<div className="projects-first-project"><span>01 / BEGIN WITH THE WORK</span><h2>Every meaningful outcome<br/><em>starts somewhere.</em></h2><p>Create a project, write down what it is for, then give it one next action.</p><button className="module-primary" onClick={createProject}><Plus size={14}/> Create your first project</button></div>}
+      </section> : active === 'Goals' ? <section className="module-view life-module goals-view">
+        <div className="module-eyebrow">LIFE / LONG-TERM DIRECTION</div>
+        <div className="module-heading"><div><h1>Choose your <em>direction.</em></h1><p>Track the outcomes that matter, without losing sight of why they matter.</p></div><button className="module-primary" onClick={createGoal}><Plus size={14}/> Set a goal</button></div>
+        <div className="goals-overview">
+          <div className="goals-overview-lead"><span>YOUR CURRENT DIRECTION</span><b>{goals.length.toString().padStart(2,'0')}</b><small>goals you're working towards</small></div>
+          <div className="goals-overview-stat"><span>AVERAGE PROGRESS</span><b>{goals.length?Math.round(goals.reduce((sum,g)=>sum+(g.target>0?Math.min(g.progress/g.target,1):0),0)/goals.length*100):0}<i>%</i></b></div>
+          <div className="goals-overview-stat"><span>MILESTONES REACHED</span><b>{goals.filter(g=>g.target>0&&g.progress>=g.target).length.toString().padStart(2,'0')}</b></div>
+          <div className="goals-overview-note">Progress is a signal, not a judgement. Update it when the work moves.</div>
+        </div>
+        <div className="goals-section-head"><div><span>THE OUTCOMES</span><h2>Your goals</h2></div><span>{goals.length} TOTAL</span></div>
+        <div className="goals-grid">{goals.map((goal,index)=>{
+          const pct=goal.target>0?Math.round(Math.min(goal.progress/goal.target,1)*100):0;
+          const remaining=Math.max(goal.target-goal.progress,0);
+          return <article className="goal-focus-card" key={goal.id}>
+            <div className="goal-focus-top"><span>GOAL {String(index+1).padStart(2,'0')}</span><button aria-label="Delete goal" onClick={()=>setGoals(list=>list.filter(g=>g.id!==goal.id))}><Trash2 size={13}/></button></div>
+            <input className="goal-focus-title" aria-label="Goal title" value={goal.title} onChange={e=>updateGoal(goal.id,{title:e.target.value})}/>
+            <textarea className="goal-focus-description" aria-label="Why this goal matters" value={goal.description} onChange={e=>updateGoal(goal.id,{description:e.target.value})} placeholder="Why is this important to you?"/>
+            <div className="goal-focus-measure"><div className="goal-focus-number"><input aria-label="Current progress" type="number" min="0" value={goal.progress} onChange={e=>updateGoal(goal.id,{progress:Math.max(0,Math.min(goal.target,Number(e.target.value)))})}/><span>/</span><input aria-label="Goal target" type="number" min="1" value={goal.target} onChange={e=>updateGoal(goal.id,{target:Math.max(1,Number(e.target.value)),progress:Math.min(goal.progress,Math.max(1,Number(e.target.value)))})}/><input className="goal-focus-unit" aria-label="Measurement unit" value={goal.unit} onChange={e=>updateGoal(goal.id,{unit:e.target.value})}/></div><b>{pct}%</b></div>
+            <div className="goal-focus-track"><i style={{width:pct+'%'}}/></div>
+            <div className="goal-focus-footer"><span>{remaining>0?remaining+' '+goal.unit+' TO GO':'TARGET REACHED'}</span><label><CalendarDays size={12}/><input aria-label="Goal target date" type="date" value={goal.dueDate} onChange={e=>updateGoal(goal.id,{dueDate:e.target.value})}/></label></div>
+          </article>
+        })}{!goals.length&&<div className="goals-first-goal"><span>01 / DEFINE WHAT MATTERS</span><h2>Give your effort<br/><em>a destination.</em></h2><p>Choose one outcome you care about. Set a measure you can update as you make progress.</p><button className="module-primary" onClick={createGoal}><Plus size={14}/> Create your first goal</button></div>}</div>
+      </section>: <section className="territory-view">
         <div className="territory-back" onClick={() => setActive('Atlas')}>← BACK TO YOUR WORLD</div><div className="territory-index">TERRITORY / {String(places.findIndex(p => p.name === active) + 1).padStart(2, '0')}</div>
         <h1>{activePlace?.name ?? active}<em>.</em></h1><p>{activePlace?.note ?? 'A space for your life to take shape.'}</p>
         <div className="territory-placeholder"><Compass size={24}/><b>This territory is taking shape.</b><span>Its tools will connect to the same living system as the rest of your world.</span><button onClick={() => setActive('Atlas')}>Return to the atlas <ArrowUpRight size={14}/></button></div>
