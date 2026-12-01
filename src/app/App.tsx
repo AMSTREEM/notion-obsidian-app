@@ -540,18 +540,68 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           </div>
         })()}
         <div className="calendar-footnote">Tasks without a date stay in your task list. Add a due date to place them here.</div>
-      </section> : active === 'Tasks' ? <section className="module-view">
-        <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>Make progress visible. Keep the next step clear.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> New task</button></div>
-        <div className="module-stats"><div><b>{openTasks.length}</b><span>OPEN</span></div><div><b>{tasks.filter(t => t.done).length}</b><span>COMPLETED</span></div><div><b>{tasks.length}</b><span>ALL TASKS</span></div></div>
-        <div className="module-toolbar"><div className="filter-tabs">{(['Open','All','Done'] as const).map(value => <button key={value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{value}</button>)}</div><span>{filteredTasks.length} ITEMS</span></div>
-        <div className="task-table">{filteredTasks.map(task => <div className={`task-row ${task.done ? 'is-done' : ''}`} key={task.id}><button className="task-check" aria-label={task.done ? 'Mark incomplete' : 'Complete task'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done ? <Check size={14}/> : <Circle size={15}/>}</button><span className="task-title">{task.title}</span><span className="task-area">{task.area}</span><select className="task-project-select" aria-label={`Assign ${task.title} to project`} value={task.projectId || ''} onChange={e => setTasks(list => list.map(item => item.id === task.id ? { ...item, projectId: e.target.value || undefined } : item))}><option value="">No project</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select><span className={`task-priority ${task.priority.toLowerCase()}`}><Flag size={11}/>{task.priority}</span><button className="task-delete" aria-label="Delete task" onClick={() => setTasks(list => list.filter(t => t.id !== task.id))}><Trash2 size={14}/></button></div>)}
-          {!filteredTasks.length && <div className="module-empty">Nothing here yet. Add a task when something needs your attention.</div>}
+      </section> : active === 'Tasks' ? <section className="module-view life-module tasks-experience">
+        <div className="module-eyebrow">LIFE / EXECUTION</div>
+        <div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>A clear view of what needs your attention, and what can wait.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> Add a task</button></div>
+        <div className="tasks-overview">
+          <div className="tasks-overview-main"><span className="overview-kicker">YOUR OPEN LOOPS</span><strong>{openTasks.length.toString().padStart(2,'0')}</strong><span>things still asking for your attention</span></div>
+          <div className="tasks-overview-stat"><span>COMPLETED</span><b>{tasks.filter(t => t.done).length.toString().padStart(2,'0')}</b></div>
+          <div className="tasks-overview-stat"><span>TOTAL TASKS</span><b>{tasks.length.toString().padStart(2,'0')}</b></div>
+          <div className="tasks-overview-stat"><span>HIGH PRIORITY</span><b>{openTasks.filter(t => t.priority === 'High').length.toString().padStart(2,'0')}</b></div>
         </div>
-      </section> : active === 'Habits' ? <section className="module-view">
-        <div className="module-eyebrow">LIFE / RHYTHM</div><div className="module-heading"><div><h1>Habits<em>.</em></h1><p>Build a rhythm that supports the person you want to become.</p></div><button className="module-primary" onClick={() => openModal('habit')}><Plus size={15}/> New habit</button></div>
-        <div className="module-stats"><div><b>{completedHabits}</b><span>MARKED TODAY</span></div><div><b>{habits.length - completedHabits}</b><span>REMAINING</span></div><div><b>{habits.length}</b><span>IN YOUR RHYTHM</span></div></div>
-        <div className="habit-list">{habits.map(habit => <div className={`habit-row ${habit.done ? 'is-done' : ''}`} key={habit.id}><button className={`habit-check ${habit.done ? 'checked' : ''}`} onClick={() => setHabits(list => list.map(h => h.id === habit.id ? { ...h, done: !h.done } : h))} aria-label={habit.done ? 'Unmark habit' : 'Mark habit complete'}>{habit.done && <Check size={15}/>}</button><div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span></div><span className="habit-status">{habit.done ? 'DONE TODAY' : 'IN PROGRESS'}</span><button className="task-delete" aria-label="Delete habit" onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button></div>)}
-          {!habits.length && <div className="module-empty">Start with one small practice you want to make room for.</div>}
+        <div className="tasks-workspace">
+          <div className="tasks-list-panel">
+            <div className="tasks-list-heading"><div><span className="panel-index">01 / TASK REGISTER</span><h2>All your tasks</h2></div><span className="tasks-count">{filteredTasks.length} ITEMS</span></div>
+            <div className="tasks-toolbar"><div className="filter-tabs">{(['Open','All','Done'] as const).map(value => <button key={value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{value}</button>)}</div><span className="tasks-toolbar-note">SORTED BY PRIORITY</span></div>
+            <div className="tasks-table-head"><span>STATUS</span><span>TASK</span><span>AREA</span><span>PROJECT</span><span>PRIORITY</span><span></span></div>
+            <div className="tasks-register">
+              {filteredTasks.slice().sort((a,b) => Number(b.priority === 'High') - Number(a.priority === 'High')).map(task => <div className={`tasks-register-row ${task.done ? 'is-done' : ''}`} key={task.id}>
+                <button className="task-check" aria-label={task.done ? 'Mark incomplete' : 'Complete task'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done ? <Check size={14}/> : <Circle size={15}/>}</button>
+                <div className="tasks-register-title"><b>{task.title}</b>{task.dueDate && <small>Due {new Date(task.dueDate + 'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small>}</div>
+                <span className="task-area">{task.area}</span>
+                <select className="task-project-select" aria-label={`Assign ${task.title} to project`} value={task.projectId || ''} onChange={e => setTasks(list => list.map(item => item.id === task.id ? { ...item, projectId: e.target.value || undefined } : item))}><option value="">Unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select>
+                <span className={`task-priority ${task.priority.toLowerCase()}`}>{task.priority}</span>
+                <button className="task-delete" aria-label="Delete task" onClick={() => setTasks(list => list.filter(t => t.id !== task.id))}><Trash2 size={14}/></button>
+              </div>)}
+              {!filteredTasks.length && <div className="tasks-empty-state"><span>✓</span><b>{filter === 'Done' ? 'Nothing completed yet' : filter === 'Open' ? 'You’re all caught up' : 'Your task register is empty'}</b><p>{filter === 'Open' ? 'A little breathing room. Add a task whenever something needs your attention.' : 'Add a task to give your next step a home.'}</p><button onClick={() => openModal('task')}><Plus size={13}/> Create a task</button></div>}
+            </div>
+          </div>
+          <aside className="tasks-side-panel">
+            <div className="tasks-side-section"><span className="panel-index">02 / PRIORITY</span><h3>What matters first</h3><p>Keep the important work visible. Priority is a guide, not a measure of your worth.</p>
+              <div className="priority-summary"><span><i className="priority-dot high-dot"/>High priority</span><b>{openTasks.filter(t => t.priority === 'High').length}</b></div>
+              <div className="priority-summary"><span><i className="priority-dot normal-dot"/>Normal priority</span><b>{openTasks.filter(t => t.priority === 'Normal').length}</b></div>
+            </div>
+            <div className="tasks-side-section"><span className="panel-index">03 / PROJECTS</span><h3>Work with context</h3><p>Connect a task to a project so the small steps stay attached to the bigger picture.</p>
+              {projects.length ? projects.slice(0,4).map(project => <button className="task-project-link" key={project.id} onClick={() => setActive('Projects')}><span>{project.title || 'Untitled project'}</span><ArrowUpRight size={13}/></button>) : <span className="tasks-side-empty">No projects yet</span>}
+              <button className="tasks-side-action" onClick={() => setActive('Projects')}>View projects <ArrowUpRight size={12}/></button>
+            </div>
+          </aside>
+        </div>
+      </section> : active === 'Habits' ? <section className="module-view life-module habits-experience">
+        <div className="module-eyebrow">LIFE / RHYTHM</div>
+        <div className="module-heading"><div><h1>Habits<em>.</em></h1><p>Small practices, returned to often. Build a rhythm that feels sustainable.</p></div><button className="module-primary" onClick={() => openModal('habit')}><Plus size={15}/> Add a habit</button></div>
+        <div className="habits-overview">
+          <div className="habits-overview-copy"><span className="overview-kicker">TODAY'S CHECK-IN</span><strong>{completedHabits}<i> / {habits.length}</i></strong><span>practices completed today</span></div>
+          <div className="habits-progress-wrap"><div className="habits-progress-label"><span>DAILY RHYTHM</span><b>{habits.length ? Math.round(completedHabits / habits.length * 100) : 0}%</b></div><div className="habits-progress-track"><i style={{width: `${habits.length ? completedHabits / habits.length * 100 : 0}%`}}/></div><small>Progress is a signal, not a score. Return when you're ready.</small></div>
+          <div className="habits-overview-stat"><span>TO GO</span><b>{Math.max(0,habits.length-completedHabits).toString().padStart(2,'0')}</b></div>
+        </div>
+        <div className="habits-workspace">
+          <div className="habits-checkin-panel">
+            <div className="habits-panel-heading"><div><span className="panel-index">01 / DAILY PRACTICE</span><h2>Today's rhythm</h2></div><span>{today}</span></div>
+            <div className="habits-checkin-list">{habits.map((habit,index) => <div className={`habits-checkin-row ${habit.done ? 'is-done' : ''}`} key={habit.id}>
+              <span className="habit-sequence">{String(index+1).padStart(2,'0')}</span>
+              <button className={`habit-check ${habit.done ? 'checked' : ''}`} onClick={() => setHabits(list => list.map(h => h.id === habit.id ? { ...h, done: !h.done } : h))} aria-label={habit.done ? 'Unmark habit' : 'Mark habit complete'}>{habit.done && <Check size={15}/>}</button>
+              <div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span></div>
+              <span className="habit-status">{habit.done ? 'COMPLETED' : 'PENDING'}</span>
+              <button className="task-delete" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
+            </div>)}
+            {!habits.length && <div className="habits-empty-state"><span>01</span><b>Start with one meaningful practice</b><p>Choose something small enough to return to, even on a busy day.</p><button onClick={() => openModal('habit')}><Plus size={13}/> Create your first habit</button></div>}
+            </div>
+          </div>
+          <aside className="habits-side-panel">
+            <div className="habits-side-card"><span className="panel-index">02 / A GENTLE REMINDER</span><div className="habits-quote-mark">“</div><blockquote>Consistency is built by returning, not by being perfect.</blockquote><span className="habits-quote-rule"/></div>
+            <div className="habits-side-card habits-library-card"><span className="panel-index">03 / YOUR PRACTICES</span><h3>Habit library</h3><p>{habits.length ? `You have ${habits.length} practice${habits.length === 1 ? '' : 's'} in your rhythm.` : 'Your habit library is ready for its first practice.'}</p><div className="habit-library-count"><b>{habits.length.toString().padStart(2,'0')}</b><span>ACTIVE HABITS</span></div><button onClick={() => openModal('habit')}><Plus size={13}/> Add another habit</button></div>
+          </aside>
         </div>
       </section> : active === 'Knowledge' || active === 'Journal' ? <section className="module-view">
         <div className="module-eyebrow">WORKSPACE / MEMORY</div><div className="module-heading"><div><h1>{active}<em>.</em></h1><p>{active === 'Knowledge' ? 'Collect ideas. Keep what matters. Connect it later.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> New note</button></div>
