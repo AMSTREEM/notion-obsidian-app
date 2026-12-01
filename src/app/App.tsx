@@ -419,54 +419,53 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <article className="settings-card"><span>03 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div></article>
         </div>
       </section> : active === 'Atlas' ? <div className="atlas-content">
-        <section className="atlas-intro"><div>
-          <div className="date-line">{today.toUpperCase()} <span>—</span> {profile?.name ? 'WELCOME BACK, ' + profile.name.toUpperCase() : 'A MOMENT TO BEGIN'}</div>
-          <h1>{profile?.name ? 'Make room for' : 'Your life,'}<br/><em>{profile?.name ? 'what matters.' : 'in perspective.'}</em></h1>
-          <p>{profile?.focus.length ? 'Your space, shaped around ' + profile.focus.slice(0, 3).join(', ').toLowerCase() + '.' : 'One place for everything you’re building, learning and becoming.'}</p>
-        </div><div className="intro-index"><span>ATLAS</span><b>001</b><i>THE PERSONAL EDITION</i></div></section>
-
-        <section className="personal-focus">
-          <div className="focus-personal-heading"><span>YOUR CURRENT FOCUS</span><button onClick={() => { setSetupName(profile?.name ?? ''); setSetupFocus(profile?.focus ?? []); setSetupCompanion(profile?.companion ?? false); setShowSetup(true) }}>PERSONALISE <ArrowUpRight size={11}/></button></div>
-          <div className="focus-personal-grid">{focusPlaces.map(place => { const Icon = place.icon; return <button key={place.name} onClick={() => setActive(place.name)}><Icon size={15}/><span>{place.name}</span><ArrowUpRight size={12}/></button> })}</div>
-        </section>
-        <section className="map-section">
-          <div className="map-heading"><span>01 / YOUR WORLD</span><span>SELECT A TERRITORY <ArrowDownRight size={13}/></span></div>
-          <div className="life-map">
-            <svg className="map-lines" viewBox="0 0 1000 510" preserveAspectRatio="none" aria-hidden="true">
-              <path d="M500 245 L170 115 M500 245 L750 95 M500 245 L800 335 M500 245 L180 360 M500 245 L500 445 M500 245 L900 450"/>
-              <path d="M170 115 Q440 -5 750 95 M180 360 Q430 500 500 445" className="line-secondary"/>
-              <circle cx="500" cy="245" r="4"/><circle cx="170" cy="115" r="3"/><circle cx="750" cy="95" r="3"/><circle cx="800" cy="335" r="3"/><circle cx="180" cy="360" r="3"/><circle cx="500" cy="445" r="3"/><circle cx="900" cy="450" r="3"/>
-            </svg>
-            <div className="map-center"><div className="center-orbit orbit-a"/><div className="center-orbit orbit-b"/><div className="center-core"><span>F</span></div><small>THE WHOLE<br/>OF YOU</small></div>
-            {places.map(place => { const Icon = place.icon; return <button key={place.name} className={`map-node node-${place.tone}`} style={{ left: place.x, top: place.y }} onClick={() => setActive(place.name)}>
-              <span className="node-icon"><Icon size={17}/></span><span className="node-label">{place.name}</span><span className="node-note">{place.note}</span><ArrowUpRight className="node-arrow" size={13}/>
-            </button> })}
-            <div className="map-caption">A connected system <span>·</span> many ways to move</div>
-          </div>
+        <section className="dashboard-welcome">
+          <div><div className="date-line">{today.toUpperCase()}</div><h1>{profile?.name ? <>Good to see you, <em>{profile.name}.</em></> : <>Make today <em>count.</em></>}</h1><p>A clear view of what matters, what is moving and what comes next.</p></div>
+          <button className="dashboard-capture" onClick={() => openModal('capture')}><Sparkles size={15}/> Quick capture <kbd>⌘ J</kbd></button>
         </section>
 
-        <section className="field-notes">
-          <div className="field-title"><span>02 / IN THE FIELD</span><span>RIGHT NOW</span></div>
-          <div className="field-grid">
-            <div className="field-block focus-block"><div className="field-kicker"><Zap size={13}/> THE NEXT FEW THINGS</div>
-              <div className="focus-count">{String(openTasks.length).padStart(2, '0')}<span> OPEN</span></div>
-              <div className="field-description">Keep your attention on what can move today.</div>
-              <div className="mini-task-list">{openTasks.slice(0, 3).map(task => <button key={task.id} className="mini-task" onClick={() => setActive('Tasks')}><Circle size={12}/><span>{task.title}</span><ArrowUpRight size={12}/></button>)}</div>
-              <button className="text-action" onClick={() => openModal('task')}>Add something to the list <Plus size={13}/></button>
-            </div>
-            <div className="field-block rhythm-block"><div className="field-kicker"><Activity size={13}/> DAILY RHYTHM</div>
-              <div className="rhythm-number">{completedHabits}<span> / {habits.length}</span></div>
-              <div className="field-description">Small actions, repeated with intention.</div>
-              <div className="rhythm-track">{habits.slice(0, 8).map(h => <button key={h.id} title={h.title} aria-label={`Toggle ${h.title}`} className={h.done ? 'rhythm-mark done' : 'rhythm-mark'} onClick={() => setHabits(list => list.map(item => item.id === h.id ? { ...item, done: !item.done } : item))}/>)}</div>
-              <div className="rhythm-foot"><span>{completedHabits} completed</span><button onClick={() => setActive('Habits')}>View rhythm <ArrowUpRight size={12}/></button></div>
-            </div>
-            <div className="field-block capture-block"><div className="field-kicker"><Sparkles size={13}/> A THOUGHT TO KEEP</div>
-              {notes.length ? <><blockquote>{notes[0].text}</blockquote><small className="capture-meta">LATEST CAPTURE</small></> : <><blockquote className="empty-thought">An idea, a question, a thing you don’t want to lose.</blockquote><small className="capture-meta">YOUR KNOWLEDGE SPACE</small></>}
-              <button className="text-action" onClick={() => openModal('capture')}>Capture a thought <ArrowUpRight size={13}/></button>
-            </div>
-          </div>
+        <section className="dashboard-metrics" aria-label="Your overview">
+          <button onClick={() => setActive('Tasks')}><span>OPEN TASKS</span><b>{openTasks.length.toString().padStart(2,'0')}</b><small>Things to move forward <ArrowUpRight size={12}/></small></button>
+          <button onClick={() => setActive('Habits')}><span>HABITS TODAY</span><b>{completedHabits}<i> / {habits.length}</i></b><small>{habits.length ? Math.round(completedHabits / habits.length * 100) : 0}% of your rhythm <ArrowUpRight size={12}/></small></button>
+          <button onClick={() => setActive('Projects')}><span>ACTIVE PROJECTS</span><b>{projects.filter(p => p.status === 'Active').length.toString().padStart(2,'0')}</b><small>Work in progress <ArrowUpRight size={12}/></small></button>
+          <button onClick={() => setActive('Goals')}><span>LIVE GOALS</span><b>{goals.length.toString().padStart(2,'0')}</b><small>Longer-term direction <ArrowUpRight size={12}/></small></button>
         </section>
-        <footer className="atlas-footer"><span>FORMA <i>—</i> BUILT AROUND YOUR LIFE</span><span>MAKE SPACE FOR WHAT MATTERS.</span></footer>
+
+        <div className="dashboard-grid">
+          <div className="dashboard-main-column">
+            <section className="dashboard-panel today-panel">
+              <div className="dashboard-panel-head"><div><span className="panel-index">01 / TODAY</span><h2>Your next moves</h2></div><button onClick={() => setActive('Tasks')}>All tasks <ArrowUpRight size={13}/></button></div>
+              {openTasks.length ? <div className="dashboard-task-list">{openTasks.slice(0,5).map(task => <div className="dashboard-task-row" key={task.id}><button className="dashboard-task-check" aria-label={`Complete ${task.title}`} onClick={() => setTasks(list => list.map(t => t.id === task.id ? {...t,done:true} : t))}><Circle size={16}/></button><button className="dashboard-task-title" onClick={() => setActive('Tasks')}>{task.title}</button><span className={task.priority === 'High' ? 'task-priority high' : 'task-priority'}>{task.priority}</span>{task.dueDate && <time>{task.dueDate}</time>}</div>)}</div> : <div className="dashboard-empty">Nothing waiting in your task list. Add a task when something needs your attention.</div>}
+              <button className="dashboard-inline-add" onClick={() => openModal('task')}><Plus size={14}/> Add a task</button>
+            </section>
+
+            <section className="dashboard-panel habits-panel">
+              <div className="dashboard-panel-head"><div><span className="panel-index">02 / CONSISTENCY</span><h2>Daily habits</h2></div><button onClick={() => setActive('Habits')}>Habit tracker <ArrowUpRight size={13}/></button></div>
+              <div className="dashboard-habit-summary"><strong>{completedHabits}<small>/{habits.length}</small></strong><span>completed today</span><div className="habit-progress-track"><i style={{width:`${habits.length ? completedHabits/habits.length*100 : 0}%`}}/></div></div>
+              <div className="dashboard-habit-list">{habits.slice(0,5).map(habit => <button className={habit.done ? 'dashboard-habit done' : 'dashboard-habit'} key={habit.id} onClick={() => setHabits(list => list.map(h => h.id === habit.id ? {...h,done:!h.done} : h))}><span className="habit-dot">{habit.done && <Check size={12}/>}</span><span><b>{habit.title}</b><small>{habit.detail}</small></span><span className="habit-state">{habit.done ? 'DONE' : 'MARK DONE'}</span></button>)}</div>
+            </section>
+          </div>
+
+          <aside className="dashboard-side-column">
+            <section className="dashboard-panel focus-panel">
+              <div className="dashboard-panel-head"><div><span className="panel-index">03 / YOUR SPACE</span><h2>Focus areas</h2></div><button onClick={() => { setSetupName(profile?.name ?? ''); setSetupFocus(profile?.focus ?? []); setSetupCompanion(profile?.companion ?? false); setShowSetup(true) }}>Edit <ArrowUpRight size={13}/></button></div>
+              <div className="dashboard-focus-list">{focusPlaces.map(place => {const Icon=place.icon;return <button key={place.name} onClick={() => setActive(place.name)}><Icon size={15}/><span>{place.name}</span><ArrowUpRight size={12}/></button>})}</div>
+            </section>
+
+            <section className="dashboard-panel projects-panel">
+              <div className="dashboard-panel-head"><div><span className="panel-index">04 / IN MOTION</span><h2>Projects</h2></div><button onClick={() => setActive('Projects')}>View all <ArrowUpRight size={13}/></button></div>
+              {projects.filter(p => p.status === 'Active' || p.status === 'Planning').slice(0,3).length ? <div className="dashboard-project-list">{projects.filter(p => p.status === 'Active' || p.status === 'Planning').slice(0,3).map(project => <button key={project.id} onClick={() => setActive('Projects')}><span className="project-marker"/><span><b>{project.title}</b><small>{project.status}{project.dueDate ? ' · Due '+project.dueDate : ''}</small></span><ArrowUpRight size={12}/></button>)}</div> : <div className="dashboard-empty compact">Your projects will appear here as you create them.</div>}
+              <button className="dashboard-inline-add" onClick={() => setActive('Projects')}><Plus size={14}/> Create a project</button>
+            </section>
+
+            <section className="dashboard-panel goals-panel">
+              <div className="dashboard-panel-head"><div><span className="panel-index">05 / THE BIGGER PICTURE</span><h2>Goals</h2></div><button onClick={() => setActive('Goals')}>View all <ArrowUpRight size={13}/></button></div>
+              {goals.slice(0,3).length ? <div className="dashboard-goal-list">{goals.slice(0,3).map(goal => {const pct=goal.target>0?Math.min(100,Math.round(goal.progress/goal.target*100)):0;return <button key={goal.id} onClick={() => setActive('Goals')}><span className="goal-title">{goal.title}</span><b>{pct}%</b><i><span style={{width:pct+'%'}}/></i></button>})}</div> : <div className="dashboard-empty compact">Set a goal to give your effort a direction.</div>}
+            </section>
+          </aside>
+        </div>
+
+        <section className="dashboard-bottom-line"><span>FORMA / PERSONAL SYSTEM</span><span>ONE DAY AT A TIME · ONE THING AT A TIME</span></section>
       </div> : active === 'Workspace' ? <section className="module-view workspace-view">
         <div className="module-eyebrow">WORKSPACE / CREATION</div><div className="module-heading"><div><h1>Workspace<em>.</em></h1><p>Pages and collections — two ways to shape your own system.</p></div><div className="workspace-actions"><button className="module-secondary" onClick={createDatabase}><Grid2X2 size={14}/> New collection</button><button className="module-primary" onClick={createPage}><Plus size={15}/> New page</button></div></div>
         <div className="workspace-intro"><div><span>YOUR LIBRARY</span><b>{String(pages.length).padStart(2, '0')}</b><small> PAGES</small></div><div><span>COLLECTIONS</span><b>{String(databases.length).padStart(2, '0')}</b><small> DATABASES</small></div><p>Pages hold your thinking. Collections organise information you want to track.</p></div>
