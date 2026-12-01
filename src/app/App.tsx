@@ -31,7 +31,7 @@ function readStored<T,>(key: string, fallback: T): T {
 
 export default function App() {
   const [active, setActive] = useState('Overview')
-  const [dark, setDark] = useState(true)
+  const [dark, setDark] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
