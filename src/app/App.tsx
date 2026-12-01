@@ -50,7 +50,7 @@ type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|
 
 export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
-  const [dark, setDark] = useState(false)
+  const [dark, setDark] = useState(() => readStored('forma.appearance.dark', false))
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
   const [showSetup, setShowSetup] = useState(() => !readStored<Profile | null>('forma.profile', null))
   const [setupName, setSetupName] = useState('')
@@ -85,6 +85,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null)
   const [knowledgeQuery, setKnowledgeQuery] = useState('')
 
+  useEffect(() => { localStorage.setItem('forma.appearance.dark', JSON.stringify(dark)) }, [dark])
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
   useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)); window.dispatchEvent(new Event('forma:local-change')) }, [projects])
@@ -419,7 +420,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="settings-grid">
           <article className="settings-card"><span>01 / APPEARANCE</span><h2>Make it yours.</h2><p>Choose the visual mode for this device. Your workspace content remains unchanged.</p><button className="module-primary" onClick={() => setDark(value => !value)}>{dark ? <Sun size={14}/> : <Moon size={14}/>} Switch to {dark ? 'light' : 'dark'} mode</button></article>
           <article className="settings-card"><span>02 / DATA PORTABILITY</span><h2>Your work belongs to you.</h2><p>Export pages, tasks, projects, goals, habits, notes, collections and your profile as a JSON backup.</p><button className="module-primary" onClick={exportWorkspace}><FileText size={14}/> Export workspace backup</button><label className="settings-import"><input type="file" accept="application/json,.json" onChange={event => { void importWorkspace(event.target.files?.[0]); event.currentTarget.value = '' }}/> <Plus size={14}/> Import a FORMA backup</label></article>
-          <article className="settings-card"><span>03 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div></article>
+          <article className="settings-card"><span>03 / PERSONALISATION</span><h2>Shape your space.</h2><p>Update the name, life areas and optional guidance you chose when you first arrived. Your existing work stays untouched.</p><button className="module-primary" onClick={() => { setSetupName(profile?.name || ''); setSetupFocus(profile?.focus || []); setSetupCompanion(profile?.companion || false); setShowSetup(true) }}><SlidersHorizontal size={14}/> Adjust your setup</button></article>
+          <article className="settings-card"><span>04 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div>{onSignOut && <button className="settings-text-action" onClick={onSignOut}>Sign out of FORMA <ArrowUpRight size={13}/></button>}</article>
         </div>
       </section> : active === 'Atlas' ? <div className="atlas-content">
         <section className="dashboard-welcome">
