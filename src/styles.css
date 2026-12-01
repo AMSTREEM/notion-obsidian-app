@@ -881,3 +881,25 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .graph-selection>button{display:flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid var(--line);background:transparent;color:var(--green);font:8px 'DM Mono',monospace}
 @media(max-width:850px){.knowledge-overview{grid-template-columns:1fr 1fr}.knowledge-overview>div:nth-child(2){border-right:0}.knowledge-overview>button{grid-column:1/-1;border-top:1px solid var(--line)}}
 @media(max-width:650px){.knowledge-overview>div{padding:13px}.knowledge-library-head{align-items:stretch;flex-direction:column}.knowledge-library-head>label{min-width:0}.knowledge-note{grid-template-columns:24px minmax(0,1fr) 25px;gap:8px;padding:14px 5px}.knowledge-note-body p{font-size:12px}.graph-toolbar{align-items:flex-start;flex-direction:column}.graph-toolbar>span{font-size:7px}.graph-summary span{padding:10px 9px;font-size:7px}.expanded-graph{min-height:420px}}
+
+
+/* Settings and personalisation completion */
+.settings-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:0;border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.settings-card{min-height:242px;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);padding:24px 25px;background:var(--paper)}
+.settings-card>span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1.1px}
+.settings-card h2{margin:22px 0 9px;font-size:25px;letter-spacing:-.3px}
+.settings-card p{max-width:410px;margin-bottom:22px;line-height:1.8}
+.settings-card .module-primary{margin-top:auto;min-height:36px}
+.settings-card .settings-import{margin-top:11px}
+.settings-text-action{display:inline-flex;align-items:center;gap:7px;margin-top:15px;padding:8px 0;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--muted);font-size:9px}
+.settings-text-action:hover{color:var(--green);border-color:var(--green)}
+.settings-account{gap:8px}
+.setup-overlay{overflow-y:auto;align-items:flex-start;padding:28px 16px}
+.setup-panel{width:min(100%,540px);margin:auto}
+.setup-focus-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.setup-focus-options button{min-height:42px;padding:9px 11px}
+.setup-companion{width:100%;text-align:left}
+.setup-finish{width:100%;justify-content:center}
+.setup-footnote{display:block;text-align:center;line-height:1.6}
+@media(max-width:680px){.settings-grid{grid-template-columns:1fr}.settings-card{min-height:0;padding:20px}.settings-card h2{margin-top:17px}.setup-overlay{padding:12px}.setup-panel{padding:24px 19px}.setup-focus-options{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.module-view,.workspace-view,.graph-view,.calendar-view{animation:none}.forma-app button{transition:none}}
