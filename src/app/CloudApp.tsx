@@ -12,6 +12,50 @@ const STORAGE_KEYS = ['forma.profile','forma.tasks','forma.projects','forma.goal
 
 type WorkspacePayload = Record<string, unknown>
 const pendingKey = (workspaceId: string) => `forma.pending-sync.${workspaceId}`
+const baseKey = (workspaceId: string) => `forma.sync-base.${workspaceId}`
+const versionKey = (workspaceId: string) => `forma.cloud-version.${workspaceId}`
+const workspaceCacheKey = (userId: string) => `forma.workspace-id.${userId}`
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b)
+function mergeThreeWay(base: unknown, local: unknown, remote: unknown, path = 'workspace'): { value: unknown; conflicts: string[] } {
+  const missing = Symbol('missing')
+  const merge = (b: any, l: any, r: any, p: string): { value: any; conflicts: string[] } => {
+    if (same(l, r)) return { value: l, conflicts: [] }
+    if (same(l, b)) return { value: r, conflicts: [] }
+    if (same(r, b)) return { value: l, conflicts: [] }
+    const isObject = (v: any) => v !== null && typeof v === 'object' && !Array.isArray(v)
+    if (isObject(l) && isObject(r) && (isObject(b) || b === missing)) {
+      const out: Record<string, unknown> = {}
+      const conflicts: string[] = []
+      const keys = new Set([...Object.keys(b === missing ? {} : b), ...Object.keys(l), ...Object.keys(r)])
+      for (const key of keys) {
+        const bv = b !== missing && Object.prototype.hasOwnProperty.call(b, key) ? b[key] : missing
+        const lv = Object.prototype.hasOwnProperty.call(l, key) ? l[key] : missing
+        const rv = Object.prototype.hasOwnProperty.call(r, key) ? r[key] : missing
+        const result = merge(bv, lv, rv, `${p}.${key}`)
+        if (result.value !== missing) out[key] = result.value
+        conflicts.push(...result.conflicts)
+      }
+      return { value: out, conflicts }
+    }
+    const isEntityArray = (v: any) => Array.isArray(v) && v.every(item => isObject(item) && typeof item.id === 'string')
+    if (isEntityArray(l) && isEntityArray(r) && (b === missing || isEntityArray(b))) {
+      const bm = new Map((b === missing ? [] : b).map((item: any) => [item.id, item]))
+      const lm = new Map(l.map((item: any) => [item.id, item]))
+      const rm = new Map(r.map((item: any) => [item.id, item]))
+      const ids = new Set([...bm.keys(), ...lm.keys(), ...rm.keys()])
+      const out: any[] = []; const conflicts: string[] = []
+      for (const id of ids) {
+        const result = merge(bm.has(id) ? bm.get(id) : missing, lm.has(id) ? lm.get(id) : missing, rm.has(id) ? rm.get(id) : missing, `${p}[${id}]`)
+        if (result.value !== missing) out.push(result.value)
+        conflicts.push(...result.conflicts)
+      }
+      return { value: out, conflicts }
+    }
+    return { value: l, conflicts: [p] }
+  }
+  const result = merge(base === undefined ? missing : base, local === undefined ? missing : local, remote === undefined ? missing : remote, path)
+  return { value: result.value === missing ? {} : result.value, conflicts: result.conflicts }
+}
 function readLocal(): WorkspacePayload {
   return Object.fromEntries(STORAGE_KEYS.flatMap(key => {
     const raw = localStorage.getItem(key)
@@ -77,8 +121,18 @@ export default function CloudApp() {
     async function prepareWorkspace(user: User) {
       if (!supabase) return
       setWorkspaceReady(false)
+      const cachedId = localStorage.getItem(workspaceCacheKey(user.id))
       const { data: existing, error: lookupError } = await supabase.from('workspaces').select('id').eq('owner_id', user.id).limit(1).maybeSingle()
-      if (lookupError) { if (!cancelled) setMessage(lookupError.message); return }
+      if (lookupError) {
+        if (!navigator.onLine && cachedId) {
+          const cachedVersion = Number(localStorage.getItem(versionKey(cachedId)) || 0)
+          cloudVersion.current = cachedVersion || null
+          setWorkspaceId(cachedId); setWorkspaceReady(true); setSyncState('offline')
+          setMessage('Offline mode — your saved workspace is available on this device.')
+          return
+        }
+        if (!cancelled) setMessage(lookupError.message); return
+      }
       let id = existing?.id as string | undefined
       if (!id) {
         const { data: created, error } = await supabase.from('workspaces').insert({ owner_id: user.id, name: 'My FORMA' }).select('id').single()
@@ -86,7 +140,16 @@ export default function CloudApp() {
         id = created.id
       }
       let { data: cloudState, error: stateError } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', id).maybeSingle()
-      if (stateError) { if (!cancelled) setMessage(stateError.message); return }
+      if (stateError) {
+        if (!navigator.onLine && cachedId) {
+          const cachedVersion = Number(localStorage.getItem(versionKey(cachedId)) || 0)
+          cloudVersion.current = cachedVersion || null
+          setWorkspaceId(cachedId); setWorkspaceReady(true); setSyncState('offline')
+          setMessage('Offline mode — your saved workspace is available on this device.')
+          return
+        }
+        if (!cancelled) setMessage(stateError.message); return
+      }
       if (!cloudState) {
         const initial = readLocal()
         const { data: inserted, error: insertError } = await supabase.from('workspace_state').insert({
@@ -102,6 +165,9 @@ export default function CloudApp() {
       }
       if (cancelled) return
       cloudVersion.current = Number(cloudState.version)
+      localStorage.setItem(workspaceCacheKey(user.id), id)
+      localStorage.setItem(versionKey(id), String(cloudState.version))
+      localStorage.setItem(baseKey(id), JSON.stringify(cloudState.payload))
       // A pending local snapshot must survive reloads; never replace it with cloud data on startup.
       const hasPendingLocalChanges = localStorage.getItem(pendingKey(id)) === '1'
       if (!hasPendingLocalChanges) applyPayload(cloudState.payload as WorkspacePayload)
@@ -137,14 +203,43 @@ export default function CloudApp() {
           break
         }
         if (!data) {
-          conflictRef.current = true
-          syncRequested.current = false
-          setHasConflict(true)
-          setSyncState('conflict')
-          setMessage('A newer cloud version exists. Your changes on this device have been preserved.')
+          const latest = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', workspaceId).maybeSingle()
+          if (latest.error || !latest.data) {
+            setSyncState('error'); setMessage(latest.error?.message || 'Could not retrieve the latest cloud version.'); break
+          }
+          const baseRaw = localStorage.getItem(baseKey(workspaceId))
+          if (!baseRaw) {
+            conflictRef.current = true; setHasConflict(true); setSyncState('conflict')
+            setMessage('A newer cloud version exists, but this device has no merge base. Your local work is preserved.')
+            break
+          }
+          const merged = mergeThreeWay(JSON.parse(baseRaw), payload, latest.data.payload, 'workspace')
+          if (merged.conflicts.length) {
+            conflictRef.current = true; syncRequested.current = false; setHasConflict(true); setSyncState('conflict')
+            setMessage('Some items changed in both places. Your local work is safe; review the conflict before continuing.')
+            break
+          }
+          const remoteVersion = Number(latest.data.version)
+          const mergeWrite = await supabase.from('workspace_state')
+            .update({ payload: merged.value, version: remoteVersion + 1, updated_at: new Date().toISOString() })
+            .eq('workspace_id', workspaceId).eq('version', remoteVersion).select('version').maybeSingle()
+          if (mergeWrite.error) { setSyncState('error'); setMessage(mergeWrite.error.message); break }
+          if (!mergeWrite.data) {
+            conflictRef.current = true; setHasConflict(true); setSyncState('conflict')
+            setMessage('The cloud changed again during merging. Your local work is preserved; retry after reviewing the latest version.')
+            break
+          }
+          applyPayload(merged.value as WorkspacePayload)
+          cloudVersion.current = Number(mergeWrite.data.version)
+          localStorage.setItem(baseKey(workspaceId), JSON.stringify(merged.value))
+          localStorage.setItem(versionKey(workspaceId), String(mergeWrite.data.version))
+          if (!syncRequested.current) localStorage.removeItem(pendingKey(workspaceId))
+          setSyncState('saved'); setMessage('')
           break
         }
         cloudVersion.current = Number(data.version)
+        localStorage.setItem(baseKey(workspaceId), JSON.stringify(payload))
+        localStorage.setItem(versionKey(workspaceId), String(data.version))
         if (!syncRequested.current) localStorage.removeItem(pendingKey(workspaceId))
         setSyncState(syncRequested.current ? 'saving' : 'saved')
         setMessage('')
@@ -188,6 +283,8 @@ export default function CloudApp() {
     localStorage.removeItem(pendingKey(workspaceId))
     applyPayload(data.payload as WorkspacePayload)
     cloudVersion.current = Number(data.version)
+    localStorage.setItem(baseKey(workspaceId), JSON.stringify(data.payload))
+    localStorage.setItem(versionKey(workspaceId), String(data.version))
     conflictRef.current = false
     setHasConflict(false)
     setSyncState('saved')
@@ -215,7 +312,7 @@ export default function CloudApp() {
       window.removeEventListener('offline', handleOffline)
       if (timer) clearTimeout(timer)
     }
-    if (localStorage.getItem(pendingKey(workspaceId!)) === '1') void syncWorkspace()
+    if (localStorage.getItem(pendingKey(workspaceId!)) === '1' && navigator.onLine) void syncWorkspace()
   }, [workspaceReady, workspaceId, syncWorkspace])
 
   async function submitAuth(event: FormEvent) {
