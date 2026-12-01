@@ -144,6 +144,11 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function openModal(kind: 'task' | 'capture' | 'habit') {
     setEditingTaskId(null); setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setTaskDueDate(''); setTaskStartTime(''); setTaskDuration(60)
   }
+  function editTask(task: Task) {
+    setEditingTaskId(task.id); setDraft(task.title); setDetail(''); setPriority(task.priority)
+    setTaskProjectId(task.projectId || ''); setTaskDueDate(task.dueDate || '')
+    setTaskStartTime(task.startTime || ''); setTaskDuration(task.durationMinutes || 60); setModal('task')
+  }
   function addItem() {
     const value = draft.trim()
     if (!value || !modal) return
@@ -570,7 +575,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             <div className="tasks-register">
               {filteredTasks.slice().sort((a,b) => Number(b.priority === 'High') - Number(a.priority === 'High')).map(task => <div className={`tasks-register-row ${task.done ? 'is-done' : ''}`} key={task.id}>
                 <button className="task-check" aria-label={task.done ? 'Mark incomplete' : 'Complete task'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done ? <Check size={14}/> : <Circle size={15}/>}</button>
-                <div className="tasks-register-title"><b>{task.title}</b>{task.dueDate && <small>Due {new Date(task.dueDate + 'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small>}</div>
+                <button type="button" className="tasks-register-title tasks-register-title-button" onClick={() => editTask(task)} aria-label={`Edit ${task.title}`}><b>{task.title}</b>{task.dueDate && <small>Due {new Date(task.dueDate + 'T00:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})}</small>}</button>
                 <span className="task-area">{task.area}</span>
                 <select className="task-project-select" aria-label={`Assign ${task.title} to project`} value={task.projectId || ''} onChange={e => setTasks(list => list.map(item => item.id === task.id ? { ...item, projectId: e.target.value || undefined } : item))}><option value="">Unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select>
                 <span className={`task-priority ${task.priority.toLowerCase()}`}>{task.priority}</span>
