@@ -1,6 +1,8 @@
 import '../styles/cloud-auth.css'
-import { FormEvent, useCallback, useEffect, useState } from 'react'
-import { createClient, Session, User } from '@supabase/supabase-js'
+import { useCallback, useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
+import { createClient } from '@supabase/supabase-js'
+import type { Session, User } from '@supabase/supabase-js'
 import App from './App'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
@@ -67,7 +69,7 @@ export default function CloudApp() {
         const { error: saveError } = await supabase.from('workspace_state').upsert({ workspace_id: id, owner_id: user.id, payload: initial, version: 1, updated_at: new Date().toISOString() })
         if (saveError) { if (!cancelled) setMessage(saveError.message); return }
       }
-      if (!cancelled) { setWorkspaceId(id); setWorkspaceReady(true); setMessage('') }
+      if (!cancelled && id) { setWorkspaceId(id); setWorkspaceReady(true); setMessage('') }
     }
     if (session?.user) void prepareWorkspace(session.user)
     return () => { cancelled = true }
