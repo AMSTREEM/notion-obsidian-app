@@ -230,12 +230,15 @@ export default function CloudApp() {
             setMessage('The cloud changed again during merging. Your local work is preserved; retry after reviewing the latest version.')
             break
           }
-          applyPayload(merged.value as WorkspacePayload)
+          // If another edit arrived during the merge request, keep that newer local state
+          // and run another pass against the freshly merged cloud base.
+          if (!syncRequested.current) applyPayload(merged.value as WorkspacePayload)
           cloudVersion.current = Number(mergeWrite.data.version)
           localStorage.setItem(baseKey(workspaceId), JSON.stringify(merged.value))
           localStorage.setItem(versionKey(workspaceId), String(mergeWrite.data.version))
           if (!syncRequested.current) localStorage.removeItem(pendingKey(workspaceId))
-          setSyncState('saved'); setMessage('')
+          setSyncState(syncRequested.current ? 'saving' : 'saved'); setMessage('')
+          if (syncRequested.current) continue
           break
         }
         cloudVersion.current = Number(data.version)
