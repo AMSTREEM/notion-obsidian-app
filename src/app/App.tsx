@@ -17,7 +17,7 @@ type DatabaseRecord = { id: string; title: string; values: Record<string, string
 type DatabaseView = 'table' | 'board' | 'list' | 'calendar'
 type Database = { id: string; title: string; properties: Property[]; records: DatabaseRecord[]; view?: DatabaseView; filterPropertyId?: string; filterValue?: string; sortPropertyId?: string; sortDirection?: 'asc' | 'desc'; updatedAt: string }
 type Profile = { name: string; focus: string[]; companion: boolean }
-type DialogField = { id: string; label: string; type: 'text' | 'select'; value?: string; placeholder?: string; options?: string[] }
+type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[] }
 type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
 const seedTasks: Task[] = [
