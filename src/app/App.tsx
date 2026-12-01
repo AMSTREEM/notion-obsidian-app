@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Activity, ArrowDownRight, ArrowUpRight, BookOpen, CalendarDays, Check,
+  Activity, ArrowUpRight, BookOpen, CalendarDays, Check,
   Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
-  Settings2, Sparkles, Sun, Target, X, Zap, Trash2, Flag, NotebookPen, Network
+  Settings2, Sparkles, Sun, Target, X, Trash2, Flag, NotebookPen, Network
 } from 'lucide-react'
 
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
