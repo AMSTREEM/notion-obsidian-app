@@ -180,3 +180,36 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .database-calendar-row time{flex:0 0 115px;color:var(--green);font:9px 'DM Mono',monospace}
 .database-calendar-row .database-record-card{flex:1}
 @media(max-width:650px){.database-toolbar{align-items:flex-start}.database-view-switch{width:100%;overflow-x:auto}.database-view-switch button{padding:8px}.database-calendar-row{align-items:flex-start;gap:9px}.database-calendar-row time{flex-basis:85px;font-size:8px}}
+
+/* Project and goal workspaces */
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
+.project-card{min-width:0;padding:20px;border:1px solid var(--line);background:var(--paper)}
+.project-card-top{display:flex;align-items:center;justify-content:space-between;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+.project-card-top button,.goal-delete{display:grid;place-items:center;width:28px;height:28px;border:0;background:transparent;color:var(--quiet)}
+.project-card-top button:hover,.goal-delete:hover{color:var(--clay)}
+.project-title{width:100%;margin:15px 0 8px;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 25px 'Playfair Display',serif}
+.project-description,.goal-main textarea{width:100%;min-height:52px;resize:vertical;padding:8px 0;border:0;outline:0;background:transparent;color:var(--muted);font:11px/1.6 'DM Sans',sans-serif}
+.project-controls{display:flex;gap:8px;margin:12px 0 17px}
+.project-controls select,.project-controls input,.goal-measure>input{min-width:0;padding:8px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:9px 'DM Sans'}
+.project-controls select{flex:1}
+.project-progress>span,.goal-main>span,.goal-measure>small{color:var(--quiet);font:7px 'DM Mono',monospace;letter-spacing:.8px}
+.project-progress>div,.goal-progress-track{height:3px;margin-top:8px;background:var(--paper-deep)}
+.project-progress i,.goal-progress-track i{display:block;height:100%;background:var(--green);transition:width .2s}
+.project-task-list{display:flex;flex-direction:column;gap:3px;margin:13px 0}
+.project-task-list button{display:flex;align-items:center;gap:8px;padding:7px 2px;border:0;background:transparent;color:var(--ink);text-align:left;font-size:10px}
+.project-task-list button svg{color:var(--quiet)}
+.project-task-list button.done{color:var(--quiet);text-decoration:line-through}
+.project-task-list small{padding:8px 0;color:var(--quiet);font-size:9px}
+.project-add-task{display:flex;align-items:center;gap:7px;padding:9px 0 0;border:0;border-top:1px solid var(--line);background:transparent;color:var(--green);font-size:9px}
+.goal-list{margin-top:24px;border-top:1px solid var(--line)}
+.goal-row{display:grid;grid-template-columns:minmax(0,1fr) 230px 30px;align-items:center;gap:25px;padding:20px 0;border-bottom:1px solid var(--line)}
+.goal-main>span{display:block}
+.goal-main>input{width:100%;margin-top:8px;padding:0;border:0;outline:0;background:transparent;color:var(--ink);font:500 22px 'Playfair Display',serif}
+.goal-main textarea{min-height:30px}
+.goal-measure>div:first-child{display:flex;align-items:baseline;gap:6px}
+.goal-measure>div:first-child input{width:75px;padding:0;border:0;outline:0;background:transparent;color:var(--green);font:500 28px 'Playfair Display',serif}
+.goal-measure>div:first-child span{color:var(--quiet);font:9px 'DM Mono',monospace}
+.goal-measure>input{width:100%;margin:8px 0}
+.goal-measure>small{display:block;margin-top:7px}
+.goal-progress-track{margin-top:4px}
+@media(max-width:700px){.project-grid{grid-template-columns:1fr}.goal-row{grid-template-columns:minmax(0,1fr) 30px;gap:10px}.goal-measure{grid-column:1;grid-row:2}.goal-delete{grid-column:2;grid-row:1}}
