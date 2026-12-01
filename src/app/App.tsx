@@ -65,6 +65,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [draft, setDraft] = useState('')
   const [detail, setDetail] = useState('')
   const [priority, setPriority] = useState<'High' | 'Normal'>('Normal')
+  const [taskProjectId, setTaskProjectId] = useState('')
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
@@ -108,12 +109,12 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
 
   function openModal(kind: 'task' | 'capture' | 'habit') {
-    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal')
+    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId('')
   }
   function addItem() {
     const value = draft.trim()
     if (!value || !modal) return
-    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority }, ...current])
+    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority, ...(taskProjectId ? { projectId: taskProjectId } : {}) }, ...current])
     if (modal === 'habit') setHabits(current => [{ id: crypto.randomUUID(), title: value, detail: detail.trim() || 'Daily practice', done: false }, ...current])
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
     setDraft(''); setDetail(''); setModal(null)
@@ -301,7 +302,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>Make progress visible. Keep the next step clear.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> New task</button></div>
         <div className="module-stats"><div><b>{openTasks.length}</b><span>OPEN</span></div><div><b>{tasks.filter(t => t.done).length}</b><span>COMPLETED</span></div><div><b>{tasks.length}</b><span>ALL TASKS</span></div></div>
         <div className="module-toolbar"><div className="filter-tabs">{(['Open','All','Done'] as const).map(value => <button key={value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{value}</button>)}</div><span>{filteredTasks.length} ITEMS</span></div>
-        <div className="task-table">{filteredTasks.map(task => <div className={`task-row ${task.done ? 'is-done' : ''}`} key={task.id}><button className="task-check" aria-label={task.done ? 'Mark incomplete' : 'Complete task'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done ? <Check size={14}/> : <Circle size={15}/>}</button><span className="task-title">{task.title}</span><span className="task-area">{task.area}</span><span className={`task-priority ${task.priority.toLowerCase()}`}><Flag size={11}/>{task.priority}</span><button className="task-delete" aria-label="Delete task" onClick={() => setTasks(list => list.filter(t => t.id !== task.id))}><Trash2 size={14}/></button></div>)}
+        <div className="task-table">{filteredTasks.map(task => <div className={`task-row ${task.done ? 'is-done' : ''}`} key={task.id}><button className="task-check" aria-label={task.done ? 'Mark incomplete' : 'Complete task'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done ? <Check size={14}/> : <Circle size={15}/>}</button><span className="task-title">{task.title}</span><span className="task-area">{task.area}</span><select className="task-project-select" aria-label={`Assign ${task.title} to project`} value={task.projectId || ''} onChange={e => setTasks(list => list.map(item => item.id === task.id ? { ...item, projectId: e.target.value || undefined } : item))}><option value="">No project</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select><span className={`task-priority ${task.priority.toLowerCase()}`}><Flag size={11}/>{task.priority}</span><button className="task-delete" aria-label="Delete task" onClick={() => setTasks(list => list.filter(t => t.id !== task.id))}><Trash2 size={14}/></button></div>)}
           {!filteredTasks.length && <div className="module-empty">Nothing here yet. Add a task when something needs your attention.</div>}
         </div>
       </section> : active === 'Habits' ? <section className="module-view">
@@ -388,7 +389,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <div className="modal-title">{modal === 'task' ? 'What needs doing?' : modal === 'habit' ? 'What do you want to practise?' : 'What’s on your mind?'}</div>
       <textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'Give it a name…' : modal === 'habit' ? 'Name your habit…' : 'Start anywhere…'}/>
       {modal === 'habit' && <input className="modal-detail" value={detail} onChange={e => setDetail(e.target.value)} placeholder="A small description (optional)"/>}
-      {modal === 'task' && <div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div>}
+      {modal === 'task' && <><div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div><label className="task-modal-project">PROJECT <select value={taskProjectId} onChange={e => setTaskProjectId(e.target.value)}><option value="">Keep unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select></label></>}
       <div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div>
     </section></div>}
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search across your system…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
