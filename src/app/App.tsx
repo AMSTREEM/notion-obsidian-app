@@ -98,7 +98,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setShowSearch(v => !v) }
-      if (event.key === 'Escape') { setShowSearch(false); setModal(null) }
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'j') { event.preventDefault(); setShowSearch(false); openModal('capture') }
+      if (event.key === 'Escape') { setShowSearch(false); setModal(null); setWorkspaceDialog(null) }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
