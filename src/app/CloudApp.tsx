@@ -64,6 +64,9 @@ function readLocal(): WorkspacePayload {
   }))
 }
 function applyPayload(payload: WorkspacePayload) {
+  // A cloud snapshot is a complete workspace snapshot: remove absent keys so
+  // data from another account or an older snapshot cannot remain in the UI.
+  for (const key of STORAGE_KEYS) localStorage.removeItem(key)
   for (const key of STORAGE_KEYS) {
     if (Object.prototype.hasOwnProperty.call(payload, key)) localStorage.setItem(key, JSON.stringify(payload[key]))
   }
@@ -121,6 +124,23 @@ export default function CloudApp() {
     async function prepareWorkspace(user: User) {
       if (!supabase) return
       setWorkspaceReady(false)
+      const previousUserId = localStorage.getItem('forma.active-user')
+      if (previousUserId && previousUserId !== user.id) {
+        const previousWorkspaceId = localStorage.getItem(workspaceCacheKey(previousUserId))
+        const previousPayload = readLocal()
+        // Preserve the previous account's unsynced browser data separately,
+        // then clear the shared app keys before loading the next account.
+        localStorage.setItem('forma.account-backup.' + previousUserId, JSON.stringify({
+          format: 'forma-account-switch-backup',
+          exportedAt: new Date().toISOString(),
+          userId: previousUserId,
+          workspaceId: previousWorkspaceId,
+          payload: previousPayload
+        }))
+        if (previousWorkspaceId) localStorage.removeItem(pendingKey(previousWorkspaceId))
+        for (const key of STORAGE_KEYS) localStorage.removeItem(key)
+      }
+      localStorage.setItem('forma.active-user', user.id)
       const cachedId = localStorage.getItem(workspaceCacheKey(user.id))
       const { data: existing, error: lookupError } = await supabase.from('workspaces').select('id').eq('owner_id', user.id).limit(1).maybeSingle()
       if (lookupError) {
