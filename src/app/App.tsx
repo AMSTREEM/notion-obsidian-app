@@ -344,7 +344,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             </div>
           }
           return <div className={`calendar-grid ${calendarMode}`}>
-            {calendarMode!=='day' && ['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=><div className="calendar-weekday" key={d}>{d}</div>)}
+            {['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=><div className="calendar-weekday" key={d}>{d}</div>)}
             {days.map(day=>{const date=key(day);const events=eventFor(date);const todayKey=dateKey(new Date());return <div className={`calendar-day ${date===todayKey?'is-today':''} ${calendarMode==='month'&&!isCurrentMonth(day)?'outside-month':''}`} key={date}>
               <button className="calendar-date" onClick={()=>{setCalendarDate(day);setCalendarMode('day')}}>{day.getDate()}<span></span></button>
               <div className="calendar-events">{events.slice(0,3).map(event=><button key={event.kind+event.id} className={`calendar-event ${event.kind} ${event.done?'is-done':''}`} onClick={event.action} title={event.title}><i/>{event.title}</button>)}{events.length>3&&<small>+{events.length-3} more</small>}</div>
