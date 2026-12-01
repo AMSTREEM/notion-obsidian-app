@@ -156,3 +156,27 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 
 .database-table td select{max-width:190px}
 .database-table th small{white-space:nowrap}
+
+.database-view-switch{display:flex;align-items:center;gap:3px}
+.database-view-switch button{padding:8px 10px;border:1px solid transparent;background:transparent;color:var(--quiet);font:8px 'DM Mono',monospace;text-transform:uppercase}
+.database-view-switch button.active{border-color:var(--line);background:var(--paper-deep);color:var(--green)}
+.database-toolbar{gap:12px;flex-wrap:wrap}
+.database-board{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:8px 0 22px}
+.database-board-column{flex:0 0 240px;min-height:170px;padding:10px;border:1px solid var(--line);background:var(--paper-deep)}
+.database-board-column>header{display:flex;justify-content:space-between;padding:5px 2px 12px;color:var(--ink);font:10px 'DM Mono',monospace}
+.database-board-column>header small{color:var(--quiet)}
+.database-record-card{padding:13px;border:1px solid var(--line);background:var(--paper);min-width:0}
+.database-record-card b{display:block;color:var(--ink);font:500 16px 'Playfair Display',serif;overflow-wrap:anywhere}
+.database-record-card>div{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.database-record-card>div span{display:flex;flex-direction:column;gap:3px;color:var(--muted);font:9px 'DM Sans'}
+.database-record-card>div small{color:var(--quiet);font:7px 'DM Mono',monospace;text-transform:uppercase}
+.database-board-column .database-record-card{margin-bottom:8px}
+.database-list{border-top:1px solid var(--line)}
+.database-list-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.database-list-row .database-record-card{display:flex;align-items:center;justify-content:space-between;gap:20px;flex:1;border:0;background:transparent;padding:10px 6px}
+.database-list-row .database-record-card>div{margin:0}
+.database-calendar-heading{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px}
+.database-calendar-row{display:flex;align-items:center;gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}
+.database-calendar-row time{flex:0 0 115px;color:var(--green);font:9px 'DM Mono',monospace}
+.database-calendar-row .database-record-card{flex:1}
+@media(max-width:650px){.database-toolbar{align-items:flex-start}.database-view-switch{width:100%;overflow-x:auto}.database-view-switch button{padding:8px}.database-calendar-row{align-items:flex-start;gap:9px}.database-calendar-row time{flex-basis:85px;font-size:8px}}
