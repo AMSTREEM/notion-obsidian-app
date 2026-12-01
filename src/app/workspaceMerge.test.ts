@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { mergeThreeWay } from './workspaceMerge'
+import { mergeThreeWay, same } from './workspaceMerge'
 
 describe('FORMA workspace three-way merge', () => {
   it('keeps independent edits to different fields', () => {
@@ -65,4 +65,8 @@ describe('FORMA workspace three-way merge', () => {
       conflicts: []
     })
   })
+  it('treats object key ordering as equal when comparing cloud JSON', () => {
+    expect(same({ title: 'Page', meta: { a: 1, b: 2 } }, { meta: { b: 2, a: 1 }, title: 'Page' })).toBe(true)
+  })
+
 })
