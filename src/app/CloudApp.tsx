@@ -11,6 +11,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 const STORAGE_KEYS = ['forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.pages','forma.databases'] as const
 
 type WorkspacePayload = Record<string, unknown>
+const pendingKey = (workspaceId: string) => `forma.pending-sync.${workspaceId}`
 function readLocal(): WorkspacePayload {
   return Object.fromEntries(STORAGE_KEYS.flatMap(key => {
     const raw = localStorage.getItem(key)
@@ -101,7 +102,10 @@ export default function CloudApp() {
       }
       if (cancelled) return
       cloudVersion.current = Number(cloudState.version)
-      applyPayload(cloudState.payload as WorkspacePayload)
+      // A pending local snapshot must survive reloads; never replace it with cloud data on startup.
+      const hasPendingLocalChanges = localStorage.getItem(pendingKey(id)) === '1'
+      if (!hasPendingLocalChanges) applyPayload(cloudState.payload as WorkspacePayload)
+      else setSyncState(navigator.onLine ? 'saving' : 'offline')
       if (!cancelled && id) { setWorkspaceId(id); setWorkspaceReady(true); setMessage('') }
     }
     if (session?.user) void prepareWorkspace(session.user)
@@ -141,7 +145,8 @@ export default function CloudApp() {
           break
         }
         cloudVersion.current = Number(data.version)
-        setSyncState('saved')
+        if (!syncRequested.current) localStorage.removeItem(pendingKey(workspaceId))
+        setSyncState(syncRequested.current ? 'saving' : 'saved')
         setMessage('')
       } while (syncRequested.current && navigator.onLine && !conflictRef.current)
     } finally {
@@ -180,6 +185,7 @@ export default function CloudApp() {
       payload: readLocal()
     }
     localStorage.setItem('forma.conflict-backup', JSON.stringify(localBackup))
+    localStorage.removeItem(pendingKey(workspaceId))
     applyPayload(data.payload as WorkspacePayload)
     cloudVersion.current = Number(data.version)
     conflictRef.current = false
@@ -193,6 +199,7 @@ export default function CloudApp() {
     let timer: ReturnType<typeof setTimeout> | undefined
     const handleChange = () => {
       if (conflictRef.current) return
+      localStorage.setItem(pendingKey(workspaceId!), '1')
       if (timer) clearTimeout(timer)
       setSyncState(navigator.onLine ? 'saving' : 'offline')
       timer = setTimeout(() => { void syncWorkspace() }, 700)
@@ -208,7 +215,8 @@ export default function CloudApp() {
       window.removeEventListener('offline', handleOffline)
       if (timer) clearTimeout(timer)
     }
-  }, [workspaceReady, syncWorkspace])
+    if (localStorage.getItem(pendingKey(workspaceId!)) === '1') void syncWorkspace()
+  }, [workspaceReady, workspaceId, syncWorkspace])
 
   async function submitAuth(event: FormEvent) {
     event.preventDefault()
