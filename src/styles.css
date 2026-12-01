@@ -332,3 +332,18 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .graph-selection b{overflow:hidden;text-overflow:ellipsis;color:var(--ink);font:500 17px 'Playfair Display',serif}
 .graph-selection button{display:flex;align-items:center;gap:7px;flex-shrink:0;padding:9px 11px;border:1px solid var(--green);background:transparent;color:var(--green);font:8px 'DM Mono',monospace}
 @media(max-width:650px){.expanded-graph{height:510px;min-height:510px}.graph-node{max-width:110px;min-width:0;padding:8px}.graph-node b{max-width:90px;font-size:10px}.graph-node small{max-width:90px;font-size:6px}.graph-selection{align-items:flex-start;flex-direction:column}.graph-toolbar>span{width:100%}}
+
+
+/* Workspace settings and portable backup */
+.settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.settings-card{display:flex;flex-direction:column;align-items:flex-start;min-height:230px;padding:22px;border:1px solid var(--line);background:var(--paper)}
+.settings-card>span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px}
+.settings-card h2{margin:24px 0 8px;color:var(--ink);font:500 24px 'Playfair Display',serif}
+.settings-card p{max-width:390px;margin:0 0 20px;color:var(--muted);font-size:10px;line-height:1.75}
+.settings-card .module-primary{display:flex;align-items:center;gap:8px;margin-top:auto}
+.settings-import{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 12px;border:1px solid var(--line);color:var(--green);font-size:10px;cursor:pointer}
+.settings-import input{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.settings-import:focus-within{outline:2px solid var(--green);outline-offset:3px}
+.settings-account{display:flex;flex-direction:column;gap:7px;margin-top:auto;color:var(--ink);font-size:11px}
+.settings-account small{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px}
+@media(max-width:680px){.settings-grid{grid-template-columns:1fr}.settings-card{min-height:190px}}
