@@ -306,13 +306,13 @@ export default function CloudApp() {
     window.addEventListener('forma:local-change', handleChange)
     window.addEventListener('online', handleOnline)
     window.addEventListener('offline', handleOffline)
+    if (localStorage.getItem(pendingKey(workspaceId!)) === '1' && navigator.onLine) void syncWorkspace()
     return () => {
       window.removeEventListener('forma:local-change', handleChange)
       window.removeEventListener('online', handleOnline)
       window.removeEventListener('offline', handleOffline)
       if (timer) clearTimeout(timer)
     }
-    if (localStorage.getItem(pendingKey(workspaceId!)) === '1' && navigator.onLine) void syncWorkspace()
   }, [workspaceReady, workspaceId, syncWorkspace])
 
   async function submitAuth(event: FormEvent) {
