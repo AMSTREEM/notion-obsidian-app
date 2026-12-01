@@ -164,6 +164,7 @@ export default function CloudApp() {
         }
       }
       if (cancelled) return
+      if (!id) { if (!cancelled) setMessage('Could not identify your workspace.'); return }
       cloudVersion.current = Number(cloudState.version)
       localStorage.setItem(workspaceCacheKey(user.id), id)
       localStorage.setItem(versionKey(id), String(cloudState.version))
