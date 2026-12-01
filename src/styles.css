@@ -668,6 +668,9 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .tasks-register-row{min-height:58px;border-top:1px solid var(--line)}
 .tasks-register-row:hover{background:color-mix(in srgb,var(--paper-deep) 42%,transparent)}
 .tasks-register-title{display:grid;gap:4px;min-width:0}
+.tasks-register-title-button{width:100%;padding:0;border:0;background:transparent;text-align:left;cursor:pointer}
+.tasks-register-title-button:hover b{color:var(--green)}
+.tasks-register-title-button:focus-visible{outline:1px solid var(--green);outline-offset:4px}
 .tasks-register-title b{overflow:hidden;color:var(--ink);font-size:10px;font-weight:550;text-overflow:ellipsis;white-space:nowrap}
 .tasks-register-title small{color:var(--quiet);font:8px 'DM Mono',monospace}
 .tasks-register-row.is-done .tasks-register-title b{text-decoration:line-through;color:var(--quiet)}
