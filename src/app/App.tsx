@@ -7,7 +7,7 @@ import {
 
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
 type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
-type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string }
+type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string }
 type Habit = { id: string; title: string; detail: string; done: boolean }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout'; content: string; checked?: boolean }
@@ -38,6 +38,8 @@ const places = [
   { name: 'Journal', note: 'A record of becoming', icon: FileText, x: '88%', y: '88%', tone: 'sand' },
 ] as const
 
+function dateKey(date: Date) { const y=date.getFullYear(); const m=String(date.getMonth()+1).padStart(2,'0'); const d=String(date.getDate()).padStart(2,'0'); return `${y}-${m}-${d}` }
+
 function readStored<T,>(key: string, fallback: T): T {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback } catch { return fallback }
 }
@@ -66,6 +68,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [detail, setDetail] = useState('')
   const [priority, setPriority] = useState<'High' | 'Normal'>('Normal')
   const [taskProjectId, setTaskProjectId] = useState('')
+  const [taskDueDate, setTaskDueDate] = useState('')
+  const [calendarDate, setCalendarDate] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()) })
+  const [calendarMode, setCalendarMode] = useState<'day' | 'week' | 'month'>('month')
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
@@ -109,12 +114,12 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
 
   function openModal(kind: 'task' | 'capture' | 'habit') {
-    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId('')
+    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setTaskDueDate('')
   }
   function addItem() {
     const value = draft.trim()
     if (!value || !modal) return
-    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority, ...(taskProjectId ? { projectId: taskProjectId } : {}) }, ...current])
+    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority, ...(taskProjectId ? { projectId: taskProjectId } : {}), ...(taskDueDate ? { dueDate: taskDueDate } : {}) }, ...current])
     if (modal === 'habit') setHabits(current => [{ id: crypto.randomUUID(), title: value, detail: detail.trim() || 'Daily practice', done: false }, ...current])
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
     setDraft(''); setDetail(''); setModal(null)
@@ -298,6 +303,37 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="page-relations"><div><span>CONNECTED PAGES</span><small>Link related ideas and keep context together.</small></div><select value="" onChange={e => { const id = e.target.value; if (id && !selectedPage.linkedPageIds.includes(id)) updatePage(page => ({ ...page, linkedPageIds: [...page.linkedPageIds, id] })) }}><option value="">+ Link a page</option>{pages.filter(p => p.id !== selectedPage.id && !selectedPage.linkedPageIds.includes(p.id)).map(p => <option key={p.id} value={p.id}>{p.title || 'Untitled page'}</option>)}</select>
           <div className="relation-chips">{selectedPage.linkedPageIds.map(id => { const linked = pages.find(p => p.id === id); return linked ? <button key={id} onClick={() => setSelectedPageId(id)}>{linked.title || 'Untitled page'} <ArrowUpRight size={12}/><span onClick={e => { e.stopPropagation(); updatePage(page => ({ ...page, linkedPageIds: page.linkedPageIds.filter(x => x !== id) })) }}>×</span></button> : null })}</div><div className="backlink-row"><span>REFERENCED BY</span><div>{pages.filter(p => p.linkedPageIds.includes(selectedPage.id)).map(p => <button key={p.id} onClick={() => setSelectedPageId(p.id)}>{p.title || 'Untitled page'} <ArrowUpRight size={11}/></button>)}{!pages.some(p => p.linkedPageIds.includes(selectedPage.id)) && <small>No pages link here yet.</small>}</div></div></div>
         <div className="page-delete-row"><button onClick={() => { setPages(list => list.filter(p => p.id !== selectedPage.id)); setSelectedPageId(null); setActive('Workspace') }}><Trash2 size={13}/> Delete this page</button></div>
+      </section> : active === 'Calendar' ? <section className="module-view calendar-view">
+        <div className="module-eyebrow">LIFE / TIME & COMMITMENTS</div>
+        <div className="module-heading"><div><h1>Calendar<em>.</em></h1><p>Give important work a place in your time.</p></div><button className="module-primary" onClick={() => { setTaskDueDate(dateKey(calendarDate)); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setModal('task') }}><Plus size={14}/> Schedule task</button></div>
+        <div className="calendar-toolbar">
+          <div className="calendar-nav"><button onClick={() => setCalendarDate(d => new Date(d.getFullYear(), d.getMonth(), d.getDate() - (calendarMode === 'day' ? 1 : calendarMode === 'week' ? 7 : 1)))} aria-label="Previous period">←</button><button className="calendar-today" onClick={() => setCalendarDate(new Date())}>Today</button><button onClick={() => setCalendarDate(d => new Date(d.getFullYear(), d.getMonth(), d.getDate() + (calendarMode === 'day' ? 1 : calendarMode === 'week' ? 7 : 1)))} aria-label="Next period">→</button><strong>{calendarMode === 'day' ? calendarDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}) : calendarMode === 'week' ? (() => { const start = new Date(calendarDate); start.setDate(start.getDate() - ((start.getDay()+6)%7)); const end = new Date(start); end.setDate(start.getDate()+6); return start.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' — '+end.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}) })() : calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</strong></div>
+          <div className="calendar-modes">{(['day','week','month'] as const).map(mode => <button key={mode} className={calendarMode===mode?'selected':''} onClick={() => setCalendarMode(mode)}>{mode}</button>)}</div>
+        </div>
+        <div className="calendar-legend"><span><i className="event-dot task-dot"/> TASKS</span><span><i className="event-dot project-dot"/> PROJECT DEADLINES</span><span><i className="event-dot goal-dot"/> GOAL TARGETS</span></div>
+        {(() => {
+          const start = new Date(calendarDate)
+          if (calendarMode === 'month') { start.setDate(1); start.setDate(1-((start.getDay()+6)%7)) }
+          else if (calendarMode === 'week') start.setDate(start.getDate()-((start.getDay()+6)%7))
+          const count = calendarMode === 'day' ? 1 : calendarMode === 'week' ? 7 : 42
+          const days = Array.from({length:count},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d})
+          const key = (d:Date) => dateKey(d)
+          const isCurrentMonth = (d:Date) => d.getMonth()===calendarDate.getMonth()
+          const eventFor = (date:string) => [
+            ...tasks.filter(t=>t.dueDate===date).map(t=>({id:t.id,title:t.title,kind:'task',done:t.done,action:()=>setActive('Tasks')})),
+            ...projects.filter(p=>p.dueDate===date).map(p=>({id:p.id,title:p.title,kind:'project',done:p.status==='Complete',action:()=>setActive('Projects')})),
+            ...goals.filter(g=>g.dueDate===date).map(g=>({id:g.id,title:g.title,kind:'goal',done:g.progress>=g.target,action:()=>setActive('Goals')}))
+          ]
+          return <div className={`calendar-grid ${calendarMode}`}>
+            {calendarMode!=='day' && ['MON','TUE','WED','THU','FRI','SAT','SUN'].map(d=><div className="calendar-weekday" key={d}>{d}</div>)}
+            {days.map(day=>{const date=key(day);const events=eventFor(date);const todayKey=dateKey(new Date());return <div className={`calendar-day ${date===todayKey?'is-today':''} ${calendarMode==='month'&&!isCurrentMonth(day)?'outside-month':''}`} key={date}>
+              <button className="calendar-date" onClick={()=>{setCalendarDate(day);setCalendarMode('day')}}>{day.getDate()}<span>{calendarMode==='day'?day.toLocaleDateString(undefined,{month:'long'}):''}</span></button>
+              <div className="calendar-events">{events.slice(0,calendarMode==='month'?3:20).map(event=><button key={event.kind+event.id} className={`calendar-event ${event.kind} ${event.done?'is-done':''}`} onClick={event.action} title={event.title}><i/>{event.title}</button>)}{events.length>(calendarMode==='month'?3:20)&&<small>+{events.length-(calendarMode==='month'?3:20)} more</small>}</div>
+              <button className="calendar-add" aria-label={`Schedule task on ${date}`} onClick={()=>{setCalendarDate(day);setTaskDueDate(date);setDraft('');setDetail('');setPriority('Normal');setTaskProjectId('');setModal('task')}}>+</button>
+            </div>})}
+          </div>
+        })()}
+        <div className="calendar-footnote">Tasks without a date stay in your task list. Add a due date to place them here.</div>
       </section> : active === 'Tasks' ? <section className="module-view">
         <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>Make progress visible. Keep the next step clear.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> New task</button></div>
         <div className="module-stats"><div><b>{openTasks.length}</b><span>OPEN</span></div><div><b>{tasks.filter(t => t.done).length}</b><span>COMPLETED</span></div><div><b>{tasks.length}</b><span>ALL TASKS</span></div></div>
@@ -389,7 +425,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <div className="modal-title">{modal === 'task' ? 'What needs doing?' : modal === 'habit' ? 'What do you want to practise?' : 'What’s on your mind?'}</div>
       <textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'Give it a name…' : modal === 'habit' ? 'Name your habit…' : 'Start anywhere…'}/>
       {modal === 'habit' && <input className="modal-detail" value={detail} onChange={e => setDetail(e.target.value)} placeholder="A small description (optional)"/>}
-      {modal === 'task' && <><div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div><label className="task-modal-project">PROJECT <select value={taskProjectId} onChange={e => setTaskProjectId(e.target.value)}><option value="">Keep unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select></label></>}
+      {modal === 'task' && <><label className="task-modal-project">DUE DATE <input type="date" value={taskDueDate} onChange={e => setTaskDueDate(e.target.value)}/></label><div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div><label className="task-modal-project">PROJECT <select value={taskProjectId} onChange={e => setTaskProjectId(e.target.value)}><option value="">Keep unassigned</option>{projects.map(project => <option key={project.id} value={project.id}>{project.title || 'Untitled project'}</option>)}</select></label></>}
       <div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div>
     </section></div>}
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search across your system…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
