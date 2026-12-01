@@ -212,6 +212,42 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function addBlock(type: Block['type']) {
     updatePage(page => ({ ...page, blocks: [...page.blocks, { id: crypto.randomUUID(), type, content: '', checked: false }] }))
   }
+
+  function exportWorkspace() {
+    const backup = {
+      format: 'forma-workspace-backup', version: 1, exportedAt: new Date().toISOString(),
+      workspace: { profile, tasks, projects, goals, habits, notes, pages, databases }
+    }
+    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = `forma-backup-${dateKey(new Date())}.json`
+    document.body.appendChild(anchor); anchor.click(); anchor.remove()
+    URL.revokeObjectURL(url)
+  }
+  async function importWorkspace(file?: File) {
+    if (!file) return
+    try {
+      const backup = JSON.parse(await file.text())
+      const data = backup?.workspace
+      if (backup?.format !== 'forma-workspace-backup' || backup?.version !== 1 || !data ||
+        !Array.isArray(data.tasks) || !Array.isArray(data.projects) || !Array.isArray(data.goals) ||
+        !Array.isArray(data.habits) || !Array.isArray(data.notes) || !Array.isArray(data.pages) || !Array.isArray(data.databases)) {
+        window.alert('This file is not a valid FORMA workspace backup.')
+        return
+      }
+      if (!window.confirm('Import this backup and replace the current workspace on this account? Export your current data first if you want to keep a separate copy.')) return
+      setProfile(data.profile ?? null)
+      setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
+      setHabits(data.habits); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases)
+      setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
+      window.alert('Backup imported. FORMA will sync the restored workspace.')
+    } catch {
+      window.alert('Could not read this backup file. Your current workspace was not changed.')
+    }
+  }
+
   function newForActive() {
     if (active === 'Workspace' || active === 'Page') createPage()
     else if (active === 'Database') addDatabaseRecord()
@@ -263,7 +299,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')} aria-label="Knowledge graph"><Network size={18}/></button>
       <div className="rail-spacer" />
       <button className="rail-button" onClick={() => setDark(v => !v)} aria-label="Toggle appearance">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
-      <button className="rail-button" aria-label="Settings"><Settings2 size={18}/></button>
+      <button className={active === 'Settings' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Settings')} aria-label="Settings"><Settings2 size={18}/></button>
       <div className="rail-avatar">A</div>
     </aside>
 
@@ -279,7 +315,15 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       </header>
 
       {hasConflict && <div className="sync-conflict-banner" role="alert"><div><strong>Cloud version changed</strong><span>Your edits on this device are preserved. Download a copy before switching to the newer cloud version.</span></div><div className="sync-conflict-actions"><button onClick={onDownloadLocalCopy}>Download this device’s copy</button><button onClick={onReloadCloud}>Load latest cloud version</button></div></div>}
-      {active === 'Atlas' ? <div className="atlas-content">
+      {active === 'Settings' ? <section className="module-view settings-view">
+        <div className="module-eyebrow">FORMA / PREFERENCES</div>
+        <div className="module-heading"><div><h1>Your<em> settings.</em></h1><p>Manage your workspace appearance and keep a portable copy of your data.</p></div></div>
+        <div className="settings-grid">
+          <article className="settings-card"><span>01 / APPEARANCE</span><h2>Make it yours.</h2><p>Choose the visual mode for this device. Your workspace content remains unchanged.</p><button className="module-primary" onClick={() => setDark(value => !value)}>{dark ? <Sun size={14}/> : <Moon size={14}/>} Switch to {dark ? 'light' : 'dark'} mode</button></article>
+          <article className="settings-card"><span>02 / DATA PORTABILITY</span><h2>Your work belongs to you.</h2><p>Export pages, tasks, projects, goals, habits, notes, collections and your profile as a JSON backup.</p><button className="module-primary" onClick={exportWorkspace}><FileText size={14}/> Export workspace backup</button><label className="settings-import"><input type="file" accept="application/json,.json" onChange={event => { void importWorkspace(event.target.files?.[0]); event.currentTarget.value = '' }}/> <Plus size={14}/> Import a FORMA backup</label></article>
+          <article className="settings-card"><span>03 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div></article>
+        </div>
+      </section> : active === 'Atlas' ? <div className="atlas-content">
         <section className="atlas-intro"><div>
           <div className="date-line">{today.toUpperCase()} <span>—</span> {profile?.name ? 'WELCOME BACK, ' + profile.name.toUpperCase() : 'A MOMENT TO BEGIN'}</div>
           <h1>{profile?.name ? 'Make room for' : 'Your life,'}<br/><em>{profile?.name ? 'what matters.' : 'in perspective.'}</em></h1>
