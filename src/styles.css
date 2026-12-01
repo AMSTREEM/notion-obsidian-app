@@ -919,3 +919,12 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .block-divider{width:100%;margin:12px 0;border:0;border-top:1px solid var(--line)}
 .block-divider+.block-actions{top:50%;transform:translateY(-50%)}
 @media(max-width:650px){.block-actions{opacity:1}.editor-block{padding-right:77px}}
+
+
+.database-property-heading{display:flex;align-items:center;gap:5px;min-width:105px}
+.database-property-heading input{width:100%;min-width:55px;padding:3px 0;border:0;outline:0;background:transparent;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:.8px;text-transform:uppercase}
+.database-property-heading input:focus{color:var(--ink);border-bottom:1px solid var(--green)}
+.database-property-heading button{flex:0 0 18px;width:18px;height:18px;border:0;background:transparent;color:var(--quiet);font-size:14px;opacity:0}
+.database-table th:hover .database-property-heading button,.database-property-heading:focus-within button{opacity:1}
+.database-property-heading button:hover{color:var(--clay)}
+@media(max-width:650px){.database-property-heading button{opacity:1}}
