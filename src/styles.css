@@ -29,11 +29,15 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .filter-tabs button{padding:8px 12px;border:1px solid transparent;background:none;color:var(--muted);font-size:10px}
 .filter-tabs button.selected{border-color:var(--line);background:var(--paper-deep);color:var(--ink)}
 .task-table,.habit-list{border-top:1px solid var(--line)}
-.task-row{display:grid;grid-template-columns:32px minmax(120px,1fr) 110px 95px 28px;align-items:center;gap:12px;min-height:61px;border-bottom:1px solid var(--line)}
+.task-row{display:grid;grid-template-columns:32px minmax(120px,1fr) 90px 120px 95px 28px;align-items:center;gap:12px;min-height:61px;border-bottom:1px solid var(--line)}
 .task-check,.task-delete{display:grid;place-items:center;width:28px;height:28px;border:0;background:none;color:var(--quiet)}
 .task-check:hover{color:var(--green)}
 .task-title{font-size:11px;color:var(--ink)}
 .task-area{font:9px 'DM Mono',monospace;color:var(--quiet)}
+.task-project-select{max-width:120px;padding:6px 7px;border:1px solid var(--line);background:var(--paper);color:var(--muted);font:9px 'DM Mono',monospace;min-width:0}
+.task-project-select:focus,.task-modal-project select:focus{outline:1px solid var(--green);border-color:var(--green)}
+.task-modal-project{display:flex;align-items:center;gap:14px;margin-top:16px;color:var(--quiet);font:9px 'DM Mono',monospace;letter-spacing:.1em}
+.task-modal-project select{flex:1;min-width:0;padding:9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:11px 'DM Mono',monospace}
 .task-priority{display:flex;align-items:center;gap:6px;font:8px 'DM Mono',monospace;color:var(--muted)}
 .task-priority.high{color:var(--clay)}
 .task-row.is-done .task-title{text-decoration:line-through;color:var(--quiet)}
@@ -65,6 +69,8 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
  .module-stats b{font-size:25px}
  .task-row{grid-template-columns:28px minmax(0,1fr) 28px;gap:7px;padding:8px 0}
  .task-area,.task-priority{display:none}
+ .task-project-select{grid-column:2;grid-row:2;max-width:160px}
+ .task-delete{grid-column:3;grid-row:1}
  .task-delete{grid-column:3;grid-row:1}
  .habit-row{grid-template-columns:30px minmax(0,1fr) 28px;gap:8px}
  .habit-status{display:none}
