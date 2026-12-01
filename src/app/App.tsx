@@ -76,6 +76,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
+  const [graphFilter, setGraphFilter] = useState<'All' | 'Pages' | 'Life' | 'Knowledge'>('All')
+  const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null)
 
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
@@ -219,6 +221,36 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
     else openModal('task')
   }
+
+  const graphNodes = [
+    ...pages.map(item => ({ id: 'page:' + item.id, type: 'PAGE', group: 'Pages' as const, title: item.title || 'Untitled page', subtitle: item.blocks.length + ' BLOCKS', route: 'Page', targetId: item.id })),
+    ...tasks.map(item => ({ id: 'task:' + item.id, type: 'TASK', group: 'Life' as const, title: item.title, subtitle: item.done ? 'COMPLETED' : 'OPEN TASK', route: 'Tasks', targetId: item.id })),
+    ...projects.map(item => ({ id: 'project:' + item.id, type: 'PROJECT', group: 'Life' as const, title: item.title, subtitle: item.status.toUpperCase(), route: 'Projects', targetId: item.id })),
+    ...goals.map(item => ({ id: 'goal:' + item.id, type: 'GOAL', group: 'Life' as const, title: item.title, subtitle: Math.round(item.target ? item.progress / item.target * 100 : 0) + '% COMPLETE', route: 'Goals', targetId: item.id })),
+    ...habits.map(item => ({ id: 'habit:' + item.id, type: 'HABIT', group: 'Life' as const, title: item.title, subtitle: item.done ? 'DONE TODAY' : 'IN RHYTHM', route: 'Habits', targetId: item.id })),
+    ...notes.map(item => ({ id: 'note:' + item.id, type: 'NOTE', group: 'Knowledge' as const, title: item.text.slice(0, 52) || 'Untitled note', subtitle: new Date(item.createdAt).toLocaleDateString(), route: 'Knowledge', targetId: item.id })),
+    ...databases.flatMap(db => [
+      { id: 'database:' + db.id, type: 'COLLECTION', group: 'Knowledge' as const, title: db.title, subtitle: db.records.length + ' RECORDS', route: 'Database', targetId: db.id },
+      ...db.records.map(record => ({ id: 'record:' + db.id + ':' + record.id, type: 'RECORD', group: 'Knowledge' as const, title: record.title, subtitle: 'IN ' + db.title.toUpperCase(), route: 'Database', targetId: db.id }))
+    ])
+  ].map((node, index, all) => {
+    const angle = (index / Math.max(all.length, 1)) * Math.PI * 2 - Math.PI / 2
+    return { ...node, x: 50 + Math.cos(angle) * 39, y: 50 + Math.sin(angle) * 39 }
+  })
+  const graphEdges: Array<{ from: string; to: string; kind: string }> = [
+    ...pages.flatMap(page => page.linkedPageIds.map(id => ({ from: 'page:' + page.id, to: 'page:' + id, kind: 'PAGE LINK' }))),
+    ...tasks.filter(task => task.projectId && projects.some(project => project.id === task.projectId)).map(task => ({ from: 'task:' + task.id, to: 'project:' + task.projectId, kind: 'PROJECT TASK' })),
+    ...databases.flatMap(db => db.records.flatMap(record => db.properties.flatMap(property => {
+      const value = record.values[property.id]
+      if (property.type === 'page' && typeof value === 'string' && pages.some(page => page.id === value)) return [{ from: 'record:' + db.id + ':' + record.id, to: 'page:' + value, kind: 'PAGE RELATION' }]
+      if (property.type === 'task' && typeof value === 'string' && tasks.some(task => task.id === value)) return [{ from: 'record:' + db.id + ':' + record.id, to: 'task:' + value, kind: 'TASK RELATION' }]
+      return []
+    })))
+  ]
+  const visibleGraphNodes = graphNodes.filter(node => graphFilter === 'All' || node.group === graphFilter)
+  const visibleGraphIds = new Set(visibleGraphNodes.map(node => node.id))
+  const visibleGraphEdges = graphEdges.filter(edge => visibleGraphIds.has(edge.from) && visibleGraphIds.has(edge.to))
+  const selectedGraphNode = graphNodes.find(node => node.id === selectedGraphNodeId)
 
   return <div className={`forma-app ${dark ? 'night' : ''}`}>
     <aside className="icon-rail">
@@ -391,32 +423,33 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         </div>
       </section> : active === 'Graph' ? <section className="module-view graph-view">
         <div className="module-eyebrow">KNOWLEDGE / CONNECTIONS</div>
-        <div className="module-heading"><div><h1>Knowledge<em> graph.</em></h1><p>See how your pages connect. Select any node to open it.</p></div><button className="module-primary" onClick={() => { createPage(); setActive('Page') }}><Plus size={15}/> New page</button></div>
-        <div className="graph-summary"><span>{pages.length} PAGES</span><span>{pages.reduce((total, page) => total + page.linkedPageIds.filter(id => pages.some(target => target.id === id)).length, 0)} CONNECTIONS</span><span>LOCAL WORKSPACE</span></div>
-        {pages.length ? <div className="knowledge-graph">
-          <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
-            {pages.map((page, index) => page.linkedPageIds.map(targetId => {
-              const targetIndex = pages.findIndex(item => item.id === targetId);
-              if (targetIndex < 0) return null;
-              const angleA = (index / Math.max(pages.length, 1)) * Math.PI * 2 - Math.PI / 2;
-              const angleB = (targetIndex / Math.max(pages.length, 1)) * Math.PI * 2 - Math.PI / 2;
-              const x1 = 500 + Math.cos(angleA) * 360, y1 = 310 + Math.sin(angleA) * 235;
-              const x2 = 500 + Math.cos(angleB) * 360, y2 = 310 + Math.sin(angleB) * 235;
-              return <line key={page.id + targetId} x1={x1} y1={y1} x2={x2} y2={y2}/>;
-            }))}
-          </svg>
-          <button className="graph-core" onClick={() => setActive('Workspace')}><span>F</span><small>YOUR<br/>WORKSPACE</small></button>
-          {pages.map((page, index) => {
-            const angle = (index / Math.max(pages.length, 1)) * Math.PI * 2 - Math.PI / 2;
-            const x = 50 + Math.cos(angle) * 36, y = 50 + Math.sin(angle) * 38;
-            const inbound = pages.filter(item => item.linkedPageIds.includes(page.id)).length;
-            return <button key={page.id} className="graph-node" style={{ left: x + '%', top: y + '%' }} onClick={() => { setSelectedPageId(page.id); setActive('Page') }}>
-              <span className="graph-node-dot"/><b>{page.title || 'Untitled page'}</b><small>{inbound} BACKLINK{inbound === 1 ? '' : 'S'} · {page.linkedPageIds.length} LINKS</small>
-            </button>;
-          })}
-        </div> : <div className="graph-empty"><Network size={28}/><h2>Your ideas are waiting to connect.</h2><p>Create a few pages, then link them from the page editor to build your knowledge graph.</p><button className="module-primary" onClick={createPage}><Plus size={14}/> Create your first page</button></div>}
-        <div className="graph-footer"><span>HOW IT WORKS</span><p>Every page is a node. Links you create inside a page become connections here; backlinks reveal the other direction.</p></div>
-      </section> : active === 'Projects' ? <section className="module-view life-module">
+        <div className="module-heading"><div><h1>Life<em> graph.</em></h1><p>One map of the things you’re building, learning and keeping — connected by real relationships.</p></div><button className="module-primary" onClick={() => { createPage(); setActive('Page') }}><Plus size={15}/> New page</button></div>
+        <div className="graph-summary"><span>{graphNodes.length} NODES</span><span>{visibleGraphEdges.length} VISIBLE CONNECTIONS</span><span>{pages.length} PAGES</span><span>{tasks.length} TASKS</span><span>{databases.reduce((n,db) => n + db.records.length,0)} RECORDS</span></div>
+        <div className="graph-toolbar">
+          <div className="graph-filters">{(['All','Pages','Life','Knowledge'] as const).map(value => <button key={value} className={graphFilter === value ? 'selected' : ''} onClick={() => setGraphFilter(value)}>{value}</button>)}</div>
+          <span>SELECT A NODE TO OPEN ITS SPACE</span>
+        </div>
+        {graphNodes.length ? <>
+          <div className="knowledge-graph expanded-graph">
+            <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+              {visibleGraphEdges.map((edge,index) => {
+                const a = graphNodes.find(node => node.id === edge.from), b = graphNodes.find(node => node.id === edge.to)
+                if (!a || !b) return null
+                return <line key={edge.kind + index} x1={a.x * 10} y1={a.y * 6.2} x2={b.x * 10} y2={b.y * 6.2} />
+              })}
+            </svg>
+            <button className="graph-core" onClick={() => setActive('Atlas')}><span>F</span><small>YOUR<br/>LIFE SYSTEM</small></button>
+            {visibleGraphNodes.map(node => <button key={node.id} className={'graph-node graph-node-' + node.group.toLowerCase()} style={{ left: node.x + '%', top: node.y + '%' }} onClick={() => {
+              if (node.route === 'Page') setSelectedPageId(node.targetId)
+              if (node.route === 'Database') setSelectedDatabaseId(node.targetId)
+              setSelectedGraphNodeId(node.id)
+              setActive(node.route)
+            }}><span className="graph-node-dot"/><b>{node.title}</b><small>{node.type} · {node.subtitle}</small></button>)}
+          </div>
+          {selectedGraphNode && <div className="graph-selection"><div><span>SELECTED NODE / {selectedGraphNode.type}</span><b>{selectedGraphNode.title}</b><small>{graphEdges.filter(edge => edge.from === selectedGraphNode.id || edge.to === selectedGraphNode.id).length} DIRECT CONNECTIONS</small></div><button onClick={() => { if (selectedGraphNode.route === 'Page') setSelectedPageId(selectedGraphNode.targetId); if (selectedGraphNode.route === 'Database') setSelectedDatabaseId(selectedGraphNode.targetId); setActive(selectedGraphNode.route) }}>OPEN ITEM <ArrowUpRight size={13}/></button></div>}
+        </> : <div className="graph-empty"><Network size={28}/><h2>Your system is ready to connect.</h2><p>Add pages, tasks, projects, habits, notes or collections. They’ll appear here as you build your workspace.</p><button className="module-primary" onClick={createPage}><Plus size={14}/> Create your first page</button></div>}
+        <div className="graph-footer"><span>RELATIONSHIPS</span><p>Lines represent links between pages, tasks assigned to projects, and collection records related to pages or tasks. Items without a saved relationship remain visible as independent nodes. No connections are invented.</p></div>
+            </section> : active === 'Projects' ? <section className="module-view life-module">
         <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Projects<em>.</em></h1><p>Turn intentions into work you can move forward.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> New project</button></div>
         <div className="module-stats"><div><b>{projects.length}</b><span>PROJECTS</span></div><div><b>{projects.filter(p => p.status === 'Active').length}</b><span>ACTIVE</span></div><div><b>{tasks.filter(t => t.projectId && !t.done).length}</b><span>OPEN PROJECT TASKS</span></div></div>
         <div className="project-grid">{projects.map(project => { const linked = tasks.filter(task => task.projectId === project.id); const done = linked.filter(task => task.done).length; return <article className="project-card" key={project.id}>
