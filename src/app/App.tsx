@@ -219,8 +219,42 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function setDatabaseView(view: DatabaseView) {
     updateDatabase(db => ({ ...db, view }))
   }
+  function editDatabaseRecord(record: DatabaseRecord) {
+    if (!selectedDatabase) return
+    const editableProperties = selectedDatabase.properties.filter(property => property.type !== 'page' && property.type !== 'task')
+    const fields: DialogField[] = [
+      { id: 'title', label: 'RECORD NAME', value: record.title, placeholder: 'Record name' },
+      ...editableProperties.map(property => ({
+        id: property.id,
+        label: property.name.toUpperCase(),
+        value: property.type === 'checkbox' ? (record.values[property.id] ? 'Yes' : 'No') : String(record.values[property.id] ?? ''),
+        type: property.type === 'select' || property.type === 'checkbox' ? 'select' as const : 'text' as const,
+        options: property.type === 'checkbox' ? ['No', 'Yes'] : property.type === 'select' ? (property.options ?? []) : undefined,
+        placeholder: property.type === 'date' ? 'YYYY-MM-DD' : property.type === 'number' ? '0' : 'Add a value'
+      }))
+    ]
+    openWorkspaceDialog({
+      title: 'Edit record',
+      description: 'Update the record and its collection properties.',
+      confirmLabel: 'Save changes',
+      fields,
+      onConfirm: values => updateDatabase(db => ({
+        ...db,
+        records: db.records.map(item => item.id !== record.id ? item : {
+          ...item,
+          title: values.title?.trim() || item.title,
+          values: Object.fromEntries(Object.entries(item.values).map(([key, value]) => {
+            const property = editableProperties.find(candidate => candidate.id === key)
+            if (!property) return [key, value]
+            const next = values[key] ?? ''
+            return [key, property.type === 'number' ? (next === '' ? 0 : Number(next)) : property.type === 'checkbox' ? next === 'Yes' : next]
+          }))
+        })
+      }))
+    })
+  }
   function renderDatabaseRecord(record: DatabaseRecord, compact = false) {
-    return <article className={compact ? 'database-record-card compact' : 'database-record-card'} key={record.id}>
+    return <article className={compact ? 'database-record-card compact' : 'database-record-card'} key={record.id} role="button" tabIndex={0} onClick={() => editDatabaseRecord(record)} onKeyDown={event => { if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); editDatabaseRecord(record) } }} title="Open record details">
       <b>{record.title}</b>
       <div>{selectedDatabase?.properties.filter(property => property.type !== 'page' && property.type !== 'task' && String(record.values[property.id] ?? '') !== '').slice(0, compact ? 2 : 4).map(property => <span key={property.id}><small>{property.name}</small>{property.type === 'checkbox' ? (record.values[property.id] ? 'Yes' : 'No') : String(record.values[property.id])}</span>)}</div>
     </article>
