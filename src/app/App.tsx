@@ -42,9 +42,9 @@ function readStored<T,>(key: string, fallback: T): T {
   try { const value = localStorage.getItem(key); return value ? JSON.parse(value) as T : fallback } catch { return fallback }
 }
 
-type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|'error'|'conflict'; hasConflict?: boolean; onReloadCloud?: () => void; onSignOut?: () => void }
+type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|'error'|'conflict'; hasConflict?: boolean; onReloadCloud?: () => void; onDownloadLocalCopy?: () => void; onSignOut?: () => void }
 
-export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onSignOut }: AppProps) {
+export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
@@ -222,7 +222,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         </div>
       </header>
 
-      {hasConflict && <div className="sync-conflict-banner" role="alert"><div><strong>Cloud version changed</strong><span>Your edits on this device are safe locally, but syncing is paused to prevent overwriting newer work.</span></div><button onClick={onReloadCloud}>Load latest cloud version</button></div>}
+      {hasConflict && <div className="sync-conflict-banner" role="alert"><div><strong>Cloud version changed</strong><span>Your edits on this device are preserved. Download a copy before switching to the newer cloud version.</span></div><div className="sync-conflict-actions"><button onClick={onDownloadLocalCopy}>Download this device’s copy</button><button onClick={onReloadCloud}>Load latest cloud version</button></div></div>}
       {active === 'Atlas' ? <div className="atlas-content">
         <section className="atlas-intro"><div>
           <div className="date-line">{today.toUpperCase()} <span>—</span> {profile?.name ? 'WELCOME BACK, ' + profile.name.toUpperCase() : 'A MOMENT TO BEGIN'}</div>
