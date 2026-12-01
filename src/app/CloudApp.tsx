@@ -250,15 +250,29 @@ export default function CloudApp() {
             setMessage('The cloud changed again during merging. Your local work is preserved; retry after reviewing the latest version.')
             break
           }
-          // If another edit arrived during the merge request, keep that newer local state
-          // and run another pass against the freshly merged cloud base.
-          if (!syncRequested.current) applyPayload(merged.value as WorkspacePayload)
+          // Reconcile edits that arrived while the merge write was in flight.
+          // Then reload from the reconciled local snapshot so React state also
+          // receives remote-only additions instead of leaving them storage-only.
+          const latestLocal = readLocal()
+          const reconciled = mergeThreeWay(payload, latestLocal, merged.value, 'workspace')
+          if (reconciled.conflicts.length) {
+            cloudVersion.current = Number(mergeWrite.data.version)
+            localStorage.setItem(baseKey(workspaceId), JSON.stringify(merged.value))
+            localStorage.setItem(versionKey(workspaceId), String(mergeWrite.data.version))
+            conflictRef.current = true; setHasConflict(true); setSyncState('conflict')
+            setMessage('An item changed again while the workspace was merging. Your local edits are preserved for review.')
+            break
+          }
+          applyPayload(reconciled.value as WorkspacePayload)
           cloudVersion.current = Number(mergeWrite.data.version)
           localStorage.setItem(baseKey(workspaceId), JSON.stringify(merged.value))
           localStorage.setItem(versionKey(workspaceId), String(mergeWrite.data.version))
-          if (!syncRequested.current) localStorage.removeItem(pendingKey(workspaceId))
-          setSyncState(syncRequested.current ? 'saving' : 'saved'); setMessage('')
-          if (syncRequested.current) continue
+          if (same(reconciled.value, merged.value)) localStorage.removeItem(pendingKey(workspaceId))
+          else localStorage.setItem(pendingKey(workspaceId), '1')
+          syncRequested.current = false
+          setSyncState(same(reconciled.value, merged.value) ? 'saved' : 'saving')
+          setMessage('')
+          window.location.reload()
           break
         }
         cloudVersion.current = Number(data.version)
