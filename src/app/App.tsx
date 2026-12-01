@@ -47,7 +47,6 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
   const [goals, setGoals] = useState<Goal[]>(() => readStored('forma.goals', []))
-  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null)
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
@@ -141,7 +140,7 @@ export default function App() {
     const title = window.prompt('Project name')?.trim()
     if (!title) return
     const project: Project = { id: crypto.randomUUID(), title, description: '', status: 'Planning', dueDate: '' }
-    setProjects(current => [project, ...current]); setSelectedProjectId(project.id)
+    setProjects(current => [project, ...current])
   }
   function createGoal() {
     const title = window.prompt('What do you want to achieve?')?.trim()
