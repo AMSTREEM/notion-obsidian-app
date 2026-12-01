@@ -235,3 +235,40 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .graph-footer span{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px}
 .graph-footer p{max-width:570px;margin:0;color:var(--muted);font-size:10px;line-height:1.7}
 @media(max-width:650px){.knowledge-graph{height:440px;min-height:440px}.graph-node{max-width:125px;padding:9px 10px}.graph-node b{max-width:105px;font-size:12px}.graph-node small{font-size:6px}.graph-core>span{width:46px;height:46px}.graph-summary{gap:12px}.graph-footer{grid-template-columns:1fr;gap:9px}}
+
+
+/* Personal arrival and adaptive focus */
+.personal-focus{margin:0 0 34px;padding:17px 0 20px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.focus-personal-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px}
+.focus-personal-heading button{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--green);font:inherit;letter-spacing:inherit}
+.focus-personal-grid{display:flex;flex-wrap:wrap;gap:8px}
+.focus-personal-grid button{display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--line);background:var(--paper);color:var(--green);font:10px 'DM Sans'}
+.focus-personal-grid button span{color:var(--ink)}
+.focus-personal-grid button:hover{border-color:var(--green);background:var(--paper-deep)}
+.setup-overlay{z-index:30;overflow-y:auto;align-items:flex-start;padding:28px 16px}
+.setup-panel{width:min(570px,100%);margin:auto;padding:clamp(25px,6vw,48px);border:1px solid var(--line);background:var(--paper);box-shadow:0 25px 90px #0002}
+.setup-kicker,.setup-label,.setup-footnote{color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1.1px}
+.setup-progress{height:2px;margin:18px 0 29px;background:var(--paper-deep)}
+.setup-progress i{display:block;width:100%;height:100%;background:var(--green)}
+.setup-panel h2{margin:0;color:var(--ink);font:500 clamp(39px,7vw,58px)/1.02 'Playfair Display',serif;letter-spacing:-1.5px}
+.setup-panel h2 em{color:var(--green);font-weight:400}
+.setup-intro{max-width:420px;margin:16px 0 27px;color:var(--muted);font-size:11px;line-height:1.8}
+.setup-label{display:flex;justify-content:space-between;gap:10px;margin:19px 0 9px}
+.setup-label span{color:var(--quiet);opacity:.7}
+.setup-name{width:100%;padding:13px 12px;border:1px solid var(--line);outline:0;background:var(--paper-deep);color:var(--ink);font:14px 'Playfair Display',serif}
+.setup-name:focus{border-color:var(--green)}
+.setup-focus-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.setup-focus-options button{display:flex;align-items:center;gap:7px;min-width:0;padding:11px 9px;border:1px solid var(--line);background:transparent;color:var(--muted);font-size:9px;text-align:left}
+.setup-focus-options button span{margin-left:auto;color:var(--quiet)}
+.setup-focus-options button.selected{border-color:var(--green);background:var(--paper-deep);color:var(--green)}
+.setup-companion{display:flex;align-items:center;justify-content:space-between;width:100%;gap:15px;margin:18px 0;padding:13px;border:1px solid var(--line);background:transparent;text-align:left}
+.setup-companion>span{display:grid;grid-template-columns:20px 1fr;gap:3px 8px;color:var(--green)}
+.setup-companion>span svg{grid-row:span 2}
+.setup-companion b{color:var(--ink);font:500 13px 'Playfair Display',serif}
+.setup-companion small{color:var(--quiet);font-size:9px;line-height:1.5}
+.setup-companion i{color:var(--quiet);font:8px 'DM Mono',monospace;font-style:normal}
+.setup-companion.selected{border-color:var(--green);background:var(--paper-deep)}
+.setup-finish{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:14px;border:1px solid var(--green);background:var(--green);color:var(--paper);font:11px 'DM Sans';cursor:pointer}
+.setup-finish:hover{filter:brightness(1.08)}
+.setup-footnote{display:block;margin-top:14px;text-align:center;font-size:7px}
+@media(max-width:500px){.setup-focus-options{grid-template-columns:repeat(2,minmax(0,1fr))}.setup-panel{padding:25px 20px}.focus-personal-grid button{flex:1 1 42%}}
