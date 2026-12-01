@@ -906,3 +906,16 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .setup-footnote{display:block;text-align:center;line-height:1.6}
 @media(max-width:680px){.settings-grid{grid-template-columns:1fr}.settings-card{min-height:0;padding:20px}.settings-card h2{margin-top:17px}.setup-overlay{padding:12px}.setup-panel{padding:24px 19px}.setup-focus-options{grid-template-columns:1fr 1fr}}
 @media(prefers-reduced-motion:reduce){.module-view,.workspace-view,.graph-view,.calendar-view{animation:none}.forma-app button{transition:none}}
+
+
+/* Page editor refinements: block order and structural dividers */
+.editor-block{padding-right:82px}
+.block-actions{position:absolute;right:5px;top:7px;display:flex;align-items:center;gap:2px;opacity:0;transition:opacity .15s}
+.editor-block:hover .block-actions,.editor-block:focus-within .block-actions{opacity:1}
+.block-actions button{display:grid;place-items:center;width:23px;height:23px;border:0;background:transparent;color:var(--quiet);font:12px 'DM Mono',monospace}
+.block-actions button:hover:not(:disabled){background:var(--paper);color:var(--green)}
+.block-actions button:disabled{opacity:.2;cursor:default}
+.editor-block .block-remove{position:static;opacity:1}
+.block-divider{width:100%;margin:12px 0;border:0;border-top:1px solid var(--line)}
+.block-divider+.block-actions{top:50%;transform:translateY(-50%)}
+@media(max-width:650px){.block-actions{opacity:1}.editor-block{padding-right:77px}}
