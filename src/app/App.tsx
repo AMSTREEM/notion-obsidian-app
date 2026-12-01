@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDownRight, ArrowUpRight, BookOpen, CalendarDays, Check,
   Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
-  Settings2, Sparkles, Sun, Target, X, Zap, Trash2, Flag, NotebookPen
+  Settings2, Sparkles, Sun, Target, X, Zap, Trash2, Flag, NotebookPen, Network
 } from 'lucide-react'
 
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
@@ -83,6 +83,9 @@ export default function App() {
   const completedHabits = habits.filter(h => h.done).length
   const activePlace = places.find(p => p.name === active)
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
+  const visibleProjects = useMemo(() => projects.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())), [projects, search])
+  const visibleGoals = useMemo(() => goals.filter(g => g.title.toLowerCase().includes(search.toLowerCase()) || g.description.toLowerCase().includes(search.toLowerCase())), [goals, search])
+  const visibleHabits = useMemo(() => habits.filter(h => h.title.toLowerCase().includes(search.toLowerCase()) || h.detail.toLowerCase().includes(search.toLowerCase())), [habits, search])
   const visibleNotes = useMemo(() => notes.filter(n => n.text.toLowerCase().includes(search.toLowerCase())), [notes, search])
   const visiblePages = useMemo(() => pages.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.blocks.some(b => b.content.toLowerCase().includes(search.toLowerCase()))), [pages, search])
   const selectedPage = pages.find(p => p.id === selectedPageId)
@@ -187,6 +190,7 @@ export default function App() {
       <button className={active === 'Calendar' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Calendar')} aria-label="Calendar"><CalendarDays size={18}/></button>
       <button className={active === 'Workspace' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')} aria-label="Workspace"><Grid2X2 size={18}/></button>
       <button className={active === 'Knowledge' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')} aria-label="Knowledge"><BookOpen size={18}/></button>
+      <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')} aria-label="Knowledge graph"><Network size={18}/></button>
       <div className="rail-spacer" />
       <button className="rail-button" onClick={() => setDark(v => !v)} aria-label="Toggle appearance">{dark ? <Sun size={18}/> : <Moon size={18}/>}</button>
       <button className="rail-button" aria-label="Settings"><Settings2 size={18}/></button>
@@ -292,7 +296,34 @@ export default function App() {
         <div className="notes-grid">{notes.map(note => <article className="note-card" key={note.id}><div className="note-card-top"><NotebookPen size={15}/><span>{new Date(note.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><button className="task-delete" aria-label="Delete note" onClick={() => setNotes(list => list.filter(n => n.id !== note.id))}><Trash2 size={14}/></button></div><p>{note.text}</p></article>)}
           {!notes.length && <div className="module-empty">Your first idea can start here. Capture it before it disappears.</div>}
         </div>
-      </section>      : active === 'Projects' ? <section className="module-view life-module">
+      </section> : active === 'Graph' ? <section className="module-view graph-view">
+        <div className="module-eyebrow">KNOWLEDGE / CONNECTIONS</div>
+        <div className="module-heading"><div><h1>Knowledge<em> graph.</em></h1><p>See how your pages connect. Select any node to open it.</p></div><button className="module-primary" onClick={() => { createPage(); setActive('Page') }}><Plus size={15}/> New page</button></div>
+        <div className="graph-summary"><span>{pages.length} PAGES</span><span>{pages.reduce((total, page) => total + page.linkedPageIds.filter(id => pages.some(target => target.id === id)).length, 0)} CONNECTIONS</span><span>LOCAL WORKSPACE</span></div>
+        {pages.length ? <div className="knowledge-graph">
+          <svg viewBox="0 0 1000 620" preserveAspectRatio="none" aria-hidden="true">
+            {pages.map((page, index) => page.linkedPageIds.map(targetId => {
+              const targetIndex = pages.findIndex(item => item.id === targetId);
+              if (targetIndex < 0) return null;
+              const angleA = (index / Math.max(pages.length, 1)) * Math.PI * 2 - Math.PI / 2;
+              const angleB = (targetIndex / Math.max(pages.length, 1)) * Math.PI * 2 - Math.PI / 2;
+              const x1 = 500 + Math.cos(angleA) * 360, y1 = 310 + Math.sin(angleA) * 235;
+              const x2 = 500 + Math.cos(angleB) * 360, y2 = 310 + Math.sin(angleB) * 235;
+              return <line key={page.id + targetId} x1={x1} y1={y1} x2={x2} y2={y2}/>;
+            }))}
+          </svg>
+          <button className="graph-core" onClick={() => setActive('Workspace')}><span>F</span><small>YOUR<br/>WORKSPACE</small></button>
+          {pages.map((page, index) => {
+            const angle = (index / Math.max(pages.length, 1)) * Math.PI * 2 - Math.PI / 2;
+            const x = 50 + Math.cos(angle) * 36, y = 50 + Math.sin(angle) * 38;
+            const inbound = pages.filter(item => item.linkedPageIds.includes(page.id)).length;
+            return <button key={page.id} className="graph-node" style={{ left: x + '%', top: y + '%' }} onClick={() => { setSelectedPageId(page.id); setActive('Page') }}>
+              <span className="graph-node-dot"/><b>{page.title || 'Untitled page'}</b><small>{inbound} BACKLINK{inbound === 1 ? '' : 'S'} · {page.linkedPageIds.length} LINKS</small>
+            </button>;
+          })}
+        </div> : <div className="graph-empty"><Network size={28}/><h2>Your ideas are waiting to connect.</h2><p>Create a few pages, then link them from the page editor to build your knowledge graph.</p><button className="module-primary" onClick={createPage}><Plus size={14}/> Create your first page</button></div>}
+        <div className="graph-footer"><span>HOW IT WORKS</span><p>Every page is a node. Links you create inside a page become connections here; backlinks reveal the other direction.</p></div>
+      </section> : active === 'Projects' ? <section className="module-view life-module">
         <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Projects<em>.</em></h1><p>Turn intentions into work you can move forward.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> New project</button></div>
         <div className="module-stats"><div><b>{projects.length}</b><span>PROJECTS</span></div><div><b>{projects.filter(p => p.status === 'Active').length}</b><span>ACTIVE</span></div><div><b>{tasks.filter(t => t.projectId && !t.done).length}</b><span>OPEN PROJECT TASKS</span></div></div>
         <div className="project-grid">{projects.map(project => { const linked = tasks.filter(task => task.projectId === project.id); const done = linked.filter(task => task.done).length; return <article className="project-card" key={project.id}>
@@ -332,7 +363,10 @@ export default function App() {
       {visibleNotes.slice(0, 5).map(note => <button key={note.id} onClick={() => { setShowSearch(false); setActive('Knowledge') }}><span>{note.text}</span><small>NOTE</small></button>)}
       {visibleDatabases.slice(0, 5).map(db => <button key={db.id} onClick={() => { setSelectedDatabaseId(db.id); setShowSearch(false); setActive('Database') }}><span>{db.title}</span><small>COLLECTION</small></button>)}
       {visiblePages.slice(0, 5).map(page => <button key={page.id} onClick={() => { setSelectedPageId(page.id); setShowSearch(false); setActive('Page') }}><span>{page.title || 'Untitled page'}</span><small>PAGE</small></button>)}
-      {!visibleTasks.length && !visibleNotes.length && !visiblePages.length && !visibleDatabases.length && <p>No matching items yet.</p>}
+      {visibleProjects.slice(0, 4).map(project => <button key={project.id} onClick={() => { setShowSearch(false); setActive('Projects') }}><span>{project.title}</span><small>PROJECT</small></button>)}
+      {visibleGoals.slice(0, 4).map(goal => <button key={goal.id} onClick={() => { setShowSearch(false); setActive('Goals') }}><span>{goal.title}</span><small>GOAL</small></button>)}
+      {visibleHabits.slice(0, 4).map(habit => <button key={habit.id} onClick={() => { setShowSearch(false); setActive('Habits') }}><span>{habit.title}</span><small>HABIT</small></button>)}
+      {!visibleTasks.length && !visibleNotes.length && !visiblePages.length && !visibleDatabases.length && !visibleProjects.length && !visibleGoals.length && !visibleHabits.length && <p>No matching items yet.</p>}
     </div></section></div>}
   </div>
 }
