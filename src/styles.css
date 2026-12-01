@@ -928,3 +928,8 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .database-table th:hover .database-property-heading button,.database-property-heading:focus-within button{opacity:1}
 .database-property-heading button:hover{color:var(--clay)}
 @media(max-width:650px){.database-property-heading button{opacity:1}}
+
+
+.database-record-card[role=button]{cursor:pointer;transition:border-color .15s,transform .15s}
+.database-record-card[role=button]:hover{border-color:var(--green);transform:translateY(-1px)}
+.database-record-card[role=button]:focus-visible{outline:2px solid var(--green);outline-offset:2px}
