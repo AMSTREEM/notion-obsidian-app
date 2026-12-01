@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
   Activity, ArrowDownRight, ArrowUpRight, BookOpen, CalendarDays, Check,
-  Circle, Compass, FileText, FolderKanban, Grid2X2,
-  Moon, Plus, Search, Settings2, Sparkles, Sun, Target, X, Zap
+  Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
+  Settings2, Sparkles, Sun, Target, X, Zap, Trash2, Flag, NotebookPen
 } from 'lucide-react'
 
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal' }
@@ -10,9 +10,9 @@ type Habit = { id: string; title: string; detail: string; done: boolean }
 type Note = { id: string; text: string; createdAt: string }
 
 const seedTasks: Task[] = [
-  { id: 't1', title: 'Review weekly direction', area: 'Personal · 25 min', done: false, priority: 'High' },
-  { id: 't2', title: 'Finish the project outline', area: 'Work · 45 min', done: false, priority: 'Normal' },
-  { id: 't3', title: 'Read and capture key ideas', area: 'Learning · 30 min', done: true, priority: 'Normal' },
+  { id: 't1', title: 'Review weekly direction', area: 'Personal', done: false, priority: 'High' },
+  { id: 't2', title: 'Finish the project outline', area: 'Work', done: false, priority: 'Normal' },
+  { id: 't3', title: 'Read and capture key ideas', area: 'Learning', done: true, priority: 'Normal' },
 ]
 const seedHabits: Habit[] = [
   { id: 'h1', title: 'Read', detail: '20 minutes', done: true },
@@ -39,8 +39,11 @@ export default function App() {
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
-  const [modal, setModal] = useState<'capture' | 'task' | null>(null)
+  const [modal, setModal] = useState<'capture' | 'task' | 'habit' | null>(null)
   const [draft, setDraft] = useState('')
+  const [detail, setDetail] = useState('')
+  const [priority, setPriority] = useState<'High' | 'Normal'>('Normal')
+  const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
 
@@ -60,18 +63,27 @@ export default function App() {
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
   const openTasks = tasks.filter(t => !t.done)
   const completedHabits = habits.filter(h => h.done).length
+  const activePlace = places.find(p => p.name === active)
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
+  const visibleNotes = useMemo(() => notes.filter(n => n.text.toLowerCase().includes(search.toLowerCase())), [notes, search])
+  const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
 
+  function openModal(kind: 'task' | 'capture' | 'habit') {
+    setModal(kind); setDraft(''); setDetail(''); setPriority('Normal')
+  }
   function addItem() {
     const value = draft.trim()
-    if (!value) return
-    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority: 'Normal' }, ...current])
-    else setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
-    setDraft('')
-    setModal(null)
+    if (!value || !modal) return
+    if (modal === 'task') setTasks(current => [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority }, ...current])
+    if (modal === 'habit') setHabits(current => [{ id: crypto.randomUUID(), title: value, detail: detail.trim() || 'Daily practice', done: false }, ...current])
+    if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
+    setDraft(''); setDetail(''); setModal(null)
   }
-
-  const activePlace = places.find(p => p.name === active)
+  function newForActive() {
+    if (active === 'Habits') openModal('habit')
+    else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
+    else openModal('task')
+  }
 
   return <div className={`forma-app ${dark ? 'night' : ''}`}>
     <aside className="icon-rail">
@@ -93,19 +105,16 @@ export default function App() {
         <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active.toUpperCase()}</div>
         <div className="header-tools">
           <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Find anything</span><kbd>⌘ K</kbd></button>
-          <button className="header-add" onClick={() => { setModal('task'); setDraft('') }}><Plus size={15}/><span>New</span></button>
+          <button className="header-add" onClick={newForActive}><Plus size={15}/><span>New</span></button>
         </div>
       </header>
 
       {active === 'Atlas' ? <div className="atlas-content">
-        <section className="atlas-intro">
-          <div>
-            <div className="date-line">{today.toUpperCase()} <span>—</span> A MOMENT TO BEGIN</div>
-            <h1>Your life,<br/><em>in perspective.</em></h1>
-            <p>One place for everything you’re building, learning and becoming.</p>
-          </div>
-          <div className="intro-index"><span>ATLAS</span><b>001</b><i>THE PERSONAL EDITION</i></div>
-        </section>
+        <section className="atlas-intro"><div>
+          <div className="date-line">{today.toUpperCase()} <span>—</span> A MOMENT TO BEGIN</div>
+          <h1>Your life,<br/><em>in perspective.</em></h1>
+          <p>One place for everything you’re building, learning and becoming.</p>
+        </div><div className="intro-index"><span>ATLAS</span><b>001</b><i>THE PERSONAL EDITION</i></div></section>
 
         <section className="map-section">
           <div className="map-heading"><span>01 / YOUR WORLD</span><span>SELECT A TERRITORY <ArrowDownRight size={13}/></span></div>
@@ -115,17 +124,10 @@ export default function App() {
               <path d="M170 115 Q440 -5 750 95 M180 360 Q430 500 500 445" className="line-secondary"/>
               <circle cx="500" cy="245" r="4"/><circle cx="170" cy="115" r="3"/><circle cx="750" cy="95" r="3"/><circle cx="800" cy="335" r="3"/><circle cx="180" cy="360" r="3"/><circle cx="500" cy="445" r="3"/><circle cx="900" cy="450" r="3"/>
             </svg>
-            <div className="map-center">
-              <div className="center-orbit orbit-a"/><div className="center-orbit orbit-b"/>
-              <div className="center-core"><span>F</span></div>
-              <small>THE WHOLE<br/>OF YOU</small>
-            </div>
-            {places.map(place => {
-              const Icon = place.icon
-              return <button key={place.name} className={`map-node node-${place.tone}`} style={{ left: place.x, top: place.y }} onClick={() => setActive(place.name)}>
-                <span className="node-icon"><Icon size={17}/></span><span className="node-label">{place.name}</span><span className="node-note">{place.note}</span><ArrowUpRight className="node-arrow" size={13}/>
-              </button>
-            })}
+            <div className="map-center"><div className="center-orbit orbit-a"/><div className="center-orbit orbit-b"/><div className="center-core"><span>F</span></div><small>THE WHOLE<br/>OF YOU</small></div>
+            {places.map(place => { const Icon = place.icon; return <button key={place.name} className={`map-node node-${place.tone}`} style={{ left: place.x, top: place.y }} onClick={() => setActive(place.name)}>
+              <span className="node-icon"><Icon size={17}/></span><span className="node-label">{place.name}</span><span className="node-note">{place.note}</span><ArrowUpRight className="node-arrow" size={13}/>
+            </button> })}
             <div className="map-caption">A connected system <span>·</span> many ways to move</div>
           </div>
         </section>
@@ -133,38 +135,63 @@ export default function App() {
         <section className="field-notes">
           <div className="field-title"><span>02 / IN THE FIELD</span><span>RIGHT NOW</span></div>
           <div className="field-grid">
-            <div className="field-block focus-block">
-              <div className="field-kicker"><Zap size={13}/> THE NEXT FEW THINGS</div>
+            <div className="field-block focus-block"><div className="field-kicker"><Zap size={13}/> THE NEXT FEW THINGS</div>
               <div className="focus-count">{String(openTasks.length).padStart(2, '0')}<span> OPEN</span></div>
               <div className="field-description">Keep your attention on what can move today.</div>
-              <div className="mini-task-list">{tasks.filter(t => !t.done).slice(0, 3).map(task => <button key={task.id} className="mini-task" onClick={() => setActive('Tasks')}><Circle size={12}/><span>{task.title}</span><ArrowUpRight size={12}/></button>)}</div>
-              <button className="text-action" onClick={() => { setModal('task'); setDraft('') }}>Add something to the list <Plus size={13}/></button>
+              <div className="mini-task-list">{openTasks.slice(0, 3).map(task => <button key={task.id} className="mini-task" onClick={() => setActive('Tasks')}><Circle size={12}/><span>{task.title}</span><ArrowUpRight size={12}/></button>)}</div>
+              <button className="text-action" onClick={() => openModal('task')}>Add something to the list <Plus size={13}/></button>
             </div>
-            <div className="field-block rhythm-block">
-              <div className="field-kicker"><Activity size={13}/> DAILY RHYTHM</div>
+            <div className="field-block rhythm-block"><div className="field-kicker"><Activity size={13}/> DAILY RHYTHM</div>
               <div className="rhythm-number">{completedHabits}<span> / {habits.length}</span></div>
               <div className="field-description">Small actions, repeated with intention.</div>
-              <div className="rhythm-track">{habits.map(h => <button key={h.id} title={h.title} aria-label={`Toggle ${h.title}`} className={h.done ? 'rhythm-mark done' : 'rhythm-mark'} onClick={() => setHabits(list => list.map(item => item.id === h.id ? { ...item, done: !item.done } : item))}/>)}</div>
+              <div className="rhythm-track">{habits.slice(0, 8).map(h => <button key={h.id} title={h.title} aria-label={`Toggle ${h.title}`} className={h.done ? 'rhythm-mark done' : 'rhythm-mark'} onClick={() => setHabits(list => list.map(item => item.id === h.id ? { ...item, done: !item.done } : item))}/>)}</div>
               <div className="rhythm-foot"><span>{completedHabits} completed</span><button onClick={() => setActive('Habits')}>View rhythm <ArrowUpRight size={12}/></button></div>
             </div>
-            <div className="field-block capture-block">
-              <div className="field-kicker"><Sparkles size={13}/> A THOUGHT TO KEEP</div>
+            <div className="field-block capture-block"><div className="field-kicker"><Sparkles size={13}/> A THOUGHT TO KEEP</div>
               {notes.length ? <><blockquote>{notes[0].text}</blockquote><small className="capture-meta">LATEST CAPTURE</small></> : <><blockquote className="empty-thought">An idea, a question, a thing you don’t want to lose.</blockquote><small className="capture-meta">YOUR KNOWLEDGE SPACE</small></>}
-              <button className="text-action" onClick={() => { setModal('capture'); setDraft('') }}>Capture a thought <ArrowUpRight size={13}/></button>
+              <button className="text-action" onClick={() => openModal('capture')}>Capture a thought <ArrowUpRight size={13}/></button>
             </div>
           </div>
         </section>
         <footer className="atlas-footer"><span>FORMA <i>—</i> BUILT AROUND YOUR LIFE</span><span>MAKE SPACE FOR WHAT MATTERS.</span></footer>
-      </div> : <section className="territory-view">
-        <div className="territory-back" onClick={() => setActive('Atlas')}>← BACK TO YOUR WORLD</div>
-        <div className="territory-index">TERRITORY / {String(places.findIndex(p => p.name === active) + 1).padStart(2, '0')}</div>
-        <h1>{activePlace?.name ?? active}<em>.</em></h1>
-        <p>{activePlace?.note ?? 'A space for your life to take shape.'}</p>
+      </div> : active === 'Tasks' ? <section className="module-view">
+        <div className="module-eyebrow">LIFE / EXECUTION</div><div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>Make progress visible. Keep the next step clear.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> New task</button></div>
+        <div className="module-stats"><div><b>{openTasks.length}</b><span>OPEN</span></div><div><b>{tasks.filter(t => t.done).length}</b><span>COMPLETED</span></div><div><b>{tasks.length}</b><span>ALL TASKS</span></div></div>
+        <div className="module-toolbar"><div className="filter-tabs">{(['Open','All','Done'] as const).map(value => <button key={value} className={filter === value ? 'selected' : ''} onClick={() => setFilter(value)}>{value}</button>)}</div><span>{filteredTasks.length} ITEMS</span></div>
+        <div className="task-table">{filteredTasks.map(task => <div className={`task-row ${task.done ? 'is-done' : ''}`} key={task.id}><button className="task-check" aria-label={task.done ? 'Mark incomplete' : 'Complete task'} onClick={() => setTasks(list => list.map(t => t.id === task.id ? { ...t, done: !t.done } : t))}>{task.done ? <Check size={14}/> : <Circle size={15}/>}</button><span className="task-title">{task.title}</span><span className="task-area">{task.area}</span><span className={`task-priority ${task.priority.toLowerCase()}`}><Flag size={11}/>{task.priority}</span><button className="task-delete" aria-label="Delete task" onClick={() => setTasks(list => list.filter(t => t.id !== task.id))}><Trash2 size={14}/></button></div>)}
+          {!filteredTasks.length && <div className="module-empty">Nothing here yet. Add a task when something needs your attention.</div>}
+        </div>
+      </section> : active === 'Habits' ? <section className="module-view">
+        <div className="module-eyebrow">LIFE / RHYTHM</div><div className="module-heading"><div><h1>Habits<em>.</em></h1><p>Build a rhythm that supports the person you want to become.</p></div><button className="module-primary" onClick={() => openModal('habit')}><Plus size={15}/> New habit</button></div>
+        <div className="module-stats"><div><b>{completedHabits}</b><span>MARKED TODAY</span></div><div><b>{habits.length - completedHabits}</b><span>REMAINING</span></div><div><b>{habits.length}</b><span>IN YOUR RHYTHM</span></div></div>
+        <div className="habit-list">{habits.map(habit => <div className={`habit-row ${habit.done ? 'is-done' : ''}`} key={habit.id}><button className={`habit-check ${habit.done ? 'checked' : ''}`} onClick={() => setHabits(list => list.map(h => h.id === habit.id ? { ...h, done: !h.done } : h))} aria-label={habit.done ? 'Unmark habit' : 'Mark habit complete'}>{habit.done && <Check size={15}/>}</button><div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span></div><span className="habit-status">{habit.done ? 'DONE TODAY' : 'IN PROGRESS'}</span><button className="task-delete" aria-label="Delete habit" onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button></div>)}
+          {!habits.length && <div className="module-empty">Start with one small practice you want to make room for.</div>}
+        </div>
+      </section> : active === 'Knowledge' || active === 'Journal' ? <section className="module-view">
+        <div className="module-eyebrow">WORKSPACE / MEMORY</div><div className="module-heading"><div><h1>{active}<em>.</em></h1><p>{active === 'Knowledge' ? 'Collect ideas. Keep what matters. Connect it later.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> New note</button></div>
+        <div className="module-stats"><div><b>{notes.length}</b><span>CAPTURES</span></div><div><b>{new Set(notes.map(n => new Date(n.createdAt).toDateString())).size}</b><span>ACTIVE DAYS</span></div></div>
+        <div className="notes-grid">{notes.map(note => <article className="note-card" key={note.id}><div className="note-card-top"><NotebookPen size={15}/><span>{new Date(note.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' })}</span><button className="task-delete" aria-label="Delete note" onClick={() => setNotes(list => list.filter(n => n.id !== note.id))}><Trash2 size={14}/></button></div><p>{note.text}</p></article>)}
+          {!notes.length && <div className="module-empty">Your first idea can start here. Capture it before it disappears.</div>}
+        </div>
+      </section> : <section className="territory-view">
+        <div className="territory-back" onClick={() => setActive('Atlas')}>← BACK TO YOUR WORLD</div><div className="territory-index">TERRITORY / {String(places.findIndex(p => p.name === active) + 1).padStart(2, '0')}</div>
+        <h1>{activePlace?.name ?? active}<em>.</em></h1><p>{activePlace?.note ?? 'A space for your life to take shape.'}</p>
         <div className="territory-placeholder"><Compass size={24}/><b>This territory is taking shape.</b><span>Its tools will connect to the same living system as the rest of your world.</span><button onClick={() => setActive('Atlas')}>Return to the atlas <ArrowUpRight size={14}/></button></div>
       </section>}
     </main>
 
-    {modal && <div className="forma-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="forma-modal"><div className="modal-overline">{modal === 'task' ? 'ADD TO YOUR WORLD / TASK' : 'SAVE TO YOUR WORLD / NOTE'}</div><div className="modal-title">{modal === 'task' ? 'What needs doing?' : 'What’s on your mind?'}</div><textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'Give it a name…' : 'Start anywhere…'}/><div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div></section></div>}
-    {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search your tasks…"/><button onClick={() => setShowSearch(false)}><X size={17}/></button><div className="search-results">{visibleTasks.slice(0, 6).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}{!visibleTasks.length && <p>No matching tasks yet.</p>}</div></section></div>}
+    {modal && <div className="forma-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setModal(null) }}><section className="forma-modal">
+      <div className="modal-overline">{modal === 'task' ? 'ADD TO YOUR WORLD / TASK' : modal === 'habit' ? 'ADD TO YOUR WORLD / HABIT' : 'SAVE TO YOUR WORLD / NOTE'}</div>
+      <div className="modal-title">{modal === 'task' ? 'What needs doing?' : modal === 'habit' ? 'What do you want to practise?' : 'What’s on your mind?'}</div>
+      <textarea autoFocus value={draft} onChange={e => setDraft(e.target.value)} onKeyDown={e => { if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) addItem() }} placeholder={modal === 'task' ? 'Give it a name…' : modal === 'habit' ? 'Name your habit…' : 'Start anywhere…'}/>
+      {modal === 'habit' && <input className="modal-detail" value={detail} onChange={e => setDetail(e.target.value)} placeholder="A small description (optional)"/>}
+      {modal === 'task' && <div className="priority-picker"><span>PRIORITY</span><button className={priority === 'Normal' ? 'chosen' : ''} onClick={() => setPriority('Normal')}>Normal</button><button className={priority === 'High' ? 'chosen' : ''} onClick={() => setPriority('High')}>High</button></div>}
+      <div className="modal-actions"><span>LOCAL PREVIEW · ⌘ ENTER TO SAVE</span><button disabled={!draft.trim()} onClick={addItem}>Save <ArrowUpRight size={14}/></button></div>
+    </section></div>}
+    {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search tasks and notes…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
+      {visibleTasks.slice(0, 5).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}
+      {visibleNotes.slice(0, 5).map(note => <button key={note.id} onClick={() => { setShowSearch(false); setActive('Knowledge') }}><span>{note.text}</span><small>NOTE</small></button>)}
+      {!visibleTasks.length && !visibleNotes.length && <p>No matching items yet.</p>}
+    </div></section></div>}
   </div>
 }
