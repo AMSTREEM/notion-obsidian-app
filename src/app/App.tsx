@@ -45,7 +45,7 @@ function readStored<T,>(key: string, fallback: T): T {
 export default function App() {
   const [active, setActive] = useState('Atlas')
   const [dark, setDark] = useState(false)
-  const [profile, setProfile] = useState<Profile | null>(() => readStored('forma.profile', null))
+  const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
   const [showSetup, setShowSetup] = useState(() => !readStored<Profile | null>('forma.profile', null))
   const [setupName, setSetupName] = useState('')
   const [setupFocus, setSetupFocus] = useState<string[]>([])
