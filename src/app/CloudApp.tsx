@@ -1,3 +1,4 @@
+import '../styles/cloud-auth.css'
 import { FormEvent, useCallback, useEffect, useState } from 'react'
 import { createClient, Session, User } from '@supabase/supabase-js'
 import App from './App'
