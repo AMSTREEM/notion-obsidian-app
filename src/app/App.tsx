@@ -594,50 +594,59 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const filteredKnowledgeSources = knowledgeSources.filter(source => (sourceFilter === 'All' || source.status === sourceFilter) && [source.title,source.topic,source.kind,source.note].some(value=>value.toLowerCase().includes(knowledgeQuery.toLowerCase()))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))
 
   return <div className={`forma-app ${dark ? 'night' : ''}`} data-appearance={appearancePreset}>
-    <aside className="icon-rail">
-      <button className="forma-symbol" onClick={() => setActive('Atlas')} aria-label="FORMA home"><span className="brand-mark">f.</span><span className="brand-word">FORMA<small>PERSONAL SYSTEM</small></span></button>
-      <div className="rail-rule" />
-      <div className="rail-group"><span className="rail-group-label">CORE OS</span>
-        <button className={active === 'Atlas' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Atlas')}><Compass size={17}/><span>Command centre</span><kbd>01</kbd></button>
+    <aside className="forma-sidebar">
+      <button className="forma-symbol" onClick={() => setActive('Atlas')} aria-label="FORMA command centre"><span className="brand-mark">f.</span><span className="brand-word">FORMA<small>PERSONAL OPERATING SYSTEM</small></span></button>
+      <div className="sidebar-workspace"><span className="sidebar-workspace-mark">A</span><span><b>{profile?.name || 'Personal workspace'}</b><small>{accountEmail || 'LOCAL WORKSPACE'}</small></span><span className="sidebar-workspace-menu">⌄</span></div>
+      <div className="sidebar-nav">
+        <div className="sidebar-group">
+          <span className="sidebar-label">OVERVIEW</span>
+          <button className={active === 'Atlas' ? 'system-nav-item active' : 'system-nav-item'} onClick={() => setActive('Atlas')}><Compass size={16}/><span>Command centre</span><kbd>⌘ 1</kbd></button>
+        </div>
+        <div className="sidebar-group">
+          <span className="sidebar-label">LIFE OS <i>01</i></span>
+          <button className={['Tasks','Calendar','Habits','Goals','Projects','Money'].includes(active) ? 'system-nav-item active' : 'system-nav-item'} onClick={() => setActive('Tasks')}><Activity size={16}/><span>Life workspace</span><small>{openTasks.length} open</small></button>
+          <div className="sidebar-subnav">
+            <button className={active==='Tasks'?'selected':''} onClick={()=>setActive('Tasks')}>Tasks</button>
+            <button className={active==='Calendar'?'selected':''} onClick={()=>setActive('Calendar')}>Calendar</button>
+            <button className={active==='Habits'?'selected':''} onClick={()=>setActive('Habits')}>Habits</button>
+            <button className={active==='Goals'?'selected':''} onClick={()=>setActive('Goals')}>Goals</button>
+            <button className={active==='Projects'?'selected':''} onClick={()=>setActive('Projects')}>Projects</button>
+            <button className={active==='Money'?'selected':''} onClick={()=>setActive('Money')}>Money</button>
+          </div>
+        </div>
+        <div className="sidebar-group">
+          <span className="sidebar-label">STUDENT OS <i>02</i></span>
+          <button className={active==='Student OS'?'system-nav-item active':'system-nav-item'} onClick={()=>setActive('Student OS')}><GraduationCap size={16}/><span>Academic workspace</span><small>{studentData.courses.length} courses</small></button>
+        </div>
+        <div className="sidebar-group">
+          <span className="sidebar-label">CREATOR / WORK OS <i>03</i></span>
+          <button className={active==='Creator OS'?'system-nav-item active':'system-nav-item'} onClick={()=>setActive('Creator OS')}><BriefcaseBusiness size={16}/><span>Studio workspace</span><small>{workDeliverables.filter(item=>item.status!=='Delivered').length} active</small></button>
+        </div>
+        <div className="sidebar-group">
+          <span className="sidebar-label">SECOND BRAIN <i>04</i></span>
+          <button className={['Workspace','Page','Database'].includes(active)?'system-nav-item active':'system-nav-item'} onClick={()=>setActive('Workspace')}><Grid2X2 size={16}/><span>Library</span><small>{pages.length+databases.length}</small></button>
+          <button className={['Knowledge','Journal'].includes(active)?'system-nav-item active':'system-nav-item'} onClick={()=>setActive('Knowledge')}><BookOpen size={16}/><span>Knowledge desk</span><small>{knowledgeSources.length+notes.length}</small></button>
+          <button className={active==='Graph'?'system-nav-item active':'system-nav-item'} onClick={()=>setActive('Graph')}><Network size={16}/><span>Connections</span></button>
+        </div>
+        <div className="sidebar-group">
+          <span className="sidebar-label">INTELLIGENCE <i>05</i></span>
+          <button className={active==='Intelligence'?'system-nav-item active':'system-nav-item'} onClick={()=>setActive('Intelligence')}><BrainCircuit size={16}/><span>Insights & signals</span></button>
+        </div>
       </div>
-      <div className="rail-group"><span className="rail-group-label">LIFE OS</span>
-        <button className={active === 'Tasks' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Tasks')}><Check size={17}/><span>Tasks</span></button>
-        <button className={active === 'Calendar' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Calendar')}><CalendarDays size={17}/><span>Calendar</span></button>
-        <button className={active === 'Habits' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Habits')}><Activity size={17}/><span>Habits</span></button>
-        <button className={active === 'Goals' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Goals')}><Target size={17}/><span>Goals</span></button>
-        <button className={active === 'Projects' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Projects')}><FolderKanban size={17}/><span>Projects</span></button>
-        <button className={active === 'Money' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Money')}><Wallet size={17}/><span>Money</span></button>
+      <div className="sidebar-bottom">
+        <button className="sidebar-utility" onClick={() => setAppearancePreset(value => value === 'light' ? 'dark' : value === 'dark' ? 'light' : value === 'light-blue' ? 'dark-blue' : 'light-blue')}>{dark?<Sun size={15}/>:<Moon size={15}/>}<span>{dark?'Light appearance':'Dark appearance'}</span></button>
+        <button className={active==='Settings'?'sidebar-utility active':'sidebar-utility'} onClick={()=>setActive('Settings')}><Settings2 size={15}/><span>Settings</span></button>
+        <div className="sidebar-profile"><div className="rail-avatar">{(profile?.name||'A').slice(0,1).toUpperCase()}</div><span><b>{profile?.name||'Your space'}</b><small>{accountEmail||'PERSONAL WORKSPACE'}</small></span><button onClick={()=>setActive('Settings')} aria-label="Open account settings">···</button></div>
       </div>
-      <div className="rail-group"><span className="rail-group-label">STUDENT OS</span>
-        <button className={active === 'Student OS' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Student OS')}><GraduationCap size={17}/><span>Academic hub</span></button>
-      </div>
-      <div className="rail-group"><span className="rail-group-label">CREATOR / WORK OS</span>
-        <button className={active === 'Creator OS' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Creator OS')}><BriefcaseBusiness size={17}/><span>Work & creator hub</span></button>
-      </div>
-      <div className="rail-group"><span className="rail-group-label">SECOND BRAIN</span>
-        <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Library</span></button>
-        <button className={active === 'Knowledge' || active === 'Journal' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')}><BookOpen size={17}/><span>Second Brain</span></button>
-        <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')}><Network size={17}/><span>Connections</span></button>
-      </div>
-      <div className="rail-group"><span className="rail-group-label">INTELLIGENCE</span>
-        <button className={active === 'Intelligence' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Intelligence')}><BrainCircuit size={17}/><span>System insights</span></button>
-      </div>
-      <div className="rail-spacer" />
-      <div className="rail-bottom">
-        <button className="rail-button" onClick={() => setAppearancePreset(value => value === 'light' ? 'dark' : value === 'dark' ? 'light' : value === 'light-blue' ? 'dark-blue' : 'light-blue')}><span className="rail-theme-icon">{dark ? <Sun size={17}/> : <Moon size={17}/>}</span><span>{dark ? 'Light appearance' : 'Dark appearance'}</span></button>
-        <button className={active === 'Settings' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Settings')}><Settings2 size={17}/><span>Settings</span></button>
-      </div>
-      <div className="rail-profile"><div className="rail-avatar">A</div><span><b>{profile?.name || 'Your space'}</b><small>{accountEmail || 'PERSONAL WORKSPACE'}</small></span><span className="profile-more">···</span></div>
     </aside>
 
     <main className="atlas-main">
       <header className="atlas-header">
-        <div className="header-brand"><span>FORMA</span><i>PERSONAL SYSTEM</i></div>
-        <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active === 'Knowledge' || active === 'Journal' ? 'SECOND BRAIN' : active === 'Workspace' || active === 'Page' || active === 'Database' ? 'LIBRARY' : active === 'Creator OS' ? 'CREATOR / WORK OS' : active === 'Student OS' ? 'STUDENT OS' : active.toUpperCase()}</div>
+        <div className="header-location"><span className="header-location-root">FORMA</span><span>/</span><b>{active === 'Atlas' ? 'Command centre' : active === 'Knowledge' || active === 'Journal' ? 'Second Brain / Knowledge' : active === 'Workspace' || active === 'Page' || active === 'Database' ? 'Second Brain / Library' : active === 'Creator OS' ? 'Creator / Work OS' : active === 'Student OS' ? 'Student OS' : active === 'Graph' ? 'Second Brain / Connections' : active}</b></div>
         <div className="header-tools">
-          <button className="header-tour" onClick={() => { setWalkthroughStep(0); setShowWalkthrough(true) }}><Compass size={14}/><span>Tour</span></button><button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search</span><kbd>⌘ K</kbd></button>
-          <button className="header-add" onClick={newForActive}><Plus size={15}/><span>New</span></button>
-          {accountEmail && <div className="header-account"><span className={syncState === 'error' || syncState === 'conflict' ? 'account-sync-dot issue' : 'account-sync-dot'}/><span className="account-sync-label">{syncState === 'saving' ? 'SAVING' : syncState === 'error' ? 'SYNC ISSUE' : syncState === 'conflict' ? 'CONFLICT' : syncState === 'offline' ? 'OFFLINE · QUEUED' : 'SYNCED'}</span><span className="account-email" title={accountEmail}>{accountEmail}</span><button onClick={onSignOut}>Sign out</button></div>}
+          <span className="header-sync-state"><i className={syncState==='error'||syncState==='conflict'?'issue':''}/>{syncState === 'saving' ? 'Saving changes' : syncState === 'error' ? 'Sync issue' : syncState === 'conflict' ? 'Conflict' : syncState === 'offline' ? 'Offline · queued' : 'All changes saved'}</span>
+          <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search anything</span><kbd>⌘ K</kbd></button>
+          <button className="header-add" onClick={newForActive}><Plus size={15}/><span>Create</span></button>
         </div>
       </header>
 
@@ -652,7 +661,21 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <article className="settings-card"><span>04 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div>{onSignOut && <button className="settings-text-action" onClick={onSignOut}>Sign out of FORMA <ArrowUpRight size={13}/></button>}</article>
         </div>
       </section> : active === 'Atlas' ? <div className="atlas-content planner-dashboard">
-<section className="planner-welcome"><div><div className="date-line">{today.toUpperCase()} <span>•</span> YOUR PERSONAL WORKSPACE</div><h1><em>Life,</em> in motion.</h1><p>A practical overview of what needs attention today and what you’re building over time.</p></div><button className="dashboard-capture" onClick={()=>openModal('capture')}><Plus size={15}/> New note</button></section>
+<section className="command-intro">
+  <div><div className="command-overline"><span className="status-pip"/> PERSONAL OPERATING SYSTEM <i>·</i> {today.toUpperCase()}</div><h1>Your life.<br/><em>One connected system.</em></h1><p>Six workspaces. One place to see what matters, make progress and connect the pieces.</p></div>
+  <div className="command-actions"><button className="command-secondary" onClick={()=>setShowSearch(true)}><Search size={14}/> Find anything</button><button className="command-primary" onClick={newForActive}><Plus size={15}/> Create new</button></div>
+</section>
+<section className="system-switchboard">
+  <div className="switchboard-heading"><div><span>YOUR WORKSPACES</span><h2>Choose where to work.</h2></div><small>06 SYSTEMS <i>·</i> ONE ENVIRONMENT</small></div>
+  <div className="system-switchboard-grid">
+    <button className="system-launch core" onClick={()=>setActive('Atlas')}><span className="system-launch-index">00 / FOUNDATION</span><span className="system-launch-icon"><Compass size={18}/></span><b>Core OS</b><small>Command, priorities and your operating picture</small><strong>{openTasks.length+activeProjects.length} <i>active signals</i></strong><span className="system-launch-arrow"><ArrowUpRight size={15}/></span></button>
+    <button className="system-launch life" onClick={()=>setActive('Tasks')}><span className="system-launch-index">01 / PERSONAL</span><span className="system-launch-icon"><Activity size={18}/></span><b>Life OS</b><small>Tasks, habits, goals, projects and money</small><strong>{openTasks.length} <i>open actions</i></strong><span className="system-launch-arrow"><ArrowUpRight size={15}/></span></button>
+    <button className="system-launch student" onClick={()=>setActive('Student OS')}><span className="system-launch-index">02 / ACADEMIC</span><span className="system-launch-icon"><GraduationCap size={18}/></span><b>Student OS</b><small>Courses, assignments, exams and study</small><strong>{studentData.courses.length} <i>courses</i></strong><span className="system-launch-arrow"><ArrowUpRight size={15}/></span></button>
+    <button className="system-launch creator" onClick={()=>setActive('Creator OS')}><span className="system-launch-index">03 / PROFESSIONAL</span><span className="system-launch-icon"><BriefcaseBusiness size={18}/></span><b>Creator / Work OS</b><small>Clients, deliverables and publishing</small><strong>{workClients.length+workDeliverables.filter(item=>item.status!=='Delivered').length} <i>work records</i></strong><span className="system-launch-arrow"><ArrowUpRight size={15}/></span></button>
+    <button className="system-launch brain" onClick={()=>setActive('Knowledge')}><span className="system-launch-index">04 / KNOWLEDGE</span><span className="system-launch-icon"><BookOpen size={18}/></span><b>Second Brain</b><small>Sources, notes, pages and connections</small><strong>{knowledgeSources.length+notes.length+pages.length} <i>knowledge items</i></strong><span className="system-launch-arrow"><ArrowUpRight size={15}/></span></button>
+    <button className="system-launch intelligence" onClick={()=>setActive('Intelligence')}><span className="system-launch-index">05 / SYNTHESIS</span><span className="system-launch-icon"><BrainCircuit size={18}/></span><b>Intelligence</b><small>Patterns, risks and cross-system signals</small><strong>{overdueTasks.length+overdueAssignments.length+overdueWorkDeliverables.length+overdueContentItems.length} <i>overdue signals</i></strong><span className="system-launch-arrow"><ArrowUpRight size={15}/></span></button>
+  </div>
+</section>
 <div className="planner-dashboard-grid">
 <aside className="planner-left-column">
 <section className="planner-widget planner-navigation"><div className="planner-widget-heading">YOUR AREAS <span>{focusPlaces.length}</span></div>{focusPlaces.map(place=>{const Icon=place.icon;return <button key={place.name} onClick={()=>setActive(place.name)}><Icon size={15}/><span>{place.name}</span><ArrowUpRight size={12}/></button>})}<button className="planner-manage-link" onClick={()=>{setSetupName(profile?.name??'');setSetupFocus(profile?.focus??[]);setSetupCompanion(profile?.companion??false);setShowSetup(true)}}>Manage focus areas</button></section>
@@ -661,8 +684,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
 </aside>
 <main className="planner-main-column">
 <section className="planner-widget life-balance-widget system-assessment-widget">
-<div className="planner-widget-heading">WHEEL OF LIFE <span>SYSTEM ASSESSMENT</span></div>
-<div className="system-assessment-intro"><div><h2>How your systems are taking shape.</h2><p>FORMA measures whether each system has useful records and working connections. It does not rate you or your life.</p></div><div className="system-assessment-index"><strong>{systemCoverageIndex===null?'—':systemCoverageIndex}</strong><span>{systemCoverageIndex===null?'AWAITING SIGNALS':'SYSTEM COVERAGE / 100'}</span></div></div>
+<div className="planner-widget-heading">SYSTEM COVERAGE <span>OPERATING HEALTH</span></div>
+<div className="system-assessment-intro"><div><h2>How much of your operating system is in use?</h2><p>FORMA measures whether each system has useful records and working connections. It does not rate you or your life.</p></div><div className="system-assessment-index"><strong>{systemCoverageIndex===null?'—':systemCoverageIndex}</strong><span>{systemCoverageIndex===null?'AWAITING SIGNALS':'SYSTEM COVERAGE / 100'}</span></div></div>
 <div className="life-balance-layout">
 <div className="life-radar-wrap"><svg className="life-radar" viewBox="0 0 320 290" role="img" aria-label="Coverage of the six FORMA systems based on saved records and connections"><defs><linearGradient id="lifeRadarFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="var(--green)"/><stop offset="100%" stopColor="var(--violet)"/></linearGradient></defs>{[2,4,6,8,10].map(level=><polygon key={level} points={systemAssessment.map((_,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;const radius=level/10*94;return (160+Math.cos(angle)*radius)+','+(137+Math.sin(angle)*radius)}).join(' ')} className="life-radar-grid"/>)}{systemAssessment.map((area,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;return <line key={area.id} x1="160" y1="137" x2={160+Math.cos(angle)*94} y2={137+Math.sin(angle)*94} className="life-radar-axis"/>})}<polygon points={systemAssessment.map((area,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;const radius=(area.score??0)/10*94;return (160+Math.cos(angle)*radius)+','+(137+Math.sin(angle)*radius)}).join(' ')} className="life-radar-shape"/>{systemAssessment.map((area,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;const x=160+Math.cos(angle)*115;const y=137+Math.sin(angle)*115;return <text key={area.id} x={x} y={y} className="life-radar-label" textAnchor="middle" dominantBaseline="middle">{area.label}</text>})}</svg><div className="life-radar-center"><b>{activeSystems}/6</b><small>ACTIVE SYSTEMS</small></div></div>
 <div className="system-assessment-list">{systemAssessment.map(area=><div className="system-assessment-row" key={area.id}><div className="system-assessment-row-top"><b>{area.label}</b><strong>{area.score===null?'—':area.score.toFixed(1)}</strong></div><div className="system-assessment-track"><i style={{width:(area.score??0)*10+'%'}}/></div><small>{area.score===null?'Not enough activity to assess':area.basis}</small></div>)}</div>
