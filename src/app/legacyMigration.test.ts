@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { migrateLegacyEntries, migrateLegacyNotes } from './legacyMigration'
+import { migrateLegacyEntries, migrateLegacyNotes, migrateLegacyProjects } from './legacyMigration'
 import type { Entry, Note } from './types'
 
 const fallbackEntries: Entry[] = [{ id: 'seed', title: 'Seed', detail: '', area: 'Mind', done: false, date: 'Today' }]
@@ -27,5 +27,16 @@ describe('FORMA legacy data migration', () => {
   it('uses safe fallbacks for empty or malformed legacy data', () => {
     expect(migrateLegacyEntries([{ title: '' }, null], fallbackEntries)).toEqual(fallbackEntries)
     expect(migrateLegacyNotes('not-an-array', fallbackNotes)).toEqual(fallbackNotes)
+  })
+})
+
+describe('FORMA legacy project migration', () => {
+  it('carries project title, status and useful context into Workroom', () => {
+    expect(migrateLegacyProjects([{ id: 'p7', title: 'Atlas', status: 'Active', description: 'Finish reader QA', clientId: 'c1' }])).toEqual([
+      { id: 'p7', title: 'Atlas', client: 'Previous client', status: 'Active', nextAction: 'Finish reader QA' }
+    ])
+  })
+  it('returns an empty list for invalid legacy project data', () => {
+    expect(migrateLegacyProjects([{ title: '' }, null])).toEqual([])
   })
 })
