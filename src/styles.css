@@ -2840,3 +2840,5 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 
 .forma-app .event-dot.deliverable-dot,.forma-app .calendar-event.deliverable i{background:var(--forma-accent)}
 .forma-app .event-dot.publish-dot,.forma-app .calendar-event.publish i{background:#7186A0}
+
+.forma-app .planner-history-row.bad-history-row span.slipped{display:grid;place-items:center;border:1px solid color-mix(in srgb,#B56E77 55%,var(--line));background:color-mix(in srgb,#B56E77 13%,var(--paper));color:#A75F70;font:600 8px "DM Mono",monospace}
