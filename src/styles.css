@@ -3601,3 +3601,39 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app[data-appearance="espresso-copper"] .appearance-swatch.espresso-copper{background:linear-gradient(135deg,#0F0C0A 0 55%,#D97706 55%)}
 .forma-app[data-appearance] .module-primary,.forma-app[data-appearance] .planner-primary,.forma-app[data-appearance] .student-primary,.forma-app[data-appearance] .money-submit,.forma-app[data-appearance] .command-primary{background:var(--page-accent);border-color:var(--page-accent);color:var(--paper)}
 .forma-app[data-appearance] ::selection{background:var(--page-accent);color:var(--paper)}
+
+
+/* Palette correction: all five presets must repaint the actual application surfaces. */
+.forma-app[data-appearance]{
+  background:var(--paper)!important;color:var(--ink)!important;
+  --system-core:var(--page-accent);--system-life:var(--page-accent);--system-student:var(--page-accent);
+  --system-creator:var(--page-accent);--system-brain:var(--page-accent);--system-intelligence:var(--page-accent);
+  --forma-accent:var(--page-accent);--accent:var(--page-accent);
+}
+.forma-app[data-appearance] .atlas-main,
+.forma-app[data-appearance] .atlas-content,
+.forma-app[data-appearance] .module-view,
+.forma-app[data-appearance] .page-editor,
+.forma-app[data-appearance] .database-view,
+.forma-app[data-appearance] .atlas-header,
+.forma-app[data-appearance] .forma-sidebar{background-color:var(--paper)!important;color:var(--ink)!important}
+.forma-app[data-appearance] :is(.planner-widget,.settings-card,.system-launch,.student-panel,.student-course-card,.student-table-wrap,.student-overview-card,.work-lane,.work-client-panel,.work-deliverables-panel,.work-content-panel,.project-work-card,.goal-focus-card,.workspace-library-section,.workspace-page-card,.knowledge-overview-card,.knowledge-source-row,.knowledge-page-card,.knowledge-note,.intelligence-section,.intelligence-card,.habit-register,.habit-week-panel,.habit-today-panel,.habit-history-section,.calendar-panel,.calendar-day,.calendar-event,.money-panel,.money-stat-card,.money-balance-card,.money-ledger,.tasks-side-panel,.tasks-register,.projects-lane,.goals-panel,.graph-summary,.graph-toolbar,.graph-selection,.database-toolbar,.database-controls,.database-table-wrap,.database-board-column,.database-list,.database-calendar,.editor-toolbar,.editor-sidebar){
+  background-color:var(--surface-1)!important;color:var(--ink)!important;border-color:var(--line)!important;box-shadow:none!important
+}
+.forma-app[data-appearance] :is(.planner-widget-heading,.module-heading h1,.module-heading p,.settings-card h2,.settings-card p,.system-launch>b,.system-launch>small,.system-launch>strong,.task-title,.task-row,.knowledge-source-row,.work-client-row,.work-deliverable-row,.money-ledger-row,.student-deadline-row,.calendar-day,.calendar-event,.goal-focus-title,.project-work-title){color:var(--ink)}
+.forma-app[data-appearance] :is(.planner-widget-heading,.module-eyebrow,.module-heading .module-eyebrow,.command-overline,.switchboard-heading>div>span,.settings-card>span,.system-launch-index,.header-location-root,.workspace-section-kicker){color:var(--page-accent)!important}
+.forma-app[data-appearance] :is(.forma-sidebar,.atlas-header){border-color:var(--line)!important}
+.forma-app[data-appearance] .system-launch{border:1px solid var(--line)!important;border-top:3px solid var(--page-accent)!important}
+.forma-app[data-appearance] :is(.system-nav-item.active,.sidebar-subnav button.selected){background:var(--page-accent-soft)!important;color:var(--page-accent)!important;border-color:var(--page-accent-line)!important}
+.forma-app[data-appearance] :is(button.module-primary,button.planner-primary,button.student-primary,button.money-submit,button.command-primary,.header-add){background:var(--page-accent)!important;border-color:var(--page-accent)!important;color:var(--paper)!important}
+.forma-app[data-appearance] :is(input,select,textarea,.dialog-field input,.dialog-field select,.dialog-field textarea,.student-search){background:var(--surface-0)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.forma-app[data-appearance] :is(input,select,textarea):focus{border-color:var(--page-accent)!important;outline-color:var(--page-accent)!important}
+.forma-app[data-appearance] :is(.module-heading,.planner-widget,.settings-card,.student-panel,.money-panel,.habit-register,.calendar-panel,.intelligence-section){border-color:var(--line)!important}
+.forma-app[data-appearance] .money-balance-card{background:var(--surface-2)!important;color:var(--ink)!important;border:1px solid var(--page-accent-line)!important}
+.forma-app[data-appearance] .money-balance-card :is(span,strong,small){color:var(--ink)!important}
+.forma-app[data-appearance] .habit-history-row span.done{background:var(--page-accent)!important;border-color:var(--page-accent)!important;color:var(--paper)!important}
+.forma-app[data-appearance] .status-pip{background:var(--page-accent)!important}
+.forma-app[data-appearance] .appearance-presets button{background:var(--surface-1)!important;color:var(--ink)!important;border-color:var(--line)!important}
+.forma-app[data-appearance] .appearance-presets button.active{background:var(--page-accent-soft)!important;border-color:var(--page-accent)!important}
+.forma-app[data-appearance] .appearance-current{background:var(--surface-1)!important;border-color:var(--line)!important}
+.forma-app[data-appearance] .appearance-current b{color:var(--page-accent)!important}
