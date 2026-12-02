@@ -757,3 +757,34 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .growth-week-day.is-today .growth-week-bar{outline:1px solid #91a48a;outline-offset:2px}
 .growth-week-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;font:8px 'DM Mono',monospace;color:#8a8c80;letter-spacing:.25px}
 @media(max-width:700px){.growth-week-panel{padding:15px 12px}.growth-week-panel .ref-section-head{align-items:flex-start}.growth-week-total{gap:7px;padding-left:10px}.growth-week-total b{font-size:30px}.growth-week-total span{font-size:7px}.growth-week-chart{gap:5px;min-height:130px;padding-left:0;padding-right:0}.growth-week-bar{height:62px;width:min(100%,34px)}.growth-week-day>span{font-size:7px}.growth-week-day>b{font-size:14px}.growth-week-foot{font-size:7px;gap:6px}}
+
+
+/* Student studio — learning stages and assessment radar */
+.student-overview{display:grid;grid-template-columns:1.05fr .95fr;gap:14px;margin:0 0 15px}
+.student-stage-board,.student-deadline-board{min-width:0;padding:21px 22px;background:#f7f6f0;border:1px solid #e4e1d6}
+.student-deadline-board{background:#edf1f1;border-color:#dbe3e3}
+.student-board-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:22px}
+.student-board-head h3{font:24px Georgia,serif;font-weight:400;letter-spacing:-.5px;margin:7px 0 0;color:#303b3c}
+.student-subject-total{font:8px 'DM Mono',monospace;letter-spacing:.6px;color:#8a8c80;padding-top:5px}
+.student-stage-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.student-stage{min-width:0}
+.student-stage>div{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:9px}
+.student-stage>div span{font:8px 'DM Mono',monospace;color:#9a9b8e}
+.student-stage>div b{font:25px Georgia,serif;font-weight:400;color:#536e76}
+.student-stage>i{display:block;height:5px;background:#e6e5dc;overflow:hidden}
+.student-stage>i em{display:block;height:100%;background:#819da1}
+.student-stage small{display:block;margin-top:9px;font-size:9px;color:#777b72;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.student-stage-1>i em{background:#78969b}.student-stage-2>i em{background:#b48a62}.student-stage-3>i em{background:#7b987a}
+.student-completion{display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.student-completion b{font:25px Georgia,serif;font-weight:400;color:#53727a}
+.student-completion small{font:7px 'DM Mono',monospace;letter-spacing:.5px;color:#879493}
+.student-radar-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #d8e0df}
+.student-radar-kind{width:28px;height:28px;display:grid;place-items:center;background:#dce6e6;color:#52747a;font:8px 'DM Mono',monospace}
+.student-radar-row>div{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.student-radar-row b{font-size:10px;color:#354346;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.student-radar-row small{font-size:8px;color:#85908e}
+.student-radar-row strong{font:8px 'DM Mono',monospace;color:#67848a;white-space:nowrap}
+.student-radar-row strong.is-late{color:#a45e40}.student-radar-row strong.is-today{color:#a06c3c}
+.student-radar-empty{padding:16px 0 5px;border-top:1px solid #d8e0df;font-size:10px;line-height:1.6;color:#77817d}
+@media(max-width:900px){.student-overview{grid-template-columns:1fr}}
+@media(max-width:700px){.student-stage-board,.student-deadline-board{padding:16px 13px}.student-board-head h3{font-size:21px}.student-stage-track{gap:7px}.student-stage>div b{font-size:21px}.student-stage small{font-size:8px}}
