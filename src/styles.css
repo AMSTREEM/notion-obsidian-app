@@ -738,3 +738,22 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
  .ref-week-columns>button>span{font-size:6px}
  .ref-week-task-stack i{font-size:6px}
 }
+
+
+/* Growth — weekly practice visual, derived only from recorded check-ins */
+.growth-week-panel{margin:0 0 16px;padding:22px 24px 17px;background:#f8f7f1}
+.growth-week-panel .insight-subtitle{margin:8px 0 0;max-width:560px}
+.growth-week-total{display:flex;align-items:center;gap:12px;padding-left:18px;border-left:1px solid #d9dfd3}
+.growth-week-total b{font:44px Georgia,serif;font-weight:400;color:#5c765d}
+.growth-week-total span{font:8px/1.55 'DM Mono',monospace;letter-spacing:.7px;color:#85877b}
+.growth-week-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;min-height:150px;padding:17px 6px 0;border-bottom:1px solid #e3e2d8}
+.growth-week-day{display:flex;min-width:0;align-items:center;flex-direction:column;gap:7px}
+.growth-week-day>span{font:8px 'DM Mono',monospace;letter-spacing:.5px;color:#898b7e}
+.growth-week-bar{height:78px;width:min(100%,44px);display:flex;align-items:flex-end;background:#eeefe8;border:1px solid #e4e7dd;overflow:hidden}
+.growth-week-bar i{display:block;width:100%;min-height:0;background:linear-gradient(180deg,#9eb196,#607b62);transition:height .2s}
+.growth-week-day>b{font:17px Georgia,serif;font-weight:400;color:#53634e}
+.growth-week-day>small{font:8px 'DM Mono',monospace;color:#a09b8e}
+.growth-week-day.is-today>span{color:#5d795f;font-weight:700}
+.growth-week-day.is-today .growth-week-bar{outline:1px solid #91a48a;outline-offset:2px}
+.growth-week-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:12px;font:8px 'DM Mono',monospace;color:#8a8c80;letter-spacing:.25px}
+@media(max-width:700px){.growth-week-panel{padding:15px 12px}.growth-week-panel .ref-section-head{align-items:flex-start}.growth-week-total{gap:7px;padding-left:10px}.growth-week-total b{font-size:30px}.growth-week-total span{font-size:7px}.growth-week-chart{gap:5px;min-height:130px;padding-left:0;padding-right:0}.growth-week-bar{height:62px;width:min(100%,34px)}.growth-week-day>span{font-size:7px}.growth-week-day>b{font-size:14px}.growth-week-foot{font-size:7px;gap:6px}}
