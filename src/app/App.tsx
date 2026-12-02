@@ -164,7 +164,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     ['Page ↔ page',pageLinks],
     ['Collection relations',databaseLinks]
   ] as const
-  const coverageItem = (id:string,label:string,domains:Array<readonly [string,number]>) => {
+  const coverageItem = (id:string,label:string,domains:ReadonlyArray<readonly [string,number]>) => {
     const active=domains.filter(([,count])=>count>0)
     return {id,label,score:active.length?Math.round(active.length/domains.length*100)/10:null,evidence:active.length,basis:`${active.length} of ${domains.length} data areas active${active.length?' · '+active.map(([name])=>name).join(' · '):''}`}
   }
