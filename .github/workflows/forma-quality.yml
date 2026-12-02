@@ -1,6 +1,7 @@
 name: FORMA quality checks
 
 on:
+  workflow_dispatch:
   push:
     branches: [forma-rebuild]
   pull_request:
