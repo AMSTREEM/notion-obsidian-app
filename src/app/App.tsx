@@ -379,7 +379,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function exportWorkspace() {
     const backup = {
       format: 'forma-workspace-backup', version: 1, exportedAt: new Date().toISOString(),
-      workspace: { profile, tasks, projects, goals, habits, notes, pages, databases }
+      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, pages, databases }
     }
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -408,7 +408,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         onConfirm: () => {
           setProfile(data.profile ?? null)
           setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
-          setHabits(data.habits); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases)
+          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases)
           setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
           openWorkspaceDialog({ title: 'Backup restored', description: 'Your workspace has been imported. FORMA will sync the restored data.', confirmLabel: 'Done', fields: [], onConfirm: () => {} })
         }
@@ -503,7 +503,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-heading"><div><h1>Your<em> settings.</em></h1><p>Manage your workspace appearance and keep a portable copy of your data.</p></div></div>
         <div className="settings-grid">
           <article className="settings-card"><span>01 / APPEARANCE</span><h2>Make it yours.</h2><p>Choose the visual mode for this device. Your workspace content remains unchanged.</p><button className="module-primary" onClick={() => setDark(value => !value)}>{dark ? <Sun size={14}/> : <Moon size={14}/>} Switch to {dark ? 'light' : 'dark'} mode</button><div className="palette-picker"><span>COLOUR SYSTEM</span><div className="palette-options">{([{id:'alabaster',label:'Warm Alabaster'},{id:'onyx',label:'Onyx'},{id:'steel',label:'Steel Sky'},{id:'violet',label:'Violet'},{id:'berry',label:'Berry'}] as const).map(palette=><button key={palette.id} className={accentPalette===palette.id?'active':''} onClick={()=>setAccentPalette(palette.id)} aria-label={palette.label} title={palette.label}><i className={palette.id}/><small>{palette.label}</small></button>)}</div></div></article>
-          <article className="settings-card"><span>02 / DATA PORTABILITY</span><h2>Your work belongs to you.</h2><p>Export pages, tasks, projects, goals, habits, notes, collections and your profile as a JSON backup.</p><button className="module-primary" onClick={exportWorkspace}><FileText size={14}/> Export workspace backup</button><label className="settings-import"><input type="file" accept="application/json,.json" onChange={event => { void importWorkspace(event.target.files?.[0]); event.currentTarget.value = '' }}/> <Plus size={14}/> Import a FORMA backup</label></article>
+          <article className="settings-card"><span>02 / DATA PORTABILITY</span><h2>Your work belongs to you.</h2><p>Export pages, tasks, projects, goals, habits, money entries, notes, collections and your profile as a JSON backup.</p><button className="module-primary" onClick={exportWorkspace}><FileText size={14}/> Export workspace backup</button><label className="settings-import"><input type="file" accept="application/json,.json" onChange={event => { void importWorkspace(event.target.files?.[0]); event.currentTarget.value = '' }}/> <Plus size={14}/> Import a FORMA backup</label></article>
           <article className="settings-card"><span>03 / PERSONALISATION</span><h2>Shape your space.</h2><p>Update the name, life areas and optional guidance you chose when you first arrived. Your existing work stays untouched.</p><button className="module-primary" onClick={() => { setSetupName(profile?.name || ''); setSetupFocus(profile?.focus || []); setSetupCompanion(profile?.companion || false); setShowSetup(true) }}><Settings2 size={14}/> Adjust your setup</button></article>
           <article className="settings-card"><span>04 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div>{onSignOut && <button className="settings-text-action" onClick={onSignOut}>Sign out of FORMA <ArrowUpRight size={13}/></button>}</article>
         </div>
