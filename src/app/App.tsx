@@ -680,7 +680,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <div className="calendar-nav"><button onClick={() => setCalendarDate(d => calendarMode === 'month' ? new Date(d.getFullYear(), d.getMonth() - 1, 1) : new Date(d.getFullYear(), d.getMonth(), d.getDate() - (calendarMode === 'day' ? 1 : 7)))} aria-label="Previous period">←</button><button className="calendar-today" onClick={() => setCalendarDate(new Date())}>Today</button><button onClick={() => setCalendarDate(d => calendarMode === 'month' ? new Date(d.getFullYear(), d.getMonth() + 1, 1) : new Date(d.getFullYear(), d.getMonth(), d.getDate() + (calendarMode === 'day' ? 1 : 7)))} aria-label="Next period">→</button><strong>{calendarMode === 'day' ? calendarDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}) : calendarMode === 'week' ? (() => { const start = new Date(calendarDate); start.setDate(start.getDate() - ((start.getDay()+6)%7)); const end = new Date(start); end.setDate(start.getDate()+6); return start.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' — '+end.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}) })() : calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</strong></div>
           <div className="calendar-layout-switch" aria-label="Calendar layout"><button className={calendarLayout==='block'?'selected':''} onClick={() => { setCalendarLayout('block'); setCalendarMode('month') }}>Block calendar</button><button className={calendarLayout==='scroll'?'selected':''} onClick={() => { setCalendarLayout('scroll'); setCalendarMode('day') }}>Scrollable timetable</button></div>
         </div>
-        <div className="calendar-legend"><span><i className="event-dot task-dot"/> TASKS</span><span><i className="event-dot project-dot"/> PROJECT DEADLINES</span><span><i className="event-dot goal-dot"/> GOAL TARGETS</span></div>
+        <div className="calendar-legend"><span><i className="event-dot task-dot"/> TASKS</span><span><i className="event-dot project-dot"/> PROJECT DEADLINES</span><span><i className="event-dot goal-dot"/> GOAL TARGETS</span><span><i className="event-dot class-dot"/> CLASSES</span><span><i className="event-dot assignment-dot"/> COURSEWORK</span><span><i className="event-dot exam-dot"/> EXAMS</span></div>
         {(() => {
           const start = new Date(calendarDate)
           if (calendarMode === 'month') { start.setDate(1); start.setDate(1-((start.getDay()+6)%7)) }
@@ -689,21 +689,35 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           const days = Array.from({length:count},(_,i)=>{const d=new Date(start);d.setDate(start.getDate()+i);return d})
           const key = (d:Date) => dateKey(d)
           const isCurrentMonth = (d:Date) => d.getMonth()===calendarDate.getMonth()
-          const eventFor = (date:string) => [
-            ...tasks.filter(t=>t.dueDate===date).map(t=>({id:t.id,title:t.title,kind:'task',done:t.done,action:()=>setActive('Tasks')})),
-            ...projects.filter(p=>p.dueDate===date).map(p=>({id:p.id,title:p.title,kind:'project',done:p.status==='Complete',action:()=>setActive('Projects')})),
-            ...goals.filter(g=>g.dueDate===date).map(g=>({id:g.id,title:g.title,kind:'goal',done:g.progress>=g.target,action:()=>setActive('Goals')}))
-          ]
+          const eventFor = (date:string) => {
+            const day = new Date(date+'T12:00:00')
+            const weekday = day.getDay() === 0 ? 7 : day.getDay()
+            const courseLabel = (id:string) => studentData.courses.find(course=>course.id===id)?.code || 'Course'
+            return [
+              ...tasks.filter(t=>t.dueDate===date).map(t=>({id:t.id,title:t.title,kind:'task',done:t.done,action:()=>setActive('Tasks')})),
+              ...projects.filter(p=>p.dueDate===date).map(p=>({id:p.id,title:p.title,kind:'project',done:p.status==='Complete',action:()=>setActive('Projects')})),
+              ...goals.filter(g=>g.dueDate===date).map(g=>({id:g.id,title:g.title,kind:'goal',done:g.progress>=g.target,action:()=>setActive('Goals')})),
+              ...(studentData.schedule||[]).filter(item=>item.day===weekday).map(item=>({id:item.id,title:courseLabel(item.courseId)+' · '+item.start,kind:'class',done:false,action:()=>setActive('Student OS')})),
+              ...(studentData.assignments||[]).filter(item=>item.dueDate===date&&item.status!=='Submitted').map(item=>({id:item.id,title:item.title+' · '+courseLabel(item.courseId),kind:'assignment',done:false,action:()=>setActive('Student OS')})),
+              ...(studentData.exams||[]).filter(item=>item.date===date).map(item=>({id:item.id,title:item.title+' · '+courseLabel(item.courseId),kind:'exam',done:false,action:()=>setActive('Student OS')}))
+            ]
+          }
           if (calendarMode === 'day') {
-            const dayTasks = tasks.filter(t => t.dueDate === key(calendarDate) && !t.done)
+            const selectedDate = key(calendarDate)
+            const weekday = calendarDate.getDay() === 0 ? 7 : calendarDate.getDay()
+            const dayTasks = tasks.filter(t => t.dueDate === selectedDate && !t.done)
             const scheduled = dayTasks.filter(t => t.startTime).sort((a,b) => (a.startTime || '').localeCompare(b.startTime || ''))
             const allDay = dayTasks.filter(t => !t.startTime)
+            const academicClasses = (studentData.schedule||[]).filter(item=>item.day===weekday).sort((a,b)=>a.start.localeCompare(b.start))
+            const academicDeadlines = [...(studentData.assignments||[]).filter(item=>item.dueDate===selectedDate&&item.status!=='Submitted').map(item=>({...item,kind:'Assignment'})),...(studentData.exams||[]).filter(item=>item.date===selectedDate).map(item=>({...item,kind:item.type}))]
             const unplanned = tasks.filter(t => !t.done && !t.dueDate)
             const hours = Array.from({length:17},(_,i)=>i+6)
             return <div className="day-planner">
-              <div className="planner-summary"><div><span>PLANNED</span><b>{scheduled.length}</b></div><div><span>UNSCHEDULED TODAY</span><b>{allDay.length}</b></div><div><span>OPEN IN INBOX</span><b>{unplanned.length}</b></div></div>
+              <div className="planner-summary"><div><span>PLANNED</span><b>{scheduled.length+academicClasses.length}</b></div><div><span>ACADEMIC ITEMS</span><b>{academicDeadlines.length}</b></div><div><span>UNSCHEDULED TODAY</span><b>{allDay.length}</b></div><div><span>OPEN IN INBOX</span><b>{unplanned.length}</b></div></div>
               <div className="planner-columns">
-                <div className="planner-agenda"><div className="planner-section-heading"><span>THE DAY</span><small>{scheduled.length} TIME BLOCKS</small></div>
+                <div className="planner-agenda"><div className="planner-section-heading"><span>THE DAY</span><small>{scheduled.length+academicClasses.length} TIME BLOCKS</small></div>
+                  {academicClasses.length>0&&<div className="academic-calendar-agenda"><div className="planner-section-heading"><span>STUDENT OS / RECURRING CLASSES</span><small>{academicClasses.length} CLASSES</small></div>{academicClasses.map(item=><button key={item.id} className="academic-calendar-row" onClick={()=>setActive('Student OS')}><time>{item.start} — {item.end}</time><b>{studentData.courses.find(course=>course.id===item.courseId)?.code||'Course'}</b><span>{studentData.courses.find(course=>course.id===item.courseId)?.name||'Course'}{item.room?' · '+item.room:''}</span></button>)}</div>}
+                  {academicDeadlines.length>0&&<div className="academic-calendar-deadlines"><div className="planner-section-heading"><span>ACADEMIC DEADLINES</span><small>{academicDeadlines.length} ITEMS</small></div>{academicDeadlines.map(item=><button key={item.kind+item.id} onClick={()=>setActive('Student OS')}><span>{item.kind}</span><b>{item.title}</b></button>)}</div>}
                   {allDay.length>0 && <div className="planner-all-day"><span>ALL DAY</span>{allDay.map(task=><div className="planner-task" key={task.id}><button className="planner-check" onClick={()=>setTasks(list=>list.map(t=>t.id===task.id?{...t,done:true}:t))}><Circle size={13}/></button><b>{task.title}</b><button className="planner-time-action" onClick={()=>{setEditingTaskId(task.id);setDraft(task.title);setTaskDueDate(key(calendarDate));setTaskStartTime('09:00');setTaskDuration(60);setPriority(task.priority);setTaskProjectId(task.projectId||'');setModal('task')}}>Add time</button></div>)}</div>}
                   <div className="planner-timeline">{hours.map(hour=>{const atHour=scheduled.filter(t=>Number((t.startTime||'00:00').slice(0,2))===hour);return <div className="planner-hour" key={hour}><time>{String(hour).padStart(2,'0')}:00</time><div className="planner-hour-content">{atHour.map(task=><div className={`planner-task timed ${task.priority==='High'?'high':''}`} key={task.id}><button className="planner-check" onClick={()=>setTasks(list=>list.map(t=>t.id===task.id?{...t,done:true}:t))}><Circle size={13}/></button><div><b>{task.title}</b><small>{task.startTime} · {task.durationMinutes||60} min{task.projectId?' · '+(projects.find(p=>p.id===task.projectId)?.title||'Project'):''}</small></div><button className="planner-edit" onClick={()=>{setEditingTaskId(task.id);setDraft(task.title);setTaskDueDate(task.dueDate||key(calendarDate));setTaskStartTime(task.startTime||'');setTaskDuration(task.durationMinutes||60);setPriority(task.priority);setTaskProjectId(task.projectId||'');setModal('task')}}>Edit</button></div>)}</div></div>})}</div>
                 </div>
