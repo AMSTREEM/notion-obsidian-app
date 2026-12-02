@@ -11,6 +11,7 @@ type Goal = { id: string; title: string; description: string; progress: number; 
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string; startTime?: string; durationMinutes?: number }
 type Habit = { id: string; title: string; detail: string; done: boolean; kind?: 'good' | 'bad'; history?: Record<string, boolean | 'done' | 'missed' | 'slip'>; slips?: Record<string, number>; lastCheckInDate?: string }
 type Note = { id: string; text: string; createdAt: string }
+type KnowledgeSource = { id: string; title: string; url: string; kind: 'Article' | 'Video' | 'Book' | 'Course' | 'Paper' | 'Website' | 'Other'; topic: string; status: 'Inbox' | 'Reading' | 'Processed' | 'Archived'; pageId?: string; projectId?: string; note: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout' | 'divider'; content: string; checked?: boolean }
 type Page = { id: string; title: string; blocks: Block[]; linkedPageIds: string[]; updatedAt: string }
 type Property = { id: string; name: string; type: 'text' | 'number' | 'select' | 'checkbox' | 'date' | 'page' | 'task'; options?: string[] }
@@ -83,6 +84,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [moneyDraft, setMoneyDraft] = useState({ title: '', amount: '', type: 'Expense' as 'Income' | 'Expense', category: 'Food', date: dateKey(new Date()) })
   const [habits, setHabits] = useState<Habit[]>(() => readStored<Habit[]>('forma.habits', seedHabits).map(habit => ({ ...habit, lastCheckInDate: habit.lastCheckInDate ?? (habit.done ? dateKey(new Date()) : undefined) })))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
+  const [knowledgeSources, setKnowledgeSources] = useState<KnowledgeSource[]>(() => readStored('forma.knowledge.sources', []))
+  const [sourceFilter, setSourceFilter] = useState<'All' | KnowledgeSource['status']>('All')
   const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
   const [databases, setDatabases] = useState<Database[]>(() => readStored('forma.databases', []))
   const [selectedDatabaseId, setSelectedDatabaseId] = useState<string | null>(null)
@@ -124,6 +127,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   useEffect(() => { localStorage.setItem('forma.goals', JSON.stringify(goals)); window.dispatchEvent(new Event('forma:local-change')) }, [goals])
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)); window.dispatchEvent(new Event('forma:local-change')) }, [habits])
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)); window.dispatchEvent(new Event('forma:local-change')) }, [notes])
+  useEffect(() => { localStorage.setItem('forma.knowledge.sources', JSON.stringify(knowledgeSources)); window.dispatchEvent(new Event('forma:local-change')) }, [knowledgeSources])
   useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)); window.dispatchEvent(new Event('forma:local-change')) }, [pages])
   useEffect(() => { localStorage.setItem('forma.databases', JSON.stringify(databases)); window.dispatchEvent(new Event('forma:local-change')) }, [databases])
   useEffect(() => { localStorage.setItem('forma.student', JSON.stringify(studentData)); window.dispatchEvent(new Event('forma:local-change')) }, [studentData])
@@ -305,6 +309,21 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     const action = workspaceDialog.onConfirm
     setWorkspaceDialog(null)
     action(values)
+  }
+  function createKnowledgeSource() {
+    openWorkspaceDialog({ title: 'Save a source', description: 'Add an article, video, book, course or reference. Keep the original source and connect it to the work it supports.', confirmLabel: 'Save to library', fields: [
+      {id:'title',label:'TITLE',placeholder:'What is this resource called?'},
+      {id:'url',label:'SOURCE URL',placeholder:'https://…'},
+      {id:'kind',label:'RESOURCE TYPE',type:'select',value:'Article',options:['Article','Video','Book','Course','Paper','Website','Other']},
+      {id:'topic',label:'TOPIC / SUBJECT',placeholder:'e.g. Systems thinking'},
+      {id:'pageId',label:'LINK TO PAGE',type:'select',value:'',options:['',...pages.map(page=>page.id)],optionLabels:Object.fromEntries(pages.map(page=>[page.id,page.title||'Untitled page']))},
+      {id:'projectId',label:'SUPPORTING PROJECT',type:'select',value:'',options:['',...projects.map(project=>project.id)],optionLabels:Object.fromEntries(projects.map(project=>[project.id,project.title]))},
+      {id:'note',label:'WHY IT MATTERS',placeholder:'A short note about what you want to learn or use'}
+    ], onConfirm: values => {
+      const title=values.title?.trim(), rawUrl=values.url?.trim(); if(!title||!rawUrl) return
+      let url=''; try { const parsed=new URL(rawUrl); if(!['http:','https:'].includes(parsed.protocol)) return; url=parsed.toString() } catch { return }
+      setKnowledgeSources(current=>[{id:crypto.randomUUID(),title,url,kind:(values.kind||'Article') as KnowledgeSource['kind'],topic:values.topic?.trim()??'',status:'Inbox',pageId:values.pageId||undefined,projectId:values.projectId||undefined,note:values.note?.trim()??'',createdAt:new Date().toISOString()},...current])
+    }})
   }
   function createDatabase() {
     openWorkspaceDialog({
@@ -511,7 +530,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function exportWorkspace() {
     const backup = {
       format: 'forma-workspace-backup', version: 1, exportedAt: new Date().toISOString(),
-      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, pages, databases, studentData, workClients, workDeliverables, contentPipeline }
+      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, knowledgeSources, pages, databases, studentData, workClients, workDeliverables, contentPipeline }
     }
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -540,7 +559,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         onConfirm: () => {
           setProfile(data.profile ?? null)
           setTasks(data.tasks); setProjects(data.projects); setWorkClients(data.workClients ?? []); setWorkDeliverables(data.workDeliverables ?? []); setContentPipeline(data.contentPipeline ?? []); setGoals(data.goals)
-          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases); setStudentData(data.studentData ?? { courses:[], assignments:[], exams:[], sessions:[], schedule:[] })
+          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setKnowledgeSources(data.knowledgeSources ?? []); setPages(data.pages); setDatabases(data.databases); setStudentData(data.studentData ?? { courses:[], assignments:[], exams:[], sessions:[], schedule:[] })
           setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
           openWorkspaceDialog({ title: 'Backup restored', description: 'Your workspace has been imported. FORMA will sync the restored data.', confirmLabel: 'Done', fields: [], onConfirm: () => {} })
         }
@@ -557,7 +576,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     else if (active === 'Creator OS') createWorkDeliverable()
     else if (active === 'Goals') createGoal()
     else if (active === 'Habits') openModal('habit')
-    else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
+    else if (active === 'Knowledge' || active === 'Journal') createKnowledgeSource()
     else openModal('task')
   }
 
@@ -568,6 +587,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     ...goals.map(item => ({ id: 'goal:' + item.id, type: 'GOAL', group: 'Life' as const, title: item.title, subtitle: Math.round(item.target ? item.progress / item.target * 100 : 0) + '% COMPLETE', route: 'Goals', targetId: item.id })),
     ...habits.map(item => ({ id: 'habit:' + item.id, type: 'HABIT', group: 'Life' as const, title: item.title, subtitle: item.done ? 'DONE TODAY' : 'IN RHYTHM', route: 'Habits', targetId: item.id })),
     ...notes.map(item => ({ id: 'note:' + item.id, type: 'NOTE', group: 'Knowledge' as const, title: item.text.slice(0, 52) || 'Untitled note', subtitle: new Date(item.createdAt).toLocaleDateString(), route: 'Knowledge', targetId: item.id })),
+    ...knowledgeSources.map(item => ({ id: 'source:' + item.id, type: 'SOURCE', group: 'Knowledge' as const, title: item.title, subtitle: item.kind.toUpperCase()+' · '+item.status.toUpperCase(), route: 'Knowledge', targetId: item.id })),
     ...databases.flatMap(db => [
       { id: 'database:' + db.id, type: 'COLLECTION', group: 'Knowledge' as const, title: db.title, subtitle: db.records.length + ' RECORDS', route: 'Database', targetId: db.id },
       ...db.records.map(record => ({ id: 'record:' + db.id + ':' + record.id, type: 'RECORD', group: 'Knowledge' as const, title: record.title, subtitle: 'IN ' + db.title.toUpperCase(), route: 'Database', targetId: db.id }))
@@ -592,6 +612,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const selectedGraphNode = graphNodes.find(node => node.id === selectedGraphNodeId)
   const filteredKnowledgeNotes = notes.filter(note => note.text.toLowerCase().includes(knowledgeQuery.toLowerCase())).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
   const filteredKnowledgePages = pages.filter(page => page.title.toLowerCase().includes(knowledgeQuery.toLowerCase()) || page.blocks.some(block => block.content.toLowerCase().includes(knowledgeQuery.toLowerCase()))).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt))
+  const filteredKnowledgeSources = knowledgeSources.filter(source => (sourceFilter === 'All' || source.status === sourceFilter) && [source.title,source.topic,source.kind,source.note].some(value=>value.toLowerCase().includes(knowledgeQuery.toLowerCase()))).sort((a,b)=>b.createdAt.localeCompare(a.createdAt))
 
   return <div className={`forma-app ${dark ? 'night' : ''}`} data-appearance={appearancePreset}>
     <aside className="icon-rail">
