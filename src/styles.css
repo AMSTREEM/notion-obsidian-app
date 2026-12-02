@@ -2633,3 +2633,21 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .student-course-grade-list article>small { grid-column:1/-1;color:var(--quiet);font:7px "DM Mono",monospace;letter-spacing:.04em; }
 .forma-app .student-grade-note { max-width:780px;margin:12px 0;color:var(--quiet);font-size:9px;line-height:1.65; }
 @media(max-width:680px){.forma-app .student-course-grade-list{grid-template-columns:1fr}}
+
+
+/* Student OS — semester control and course-linked notebook */
+.forma-app .student-semester-overview{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(2,minmax(150px,.7fr));border:1px solid var(--line);margin:18px 0 26px;background:var(--paper)}
+.forma-app .student-semester-overview>div{padding:20px;border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+.forma-app .student-semester-overview>div:last-child{border-right:0}
+.forma-app .student-semester-overview span,.forma-app .student-semester-overview small{font:8px "DM Mono",monospace;letter-spacing:.08em;color:var(--muted);text-transform:uppercase}
+.forma-app .student-semester-overview h3{font:600 clamp(20px,3vw,30px) "Manrope",sans-serif;letter-spacing:-.05em;margin:0;color:var(--ink)}
+.forma-app .student-semester-overview b{font:10px "DM Mono",monospace;color:var(--muted)}
+.forma-app .student-semester-overview strong{font:650 25px "Manrope",sans-serif;letter-spacing:-.05em;color:var(--forma-accent)}
+.forma-app .student-lecture-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px;border-top:1px solid var(--line);margin-top:18px}
+.forma-app .student-lecture-notes article{padding:17px 14px;border-bottom:1px solid var(--line);min-width:0}
+.forma-app .student-lecture-notes article header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.forma-app .student-lecture-notes article header>div{min-width:0}
+.forma-app .student-lecture-notes article header span{font:8px "DM Mono",monospace;color:var(--forma-accent);letter-spacing:.06em}
+.forma-app .student-lecture-notes article h3{font:650 16px "Manrope",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:7px 0}
+.forma-app .student-lecture-notes article p{white-space:pre-wrap;color:var(--muted);font-size:11px;line-height:1.75;margin:8px 0 0}
+@media(max-width:680px){.forma-app .student-semester-overview{grid-template-columns:1fr 1fr}.forma-app .student-semester-overview>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.forma-app .student-semester-overview>div:nth-child(2){border-right:1px solid var(--line)}.forma-app .student-lecture-notes{grid-template-columns:1fr}}
