@@ -1292,3 +1292,30 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .money-submit:hover{
   box-shadow:none!important;
 }
+
+
+/* FORMA system-wide surface language: matte, precise, editorial */
+.forma-app :is(.planner-widget,.planner-panel,.planner-card,.atlas-panel,.tasks-panel,.habits-side-card,.habits-checkin-panel,.habits-history-panel,.knowledge-overview,.knowledge-page-card,.knowledge-note,.settings-card,.project-card,.goal-card,.workspace-card,.collection-card,.page-library-card,.database-panel,.calendar-panel,.money-panel,.money-summary-grid>article,.graph-selection,.graph-node,.note-card,.modal-card){
+  background-color:var(--paper);
+  background-image:none;
+  box-shadow:none;
+}
+.forma-app :is(.planner-widget,.planner-panel,.planner-card,.atlas-panel,.tasks-panel,.habits-side-card,.habits-checkin-panel,.habits-history-panel,.settings-card,.project-card,.goal-card,.workspace-card,.collection-card,.page-library-card,.database-panel,.calendar-panel,.money-panel,.money-summary-grid>article,.graph-selection,.graph-node,.note-card){
+  border-color:var(--line);
+}
+.forma-app :is(.module-primary,.header-add,.setup-finish,.dashboard-capture,.money-submit){
+  background:var(--ink);
+  color:var(--paper);
+  box-shadow:none;
+}
+.forma-app :is(.module-primary,.header-add,.setup-finish,.dashboard-capture,.money-submit):hover{
+  box-shadow:none;
+  transform:translateY(-1px);
+}
+.habit-kind-picker{display:grid;gap:8px;margin:13px 0}.habit-kind-picker>span{font:8px 'DM Mono',monospace;letter-spacing:1px;color:var(--quiet)}.habit-kind-picker>div{display:grid;grid-template-columns:1fr 1fr;gap:7px}.habit-kind-picker button{padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--muted);font:10px Manrope;cursor:pointer}.habit-kind-picker button.selected{border-color:var(--ink);background:var(--paper-deep);color:var(--ink)}
+.habit-kind-label{display:block;margin-top:5px;font:8px 'DM Mono',monospace;letter-spacing:.6px;color:var(--quiet)}
+.habit-row-actions{display:flex;align-items:center;gap:6px}.habit-missed-button,.habit-slip-button{padding:7px 9px;border:1px solid var(--line);border-radius:5px;background:transparent;color:var(--muted);font:9px Manrope;cursor:pointer}.habit-missed-button:hover{border-color:#a97936;color:#a97936}.habit-slip-button{border-color:#b56e77;color:#a75f70}.habit-slip-button:hover{background:#b56e7712}
+.habits-checkin-row.is-bad-habit{background:transparent}.habit-history-row span.missed{display:grid;place-items:center;background:#b58b4a24;color:#a97936;border:1px solid #b58b4a55}.habit-history-row span.slip{display:grid;place-items:center;background:#b56e7722;color:#a75f70;border:1px solid #b56e7755;font-weight:700}.habit-history-row span.done{background:#668975;color:white}.habit-history-row span.unknown{background:var(--paper-deep);border:1px solid var(--line);color:transparent}
+.habit-history-row.bad-history-row span.done{background:#668975}.habits-overview-copy>small{font-size:9px;color:#a75f70;margin-top:4px}
+.planner-welcome h1{font-weight:500;letter-spacing:-.045em}.planner-welcome h1 em{font-style:normal;color:var(--muted)}
+@media(max-width:600px){.habit-row-actions{gap:4px}.habit-missed-button,.habit-slip-button{padding:7px 6px;font-size:8px}.habit-status{font-size:7px}}
