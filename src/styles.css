@@ -1080,3 +1080,33 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .calendar-layout-switch button{border:0;background:transparent;color:var(--muted);padding:8px 11px;font-size:10px;border-radius:5px;white-space:nowrap}
 .calendar-layout-switch button.selected{background:var(--paper);color:var(--ink);box-shadow:0 1px 4px #00000012}
 @media(max-width:760px){.calendar-layout-switch{width:100%;order:3}.calendar-layout-switch button{flex:1}.calendar-toolbar{align-items:stretch}.calendar-nav{flex-wrap:wrap}}
+
+
+/* Calendar layout modes: month blocks or a vertically scrollable day agenda */
+.calendar-layout-switch button{min-width:128px}
+.calendar-layout-switch button.selected{background:var(--paper);color:var(--green);box-shadow:0 1px 4px #00000012}
+.calendar-view .day-planner{max-width:100%}
+.calendar-view .planner-timeline{max-height:68vh;overflow-y:auto;overscroll-behavior:contain;padding-right:8px;scrollbar-width:thin;scrollbar-color:var(--quiet) transparent}
+.calendar-view .planner-hour{min-height:58px}
+.calendar-view .planner-hour time{position:sticky;left:0}
+.calendar-event.task{background:color-mix(in srgb,var(--green) 13%,var(--paper));border-left:2px solid var(--green)}
+.calendar-event.project{background:color-mix(in srgb,var(--ochre) 15%,var(--paper));border-left:2px solid var(--ochre)}
+.calendar-event.goal{background:color-mix(in srgb,var(--violet) 14%,var(--paper));border-left:2px solid var(--violet)}
+.calendar-event.task i{background:var(--green)}
+.calendar-event.project i{background:var(--ochre)}
+.calendar-event.goal i{background:var(--violet)}
+.palette-picker{width:100%;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.palette-picker>span{display:block;color:var(--quiet);font:8px 'DM Mono',monospace;letter-spacing:1px;margin-bottom:12px}
+.palette-options{display:flex;flex-wrap:wrap;gap:9px}
+.palette-options button{display:flex;align-items:center;gap:6px;border:1px solid transparent;background:transparent;color:var(--muted);padding:6px 8px;font-size:9px}
+.palette-options button.active{border-color:var(--line);background:var(--paper-deep);color:var(--ink)}
+.palette-options i{width:13px;height:13px;border-radius:50%;display:block;background:var(--green)}
+.palette-options i.ocean{background:#477f96}.palette-options i.amber{background:#a97936}.palette-options i.berry{background:#a75f70}.palette-options i.violet{background:#8270a7}
+.forma-app[data-palette="ocean"]{--green:#477f96;--ochre:#bd914d;--clay:#b56f65;--blue:#477f96;--violet:#8173aa}
+.forma-app[data-palette="amber"]{--green:#a97936;--ochre:#a97936;--clay:#b96d50;--blue:#668a91;--violet:#8275a1}
+.forma-app[data-palette="berry"]{--green:#a75f70;--ochre:#b38b4c;--clay:#a75f70;--blue:#6487a2;--violet:#8b73a7}
+.forma-app[data-palette="violet"]{--green:#8270a7;--ochre:#b58c55;--clay:#b56e77;--blue:#668aa4;--violet:#8270a7}
+.forma-app.night[data-palette="ocean"]{--green:#83b5c7;--blue:#83b5c7}
+.forma-app.night[data-palette="amber"]{--green:#d3ae70;--ochre:#d3ae70}
+.forma-app.night[data-palette="berry"]{--green:#d28b9b;--clay:#d28b9b}
+.forma-app.night[data-palette="violet"]{--green:#b3a2d7;--violet:#b3a2d7}
