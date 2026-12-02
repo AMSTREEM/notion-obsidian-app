@@ -1325,3 +1325,286 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
   background-image:none!important;
   box-shadow:none!important;
 }
+
+
+/* FORMA refinement pass — consistent spacing, quieter hierarchy, cleaner habit controls */
+.forma-app {
+  --surface-radius: 10px;
+  --surface-gap: 14px;
+}
+.forma-app .module-view { min-width: 0; }
+.forma-app .module-eyebrow,
+.forma-app .panel-index,
+.forma-app .overview-kicker {
+  letter-spacing: .12em;
+  line-height: 1.5;
+}
+.forma-app .module-heading {
+  align-items: flex-end;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+.forma-app .module-heading h1 { line-height: 1.08; }
+.forma-app .module-heading p {
+  max-width: 58ch;
+  line-height: 1.65;
+}
+.forma-app .module-primary,
+.forma-app button {
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, transform .16s ease;
+}
+.forma-app :is(.tasks-overview,.habits-overview,.goals-overview,.projects-command-strip,.knowledge-overview) {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  box-shadow: none;
+}
+.forma-app :is(.tasks-list-panel,.habits-checkin-panel,.habits-history-panel,.habits-side-card,.tasks-side-section,.knowledge-page-shelf,.knowledge-note) {
+  border-radius: 9px;
+  box-shadow: none;
+}
+.forma-app :is(.tasks-list-panel,.habits-checkin-panel,.habits-history-panel,.habits-side-card) {
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.forma-app .habits-overview {
+  display: grid;
+  grid-template-columns: minmax(180px,1.1fr) minmax(220px,1.5fr) minmax(90px,.55fr);
+  align-items: center;
+  gap: 20px;
+  padding: 18px 20px;
+  margin: 18px 0 22px;
+}
+.forma-app .habits-overview-copy strong {
+  display: block;
+  margin: 5px 0 2px;
+  font-size: clamp(26px,3vw,36px);
+  line-height: 1.1;
+  letter-spacing: -.045em;
+}
+.forma-app .habits-progress-wrap { min-width: 0; }
+.forma-app .habits-progress-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+  font-size: 10px;
+}
+.forma-app .habits-progress-track {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: var(--paper-deep);
+}
+.forma-app .habits-progress-track i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+  transition: width .25s ease;
+}
+.forma-app .habits-progress-wrap small {
+  display: block;
+  margin-top: 8px;
+  color: var(--quiet);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.forma-app .habits-workspace {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 260px;
+  gap: 16px;
+  align-items: start;
+}
+.forma-app .habits-checkin-panel,
+.forma-app .habits-history-panel,
+.forma-app .habits-side-card {
+  min-width: 0;
+  padding: 17px;
+}
+.forma-app .habits-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 13px;
+}
+.forma-app .habits-panel-heading h2 {
+  margin: 4px 0 0;
+  font-size: 16px;
+  letter-spacing: -.025em;
+}
+.forma-app .habits-checkin-list { display: grid; }
+.forma-app .habits-checkin-row {
+  display: grid;
+  grid-template-columns: 28px minmax(0,1fr) auto;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 2px;
+  border-top: 1px solid var(--line);
+  background: transparent;
+}
+.forma-app .habit-sequence {
+  color: var(--quiet);
+  font: 10px 'DM Mono',monospace;
+}
+.forma-app .habit-copy { min-width: 0; }
+.forma-app .habit-copy b {
+  display: block;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  font-weight: 600;
+}
+.forma-app .habit-copy>span {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+.forma-app .habit-kind-label {
+  margin-top: 4px;
+  font-size: 8px;
+}
+.forma-app .habit-row-actions {
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.forma-app .habit-check {
+  width: 27px;
+  height: 27px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  color: white;
+}
+.forma-app .habit-check.checked {
+  border-color: var(--green);
+  background: var(--green);
+}
+.forma-app .habit-missed-button,
+.forma-app .habit-slip-button {
+  min-height: 29px;
+  padding: 6px 9px;
+  border-radius: 6px;
+  font-size: 9px;
+}
+.forma-app .habit-status {
+  grid-column: 2 / 3;
+  color: var(--quiet);
+  font: 8px 'DM Mono',monospace;
+  letter-spacing: .04em;
+}
+.forma-app .habits-checkin-row>.task-delete {
+  grid-column: 3;
+  grid-row: 1;
+}
+.forma-app .habits-history-panel { margin-top: 14px; }
+.forma-app .habit-history-grid {
+  display: grid;
+  gap: 5px;
+  overflow-x: auto;
+  padding-bottom: 3px;
+}
+.forma-app .habit-history-label,
+.forma-app .habit-history-row {
+  display: grid;
+  grid-template-columns: minmax(100px,1fr) repeat(7,26px);
+  gap: 6px;
+  align-items: center;
+  min-width: 310px;
+}
+.forma-app .habit-history-label { padding-bottom: 6px; }
+.forma-app .habit-history-label span,
+.forma-app .habit-history-label small {
+  color: var(--quiet);
+  font: 8px 'DM Mono',monospace;
+  text-align: center;
+}
+.forma-app .habit-history-label span { text-align: left; }
+.forma-app .habit-history-row {
+  min-height: 34px;
+  border-top: 1px solid var(--line);
+}
+.forma-app .habit-history-row>b {
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.forma-app .habit-history-row span {
+  display: grid;
+  width: 23px;
+  height: 23px;
+  place-items: center;
+  border-radius: 6px;
+  font: 9px 'DM Mono',monospace;
+}
+.forma-app .habit-history-note {
+  margin: 12px 0 0;
+  color: var(--quiet);
+  font-size: 9px;
+  line-height: 1.55;
+}
+.forma-app .habits-side-panel {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.forma-app .habits-side-card blockquote {
+  margin: 8px 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.forma-app .habits-library-card h3 { margin: 12px 0 5px; }
+.forma-app .habits-library-card p {
+  color: var(--muted);
+  font-size: 10px;
+  line-height: 1.6;
+}
+.forma-app .habit-library-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 13px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.forma-app .habit-library-count b {
+  font-size: 25px;
+  font-weight: 500;
+}
+.forma-app .habit-library-count span {
+  color: var(--quiet);
+  font: 8px 'DM Mono',monospace;
+  letter-spacing: .08em;
+}
+.forma-app .habits-library-card>button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  padding: 8px 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 10px;
+}
+.forma-app .habit-history-row span.done { background: #668975; color: #fff; }
+.forma-app .habit-history-row span.missed { background: #a9793620; color: #a97936; border: 1px solid #a9793650; }
+.forma-app .habit-history-row span.slip { background: #b56e7720; color: #a75f70; border: 1px solid #b56e7750; }
+.forma-app .habit-history-row span.unknown { background: var(--paper-deep); border: 1px solid var(--line); }
+@media (max-width: 980px) {
+  .forma-app .habits-workspace { grid-template-columns: minmax(0,1fr); }
+  .forma-app .habits-side-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 680px) {
+  .forma-app .module-heading { align-items: flex-start; flex-direction: column; }
+  .forma-app .habits-overview { grid-template-columns: 1fr; gap: 14px; padding: 15px; }
+  .forma-app .habits-side-panel { grid-template-columns: 1fr; }
+  .forma-app .habits-checkin-row { grid-template-columns: 22px minmax(0,1fr) auto; gap: 7px; }
+  .forma-app .habit-row-actions { grid-column: 2 / 4; justify-content: flex-start; }
+  .forma-app .habit-status { grid-column: 2 / 4; grid-row: auto; }
+  .forma-app .habits-checkin-row>.task-delete { grid-column: 3; grid-row: 1; }
+}
