@@ -2666,3 +2666,33 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .academic-calendar-deadlines>button span{min-width:72px;font:8px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}
 .academic-calendar-deadlines>button b{font-size:10px;font-weight:500}
 @media(max-width:650px){.academic-calendar-row{grid-template-columns:90px 65px minmax(0,1fr);gap:7px}.academic-calendar-row span{grid-column:2/-1}}
+
+
+/* Six-system architecture: specialised workspace surfaces */
+.creator-os-view .workspace-library-section,
+.intelligence-view .workspace-library-section { margin-top: 28px; }
+.creator-os-view .project-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:18px; }
+.creator-os-view .project-board-card { border:1px solid var(--line); background:var(--surface); padding:20px; min-width:0; }
+.creator-os-view .project-board-card > span,
+.intelligence-insight-list article > span { display:block; color:var(--muted); font-size:10px; letter-spacing:.12em; font-weight:700; }
+.creator-os-view .project-board-card h3 { margin:14px 0 7px; font-size:18px; letter-spacing:-.035em; }
+.creator-os-view .project-board-card p { color:var(--muted); font-size:13px; line-height:1.55; min-height:40px; }
+.creator-os-view .project-board-card small { display:block; color:var(--muted); font-size:10px; letter-spacing:.07em; margin:14px 0; }
+.creator-os-view .project-board-card button { margin-top:4px; }
+.intelligence-signal-list { display:grid; gap:0; margin-top:14px; }
+.intelligence-signal-list button { display:flex; align-items:center; gap:13px; width:100%; padding:15px 4px; text-align:left; color:var(--text); border:0; border-bottom:1px solid var(--line); background:transparent; cursor:pointer; }
+.intelligence-signal-list button > svg { color:var(--accent); flex:none; }
+.intelligence-signal-list button > span { display:grid; gap:4px; flex:1; min-width:0; }
+.intelligence-signal-list button b { font-size:13px; font-weight:650; }
+.intelligence-signal-list button small { color:var(--muted); font-size:11px; }
+.intelligence-signal-list button strong { color:var(--muted); font-size:9px; letter-spacing:.1em; white-space:nowrap; }
+.intelligence-insight-list { display:grid; gap:0; margin-top:14px; }
+.intelligence-insight-list article { padding:16px 0; border-bottom:1px solid var(--line); }
+.intelligence-insight-list article b { display:block; margin:8px 0 5px; font-size:15px; font-weight:650; }
+.intelligence-insight-list article p { color:var(--muted); font-size:12px; line-height:1.55; margin:0 0 10px; }
+.intelligence-insight-list article button { display:inline-flex; align-items:center; gap:6px; color:var(--accent); background:none; border:0; padding:0; font-size:11px; font-weight:650; cursor:pointer; }
+@media(max-width:760px) {
+  .intelligence-signal-list button { align-items:flex-start; flex-wrap:wrap; }
+  .intelligence-signal-list button strong { margin-left:30px; }
+  .creator-os-view .project-board { grid-template-columns:1fr; }
+}
