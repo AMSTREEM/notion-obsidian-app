@@ -2837,3 +2837,6 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .planner-bad-habits-quick>div small{grid-column:1;color:var(--muted);font-size:9px}
 .forma-app .planner-bad-habits-quick>div button{grid-column:2;grid-row:1/3;padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:transparent;color:var(--muted);font-size:9px}
 .forma-app .planner-bad-habits-quick>div button:hover{border-color:var(--forma-accent);color:var(--forma-accent)}
+
+.forma-app .event-dot.deliverable-dot,.forma-app .calendar-event.deliverable i{background:var(--forma-accent)}
+.forma-app .event-dot.publish-dot,.forma-app .calendar-event.publish i{background:#7186A0}
