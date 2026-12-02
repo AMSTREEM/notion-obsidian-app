@@ -668,7 +668,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             <div className="habits-panel-heading"><div><span className="panel-index">01 / DAILY PRACTICE</span><h2>Today's rhythm</h2></div><span>{today}</span></div>
             <div className="habits-checkin-list">{habits.map((habit,index) => <div className={`habits-checkin-row ${isHabitDoneToday(habit) ? 'is-done' : ''}`} key={habit.id}>
               <span className="habit-sequence">{String(index+1).padStart(2,'0')}</span>
-              <button className={`habit-check ${isHabitDoneToday(habit) ? 'checked' : ''}`} onClick={() => toggleHabit(habit.id)} aria-label={isHabitDoneToday(habit) ? 'Unmark habit' : 'Mark habit complete'}>{isHabitDoneToday(habit) && <Check size={15}/ >}</button>
+              <button className={`habit-check ${isHabitDoneToday(habit) ? 'checked' : ''}`} onClick={() => toggleHabit(habit.id)} aria-label={isHabitDoneToday(habit) ? 'Unmark habit' : 'Mark habit complete'}>{isHabitDoneToday(habit) && <Check size={15}/>}</button>
               <div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span></div>
               <span className="habit-status">{isHabitDoneToday(habit) ? 'COMPLETED' : 'PENDING'}</span>
               <button className="task-delete" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
