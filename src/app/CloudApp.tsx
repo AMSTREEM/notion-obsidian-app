@@ -9,7 +9,7 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
 const STORAGE_KEYS = [
-  'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.v2.entries','forma.v2.notes',
+  'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.v2.entries','forma.v2.notes','forma.v2.review',
   'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
   'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources',
   'forma.appearance.preset','forma.appearance.dark','forma.calendar.layout','forma.walkthrough.completed'
