@@ -1608,3 +1608,35 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
   .forma-app .habit-status { grid-column: 2 / 4; grid-row: auto; }
   .forma-app .habits-checkin-row>.task-delete { grid-column: 3; grid-row: 1; }
 }
+
+/* Habit row alignment correction */
+.forma-app .habits-checkin-row {
+  grid-template-columns: 28px minmax(0,1fr) auto minmax(112px,auto) 24px;
+}
+.forma-app .habit-status {
+  grid-column: 4;
+  grid-row: 1;
+  text-align: right;
+}
+.forma-app .habits-checkin-row>.task-delete {
+  grid-column: 5;
+  grid-row: 1;
+}
+@media (max-width: 680px) {
+  .forma-app .habits-checkin-row {
+    grid-template-columns: 22px minmax(0,1fr) 24px;
+  }
+  .forma-app .habits-checkin-row>.task-delete {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  .forma-app .habit-row-actions {
+    grid-column: 2 / 4;
+    grid-row: 2;
+  }
+  .forma-app .habit-status {
+    grid-column: 2 / 4;
+    grid-row: 3;
+    text-align: left;
+  }
+}
