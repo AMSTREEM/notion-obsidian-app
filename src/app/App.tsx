@@ -46,7 +46,7 @@ type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|
 export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
   const [studentData, setStudentData] = useState<StudentData>(() => readStored<StudentData>('forma.student', { courses:[], assignments:[], exams:[], sessions:[], schedule:[] }))
-  const [appearancePreset, setAppearancePreset] = useState<'light'|'dark'|'blue'|'light-blue'|'dark-blue'>(() => readStored('forma.appearance.preset', readStored('forma.appearance.dark', false) ? 'dark' : 'light'))
+  const [appearancePreset, setAppearancePreset] = useState<'light'|'dark'|'blue'|'light-blue'|'dark-blue'>(() => readStored('forma.appearance.preset', readStored('forma.appearance.dark', false) ? 'dark' : 'dark-blue'))
   const dark = appearancePreset === 'dark' || appearancePreset === 'dark-blue' || appearancePreset === 'blue'
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
   const [showSetup, setShowSetup] = useState(() => !readStored<Profile | null>('forma.profile', null))
