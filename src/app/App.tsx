@@ -599,6 +599,10 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const graphEdges: Array<{ from: string; to: string; kind: string }> = [
     ...pages.flatMap(page => page.linkedPageIds.map(id => ({ from: 'page:' + page.id, to: 'page:' + id, kind: 'PAGE LINK' }))),
     ...tasks.filter(task => task.projectId && projects.some(project => project.id === task.projectId)).map(task => ({ from: 'task:' + task.id, to: 'project:' + task.projectId, kind: 'PROJECT TASK' })),
+    ...knowledgeSources.flatMap(source => [
+      ...(source.pageId && pages.some(page=>page.id===source.pageId) ? [{from:'source:'+source.id,to:'page:'+source.pageId,kind:'SOURCE NOTES'}] : []),
+      ...(source.projectId && projects.some(project=>project.id===source.projectId) ? [{from:'source:'+source.id,to:'project:'+source.projectId,kind:'PROJECT REFERENCE'}] : [])
+    ]),
     ...databases.flatMap(db => db.records.flatMap(record => db.properties.flatMap(property => {
       const value = record.values[property.id]
       if (property.type === 'page' && typeof value === 'string' && pages.some(page => page.id === value)) return [{ from: 'record:' + db.id + ':' + record.id, to: 'page:' + value, kind: 'PAGE RELATION' }]
@@ -944,14 +948,24 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         </section>
       </section> : active === 'Knowledge' || active === 'Journal' ? <section className="module-view knowledge-view">
         <div className="module-eyebrow">THINK / CAPTURE / RECALL</div>
-        <div className="module-heading"><div><h1>{active === 'Knowledge' ? <>Your second <em>mind.</em></> : <>Daily <em>journal.</em></>}</h1><p>{active === 'Knowledge' ? 'A quiet library for ideas worth keeping. Capture first; organise when it becomes useful.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> Capture an idea</button></div>
+        <div className="module-heading"><div><h1>{active === 'Knowledge' ? <>Your second <em>mind.</em></> : <>Daily <em>journal.</em></>}</h1><p>{active === 'Knowledge' ? 'A quiet library for ideas worth keeping. Capture first; organise when it becomes useful.' : 'A private space to record what is happening and what you are learning.'}</p></div><div className="knowledge-header-actions"><button className="module-secondary" onClick={() => openModal('capture')}><NotebookPen size={14}/> Capture thought</button><button className="module-primary" onClick={createKnowledgeSource}><Plus size={15}/> Save a source</button></div></div>
         <div className="knowledge-overview">
-          <div className="knowledge-overview-main"><span>YOUR KNOWLEDGE BASE</span><b>{(notes.length + pages.length).toString().padStart(2,'0')}</b><small>captured thoughts and pages</small></div>
+          <div className="knowledge-overview-main"><span>YOUR KNOWLEDGE BASE</span><b>{(notes.length + pages.length + knowledgeSources.length).toString().padStart(2,'0')}</b><small>thoughts, pages and sources</small></div>
           <div><span>ACTIVE DAYS</span><b>{new Set(notes.map(n => new Date(n.createdAt).toDateString())).size.toString().padStart(2,'0')}</b></div>
-          <div><span>PAGES IN WORKSPACE</span><b>{pages.length.toString().padStart(2,'0')}</b></div>
+          <div><span>SAVED SOURCES</span><b>{knowledgeSources.length.toString().padStart(2,'0')}</b></div>
           <button onClick={() => setActive('Graph')}><Network size={15}/><span>Explore your connections</span><ArrowUpRight size={13}/></button>
         </div>
         <div className="knowledge-library-head"><div><span>THE LIBRARY</span><h2>{active === 'Knowledge' ? 'Captured ideas' : 'Journal entries'}</h2></div><label><Search size={14}/><input value={knowledgeQuery} onChange={e=>setKnowledgeQuery(e.target.value)} placeholder="Find a thought..."/><kbd>/</kbd></label></div>
+        <section className="knowledge-sources-section">
+          <div className="knowledge-library-head"><div><span>REFERENCE DESK / 01</span><h2>Sources & reading queue</h2><p>Keep useful material, preserve its origin and connect it to what you are building.</p></div><div className="source-filter-tabs">{(['All','Inbox','Reading','Processed','Archived'] as const).map(status=><button key={status} className={sourceFilter===status?'active':''} onClick={()=>setSourceFilter(status)}>{status}</button>)}</div></div>
+          <div className="knowledge-source-list">{filteredKnowledgeSources.map((source,index)=><article className="knowledge-source-row" key={source.id}>
+            <span className="knowledge-source-index">{String(index+1).padStart(2,'0')}</span>
+            <div className="knowledge-source-main"><div className="knowledge-source-meta"><span>{source.kind.toUpperCase()}</span>{source.topic&&<span>{source.topic}</span>}</div><b>{source.title}</b><small>{source.note||source.url}</small><div className="knowledge-source-links">{source.pageId&&<span>PAGE · {pages.find(page=>page.id===source.pageId)?.title||'Linked page'}</span>}{source.projectId&&<span>PROJECT · {projects.find(project=>project.id===source.projectId)?.title||'Linked project'}</span>}</div></div>
+            <select aria-label={'Reading status for '+source.title} value={source.status} onChange={e=>setKnowledgeSources(list=>list.map(item=>item.id===source.id?{...item,status:e.target.value as KnowledgeSource['status']}:item))}><option>Inbox</option><option>Reading</option><option>Processed</option><option>Archived</option></select>
+            <a className="knowledge-source-open" href={source.url} target="_blank" rel="noreferrer" aria-label={'Open '+source.title}><ArrowUpRight size={15}/></a>
+            <button className="knowledge-note-delete" aria-label={'Delete '+source.title} onClick={()=>setKnowledgeSources(list=>list.filter(item=>item.id!==source.id))}><Trash2 size={14}/></button>
+          </article>)}{!filteredKnowledgeSources.length&&<div className="knowledge-sources-empty"><BookOpen size={21}/><b>{knowledgeSources.length?'No sources in this view.':'Your reference desk is empty.'}</b><span>{knowledgeSources.length?'Try another status or search term.':'Save an article, video, book or course. You can link it to a page or project.'}</span><button className="module-secondary" onClick={createKnowledgeSource}><Plus size={13}/> Save your first source</button></div>}</div>
+        </section>
         <div className="knowledge-page-shelf">
           <div className="knowledge-shelf-heading"><span>YOUR PAGES</span><small>{filteredKnowledgePages.length} MATCHING</small></div>
           {filteredKnowledgePages.map((page,index)=><button className="knowledge-page-card" key={page.id} onClick={()=>{setSelectedPageId(page.id);setActive('Page')}}>
