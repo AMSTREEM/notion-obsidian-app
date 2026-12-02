@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Activity, ArrowUpRight, BookOpen, CalendarDays, Check,
+  Activity, ArrowUpRight, ArrowDownLeft, ArrowUpLeft, BookOpen, CalendarDays, Check,
   Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
-  Settings2, Sparkles, Sun, Target, X, Trash2, NotebookPen, Network
+  Settings2, Sparkles, Sun, Target, X, Trash2, NotebookPen, Network, Wallet
 } from 'lucide-react'
 
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
@@ -17,6 +17,7 @@ type DatabaseRecord = { id: string; title: string; values: Record<string, string
 type DatabaseView = 'table' | 'board' | 'list' | 'calendar'
 type Database = { id: string; title: string; properties: Property[]; records: DatabaseRecord[]; view?: DatabaseView; filterPropertyId?: string; filterValue?: string; sortPropertyId?: string; sortDirection?: 'asc' | 'desc'; updatedAt: string }
 type Profile = { name: string; focus: string[]; companion: boolean }
+type MoneyEntry = { id: string; title: string; amount: number; type: 'Income' | 'Expense'; category: string; date: string }
 type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[] }
 type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
@@ -69,6 +70,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
   const [goals, setGoals] = useState<Goal[]>(() => readStored('forma.goals', []))
   const [lifeScores, setLifeScores] = useState<Record<string, number>>(() => readStored('forma.life.scores', {}))
+  const [moneyEntries, setMoneyEntries] = useState<MoneyEntry[]>(() => readStored('forma.money.entries', []))
+  const [monthlyBudget, setMonthlyBudget] = useState<number>(() => readStored('forma.money.budget', 0))
+  const [moneyDraft, setMoneyDraft] = useState({ title: '', amount: '', type: 'Expense' as 'Income' | 'Expense', category: 'Food', date: dateKey(new Date()) })
   const [habits, setHabits] = useState<Habit[]>(() => readStored<Habit[]>('forma.habits', seedHabits).map(habit => ({ ...habit, lastCheckInDate: habit.lastCheckInDate ?? (habit.done ? dateKey(new Date()) : undefined) })))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
@@ -101,6 +105,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   useEffect(() => { localStorage.setItem('forma.calendar.layout', JSON.stringify(calendarLayout)) }, [calendarLayout])
   useEffect(() => { localStorage.setItem('forma.palette', JSON.stringify(accentPalette)) }, [accentPalette])
   useEffect(() => { localStorage.setItem('forma.life.scores', JSON.stringify(lifeScores)) }, [lifeScores])
+  useEffect(() => { localStorage.setItem('forma.money.entries', JSON.stringify(moneyEntries)); window.dispatchEvent(new Event('forma:local-change')) }, [moneyEntries])
+  useEffect(() => { localStorage.setItem('forma.money.budget', JSON.stringify(monthlyBudget)) }, [monthlyBudget])
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
   useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)); window.dispatchEvent(new Event('forma:local-change')) }, [projects])
@@ -465,6 +471,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <button className={active === 'Habits' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Habits')}><Activity size={17}/><span>Habits</span></button>
         <button className={active === 'Goals' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Goals')}><Target size={17}/><span>Goals</span></button>
         <button className={active === 'Projects' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Projects')}><FolderKanban size={17}/><span>Projects</span></button>
+        <button className={active === 'Money' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Money')}><Wallet size={17}/><span>Money</span></button>
       </div>
       <div className="rail-group"><span className="rail-group-label">THINK & CREATE</span>
         <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Workspace</span></button>
@@ -598,7 +605,29 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           </div>
         })()}
         <div className="calendar-footnote">Tasks without a date stay in your task list. Add a due date to place them here.</div>
-      </section> : active === 'Tasks' ? <section className="module-view life-module tasks-experience">
+      </section>  : active === 'Money' ? <section className="module-view money-view">
+<div className="module-eyebrow">LIFE / FINANCIAL CLARITY</div>
+<div className="module-heading"><div><h1>Money<em>.</em></h1><p>Understand your cash flow and make intentional choices.</p></div></div>
+{(() => {
+ const month=dateKey(new Date()).slice(0,7), entries=moneyEntries.filter(e=>e.date.startsWith(month));
+ const income=entries.filter(e=>e.type==='Income').reduce((s,e)=>s+e.amount,0), expenses=entries.filter(e=>e.type==='Expense').reduce((s,e)=>s+e.amount,0);
+ const categories=[...new Set(entries.filter(e=>e.type==='Expense').map(e=>e.category))].map(category=>({category,total:entries.filter(e=>e.type==='Expense'&&e.category===category).reduce((s,e)=>s+e.amount,0)})).sort((a,b)=>b.total-a.total);
+ const money=(n:number)=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n);
+ const add=(event:React.FormEvent<HTMLFormElement>)=>{event.preventDefault();const amount=Number(moneyDraft.amount);if(!moneyDraft.title.trim()||!Number.isFinite(amount)||amount<=0)return;setMoneyEntries(current=>[{id:crypto.randomUUID(),title:moneyDraft.title.trim(),amount,type:moneyDraft.type,category:moneyDraft.category,date:moneyDraft.date},...current]);setMoneyDraft({title:'',amount:'',type:'Expense',category:'Food',date:dateKey(new Date())})};
+ return <>
+ <div className="money-summary-grid"><article className="money-balance-card"><span>NET CASH FLOW</span><strong>{money(income-expenses)}</strong><small>Income minus recorded expenses</small></article><article className="money-stat-card income"><span>INCOME</span><strong>{money(income)}</strong><small>{entries.filter(e=>e.type==='Income').length} entries</small></article><article className="money-stat-card expense"><span>EXPENSES</span><strong>{money(expenses)}</strong><small>{entries.filter(e=>e.type==='Expense').length} entries</small></article><article className="money-stat-card budget"><span>MONTHLY BUDGET</span><strong>{monthlyBudget?money(monthlyBudget):'Not set'}</strong><small>{monthlyBudget?money(Math.max(0,monthlyBudget-expenses))+' remaining':'Optional spending limit'}</small></article></div>
+ <div className="money-layout"><div className="money-main-column">
+ <section className="money-panel"><div className="money-panel-heading"><div><span>QUICK ENTRY</span><h2>Record movement</h2></div></div><form className="money-entry-form" onSubmit={add}>
+ <div className="money-type-toggle"><button type="button" className={moneyDraft.type==='Expense'?'active':''} onClick={()=>setMoneyDraft(v=>({...v,type:'Expense'}))}>Expense</button><button type="button" className={moneyDraft.type==='Income'?'active':''} onClick={()=>setMoneyDraft(v=>({...v,type:'Income'}))}>Income</button></div>
+ <label>Description<input required value={moneyDraft.title} onChange={e=>setMoneyDraft(v=>({...v,title:e.target.value}))} placeholder="What was this for?"/></label>
+ <div className="money-form-row"><label>Amount (NGN)<input required type="number" min="1" value={moneyDraft.amount} onChange={e=>setMoneyDraft(v=>({...v,amount:e.target.value}))} placeholder="0"/></label><label>Category<select value={moneyDraft.category} onChange={e=>setMoneyDraft(v=>({...v,category:e.target.value}))}>{(moneyDraft.type==='Expense'?['Food','Transport','Education','Bills','Shopping','Health','Entertainment','Giving','Other']:['Salary','Allowance','Business','Gift','Refund','Other']).map(c=><option key={c}>{c}</option>)}</select></label></div>
+ <label>Date<input type="date" value={moneyDraft.date} onChange={e=>setMoneyDraft(v=>({...v,date:e.target.value}))}/></label><button className="money-submit" type="submit">＋ Add {moneyDraft.type.toLowerCase()}</button></form></section>
+ <section className="money-panel"><div className="money-panel-heading"><div><span>TRANSACTION LEDGER</span><h2>Recent activity</h2></div><b>{entries.length} THIS MONTH</b></div>{entries.length===0?<div className="money-empty"><b>Your money timeline starts here.</b><p>Add your first income or expense to see your cash flow take shape.</p></div>:<div className="money-ledger">{entries.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(e=><div className="money-ledger-row" key={e.id}><div className={'money-entry-icon '+e.type.toLowerCase()}>{e.type==='Income'?'↙':'↗'}</div><div className="money-entry-name"><b>{e.title}</b><small>{e.category} · {e.date}</small></div><strong className={e.type.toLowerCase()}>{e.type==='Income'?'+':'−'}{money(e.amount)}</strong><button aria-label={'Delete '+e.title} onClick={()=>setMoneyEntries(current=>current.filter(item=>item.id!==e.id))}>×</button></div>)}</div>}</section>
+ </div><aside className="money-side-column"><section className="money-panel"><div className="money-panel-heading"><div><span>SPENDING GUARDRAIL</span><h2>Monthly budget</h2></div></div><label className="money-budget-label">Set monthly limit<input type="number" min="0" value={monthlyBudget||''} onChange={e=>setMonthlyBudget(Math.max(0,Number(e.target.value)||0))} placeholder="Amount in NGN"/></label><div className="money-budget-track"><i style={{width:(monthlyBudget?Math.min(100,expenses/monthlyBudget*100):0)+'%'}}/></div><div className="money-budget-meta"><span>{money(expenses)} spent</span><b>{monthlyBudget?Math.round(expenses/monthlyBudget*100)+'%':'—'}</b></div></section>
+ <section className="money-panel"><div className="money-panel-heading"><div><span>WHERE IT GOES</span><h2>Spending mix</h2></div></div>{categories.length===0?<p className="money-empty-small">Category insights appear as you record expenses.</p>:<><div className="money-donut" style={{background:'conic-gradient('+categories.map((item,index)=>{const colors=['#b2aa97','#6689a8','#a75f70','#8270a7','#a97936','#5e8b77'];const start=categories.slice(0,index).reduce((s,p)=>s+p.total,0)/expenses*360;return colors[index%6]+' '+start+'deg '+(start+item.total/expenses*360)+'deg'}).join(',')+')'}}><div><b>{money(expenses)}</b><small>SPENT</small></div></div><div className="money-category-list">{categories.map((item,index)=><div key={item.category}><i style={{background:['#b2aa97','#6689a8','#a75f70','#8270a7','#a97936','#5e8b77'][index%6]}}/><span>{item.category}</span><b>{money(item.total)}</b></div>)}</div></>}</section></aside></div></>;
+})()}
+</section>
+: active === 'Tasks' ? <section className="module-view life-module tasks-experience">
         <div className="module-eyebrow">LIFE / EXECUTION</div>
         <div className="module-heading"><div><h1>Tasks<em>.</em></h1><p>A clear view of what needs your attention, and what can wait.</p></div><button className="module-primary" onClick={() => openModal('task')}><Plus size={15}/> Add a task</button></div>
         <div className="tasks-overview">
