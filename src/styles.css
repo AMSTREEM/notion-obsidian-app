@@ -1985,11 +1985,11 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .habit-history-row span.done { background: #55745d; color: #fff; border: 1px solid #55745d; }
 .forma-app .habit-history-row span.missed { background: #a9793620; color: #a97936; border: 1px solid #a9793655; }
 .forma-app .habit-history-row span.slip { background: #b56e7720; color: #a75f70; border: 1px solid #b56e7755; }
-.forma-app.night .habits-overview-copy { background: #e9ece6; color: #20251f; }
+.forma-app.night .habits-overview-copy { background: var(--paper-deep); color: var(--ink); }
 .forma-app.night .habits-overview-copy .overview-kicker,
 .forma-app.night .habits-overview-copy>span,
-.forma-app.night .habits-overview-copy>small { color: #596257; }
-.forma-app.night .habits-overview-copy strong i { color: #747e72; }
+.forma-app.night .habits-overview-copy>small { color: var(--muted); }
+.forma-app.night .habits-overview-copy strong i { color: var(--muted); }
 @media (max-width: 980px) {
   .forma-app .habits-workspace { grid-template-columns: minmax(0,1fr); }
   .forma-app .habits-side-panel { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -2842,3 +2842,21 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .event-dot.publish-dot,.forma-app .calendar-event.publish i{background:#7186A0}
 
 .forma-app .planner-history-row.bad-history-row span.slipped{display:grid;place-items:center;border:1px solid color-mix(in srgb,#B56E77 55%,var(--line));background:color-mix(in srgb,#B56E77 13%,var(--paper));color:#A75F70;font:600 8px "DM Mono",monospace}
+
+/* Keep the knowledge workspace on one coherent matte surface in every preset. */
+.forma-app .workspace-library-section,
+.forma-app .workspace-library-section .workspace-section-heading,
+.forma-app .workspace-library-section .collection-library,
+.forma-app .workspace-library-section .page-library,
+.forma-app .workspace-library-section .collection-card,
+.forma-app .workspace-library-section .page-library-card {
+  background-color:var(--paper)!important;
+  background-image:none!important;
+  box-shadow:none!important;
+}
+.forma-app .workspace-library-section {border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.forma-app .workspace-library-section .workspace-section-heading {border-bottom:1px solid var(--line)}
+.forma-app .workspace-library-section .collection-card,
+.forma-app .workspace-library-section .page-library-card {border-bottom:1px solid var(--line)}
+.forma-app .workspace-library-section .collection-card:last-child,
+.forma-app .workspace-library-section .page-library-card:last-child {border-bottom:0}
