@@ -5,7 +5,8 @@ type Task = { id:string; title:string; area:string; date:string; done:boolean; p
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
 type Habit = { id:string; title:string; area:string; days:string[] }
 type Note = { id:string; title:string; body:string; space:string; updated:string }
-type Study = { id:string; title:string; course:string; next:string; status:'To learn'|'Learning'|'Practising'|'Completed' }\ntype Assignment = { id:string; title:string; course:string; kind:'Assignment'|'Exam'; dueDate:string; priority:'Low'|'Normal'|'High'; status:'Upcoming'|'Completed'; taskId:string }
+type Study = { id:string; title:string; course:string; next:string; status:'To learn'|'Learning'|'Practising'|'Completed' }
+type Assignment = { id:string; title:string; course:string; kind:'Assignment'|'Exam'; dueDate:string; priority:'Low'|'Normal'|'High'; status:'Upcoming'|'Completed'; taskId:string }
 type Project = { id:string; title:string; context:string; next:string; status:'Planning'|'Active'|'Paused'|'Done' }
 type Transaction = { id:string; title:string; amount:number; kind:'Income'|'Expense'; date:string; category:string }
 type Review = { wins:string; lessons:string; next:string }
