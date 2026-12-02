@@ -8,7 +8,17 @@ import App from './App'
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
-const STORAGE_KEYS = ['forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.pages','forma.databases','forma.student'] as const
+const STORAGE_KEYS = [
+  'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes',
+  'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
+  'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources'
+] as const
+// These records were introduced after the first cloud-sync version. Preserve existing
+// browser copies once when upgrading an older cloud snapshot that has no matching key.
+const LEGACY_LOCAL_KEYS = [
+  'forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables',
+  'forma.work.content','forma.knowledge.sources'
+] as const
 
 type WorkspacePayload = Record<string, unknown>
 const pendingKey = (workspaceId: string) => `forma.pending-sync.${workspaceId}`
@@ -151,8 +161,19 @@ export default function CloudApp() {
       localStorage.setItem(baseKey(id), JSON.stringify(cloudState.payload))
       // A pending local snapshot must survive reloads; never replace it with cloud data on startup.
       const hasPendingLocalChanges = localStorage.getItem(pendingKey(id)) === '1'
-      if (!hasPendingLocalChanges) applyPayload(cloudState.payload as WorkspacePayload)
-      else setSyncState(navigator.onLine ? 'saving' : 'offline')
+      if (!hasPendingLocalChanges) {
+        const cloudPayload = cloudState.payload as WorkspacePayload
+        const localPayload = readLocal()
+        const upgradedPayload: WorkspacePayload = { ...cloudPayload }
+        // Older releases did not include these modules in cloud snapshots. If the
+        // current account still has a browser copy, retain it instead of deleting it.
+        for (const key of LEGACY_LOCAL_KEYS) {
+          if (!Object.prototype.hasOwnProperty.call(cloudPayload, key) && Object.prototype.hasOwnProperty.call(localPayload, key)) {
+            upgradedPayload[key] = localPayload[key]
+          }
+        }
+        applyPayload(upgradedPayload)
+      } else setSyncState(navigator.onLine ? 'saving' : 'offline')
       if (!cancelled && id) { setWorkspaceId(id); setWorkspaceReady(true); setMessage('') }
     }
     if (session?.user) void prepareWorkspace(session.user)
