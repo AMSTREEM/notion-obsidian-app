@@ -61,7 +61,7 @@ type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|
 
 export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
-  const [studentData, setStudentData] = useState<StudentData>(() => readStored<StudentData>('forma.student', { courses:[], assignments:[], exams:[], sessions:[] }))
+  const [studentData, setStudentData] = useState<StudentData>(() => readStored<StudentData>('forma.student', { courses:[], assignments:[], exams:[], sessions:[], schedule:[] }))
   const [appearancePreset, setAppearancePreset] = useState<'light'|'dark'|'blue'|'light-blue'|'dark-blue'>(() => readStored('forma.appearance.preset', readStored('forma.appearance.dark', false) ? 'dark' : 'light'))
   const dark = appearancePreset === 'dark' || appearancePreset === 'dark-blue' || appearancePreset === 'blue'
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
@@ -513,7 +513,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         onConfirm: () => {
           setProfile(data.profile ?? null)
           setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
-          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases); setStudentData(data.studentData ?? { courses:[], assignments:[], exams:[], sessions:[] })
+          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases); setStudentData(data.studentData ?? { courses:[], assignments:[], exams:[], sessions:[], schedule:[] })
           setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
           openWorkspaceDialog({ title: 'Backup restored', description: 'Your workspace has been imported. FORMA will sync the restored data.', confirmLabel: 'Done', fields: [], onConfirm: () => {} })
         }
