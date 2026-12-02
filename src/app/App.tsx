@@ -22,7 +22,7 @@ type MoneyEntry = { id: string; title: string; amount: number; type: 'Income' | 
 type WorkClient = { id: string; name: string; organisation: string; email: string; status: 'Lead' | 'Active' | 'Past' }
 type WorkDeliverable = { id: string; title: string; clientId?: string; projectId?: string; dueDate: string; status: 'Not started' | 'In progress' | 'In review' | 'Delivered' }
 type ContentItem = { id: string; title: string; channel: string; publishDate: string; status: 'Idea' | 'Drafting' | 'Ready' | 'Published' }
-type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[] }
+type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[]; optionLabels?: Record<string,string> }
 type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
 const seedTasks: Task[] = [
@@ -419,7 +419,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       title: 'Start a project',
       description: 'Give a professional engagement, business initiative or creative body of work a home.',
       confirmLabel: 'Create project',
-      fields: [{ id: 'title', label: 'PROJECT NAME', placeholder: 'e.g. Brand identity redesign' }, { id: 'clientId', label: 'CLIENT', type: 'select', value: '', options: ['', ...workClients.map(client => client.id)] }],
+      fields: [{ id: 'title', label: 'PROJECT NAME', placeholder: 'e.g. Brand identity redesign' }, { id: 'clientId', label: 'CLIENT', type: 'select', value: '', options: ['', ...workClients.map(client => client.id)], optionLabels: Object.fromEntries(workClients.map(client => [client.id, client.name+(client.organisation?' · '+client.organisation:'')])) }],
       onConfirm: ({ title, clientId }) => {
         const clean = title?.trim()
         if (!clean) return
@@ -435,7 +435,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     }})
   }
   function createWorkDeliverable() {
-    openWorkspaceDialog({ title: 'Create a deliverable', description: 'Track an actual piece of work with an owner relationship, project and delivery date.', confirmLabel: 'Create deliverable', fields: [{id:'title',label:'DELIVERABLE',placeholder:'e.g. Homepage design'},{id:'clientId',label:'CLIENT',type:'select',value:'',options:['',...workClients.map(client=>client.id)]},{id:'projectId',label:'PROJECT',type:'select',value:'',options:['',...projects.map(project=>project.id)]},{id:'dueDate',label:'DUE DATE',placeholder:'YYYY-MM-DD'}], onConfirm: values => {
+    openWorkspaceDialog({ title: 'Create a deliverable', description: 'Track an actual piece of work with an owner relationship, project and delivery date.', confirmLabel: 'Create deliverable', fields: [{id:'title',label:'DELIVERABLE',placeholder:'e.g. Homepage design'},{id:'clientId',label:'CLIENT',type:'select',value:'',options:['',...workClients.map(client=>client.id)],optionLabels:Object.fromEntries(workClients.map(client=>[client.id,client.name+(client.organisation?' · '+client.organisation:'')]))},{id:'projectId',label:'PROJECT',type:'select',value:'',options:['',...projects.map(project=>project.id)],optionLabels:Object.fromEntries(projects.map(project=>[project.id,project.title]))},{id:'dueDate',label:'DUE DATE',placeholder:'YYYY-MM-DD'}], onConfirm: values => {
       const title=values.title?.trim(); if(!title) return
       setWorkDeliverables(current=>[{id:crypto.randomUUID(),title,clientId:values.clientId||undefined,projectId:values.projectId||undefined,dueDate:values.dueDate?.trim()??'',status:'Not started'},...current])
     }})
@@ -1071,7 +1071,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <div className="modal-overline">FORMA / WORKSPACE ACTION</div>
       <h2 className="modal-title" id="workspace-dialog-title">{workspaceDialog.title}</h2>
       {workspaceDialog.description && <p className="dialog-description">{workspaceDialog.description}</p>}
-      <div className="dialog-fields">{workspaceDialog.fields.map((field,index) => <label className="dialog-field" key={field.id}><span>{field.label}</span>{field.type === 'select' ? <select autoFocus={index===0} value={dialogValues[field.id] ?? ''} onChange={event => setDialogValues(values => ({...values,[field.id]:event.target.value}))}>{(field.options ?? []).map(option => <option key={option} value={option}>{option}</option>)}</select> : <input autoFocus={index===0} value={dialogValues[field.id] ?? ''} placeholder={field.placeholder ?? ''} onChange={event => setDialogValues(values => ({...values,[field.id]:event.target.value}))} onKeyDown={event => { if (event.key === 'Enter' && !workspaceDialog.fields.some(item => !dialogValues[item.id]?.trim())) submitWorkspaceDialog() }}/>}</label>)}</div>
+      <div className="dialog-fields">{workspaceDialog.fields.map((field,index) => <label className="dialog-field" key={field.id}><span>{field.label}</span>{field.type === 'select' ? <select autoFocus={index===0} value={dialogValues[field.id] ?? ''} onChange={event => setDialogValues(values => ({...values,[field.id]:event.target.value}))}>{(field.options ?? []).map(option => <option key={option} value={option}>{field.optionLabels?.[option] ?? option}</option>)}</select> : <input autoFocus={index===0} value={dialogValues[field.id] ?? ''} placeholder={field.placeholder ?? ''} onChange={event => setDialogValues(values => ({...values,[field.id]:event.target.value}))} onKeyDown={event => { if (event.key === 'Enter' && !workspaceDialog.fields.some(item => !dialogValues[item.id]?.trim())) submitWorkspaceDialog() }}/>}</label>)}</div>
       <div className="dialog-actions"><button className="dialog-cancel" onClick={() => setWorkspaceDialog(null)}>Cancel</button><button className="dialog-confirm" disabled={workspaceDialog.fields.some(field => !dialogValues[field.id]?.trim())} onClick={submitWorkspaceDialog}>{workspaceDialog.confirmLabel}<ArrowUpRight size={14}/></button></div>
     </section></div>}
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search across your system…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
