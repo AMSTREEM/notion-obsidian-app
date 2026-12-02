@@ -1171,3 +1171,37 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .money-category-list{display:grid;gap:10px}.money-category-list>div{display:grid;grid-template-columns:9px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:10px;color:var(--muted)}.money-category-list i{width:8px;height:8px;border-radius:3px}.money-category-list b{font:10px 'DM Mono',monospace;color:var(--ink)}
 @media(max-width:1000px){.money-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.money-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.money-summary-grid{grid-template-columns:1fr 1fr;gap:8px}.money-summary-grid>article{padding:13px}.money-panel{padding:15px}.money-form-row{grid-template-columns:1fr}.money-ledger-row{grid-template-columns:30px minmax(0,1fr) auto 24px;gap:7px}.money-ledger-row>strong{font-size:9px}}
+
+
+/* Money studio: matte surfaces, no metallic finishes or glossy gradients */
+.money-summary-grid>article{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:none;
+}
+.money-balance-card{
+  background:var(--paper)!important;
+  color:var(--ink);
+  border:1px solid var(--line)!important;
+  border-left:3px solid #6689a8!important;
+}
+.money-balance-card>span{color:var(--quiet)}
+.money-balance-card>strong{color:var(--ink)}
+.money-balance-card>small{color:var(--muted)}
+.money-panel{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-radius:10px;
+  box-shadow:none;
+}
+.money-type-toggle button.active{box-shadow:none;border:1px solid var(--line)}
+.money-submit{
+  background:#6689a8;
+  color:#fff;
+  box-shadow:none;
+  border-radius:6px;
+}
+.money-budget-track i{background:#6689a8}
+.money-donut{box-shadow:none}
+.money-donut:before{box-shadow:none}
