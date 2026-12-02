@@ -160,7 +160,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const goodHabitObservations = habitObservations.filter(item=>item.habit.kind!=='bad' && (item.status===true||item.status==='done'||item.status==='missed'))
   const completedHabitObservations = goodHabitObservations.filter(item=>item.status===true||item.status==='done').length
   const habitCompletionRate = goodHabitObservations.length ? Math.round(completedHabitObservations/goodHabitObservations.length*100) : null
-  const badHabitSlips = badHabits.reduce((sum,habit)=>sum+habitWeekDays.reduce((count,day)=>count+(habit.slips?.[day.key]??(habit.history?.[day.key]==='slip'?1:0)),0),0)
+  const badHabitSlips = habits.filter(habit=>habit.kind==='bad').reduce((sum,habit)=>sum+habitWeekDays.reduce((count,day)=>count+(habit.slips?.[day.key]??(habit.history?.[day.key]==='slip'?1:0)),0),0)
   const weeklyStudyMinutes = studentData.sessions.filter(session=>session.date>=habitWeekDays[0].key && session.date<=intelligenceToday).reduce((sum,session)=>sum+session.minutes,0)
   const knowledgeProcessed = knowledgeSources.filter(source=>source.status==='Processed').length
   const knowledgeInQueue = knowledgeSources.filter(source=>source.status==='Inbox'||source.status==='Reading').length
