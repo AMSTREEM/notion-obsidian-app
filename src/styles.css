@@ -905,3 +905,16 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .growth-habit-meter{height:5px;min-width:55px;flex:1;background:#e9e9df;overflow:hidden;border-radius:8px}
 .growth-habit-meter i{display:block;height:100%;background:#718b70;border-radius:8px;transition:width .2s ease}
 @media(max-width:700px){.growth-habit-form{grid-template-columns:1fr}.growth-habit-target{max-width:100%}.ref-habit-row{align-items:flex-start;flex-wrap:wrap}.ref-habit-row>.ref-habit-checks{margin-left:auto}}
+
+
+/* Planner / Student deadline bridge */
+.planner-deadline-panel{margin:18px 0 22px;padding:16px;background:#f3f1e9;border:1px solid #e4e0d5;border-left:3px solid #b27c58}
+.planner-deadline-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font:9px 'DM Mono',monospace;letter-spacing:.11em;color:#777d70}
+.planner-deadline-heading b{color:#9b6243}
+.planner-deadline-panel>button{width:100%;display:grid;grid-template-columns:1fr auto;gap:5px 12px;text-align:left;padding:11px 0;border:0;border-top:1px solid #ded9cc;background:transparent;color:#30342d;cursor:pointer}
+.planner-deadline-kind{grid-column:1/-1;font:8px 'DM Mono',monospace;letter-spacing:.1em;color:#a16c4c}
+.planner-deadline-panel>button>b{font:600 13px 'DM Sans',sans-serif}
+.planner-deadline-panel>button>small{font:10px 'DM Sans',sans-serif;color:#7d8177}
+.planner-deadline-panel>button>i{grid-column:2;grid-row:2/4;align-self:center;font:8px 'DM Mono',monospace;color:#77836f;font-style:normal}
+.ref-week-task-stack i.deadline{background:#f1e7dc;color:#945e3f;border-left:2px solid #b27c58}
+@media(max-width:700px){.planner-deadline-panel{padding:13px}.planner-deadline-panel>button{grid-template-columns:1fr}.planner-deadline-panel>button>i{grid-column:1;grid-row:auto}}
