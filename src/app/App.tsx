@@ -2,13 +2,14 @@ import { useEffect, useMemo, useState } from 'react'
 
 type Entry = { id: string; title: string; detail: string; area: string; done: boolean; date: string }
 type Note = { id: string; title: string; body: string; tag: string; date: string }
+type Review = { continue: string; change: string; next: string }
 const seed: Entry[] = [
   { id:'e1', title:'Read 20 pages', detail:'Deepen the ideas you are carrying.', area:'Mind', done:false, date:'Today' },
   { id:'e2', title:'Build the first FORMA prototype', detail:'Turn one clear idea into something usable.', area:'Work', done:false, date:'Today' },
   { id:'e3', title:'Strength session', detail:'Train with patience and intention.', area:'Body', done:true, date:'Today' },
 ]
 const areas = [{name:'Mind',sub:'Learning & ideas',n:'01'},{name:'Body',sub:'Health & energy',n:'02'},{name:'Work',sub:'Craft & enterprise',n:'03'},{name:'Money',sub:'Financial wellbeing',n:'04'},{name:'People',sub:'Relationships',n:'05'},{name:'Direction',sub:'Values & inner life',n:'06'}]
-const initialNotes: Note[] = [{id:'n1',title:'A note on becoming',body:'Growth is not a performance. It is the quiet accumulation of choices that begin to agree with the person you want to become.',tag:'Reflection',date:'DEC 02'}]
+const initialNotes: Note[] = [{id:'n1',title:'A note on becoming',body:'Growth is not a performance. It is the quiet accumulation of choices that begin to agree with the person you want to become.',tag:'Reflection',date:'DEC 02'}]\nconst emptyReview: Review = { continue: '', change: '', next: '' }
 const today = new Intl.DateTimeFormat('en', { weekday:'long', month:'long', day:'numeric' }).format(new Date())
 const read = <T,>(key:string, fallback:T):T => { try { const raw=localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback } catch { return fallback } }
 
@@ -17,13 +18,13 @@ type AppProps = { accountEmail: string; syncState: 'saved'|'saving'|'offline'|'e
 export default function App({ accountEmail, syncState, hasConflict, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [page,setPage]=useState('Today')
   const [entries,setEntries]=useState<Entry[]>(()=>read('forma.v2.entries',seed))
-  const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',initialNotes))
+  const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',initialNotes))\n  const [review,setReview]=useState<Review>(()=>read('forma.v2.review',emptyReview))
   const [capture,setCapture]=useState('')
   const [noteTitle,setNoteTitle]=useState('')
   const [noteBody,setNoteBody]=useState('')
   const [filter,setFilter]=useState('All')
   useEffect(()=>{localStorage.setItem('forma.v2.entries',JSON.stringify(entries));window.dispatchEvent(new Event('forma:local-change'))},[entries])
-  useEffect(()=>{localStorage.setItem('forma.v2.notes',JSON.stringify(notes));window.dispatchEvent(new Event('forma:local-change'))},[notes])
+  useEffect(()=>{localStorage.setItem('forma.v2.notes',JSON.stringify(notes));window.dispatchEvent(new Event('forma:local-change'))},[notes])\n  useEffect(()=>{localStorage.setItem('forma.v2.review',JSON.stringify(review));window.dispatchEvent(new Event('forma:local-change'))},[review])
   const completed=entries.filter(x=>x.done).length
   const progress=entries.length?Math.round(completed/entries.length*100):0
   const visible=useMemo(()=>entries.filter(x=>filter==='All'||x.area===filter),[entries,filter])
@@ -42,7 +43,7 @@ export default function App({ accountEmail, syncState, hasConflict, onReloadClou
       {page==='Notebook'&&<section className="subpage"><div className="eyebrow">THE NOTEBOOK / 03</div><h1>Keep what<br/><em>matters.</em></h1><p className="sub-intro">Ideas, observations and fragments worth returning to. Your second brain begins with paying attention.</p><div className="note-composer"><input value={noteTitle} onChange={e=>setNoteTitle(e.target.value)} placeholder="A title for this thought"/><textarea value={noteBody} onChange={e=>setNoteBody(e.target.value)} placeholder="Write without organising it yet…"/><button onClick={()=>{if(noteTitle.trim()||noteBody.trim()){setNotes(v=>[{id:crypto.randomUUID(),title:noteTitle||'Untitled thought',body:noteBody,tag:'Unsorted',date:'JUST NOW'},...v]);setNoteTitle('');setNoteBody('')}}}>SAVE TO NOTEBOOK ↗</button></div><div className="notes-grid">{notes.map(n=><article className="note-card" key={n.id}><div className="eyebrow">{n.tag} <i> / </i> {n.date}</div><h2>{n.title}</h2><p>{n.body}</p></article>)}</div></section>}
       {page==='Learning'&&<section className="subpage"><div className="eyebrow">THE LEARNING ROOM / 04</div><h1>Study with<br/><em>intention.</em></h1><p className="sub-intro">A place for courses, reading, active recall and the slow work of understanding. Build knowledge you can actually use.</p><div className="manifesto-panel"><span>01 / PRINCIPLE</span><h2>Understanding over completion.</h2><p>Track what you can explain, practise what you cannot yet do, and return to the ideas that change how you think.</p></div><button className="text-action" onClick={()=>setPage('Notebook')}>CAPTURE A QUESTION IN YOUR NOTEBOOK ↗</button></section>}
       {page==='Workroom'&&<section className="subpage"><div className="eyebrow">THE WORKROOM / 05</div><h1>Make something<br/><em>real.</em></h1><p className="sub-intro">Projects, clients, experiments and the craft of turning intention into useful work.</p><div className="manifesto-panel"><span>01 / PRINCIPLE</span><h2>Make the work visible.</h2><p>Give every meaningful project a clear next action. Separate motion from progress. Keep the promise to ship.</p></div><button className="text-action" onClick={()=>{setPage('Today');setFilter('Work')}}>SEE TODAY'S WORK COMMITMENTS ↗</button></section>}
-      {page==='Review'&&<section className="subpage"><div className="eyebrow">THE REVIEW / 06</div><h1>Look back.<br/><em>Look forward.</em></h1><p className="sub-intro">Reflection turns experience into direction. Take a moment to notice what happened without turning your life into a performance metric.</p><div className="review-sheet"><span>THIS MOMENT, THIS SEASON</span><h2>What deserves to continue?</h2><textarea placeholder="What worked, and why?"/><h2>What needs to change?</h2><textarea placeholder="What did you learn?"/><h2>What matters next?</h2><textarea placeholder="One honest next step…"/></div></section>}
+      {page==='Review'&&<section className="subpage"><div className="eyebrow">THE REVIEW / 06</div><h1>Look back.<br/><em>Look forward.</em></h1><p className="sub-intro">Reflection turns experience into direction. Take a moment to notice what happened without turning your life into a performance metric.</p><div className="review-sheet"><span>THIS MOMENT, THIS SEASON</span><h2>What deserves to continue?</h2><textarea value={review.continue} onChange={e=>setReview(v=>({...v,continue:e.target.value}))} placeholder="What worked, and why?"/><h2>What needs to change?</h2><textarea value={review.change} onChange={e=>setReview(v=>({...v,change:e.target.value}))} placeholder="What did you learn?"/><h2>What matters next?</h2><textarea value={review.next} onChange={e=>setReview(v=>({...v,next:e.target.value}))} placeholder="One honest next step…"/></div></section>}
     </main>
     <footer className="footer"><span>FORMA® — YOUR LIFE, IN FORMATION</span><span>QUIET CONSISTENCY. CONSIDERED GROWTH.</span><span>V.02 / PRIVATE BY DESIGN</span></footer>
   </div>
