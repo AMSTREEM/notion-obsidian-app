@@ -145,6 +145,25 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
   const habitWeekDays = Array.from({length:7},(_,index)=>{const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-(6-index));return {key:dateKey(date),label:date.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2).toUpperCase()}})
   const openTasks = tasks.filter(t => !t.done)
+  const intelligenceToday = dateKey(new Date())
+  const intelligenceHorizon = new Date(); intelligenceHorizon.setDate(intelligenceHorizon.getDate()+7)
+  const intelligenceHorizonKey = dateKey(intelligenceHorizon)
+  const overdueTasks = openTasks.filter(task => !!task.dueDate && task.dueDate < intelligenceToday)
+  const dueSoonTasks = openTasks.filter(task => !!task.dueDate && task.dueDate >= intelligenceToday && task.dueDate <= intelligenceHorizonKey)
+  const overdueAssignments = studentData.assignments.filter(item=>item.status!=='Submitted' && item.dueDate && item.dueDate < intelligenceToday)
+  const upcomingAssignments = studentData.assignments.filter(item=>item.status!=='Submitted' && item.dueDate && item.dueDate >= intelligenceToday && item.dueDate <= intelligenceHorizonKey)
+  const upcomingExams = studentData.exams.filter(item=>item.date>=intelligenceToday && item.date<=intelligenceHorizonKey).sort((a,b)=>a.date.localeCompare(b.date))
+  const activeProjects = projects.filter(project=>project.status==='Active')
+  const projectsWithoutOpenTasks = activeProjects.filter(project=>!openTasks.some(task=>task.projectId===project.id))
+  const goalProgress = goals.length ? Math.round(goals.reduce((sum,goal)=>sum+Math.max(0,Math.min(100,goal.progress)),0)/goals.length) : null
+  const habitObservations = habits.flatMap(habit=>habitWeekDays.map(day=>({habit,day,status:habit.history?.[day.key]}))).filter(item=>item.status!==undefined)
+  const goodHabitObservations = habitObservations.filter(item=>item.habit.kind!=='bad' && (item.status===true||item.status==='done'||item.status==='missed'))
+  const completedHabitObservations = goodHabitObservations.filter(item=>item.status===true||item.status==='done').length
+  const habitCompletionRate = goodHabitObservations.length ? Math.round(completedHabitObservations/goodHabitObservations.length*100) : null
+  const badHabitSlips = badHabits.reduce((sum,habit)=>sum+habitWeekDays.reduce((count,day)=>count+(habit.slips?.[day.key]??(habit.history?.[day.key]==='slip'?1:0)),0),0)
+  const weeklyStudyMinutes = studentData.sessions.filter(session=>session.date>=habitWeekDays[0].key && session.date<=intelligenceToday).reduce((sum,session)=>sum+session.minutes,0)
+  const knowledgeProcessed = knowledgeSources.filter(source=>source.status==='Processed').length
+  const knowledgeInQueue = knowledgeSources.filter(source=>source.status==='Inbox'||source.status==='Reading').length
   const goodHabits = habits.filter(h => h.kind !== 'bad')
   const badHabits = habits.filter(h => h.kind === 'bad')
   const lifeAssessment = lifeAreas.map(area => {
@@ -723,19 +742,61 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           {!projects.length&&<div className="work-empty"><b>No engagements created</b><span>Start a client or internal project and attach its next actions.</span><button onClick={createProject}>Start an engagement <ArrowUpRight size={12}/></button></div>}
         </section>
       </section> : active === 'Intelligence' ? <section className="module-view intelligence-view">
-        <div className="module-eyebrow">06 / CROSS-SYSTEM INTELLIGENCE</div><div className="module-heading"><div><h1>See the<em> connections.</em></h1><p>Insights grounded in the information you have actually recorded across FORMA.</p></div></div>
-        <div className="workspace-intro"><div><span>OPEN ACTIONS</span><b>{String(openTasks.length).padStart(2,'0')}</b><small> ACROSS LIFE</small></div><div><span>ACTIVE PROJECTS</span><b>{String(projects.filter(p=>p.status==='Active'||p.status==='Planning').length).padStart(2,'0')}</b><small> IN MOTION</small></div><div><span>KNOWLEDGE ITEMS</span><b>{String(notes.length+pages.length+knowledgeSources.length+databases.reduce((n,d)=>n+d.records.length,0)).padStart(2,'0')}</b><small> CAPTURED</small></div><p>These signals update from your workspace. FORMA will not invent activity or infer personal scores from missing data.</p></div>
-        <div className="workspace-library-grid"><section className="workspace-library-section"><div className="workspace-section-heading"><div><span>01 / SYSTEM COVERAGE</span><h2>Your connected systems</h2><p>Current activity by operating system.</p></div></div><div className="intelligence-signal-list">
-          <button onClick={()=>setActive('Atlas')}><Compass size={17}/><span><b>Core OS</b><small>Profile, preferences and command centre</small></span><strong>READY</strong></button>
-          <button onClick={()=>setActive('Tasks')}><Activity size={17}/><span><b>Life OS</b><small>{tasks.length} tasks · {habits.length} habits · {goals.length} goals · {projects.length} projects</small></span><strong>{tasks.length+habits.length+goals.length+projects.length?'ACTIVE':'AWAITING DATA'}</strong></button>
-          <button onClick={()=>setActive('Student OS')}><GraduationCap size={17}/><span><b>Student OS</b><small>{studentData.courses.length} courses · {studentData.assignments.length} assignments · {studentData.exams.length} exams</small></span><strong>{studentData.courses.length?'ACTIVE':'AWAITING DATA'}</strong></button>
-          <button onClick={()=>setActive('Creator OS')}><BriefcaseBusiness size={17}/><span><b>Creator / Work OS</b><small>{projects.length} shared projects · {tasks.filter(t=>/work|creator|client|business|content/i.test(t.area+' '+t.title)).length} work-related actions</small></span><strong>{projects.length?'ACTIVE':'READY'}</strong></button>
-          <button onClick={()=>setActive('Knowledge')}><BookOpen size={17}/><span><b>Second Brain</b><small>{notes.length} captures · {pages.length} pages · {knowledgeSources.length} sources · {databases.length} collections</small></span><strong>{notes.length+pages.length+databases.length?'ACTIVE':'AWAITING DATA'}</strong></button>
-        </div></section><section className="workspace-library-section"><div className="workspace-section-heading"><div><span>02 / OBSERVED SIGNALS</span><h2>What needs attention</h2><p>Simple, explainable signals from live records.</p></div></div><div className="intelligence-insight-list">
-          <article><span>EXECUTION</span><b>{openTasks.length ? openTasks.length+' tasks remain open.' : 'No open tasks right now.'}</b><p>{openTasks.length ? 'Review priorities and due dates in Life OS.' : 'Your task register currently has no outstanding actions.'}</p><button onClick={()=>setActive('Tasks')}>Review tasks <ArrowUpRight size={13}/></button></article>
-          <article><span>PROJECT MOMENTUM</span><b>{projects.filter(p=>p.status==='Active').length} active projects.</b><p>{projects.filter(p=>p.status==='Active').length ? 'Open a project to review its next actions and deadlines.' : 'Create or activate a project when you have an outcome to move forward.'}</p><button onClick={()=>setActive('Projects')}>Review projects <ArrowUpRight size={13}/></button></article>
-          <article><span>KNOWLEDGE</span><b>{notes.length+pages.length} captured knowledge items.</b><p>Keep useful research, ideas and notes connected to the work they support.</p><button onClick={()=>setActive('Knowledge')}>Open Second Brain <ArrowUpRight size={13}/></button></article>
-        </div></section></div>
+        <div className="module-eyebrow">06 / CROSS-SYSTEM INTELLIGENCE</div>
+        <div className="module-heading"><div><h1>Your system,<em> in focus.</em></h1><p>A live operational briefing assembled from recorded activity. No assumed progress, invented streaks or personal ratings.</p></div></div>
+        <div className="intelligence-briefing-bar"><div><span>BRIEFING DATE</span><b>{new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</b></div><div><span>REVIEW WINDOW</span><b>Today + next 7 days</b></div><div><span>RECORDED SIGNALS</span><b>{tasks.length+habits.length+projects.length+goals.length+studentData.assignments.length+studentData.exams.length+knowledgeSources.length} active records</b></div></div>
+        <section className="intelligence-section"><div className="intelligence-section-heading"><div><span>01 / PRIORITY RADAR</span><h2>What needs attention</h2><p>Time-sensitive records first. Each signal links back to its source.</p></div><span className="intelligence-window-label">NEXT 7 DAYS</span></div>
+          <div className="intelligence-radar-grid">
+            <article className={overdueTasks.length||overdueAssignments.length?'attention':''}><span>OVERDUE ACTIONS</span><b>{overdueTasks.length+overdueAssignments.length}</b><p>{overdueTasks.length} tasks and {overdueAssignments.length} assignments past their due date.</p><button onClick={()=>setActive(overdueAssignments.length?'Student OS':'Tasks')}>Review overdue <ArrowUpRight size={13}/></button></article>
+            <article className={dueSoonTasks.length||upcomingAssignments.length?'attention':''}><span>COMING DUE</span><b>{dueSoonTasks.length+upcomingAssignments.length}</b><p>{dueSoonTasks.length} tasks and {upcomingAssignments.length} assignments due within seven days.</p><button onClick={()=>setActive(upcomingAssignments.length?'Student OS':'Tasks')}>Review deadlines <ArrowUpRight size={13}/></button></article>
+            <article className={upcomingExams.length?'attention':''}><span>UPCOMING EXAMS</span><b>{upcomingExams.length}</b><p>{upcomingExams.length?upcomingExams.slice(0,2).map(exam=>exam.title+' · '+new Date(exam.date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})).join(' / '):'No exams recorded in the next seven days.'}</p><button onClick={()=>setActive('Student OS')}>Open Student OS <ArrowUpRight size={13}/></button></article>
+            <article><span>PROJECTS NEEDING ACTION</span><b>{projectsWithoutOpenTasks.length}</b><p>{projectsWithoutOpenTasks.length?'Active projects currently have no open tasks linked to them.':'Every active project has an open task, or there are no active projects.'}</p><button onClick={()=>setActive('Projects')}>Review portfolio <ArrowUpRight size={13}/></button></article>
+          </div>
+        </section>
+        <div className="intelligence-deep-grid">
+          <section className="intelligence-section"><div className="intelligence-section-heading"><div><span>02 / EXECUTION & DIRECTION</span><h2>Work in motion</h2><p>Progress and workload from your current records.</p></div></div>
+            <div className="intelligence-metric-stack">
+              <div><span><b>Open tasks</b><small>{tasks.length?tasks.filter(task=>task.done).length+' of '+tasks.length+' completed':'No tasks recorded yet'}</small></span><strong>{openTasks.length}</strong></div>
+              <div><span><b>Active projects</b><small>{projects.filter(project=>project.status==='Planning').length} in planning · {projects.filter(project=>project.status==='Paused').length} paused</small></span><strong>{activeProjects.length}</strong></div>
+              <div><span><b>Goal progress</b><small>{goalProgress===null?'No goals recorded':goals.length+' goals · average recorded progress'}</small></span><strong>{goalProgress===null?'—':goalProgress+'%'}</strong></div>
+            </div>
+            <div className="intelligence-footnote">{projectsWithoutOpenTasks.length?projectsWithoutOpenTasks.length+' active project(s) have no linked open task. Consider defining the next action.':'Project support check: no active projects are missing linked open tasks.'}</div>
+            <button className="intelligence-text-link" onClick={()=>setActive('Projects')}>Open project portfolio <ArrowUpRight size={13}/></button>
+          </section>
+          <section className="intelligence-section"><div className="intelligence-section-heading"><div><span>03 / CONSISTENCY RECORD</span><h2>Habit observations</h2><p>Only check-ins that were actually recorded in the last seven days.</p></div></div>
+            {habitCompletionRate===null&&!badHabits.length?<div className="intelligence-no-data"><b>No habit observations yet</b><span>Record check-ins in Life OS to establish a meaningful pattern.</span></div>:<div className="intelligence-metric-stack">
+              <div><span><b>Good habit completion</b><small>{goodHabitObservations.length} recorded check-ins · {completedHabitObservations} completed</small></span><strong>{habitCompletionRate===null?'—':habitCompletionRate+'%'}</strong></div>
+              <div><span><b>Bad habit slips</b><small>Recorded slips across {badHabits.length} tracked habits</small></span><strong>{badHabitSlips}</strong></div>
+              <div><span><b>Observation coverage</b><small>{habitObservations.length} dated habit records</small></span><strong>{habits.length?new Set(habitObservations.map(item=>item.habit.id)).size+'/'+habits.length:'—'}</strong></div>
+            </div>}
+            <div className="intelligence-footnote">A missing check-in is treated as unknown—not as a success or a miss.</div><button className="intelligence-text-link" onClick={()=>setActive('Habits')}>Open habit tracker <ArrowUpRight size={13}/></button>
+          </section>
+          <section className="intelligence-section"><div className="intelligence-section-heading"><div><span>04 / STUDENT SYSTEM</span><h2>Academic runway</h2><p>Study effort and coursework deadlines currently on record.</p></div></div>
+            <div className="intelligence-metric-stack">
+              <div><span><b>Study time</b><small>Recorded sessions · last seven days</small></span><strong>{weeklyStudyMinutes>=60?Math.floor(weeklyStudyMinutes/60)+'h '+weeklyStudyMinutes%60+'m':weeklyStudyMinutes+'m'}</strong></div>
+              <div><span><b>Unsubmitted assignments</b><small>{overdueAssignments.length} overdue · {upcomingAssignments.length} due soon</small></span><strong>{studentData.assignments.filter(item=>item.status!=='Submitted').length}</strong></div>
+              <div><span><b>Courses</b><small>{studentData.exams.length} exams/tests recorded overall</small></span><strong>{studentData.courses.length}</strong></div>
+            </div>
+            <button className="intelligence-text-link" onClick={()=>setActive('Student OS')}>Open academic hub <ArrowUpRight size={13}/></button>
+          </section>
+          <section className="intelligence-section"><div className="intelligence-section-heading"><div><span>05 / KNOWLEDGE FLOW</span><h2>From capture to use</h2><p>How your reference library is moving through its workflow.</p></div></div>
+            <div className="intelligence-metric-stack">
+              <div><span><b>Processed sources</b><small>Marked as reviewed or processed</small></span><strong>{knowledgeProcessed}</strong></div>
+              <div><span><b>Reading queue</b><small>Inbox and currently reading</small></span><strong>{knowledgeInQueue}</strong></div>
+              <div><span><b>Connected sources</b><small>Linked to a project or workspace page</small></span><strong>{knowledgeSources.filter(source=>!!source.pageId||!!source.projectId).length}</strong></div>
+            </div>
+            <button className="intelligence-text-link" onClick={()=>setActive('Knowledge')}>Open Second Brain <ArrowUpRight size={13}/></button>
+          </section>
+        </div>
+        <section className="intelligence-section intelligence-coverage"><div className="intelligence-section-heading"><div><span>06 / SYSTEM COVERAGE</span><h2>Six systems. One workspace.</h2><p>See where your records live and move directly to the relevant system.</p></div></div><div className="intelligence-signal-list">
+          <button onClick={()=>setActive('Atlas')}><Compass size={17}/><span><b>Core OS</b><small>Command centre, profile and preferences</small></span><strong>FOUNDATION</strong></button>
+          <button onClick={()=>setActive('Tasks')}><Activity size={17}/><span><b>Life OS</b><small>{tasks.length} tasks · {habits.length} habits · {goals.length} goals · {projects.length} projects</small></span><strong>{tasks.length+habits.length+goals.length+projects.length?'ACTIVE':'NO RECORDS'}</strong></button>
+          <button onClick={()=>setActive('Student OS')}><GraduationCap size={17}/><span><b>Student OS</b><small>{studentData.courses.length} courses · {studentData.assignments.length} assignments · {studentData.exams.length} exams</small></span><strong>{studentData.courses.length||studentData.assignments.length?'ACTIVE':'NO RECORDS'}</strong></button>
+          <button onClick={()=>setActive('Creator OS')}><BriefcaseBusiness size={17}/><span><b>Creator / Work OS</b><small>{workClients.length} clients · {workDeliverables.length} deliverables · {contentPipeline.length} content items</small></span><strong>{workClients.length+workDeliverables.length+contentPipeline.length?'ACTIVE':'NO RECORDS'}</strong></button>
+          <button onClick={()=>setActive('Knowledge')}><BookOpen size={17}/><span><b>Second Brain</b><small>{notes.length} captures · {pages.length} pages · {knowledgeSources.length} sources · {databases.length} collections</small></span><strong>{notes.length+pages.length+knowledgeSources.length?'ACTIVE':'NO RECORDS'}</strong></button>
+          <button onClick={()=>setActive('Intelligence')}><BrainCircuit size={17}/><span><b>Intelligence</b><small>Operational briefing across your workspace records</small></span><strong>LIVE</strong></button>
+        </div></section>
+        <p className="intelligence-disclaimer">FORMA reports what has been entered and what can be calculated from it. It does not judge personal worth, assume missing activity or make unsupported predictions.</p>
       </section> : active === 'Student OS' ? <StudentOS data={studentData} onChange={setStudentData} onBack={() => setActive('Atlas')} onCreateTask={(assignment:StudentAssignment)=>setTasks(list=>[...list,{id:crypto.randomUUID(),title:assignment.title,area:'Study',done:false,priority:assignment.priority,dueDate:assignment.dueDate}])}/> : active === 'Workspace' ? <section className="module-view workspace-view">
         <div className="module-eyebrow">WORKSPACE / CREATION</div><div className="module-heading"><div><h1>Workspace<em>.</em></h1><p>Pages and collections — two ways to shape your own system.</p></div><div className="workspace-actions"><button className="module-secondary" onClick={createDatabase}><Grid2X2 size={14}/> New collection</button><button className="module-primary" onClick={createPage}><Plus size={15}/> New page</button></div></div>
         <div className="workspace-intro"><div><span>YOUR LIBRARY</span><b>{String(pages.length).padStart(2, '0')}</b><small> PAGES</small></div><div><span>COLLECTIONS</span><b>{String(databases.length).padStart(2, '0')}</b><small> DATABASES</small></div><p>Pages hold your thinking. Collections organise information you want to track.</p></div>
