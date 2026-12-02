@@ -1205,3 +1205,90 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .money-budget-track i{background:#6689a8}
 .money-donut{box-shadow:none}
 .money-donut:before{box-shadow:none}
+
+
+/* GLOBAL SURFACE SYSTEM — matte, precise, consistent across every palette */
+.forma-app .planner-welcome{
+  position:relative;
+  overflow:visible;
+  padding:8px 0 25px;
+  border:0;
+  border-bottom:1px solid var(--line);
+  border-radius:0;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.forma-app .planner-welcome:before,
+.forma-app .planner-welcome:after{content:none!important;display:none!important}
+.forma-app .planner-widget,
+.forma-app .life-balance-widget,
+.forma-app .life-score-panel,
+.forma-app .life-progress-strip,
+.forma-app .money-panel,
+.forma-app .money-summary-grid>article,
+.forma-app .dashboard-panel,
+.forma-app .project-work-card,
+.forma-app .note-card,
+.forma-app .collection-card,
+.forma-app .page-library-card,
+.forma-app .project-card,
+.forma-app .settings-card,
+.forma-app .database-board-column{
+  background:var(--paper)!important;
+  background-image:none!important;
+  border:1px solid var(--line);
+  box-shadow:none!important;
+  backdrop-filter:none!important;
+  -webkit-backdrop-filter:none!important;
+}
+.forma-app .life-balance-widget{
+  border-radius:10px!important;
+  overflow:hidden;
+}
+.forma-app .life-balance-widget:before,
+.forma-app .life-balance-widget:after{content:none!important;display:none!important}
+.forma-app .life-score-panel{border-radius:8px}
+.forma-app .life-progress-strip{
+  background:var(--paper-deep)!important;
+  border-radius:8px;
+}
+.forma-app .life-progress-track{
+  background:color-mix(in srgb,var(--line) 78%,var(--paper));
+  box-shadow:none;
+}
+.forma-app .life-progress-track i{
+  background:var(--green);
+  box-shadow:none;
+}
+.forma-app .planner-widget{border-radius:9px}
+.forma-app .money-balance-card{
+  background:var(--paper)!important;
+  border:1px solid var(--line)!important;
+  border-left:2px solid var(--blue)!important;
+  color:var(--ink)!important;
+}
+.forma-app .money-balance-card>span,
+.forma-app .money-balance-card>small{color:var(--muted)!important}
+.forma-app .money-balance-card>strong{color:var(--ink)!important}
+.forma-app .note-card:hover,
+.forma-app .collection-card:hover,
+.forma-app .page-library-card:hover,
+.forma-app .project-card:hover{
+  box-shadow:none!important;
+  transform:translateY(-1px);
+  border-color:var(--muted);
+}
+.forma-app .module-primary,
+.forma-app .header-add,
+.forma-app .setup-finish,
+.forma-app .modal-actions button,
+.forma-app .money-submit{
+  box-shadow:none!important;
+}
+.forma-app .module-primary:hover,
+.forma-app .header-add:hover,
+.forma-app .setup-finish:hover,
+.forma-app .modal-actions button:hover,
+.forma-app .money-submit:hover{
+  box-shadow:none!important;
+}
