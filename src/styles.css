@@ -815,3 +815,19 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .brain-retrieval-foot span{font:7px 'DM Mono',monospace;letter-spacing:.7px;color:#8b9384}
 .brain-retrieval-foot button{border:0;background:transparent;color:#66785f;font:8px 'DM Mono',monospace;cursor:pointer}
 @media(max-width:700px){.brain-retrieval-strip{padding:16px 13px}.brain-retrieval-head{align-items:flex-start;flex-direction:column;gap:10px}.brain-retrieval-head h2{font-size:23px}.brain-retrieval-grid{grid-template-columns:1fr;gap:13px}.brain-retrieval-list.resource{border-left:0;border-top:1px solid #d0d9ca;padding:12px 0 0}.brain-retrieval-foot{align-items:flex-start;flex-direction:column}.brain-retrieval-foot span{font-size:6px}}
+
+
+/* Workroom — project milestone tracking */
+.project-progress-meta{display:flex;justify-content:space-between;align-items:center;margin:15px 0 6px;color:#898477;font:7px 'DM Mono',monospace;letter-spacing:.6px}
+.project-progress-meta b{font:11px Georgia,serif;color:#58634f}
+.project-progress-track{height:4px;background:#ebe7dd;overflow:hidden;margin-bottom:11px}
+.project-progress-track i{display:block;height:100%;background:#819477;transition:width .2s ease}
+.project-milestone-list{display:flex;flex-direction:column;gap:7px;margin:10px 0 12px}
+.project-milestone-list label{display:flex;align-items:flex-start;gap:8px;font:10px/1.4 'DM Sans',sans-serif;color:#6e6a60;cursor:pointer}
+.project-milestone-list input{accent-color:#71866a;margin:1px 0 0}
+.project-milestone-list .is-done{text-decoration:line-through;color:#a29e93}
+.project-milestone-add{display:flex;gap:5px;margin:10px 0 12px}
+.project-milestone-add input{min-width:0;flex:1;border:1px solid #e4ded3;background:#faf8f2;padding:7px 8px;font:9px 'DM Sans',sans-serif;outline:none}
+.project-milestone-add input:focus{border-color:#a5b39b}
+.project-milestone-add button{width:29px;border:1px solid #d8dfd1;background:#e8ede3;color:#56694f;font-size:16px;cursor:pointer}
+@media(max-width:700px){.ref-work-board{grid-template-columns:1fr}.ref-work-column{min-height:0}.project-milestone-list label{font-size:11px}.project-milestone-add input{font-size:11px}}
