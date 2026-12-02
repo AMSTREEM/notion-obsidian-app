@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { migrateLegacyFormaData } from './legacyMigration'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High' }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
@@ -16,6 +17,7 @@ const uid=()=>crypto.randomUUID()
 const money=(n:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n)
 type Props={accountEmail:string;syncState:'saved'|'saving'|'offline'|'error'|'conflict';hasConflict:boolean;onReloadCloud:()=>void;onDownloadLocalCopy:()=>void;onSignOut:()=>void}
 export default function App({accountEmail,syncState,hasConflict,onReloadCloud,onDownloadLocalCopy,onSignOut}:Props){
+ migrateLegacyFormaData()
  const [page,setPage]=useState('Home'),[query,setQuery]=useState(''),[capture,setCapture]=useState('')
  const [tasks,setTasks]=useState<Task[]>(()=>read(key.tasks,[])),[goals,setGoals]=useState<Goal[]>(()=>read(key.goals,[])),[habits,setHabits]=useState<Habit[]>(()=>read(key.habits,[])),[notes,setNotes]=useState<Note[]>(()=>read(key.notes,[])),[study,setStudy]=useState<Study[]>(()=>read(key.study,[])),[projects,setProjects]=useState<Project[]>(()=>read(key.projects,[])),[transactions,setTransactions]=useState<Transaction[]>(()=>read(key.money,[])),[review,setReview]=useState<Review>(()=>read(key.review,{wins:'',lessons:'',next:''}))
  const [draft,setDraft]=useState({title:'',area:areas[0],date:today,priority:'Normal' as Task['priority']})
