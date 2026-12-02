@@ -114,7 +114,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function finishSetup() {
     setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion }); setShowSetup(false)
   }
-  const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase())), [tasks, search])
+  const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase()) || t.area.toLowerCase().includes(search.toLowerCase()) || (t.projectId ? projects.find(p => p.id === t.projectId)?.title.toLowerCase().includes(search.toLowerCase()) : false)), [tasks, projects, search])
   const visibleProjects = useMemo(() => projects.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())), [projects, search])
   const visibleGoals = useMemo(() => goals.filter(g => g.title.toLowerCase().includes(search.toLowerCase()) || g.description.toLowerCase().includes(search.toLowerCase())), [goals, search])
   const visibleHabits = useMemo(() => habits.filter(h => h.title.toLowerCase().includes(search.toLowerCase()) || h.detail.toLowerCase().includes(search.toLowerCase())), [habits, search])
@@ -139,7 +139,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     })
   })() : []
   const visibleDatabases = useMemo(() => databases.filter(db => db.title.toLowerCase().includes(search.toLowerCase()) || db.records.some(record => record.title.toLowerCase().includes(search.toLowerCase()) || Object.values(record.values).some(value => String(value).toLowerCase().includes(search.toLowerCase())))), [databases, search])
-  const filteredTasks = tasks.filter(t => filter === 'All' || (filter === 'Open' ? !t.done : t.done))
+  const filteredTasks = tasks.filter(t => (filter === 'All' || (filter === 'Open' ? !t.done : t.done)) && (t.title.toLowerCase().includes(search.toLowerCase()) || t.area.toLowerCase().includes(search.toLowerCase()) || (t.projectId ? (projects.find(p => p.id === t.projectId)?.title || '').toLowerCase().includes(search.toLowerCase()) : false)))
 
   function openModal(kind: 'task' | 'capture' | 'habit') {
     setEditingTaskId(null); setModal(kind); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setTaskDueDate(''); setTaskStartTime(''); setTaskDuration(60)
@@ -821,8 +821,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <div className="dialog-actions"><button className="dialog-cancel" onClick={() => setWorkspaceDialog(null)}>Cancel</button><button className="dialog-confirm" disabled={workspaceDialog.fields.some(field => !dialogValues[field.id]?.trim())} onClick={submitWorkspaceDialog}>{workspaceDialog.confirmLabel}<ArrowUpRight size={14}/></button></div>
     </section></div>}
     {showSearch && <div className="forma-overlay search-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setShowSearch(false) }}><section className="forma-search"><Search size={18}/><input autoFocus value={search} onChange={e => setSearch(e.target.value)} placeholder="Search across your system…"/><button onClick={() => { setShowSearch(false); setSearch('') }}><X size={17}/></button><div className="search-results">
-      {visibleTasks.slice(0, 5).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}
-      {visibleNotes.slice(0, 5).map(note => <button key={note.id} onClick={() => { setShowSearch(false); setActive('Knowledge') }}><span>{note.text}</span><small>NOTE</small></button>)}
+      {visibleTasks.slice(0, 5).map(task => <button key={task.id} onClick={() => { setShowSearch(false); setFilter('All'); setActive('Tasks') }}><span>{task.title}</span><small>TASK</small></button>)}
+      {visibleNotes.slice(0, 5).map(note => <button key={note.id} onClick={() => { setKnowledgeQuery(note.text); setShowSearch(false); setActive('Knowledge') }}><span>{note.text}</span><small>NOTE</small></button>)}
       {visibleDatabases.slice(0, 5).map(db => <button key={db.id} onClick={() => { setSelectedDatabaseId(db.id); setShowSearch(false); setActive('Database') }}><span>{db.title}</span><small>COLLECTION</small></button>)}
       {visiblePages.slice(0, 5).map(page => <button key={page.id} onClick={() => { setSelectedPageId(page.id); setShowSearch(false); setActive('Page') }}><span>{page.title || 'Untitled page'}</span><small>PAGE</small></button>)}
       {visibleProjects.slice(0, 4).map(project => <button key={project.id} onClick={() => { setShowSearch(false); setActive('Projects') }}><span>{project.title}</span><small>PROJECT</small></button>)}
