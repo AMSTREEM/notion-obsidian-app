@@ -2651,3 +2651,18 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .student-lecture-notes article h3{font:650 16px "Manrope",sans-serif;letter-spacing:-.03em;color:var(--ink);margin:7px 0}
 .forma-app .student-lecture-notes article p{white-space:pre-wrap;color:var(--muted);font-size:11px;line-height:1.75;margin:8px 0 0}
 @media(max-width:680px){.forma-app .student-semester-overview{grid-template-columns:1fr 1fr}.forma-app .student-semester-overview>div:first-child{grid-column:1/-1;border-bottom:1px solid var(--line)}.forma-app .student-semester-overview>div:nth-child(2){border-right:1px solid var(--line)}.forma-app .student-lecture-notes{grid-template-columns:1fr}}
+
+
+/* Unified academic calendar signals */
+.calendar-event.class{border-left:2px solid #3988b8;background:color-mix(in srgb,#3988b8 12%,var(--paper));}
+.calendar-event.assignment{border-left:2px solid #b47a36;background:color-mix(in srgb,#b47a36 12%,var(--paper));}
+.calendar-event.exam{border-left:2px solid #a65365;background:color-mix(in srgb,#a65365 13%,var(--paper));}
+.class-dot{background:#3988b8}.assignment-dot{background:#b47a36}.exam-dot{background:#a65365}
+.academic-calendar-agenda,.academic-calendar-deadlines{margin:12px 0 20px;padding:0 0 15px;border-bottom:1px solid var(--line)}
+.academic-calendar-row{display:grid;width:100%;grid-template-columns:112px 90px minmax(0,1fr);align-items:center;gap:10px;padding:11px 9px;border:0;border-left:2px solid #3988b8;background:color-mix(in srgb,#3988b8 8%,var(--paper));color:var(--ink);text-align:left;margin:5px 0}
+.academic-calendar-row time,.academic-calendar-row span{font:9px 'DM Mono',monospace;color:var(--muted)}
+.academic-calendar-row b{font-size:11px;color:var(--ink)}
+.academic-calendar-deadlines>button{display:flex;align-items:center;gap:12px;width:100%;padding:9px 10px;border:0;border-left:2px solid #b47a36;background:color-mix(in srgb,#b47a36 8%,var(--paper));color:var(--ink);text-align:left;margin:5px 0}
+.academic-calendar-deadlines>button span{min-width:72px;font:8px 'DM Mono',monospace;color:var(--muted);text-transform:uppercase}
+.academic-calendar-deadlines>button b{font-size:10px;font-weight:500}
+@media(max-width:650px){.academic-calendar-row{grid-template-columns:90px 65px minmax(0,1fr);gap:7px}.academic-calendar-row span{grid-column:2/-1}}
