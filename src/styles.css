@@ -2696,3 +2696,51 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
   .intelligence-signal-list button strong { margin-left:30px; }
   .creator-os-view .project-board { grid-template-columns:1fr; }
 }
+
+
+/* Creator / Work OS — relationship, delivery and publishing workbench */
+.creator-os-view .work-command-actions { display:flex; flex-wrap:wrap; gap:8px; margin:22px 0 28px; }
+.creator-os-view .work-command-actions button { display:inline-flex; align-items:center; gap:7px; border:1px solid var(--line); background:transparent; color:var(--text); padding:9px 12px; font-size:11px; font-weight:650; cursor:pointer; }
+.creator-os-view .work-command-actions button:hover { border-color:var(--accent); color:var(--accent); }
+.creator-os-view .work-dashboard-grid { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+.creator-os-view .work-dashboard-grid .workspace-library-section,
+.creator-os-view .work-content-section,
+.creator-os-view .work-project-section { min-width:0; margin-top:0; }
+.creator-os-view .work-client-list,
+.creator-os-view .work-deliverable-list { border-top:1px solid var(--line); margin-top:14px; }
+.creator-os-view .work-client-row,
+.creator-os-view .work-deliverable-row { display:flex; align-items:center; gap:11px; padding:12px 0; border-bottom:1px solid var(--line); min-width:0; }
+.creator-os-view .work-client-monogram { width:32px; height:32px; display:grid; place-items:center; flex:none; background:var(--surface-2); color:var(--accent); font-size:13px; font-weight:750; }
+.creator-os-view .work-client-info,
+.creator-os-view .work-deliverable-row > div { display:grid; gap:4px; flex:1; min-width:0; }
+.creator-os-view .work-client-info b,
+.creator-os-view .work-deliverable-row b { font-size:12px; font-weight:650; }
+.creator-os-view .work-client-info small,
+.creator-os-view .work-deliverable-row small { color:var(--muted); font-size:10px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.creator-os-view .work-client-row select,
+.creator-os-view .work-deliverable-row select,
+.creator-os-view .work-content-card select { max-width:128px; border:1px solid var(--line); background:var(--surface); color:var(--text); padding:6px 7px; font-size:10px; }
+.creator-os-view .work-client-row > button,
+.creator-os-view .work-deliverable-row > button,
+.creator-os-view .work-content-card > button { border:0; background:transparent; color:var(--muted); cursor:pointer; font-size:12px; padding:5px; }
+.creator-os-view .work-empty { display:grid; gap:7px; padding:22px 4px; color:var(--muted); }
+.creator-os-view .work-empty b { color:var(--text); font-size:13px; }
+.creator-os-view .work-empty span { font-size:11px; line-height:1.5; }
+.creator-os-view .work-empty button { display:inline-flex; align-items:center; gap:6px; width:max-content; margin-top:5px; border:0; padding:0; color:var(--accent); background:transparent; font-size:11px; font-weight:650; cursor:pointer; }
+.creator-os-view .work-content-section,
+.creator-os-view .work-project-section { margin-top:34px; }
+.creator-os-view .work-content-board { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:16px; }
+.creator-os-view .work-content-lane { min-width:0; border-top:2px solid var(--line-strong,var(--line)); padding-top:10px; }
+.creator-os-view .work-lane-heading { display:flex; justify-content:space-between; color:var(--text); font-size:11px; margin-bottom:10px; }
+.creator-os-view .work-lane-heading span { color:var(--muted); font-variant-numeric:tabular-nums; }
+.creator-os-view .work-content-card { display:grid; gap:8px; padding:12px; margin-bottom:8px; border:1px solid var(--line); background:var(--surface); }
+.creator-os-view .work-content-card b { font-size:11px; line-height:1.4; }
+.creator-os-view .work-content-card small { color:var(--muted); font-size:9px; }
+.creator-os-view .work-content-card select { max-width:none; width:100%; }
+.creator-os-view .work-project-section .project-board { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; margin-top:16px; }
+.creator-os-view .work-project-section .project-board-card { border:1px solid var(--line); background:var(--surface); padding:17px; min-width:0; }
+.creator-os-view .work-project-section .project-board-card h3 { margin:12px 0 6px; font-size:16px; }
+.creator-os-view .work-project-section .project-board-card p { min-height:34px; color:var(--muted); font-size:11px; }
+.creator-os-view .work-project-section .project-board-card small { display:block; margin:12px 0; color:var(--muted); font-size:9px; }
+@media(max-width:900px) { .creator-os-view .work-dashboard-grid { grid-template-columns:1fr; gap:26px; } .creator-os-view .work-content-board { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:520px) { .creator-os-view .work-content-board { grid-template-columns:1fr; } .creator-os-view .work-client-row,.creator-os-view .work-deliverable-row { flex-wrap:wrap; } .creator-os-view .work-client-info,.creator-os-view .work-deliverable-row > div { min-width:55%; } }
