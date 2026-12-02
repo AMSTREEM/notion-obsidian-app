@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { migrateLegacyFormaData } from './legacyMigration'
+import { localDateKey, localMonthKey } from './date'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High'; repeat?:'None'|'Daily'|'Weekly'|'Monthly'; seriesId?:string }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
@@ -14,7 +15,7 @@ type Review = { wins:string; lessons:string; next:string }
 type BadHabit = { id:string; title:string; trigger:string; replacement:string; loggedAt:string; note:string }
 type Challenge = { id:string; title:string; duration:number; startDate:string; completedDays:string[] }
 type Skill = { id:string; title:string; stage:'Exploring'|'Learning'|'Practising'|'Applying'; next:string }
-const today = new Date().toISOString().slice(0,10)
+const today = localDateKey()
 const areas = ['Mind & Knowledge','Education & Enterprise','Health & Energy','Wealth','Relationships','Inner Life & Direction']
 const key = {tasks:'forma.v3.tasks',goals:'forma.v3.goals',habits:'forma.v3.habits',notes:'forma.v3.notes',resources:'forma.v3.resources',study:'forma.v3.study',assignments:'forma.v3.assignments',projects:'forma.v3.projects',money:'forma.v3.money',review:'forma.v3.review',badHabits:'forma.v3.bad-habits',challenges:'forma.v3.challenges',skills:'forma.v3.skills'}
 function read<T,>(k:string,fallback:T):T { try { const v=localStorage.getItem(k); return v?JSON.parse(v) as T:fallback } catch { return fallback } }
@@ -31,8 +32,8 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const [noteDraft,setNoteDraft]=useState({title:'',body:'',space:'Inbox',area:'',projectId:'',studyId:''}),[resourceDraft,setResourceDraft]=useState({title:'',url:'',kind:'Article' as Resource['kind'],note:''}),[studyDraft,setStudyDraft]=useState({title:'',course:'',next:''}),[assignmentDraft,setAssignmentDraft]=useState({title:'',course:'',kind:'Assignment' as Assignment['kind'],dueDate:today,priority:'Normal' as Assignment['priority']}),[projectDraft,setProjectDraft]=useState({title:'',context:'',next:''}),[moneyDraft,setMoneyDraft]=useState({title:'',amount:'',kind:'Expense' as Transaction['kind'],category:'General'})
  const [brainQuery,setBrainQuery]=useState(''),[brainSpace,setBrainSpace]=useState('All'),[selectedNoteId,setSelectedNoteId]=useState(''),[showCapture,setShowCapture]=useState(false),[captureKind,setCaptureKind]=useState<'Task'|'Note'|'Resource'>('Task'),[badHabitDraft,setBadHabitDraft]=useState({title:'',trigger:'',replacement:'',note:''}),[challengeDraft,setChallengeDraft]=useState({title:'',duration:'7'}),[skillDraft,setSkillDraft]=useState({title:'',next:''})
  useEffect(()=>{for(const [k,v] of [[key.tasks,tasks],[key.goals,goals],[key.habits,habits],[key.notes,notes],[key.resources,resources],[key.study,study],[key.assignments,assignments],[key.projects,projects],[key.money,transactions],[key.review,review],[key.badHabits,badHabits],[key.challenges,challenges],[key.skills,skills]] as [string,unknown][])localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('forma:local-change'))},[tasks,goals,habits,notes,resources,study,assignments,projects,transactions,review,badHabits,challenges,skills])
- const dateShift=(value:string,amount:number,unit:'day'|'month'='day')=>{const d=new Date(value+'T12:00:00');if(unit==='month')d.setMonth(d.getMonth()+amount);else d.setDate(d.getDate()+amount);return d.toISOString().slice(0,10)}
- const weekStart=(value:string)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10)}
+ const dateShift=(value:string,amount:number,unit:'day'|'month'='day')=>{const d=new Date(value+'T12:00:00');if(unit==='month')d.setMonth(d.getMonth()+amount);else d.setDate(d.getDate()+amount);return localDateKey(d)}
+ const weekStart=(value:string)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return localDateKey(d)}
  const completed=tasks.filter(t=>t.done).length, todayTasks=tasks.filter(t=>t.date===today), dueTasks=tasks.filter(t=>!t.done&&t.date<=today), income=transactions.filter(t=>t.kind==='Income').reduce((s,t)=>s+t.amount,0),expenses=transactions.filter(t=>t.kind==='Expense').reduce((s,t)=>s+t.amount,0)
  const todayDone=todayTasks.filter(t=>t.done).length,todayProgress=todayTasks.length?Math.round(todayDone/todayTasks.length*100):0
  const overdueTasks=tasks.filter(t=>!t.done&&t.date<today),priorityTasks=tasks.filter(t=>!t.done&&t.date<=today&&t.priority==='High').length
@@ -42,7 +43,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const activeHabitDays=habitActivity.filter(d=>d.count>0).length
  const areaActivity=areas.map(area=>({area,tasks:tasks.filter(t=>t.area===area).length,goals:goals.filter(g=>g.area===area).length,habits:habits.filter(h=>h.area===area).length,total:tasks.filter(t=>t.area===area).length+goals.filter(g=>g.area===area).length+habits.filter(h=>h.area===area).length}))
  const maxAreaActivity=Math.max(1,...areaActivity.map(a=>a.total)),goalDone=goals.filter(g=>g.done).length,challengeCheckins=challenges.reduce((sum,c)=>sum+c.completedDays.length,0)
- const moneyMonths=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(5-i));const id=d.toISOString().slice(0,7);return {id,label:d.toLocaleDateString(undefined,{month:'short'}),income:transactions.filter(t=>t.date.startsWith(id)&&t.kind==='Income').reduce((s,t)=>s+t.amount,0),expense:transactions.filter(t=>t.date.startsWith(id)&&t.kind==='Expense').reduce((s,t)=>s+t.amount,0)}})
+ const moneyMonths=Array.from({length:6},(_,i)=>{const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-(5-i));const id=localMonthKey(d);return {id,label:d.toLocaleDateString(undefined,{month:'short'}),income:transactions.filter(t=>t.date.startsWith(id)&&t.kind==='Income').reduce((s,t)=>s+t.amount,0),expense:transactions.filter(t=>t.date.startsWith(id)&&t.kind==='Expense').reduce((s,t)=>s+t.amount,0)}})
  const maxMoney=Math.max(1,...moneyMonths.flatMap(m=>[m.income,m.expense]))
  const financeMonth=today.slice(0,7),financeMonthLabel=new Date(today+'T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})
  const financeMonthIncome=transactions.filter(t=>t.date.startsWith(financeMonth)&&t.kind==='Income').reduce((sum,t)=>sum+t.amount,0)
