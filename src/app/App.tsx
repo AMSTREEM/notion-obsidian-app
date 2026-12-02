@@ -8,7 +8,7 @@ import {
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
 type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string; startTime?: string; durationMinutes?: number }
-type Habit = { id: string; title: string; detail: string; done: boolean; history?: Record<string, boolean> }
+type Habit = { id: string; title: string; detail: string; done: boolean; history?: Record<string, boolean>; lastCheckInDate?: string }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout' | 'divider'; content: string; checked?: boolean }
 type Page = { id: string; title: string; blocks: Block[]; linkedPageIds: string[]; updatedAt: string }
@@ -59,7 +59,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
   const [goals, setGoals] = useState<Goal[]>(() => readStored('forma.goals', []))
-  const [habits, setHabits] = useState<Habit[]>(() => readStored('forma.habits', seedHabits))
+  const [habits, setHabits] = useState<Habit[]>(() => readStored<Habit[]>('forma.habits', seedHabits).map(habit => ({ ...habit, lastCheckInDate: habit.lastCheckInDate ?? (habit.done ? dateKey(new Date()) : undefined) })))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [pages, setPages] = useState<Page[]>(() => readStored('forma.pages', []))
   const [databases, setDatabases] = useState<Database[]>(() => readStored('forma.databases', []))
@@ -108,11 +108,12 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
   const habitWeekDays = Array.from({length:7},(_,index)=>{const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-(6-index));return {key:dateKey(date),label:date.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2).toUpperCase()}})
   const openTasks = tasks.filter(t => !t.done)
-  const completedHabits = habits.filter(h => h.done).length
+  const completedHabits = habits.filter(isHabitDoneToday).length
   const activePlace = places.find(p => p.name === active)
   const focusPlaces = (profile?.focus.length ? places.filter(place => profile.focus.includes(place.name)) : places.slice(0, 3))
   function toggleSetupFocus(name: string) { setSetupFocus(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]) }
-  function toggleHabit(habitId: string) { const key = dateKey(new Date()); setHabits(current => current.map(habit => { if (habit.id !== habitId) return habit; const done = !habit.done; return { ...habit, done, history: { ...(habit.history ?? {}), [key]: done } } })) }
+  function isHabitDoneToday(habit: Habit) { return habit.lastCheckInDate ? habit.lastCheckInDate === dateKey(new Date()) && habit.done : habit.done }
+  function toggleHabit(habitId: string) { const key = dateKey(new Date()); setHabits(current => current.map(habit => { if (habit.id !== habitId) return habit; const done = !isHabitDoneToday(habit); return { ...habit, done, lastCheckInDate: key, history: { ...(habit.history ?? {}), [key]: done } } })) }
   function finishSetup() {
     setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion }); setShowSetup(false)
   }
@@ -508,7 +509,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             <section className="dashboard-panel habits-panel">
               <div className="dashboard-panel-head"><div><span className="panel-index">02 / CONSISTENCY</span><h2>Daily habits</h2></div><button onClick={() => setActive('Habits')}>Habit tracker <ArrowUpRight size={13}/></button></div>
               <div className="dashboard-habit-summary"><strong>{completedHabits}<small>/{habits.length}</small></strong><span>completed today</span><div className="habit-progress-track"><i style={{width:`${habits.length ? completedHabits/habits.length*100 : 0}%`}}/></div></div>
-              <div className="dashboard-habit-list">{habits.slice(0,5).map(habit => <button className={habit.done ? 'dashboard-habit done' : 'dashboard-habit'} key={habit.id} onClick={() => toggleHabit(habit.id)}><span className="habit-dot">{habit.done && <Check size={12}/>}</span><span><b>{habit.title}</b><small>{habit.detail}</small></span><span className="habit-state">{habit.done ? 'DONE' : 'MARK DONE'}</span></button>)}</div>
+              <div className="dashboard-habit-list">{habits.slice(0,5).map(habit => <button className={isHabitDoneToday(habit) ? 'dashboard-habit done' : 'dashboard-habit'} key={habit.id} onClick={() => toggleHabit(habit.id)}><span className="habit-dot">{isHabitDoneToday(habit) && <Check size={12}/>}</span><span><b>{habit.title}</b><small>{habit.detail}</small></span><span className="habit-state">{isHabitDoneToday(habit) ? 'DONE' : 'MARK DONE'}</span></button>)}</div>
             </section>
           </div>
 
@@ -665,11 +666,11 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="habits-workspace">
           <div className="habits-checkin-panel">
             <div className="habits-panel-heading"><div><span className="panel-index">01 / DAILY PRACTICE</span><h2>Today's rhythm</h2></div><span>{today}</span></div>
-            <div className="habits-checkin-list">{habits.map((habit,index) => <div className={`habits-checkin-row ${habit.done ? 'is-done' : ''}`} key={habit.id}>
+            <div className="habits-checkin-list">{habits.map((habit,index) => <div className={`habits-checkin-row ${isHabitDoneToday(habit) ? 'is-done' : ''}`} key={habit.id}>
               <span className="habit-sequence">{String(index+1).padStart(2,'0')}</span>
-              <button className={`habit-check ${habit.done ? 'checked' : ''}`} onClick={() => toggleHabit(habit.id)} aria-label={habit.done ? 'Unmark habit' : 'Mark habit complete'}>{habit.done && <Check size={15}/>}</button>
+              <button className={`habit-check ${isHabitDoneToday(habit) ? 'checked' : ''}`} onClick={() => toggleHabit(habit.id)} aria-label={isHabitDoneToday(habit) ? 'Unmark habit' : 'Mark habit complete'}>{isHabitDoneToday(habit) && <Check size={15}/ >}</button>
               <div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span></div>
-              <span className="habit-status">{habit.done ? 'COMPLETED' : 'PENDING'}</span>
+              <span className="habit-status">{isHabitDoneToday(habit) ? 'COMPLETED' : 'PENDING'}</span>
               <button className="task-delete" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
             </div>)}
             {!habits.length && <div className="habits-empty-state"><span>01</span><b>Start with one meaningful practice</b><p>Choose something small enough to return to, even on a busy day.</p><button onClick={() => openModal('habit')}><Plus size={13}/> Create your first habit</button></div>}
@@ -677,7 +678,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             <section className="habits-history-panel">
               <div className="habits-panel-heading"><div><span className="panel-index">02 / CONSISTENCY HISTORY</span><h2>Last seven days</h2></div><span>RECORDED CHECK-INS</span></div>
               <div className="habit-history-grid"><div className="habit-history-label"><span>HABIT</span>{habitWeekDays.map(day=><small key={day.key}>{day.label}</small>)}</div>
-                {habits.map(habit=><div className="habit-history-row" key={habit.id}><b title={habit.title}>{habit.title}</b>{habitWeekDays.map(day=>{const checked=habit.history?.[day.key] ?? (day.key===dateKey(new Date()) ? habit.done : false);return <span key={day.key} className={checked?'checked':''} title={day.key+': '+(checked?'completed':'not recorded')}>{checked?'✓':''}</span>})}</div>)}
+                {habits.map(habit=><div className="habit-history-row" key={habit.id}><b title={habit.title}>{habit.title}</b>{habitWeekDays.map(day=>{const checked=habit.history?.[day.key] ?? (day.key===dateKey(new Date()) ? isHabitDoneToday(habit) : false);return <span key={day.key} className={checked?'checked':''} title={day.key+': '+(checked?'completed':'not recorded')}>{checked?'✓':''}</span>})}</div>)}
                 {!habits.length&&<p className="habit-history-empty">Your recorded check-ins will build a history here.</p>}
               </div>
               <p className="habit-history-note">History starts when you record a check-in. Earlier days are left blank rather than guessed.</p>
