@@ -2,8 +2,8 @@ import { useEffect, useMemo, useState } from 'react'
 import StudentOS, { type StudentData, type StudentAssignment } from './StudentOS'
 import {
   Activity, ArrowUpRight, BookOpen, CalendarDays, Check, GraduationCap,
-  Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
-  Settings2, Sparkles, Sun, Target, X, Trash2, NotebookPen, Network, BriefcaseBusiness, BrainCircuit
+  Circle, Compass, FileText, FolderKanban, Grid2X2, Plus, Search,
+  Settings2, Sparkles, Target, X, Trash2, NotebookPen, Network, BriefcaseBusiness, BrainCircuit
 } from 'lucide-react'
 
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string; clientId?: string }
