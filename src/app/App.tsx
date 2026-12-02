@@ -94,10 +94,10 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null)
   const [knowledgeQuery, setKnowledgeQuery] = useState('')
 
-  useEffect(() => { localStorage.setItem('forma.appearance.preset', JSON.stringify(appearancePreset)); localStorage.setItem('forma.appearance.dark', JSON.stringify(dark)) }, [appearancePreset, dark])
-  useEffect(() => { localStorage.setItem('forma.calendar.layout', JSON.stringify(calendarLayout)) }, [calendarLayout])
+  useEffect(() => { localStorage.setItem('forma.appearance.preset', JSON.stringify(appearancePreset)); localStorage.setItem('forma.appearance.dark', JSON.stringify(dark)); window.dispatchEvent(new Event('forma:local-change')) }, [appearancePreset, dark])
+  useEffect(() => { localStorage.setItem('forma.calendar.layout', JSON.stringify(calendarLayout)); window.dispatchEvent(new Event('forma:local-change')) }, [calendarLayout])
   useEffect(() => { localStorage.setItem('forma.money.entries', JSON.stringify(moneyEntries)); window.dispatchEvent(new Event('forma:local-change')) }, [moneyEntries])
-  useEffect(() => { localStorage.setItem('forma.money.budget', JSON.stringify(monthlyBudget)) }, [monthlyBudget])
+  useEffect(() => { localStorage.setItem('forma.money.budget', JSON.stringify(monthlyBudget)); window.dispatchEvent(new Event('forma:local-change')) }, [monthlyBudget])
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
   useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)); window.dispatchEvent(new Event('forma:local-change')) }, [projects])
@@ -229,7 +229,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     { route:'Intelligence', eyebrow:'13 / INTELLIGENCE', title:'Read the signals across all six systems.', body:'Review deadlines, execution, academic runway, habit observations, knowledge flow and system coverage. Insights are derived from saved records; they do not invent missing data.' },
     { route:'Settings', eyebrow:'14 / YOUR SYSTEM', title:'Make FORMA work your way.', body:'Choose one of five appearance presets, manage your profile, and export or restore a portable workspace backup. You can replay this tour from the top bar.' },
   ] as const
-  function finishWalkthrough() { setShowWalkthrough(false); localStorage.setItem('forma.walkthrough.completed', JSON.stringify(true)) }
+  function finishWalkthrough() { setShowWalkthrough(false); localStorage.setItem('forma.walkthrough.completed', JSON.stringify(true)); window.dispatchEvent(new Event('forma:local-change')) }
 
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase()) || t.area.toLowerCase().includes(search.toLowerCase()) || (t.projectId ? projects.find(p => p.id === t.projectId)?.title.toLowerCase().includes(search.toLowerCase()) : false)), [tasks, projects, search])
   const visibleProjects = useMemo(() => projects.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())), [projects, search])
