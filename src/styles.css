@@ -2261,6 +2261,11 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
    A deliberate interaction language across every workspace.
    ───────────────────────────────────────────────────────────── */
 .forma-app {
+  /* Compatibility aliases keep older module styles on the same active theme. */
+  --surface:var(--paper);
+  --text:var(--ink);
+  --accent:var(--forma-accent);
+  --line-strong:var(--muted);
   --surface-0:var(--paper);
   --surface-1:var(--paper-deep);
   --surface-2:color-mix(in srgb,var(--paper) 92%,var(--ink));
