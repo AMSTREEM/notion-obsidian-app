@@ -6,7 +6,7 @@ import {
   Settings2, Sparkles, Sun, Target, X, Trash2, NotebookPen, Network, Wallet, BriefcaseBusiness, BrainCircuit
 } from 'lucide-react'
 
-type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
+type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string; clientId?: string }
 type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string; startTime?: string; durationMinutes?: number }
 type Habit = { id: string; title: string; detail: string; done: boolean; kind?: 'good' | 'bad'; history?: Record<string, boolean | 'done' | 'missed' | 'slip'>; slips?: Record<string, number>; lastCheckInDate?: string }
@@ -19,6 +19,9 @@ type DatabaseView = 'table' | 'board' | 'list' | 'calendar'
 type Database = { id: string; title: string; properties: Property[]; records: DatabaseRecord[]; view?: DatabaseView; filterPropertyId?: string; filterValue?: string; sortPropertyId?: string; sortDirection?: 'asc' | 'desc'; updatedAt: string }
 type Profile = { name: string; focus: string[]; companion: boolean }
 type MoneyEntry = { id: string; title: string; amount: number; type: 'Income' | 'Expense'; category: string; date: string }
+type WorkClient = { id: string; name: string; organisation: string; email: string; status: 'Lead' | 'Active' | 'Past' }
+type WorkDeliverable = { id: string; title: string; clientId?: string; projectId?: string; dueDate: string; status: 'Not started' | 'In progress' | 'In review' | 'Delivered' }
+type ContentItem = { id: string; title: string; channel: string; publishDate: string; status: 'Idea' | 'Drafting' | 'Ready' | 'Published' }
 type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[] }
 type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
@@ -71,6 +74,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [setupCompanion, setSetupCompanion] = useState(false)
   const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
   const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
+  const [workClients, setWorkClients] = useState<WorkClient[]>(() => readStored('forma.work.clients', []))
+  const [workDeliverables, setWorkDeliverables] = useState<WorkDeliverable[]>(() => readStored('forma.work.deliverables', []))
+  const [contentPipeline, setContentPipeline] = useState<ContentItem[]>(() => readStored('forma.work.content', []))
   const [goals, setGoals] = useState<Goal[]>(() => readStored('forma.goals', []))
   const [moneyEntries, setMoneyEntries] = useState<MoneyEntry[]>(() => readStored('forma.money.entries', []))
   const [monthlyBudget, setMonthlyBudget] = useState<number>(() => readStored('forma.money.budget', 0))
@@ -112,6 +118,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
   useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)); window.dispatchEvent(new Event('forma:local-change')) }, [projects])
+  useEffect(() => { localStorage.setItem('forma.work.clients', JSON.stringify(workClients)); window.dispatchEvent(new Event('forma:local-change')) }, [workClients])
+  useEffect(() => { localStorage.setItem('forma.work.deliverables', JSON.stringify(workDeliverables)); window.dispatchEvent(new Event('forma:local-change')) }, [workDeliverables])
+  useEffect(() => { localStorage.setItem('forma.work.content', JSON.stringify(contentPipeline)); window.dispatchEvent(new Event('forma:local-change')) }, [contentPipeline])
   useEffect(() => { localStorage.setItem('forma.goals', JSON.stringify(goals)); window.dispatchEvent(new Event('forma:local-change')) }, [goals])
   useEffect(() => { localStorage.setItem('forma.habits', JSON.stringify(habits)); window.dispatchEvent(new Event('forma:local-change')) }, [habits])
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)); window.dispatchEvent(new Event('forma:local-change')) }, [notes])
@@ -408,16 +417,34 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function createProject() {
     openWorkspaceDialog({
       title: 'Start a project',
-      description: 'Projects give larger efforts a home. You can add tasks and a deadline after creating one.',
+      description: 'Give a professional engagement, business initiative or creative body of work a home.',
       confirmLabel: 'Create project',
-      fields: [{ id: 'title', label: 'PROJECT NAME', placeholder: 'What are you working towards?' }],
-      onConfirm: ({ title }) => {
+      fields: [{ id: 'title', label: 'PROJECT NAME', placeholder: 'e.g. Brand identity redesign' }, { id: 'clientId', label: 'CLIENT', type: 'select', value: '', options: ['', ...workClients.map(client => client.id)] }],
+      onConfirm: ({ title, clientId }) => {
         const clean = title?.trim()
         if (!clean) return
-        const project: Project = { id: crypto.randomUUID(), title: clean, description: '', status: 'Planning', dueDate: '' }
+        const project: Project = { id: crypto.randomUUID(), title: clean, description: '', status: 'Planning', dueDate: '', ...(clientId ? {clientId} : {}) }
         setProjects(current => [project, ...current])
       }
     })
+  }
+  function createWorkClient() {
+    openWorkspaceDialog({ title: 'Add a client', description: 'Keep the relationship and its active work in one place.', confirmLabel: 'Save client', fields: [{id:'name',label:'CONTACT NAME',placeholder:'Full name'},{id:'organisation',label:'ORGANISATION',placeholder:'Company or brand'},{id:'email',label:'EMAIL',placeholder:'name@example.com'},{id:'status',label:'RELATIONSHIP',type:'select',value:'Lead',options:['Lead','Active','Past']}], onConfirm: values => {
+      const name=values.name?.trim(); if(!name) return
+      setWorkClients(current=>[{id:crypto.randomUUID(),name,organisation:values.organisation?.trim()??'',email:values.email?.trim()??'',status:(values.status||'Lead') as WorkClient['status']},...current])
+    }})
+  }
+  function createWorkDeliverable() {
+    openWorkspaceDialog({ title: 'Create a deliverable', description: 'Track an actual piece of work with an owner relationship, project and delivery date.', confirmLabel: 'Create deliverable', fields: [{id:'title',label:'DELIVERABLE',placeholder:'e.g. Homepage design'},{id:'clientId',label:'CLIENT',type:'select',value:'',options:['',...workClients.map(client=>client.id)]},{id:'projectId',label:'PROJECT',type:'select',value:'',options:['',...projects.map(project=>project.id)]},{id:'dueDate',label:'DUE DATE',placeholder:'YYYY-MM-DD'}], onConfirm: values => {
+      const title=values.title?.trim(); if(!title) return
+      setWorkDeliverables(current=>[{id:crypto.randomUUID(),title,clientId:values.clientId||undefined,projectId:values.projectId||undefined,dueDate:values.dueDate?.trim()??'',status:'Not started'},...current])
+    }})
+  }
+  function createContentItem() {
+    openWorkspaceDialog({ title: 'Add to content pipeline', description: 'Capture a piece of content before it moves through production.', confirmLabel: 'Add to pipeline', fields: [{id:'title',label:'CONTENT TITLE',placeholder:'What are you creating?'},{id:'channel',label:'CHANNEL',type:'select',value:'Other',options:['YouTube','Instagram','TikTok','Newsletter','Blog','Podcast','Other']},{id:'publishDate',label:'TARGET DATE',placeholder:'YYYY-MM-DD'}], onConfirm: values => {
+      const title=values.title?.trim(); if(!title) return
+      setContentPipeline(current=>[{id:crypto.randomUUID(),title,channel:values.channel||'Other',publishDate:values.publishDate?.trim()??'',status:'Idea'},...current])
+    }})
   }
   function createGoal() {
     openWorkspaceDialog({
@@ -484,7 +511,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function exportWorkspace() {
     const backup = {
       format: 'forma-workspace-backup', version: 1, exportedAt: new Date().toISOString(),
-      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, pages, databases, studentData }
+      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, pages, databases, studentData, workClients, workDeliverables, contentPipeline }
     }
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -512,7 +539,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         fields: [],
         onConfirm: () => {
           setProfile(data.profile ?? null)
-          setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
+          setTasks(data.tasks); setProjects(data.projects); setWorkClients(data.workClients ?? []); setWorkDeliverables(data.workDeliverables ?? []); setContentPipeline(data.contentPipeline ?? []); setGoals(data.goals)
           setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases); setStudentData(data.studentData ?? { courses:[], assignments:[], exams:[], sessions:[], schedule:[] })
           setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
           openWorkspaceDialog({ title: 'Backup restored', description: 'Your workspace has been imported. FORMA will sync the restored data.', confirmLabel: 'Done', fields: [], onConfirm: () => {} })
@@ -527,6 +554,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     if (active === 'Workspace' || active === 'Page') createPage()
     else if (active === 'Database') addDatabaseRecord()
     else if (active === 'Projects') createProject()
+    else if (active === 'Creator OS') createWorkDeliverable()
     else if (active === 'Goals') createGoal()
     else if (active === 'Habits') openModal('habit')
     else if (active === 'Knowledge' || active === 'Journal') openModal('capture')
@@ -650,11 +678,25 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
 <section className="planner-widget planner-week-widget"><div className="planner-widget-heading">COMING UP <button onClick={()=>setActive('Calendar')}>CALENDAR ↗</button></div>{Array.from({length:5},(_,index)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()+index);const key=dateKey(day);const events=[...tasks.filter(t=>t.dueDate===key&&!t.done).map(t=>({id:t.id,title:t.title,kind:'TASK'})),...projects.filter(p=>p.dueDate===key).map(p=>({id:p.id,title:p.title,kind:'PROJECT'})),...goals.filter(g=>g.dueDate===key).map(g=>({id:g.id,title:g.title,kind:'GOAL'}))];return <div className="planner-upcoming-day" key={key}><b>{index===0?'TODAY':day.toLocaleDateString(undefined,{weekday:'short'}).toUpperCase()}</b><span>{day.getDate()}</span><div>{events.slice(0,2).map(event=><small key={event.kind+event.id}>{event.title}</small>)}{!events.length&&<small className="planner-no-event">Nothing scheduled</small>}</div></div>})}</section>
 </aside></div><section className="planner-footer-line"><span>FORMA / YOUR PERSONAL SYSTEM</span><span>PLAN WITH CLARITY · MOVE AT YOUR OWN PACE</span></section></div>: active === 'Creator OS' ? <section className="module-view creator-os-view">
         <div className="module-eyebrow">04 / CREATOR & WORK OS</div>
-        <div className="module-heading"><div><h1>Make work<em> happen.</em></h1><p>A dedicated operating space for professional projects, creative output and delivery.</p></div><button className="module-primary" onClick={createProject}><Plus size={14}/> New work project</button></div>
-        <div className="workspace-intro"><div><span>WORK PROJECTS</span><b>{String(projects.filter(p=>p.status!=='Complete').length).padStart(2,'0')}</b><small> IN MOTION</small></div><div><span>RELATED ACTIONS</span><b>{String(tasks.filter(t=>/work|creator|client|business|content/i.test(t.area+' '+t.title)).filter(t=>!t.done).length).padStart(2,'0')}</b><small> OPEN</small></div><p>Work projects share the same task engine and calendar as the rest of FORMA. One action is tracked once, wherever it is viewed.</p></div>
-        <div className="workspace-library-section"><div className="workspace-section-heading"><div><span>01 / EXECUTION PORTFOLIO</span><h2>Work in motion</h2><p>Your existing projects can become professional or creative workstreams.</p></div><button onClick={createProject}><Plus size={13}/> Add project</button></div>
-        <div className="project-board">{projects.map(project=><article className="project-board-card" key={project.id}><span>{project.status.toUpperCase()}</span><h3>{project.title}</h3><p>{project.description || 'No project brief yet.'}</p><small>{tasks.filter(t=>t.projectId===project.id&&!t.done).length} OPEN ACTIONS {project.dueDate ? ' · DUE '+project.dueDate : ''}</small><button className="module-secondary" onClick={()=>setActive('Projects')}>Open project <ArrowUpRight size={13}/></button></article>)}</div>
-        {!projects.length&&<div className="workspace-empty"><BriefcaseBusiness size={24}/><h2>Your work portfolio starts here.</h2><p>Create a project for a client, business, content series or professional goal. Its tasks will stay connected to Life OS.</p><button className="module-primary" onClick={createProject}><Plus size={14}/> Create first work project</button></div>}</div>
+        <div className="module-heading"><div><h1>Build work<em> that moves.</em></h1><p>Clients, engagements, deliverables and publishing — connected to the same execution engine as the rest of FORMA.</p></div><button className="module-primary" onClick={createWorkDeliverable}><Plus size={14}/> New deliverable</button></div>
+        <div className="workspace-intro"><div><span>CLIENTS</span><b>{String(workClients.length).padStart(2,'0')}</b><small> RELATIONSHIPS</small></div><div><span>LIVE ENGAGEMENTS</span><b>{String(projects.filter(p=>p.status==='Active'||p.status==='Planning').length).padStart(2,'0')}</b><small> PROJECTS</small></div><div><span>OPEN DELIVERABLES</span><b>{String(workDeliverables.filter(d=>d.status!=='Delivered').length).padStart(2,'0')}</b><small> TO SHIP</small></div><p>One source of truth for client work and creative output. Project tasks still appear in Life OS and the universal calendar.</p></div>
+        <div className="work-command-actions"><button onClick={createWorkClient}><Plus size={13}/> Add client</button><button onClick={createProject}><Plus size={13}/> Start engagement</button><button onClick={createContentItem}><Plus size={13}/> Plan content</button></div>
+        <div className="work-dashboard-grid">
+          <section className="workspace-library-section"><div className="workspace-section-heading"><div><span>01 / RELATIONSHIPS</span><h2>Client register</h2><p>Know who the work is for and where each relationship stands.</p></div><button onClick={createWorkClient}><Plus size={13}/> Add client</button></div>
+            <div className="work-client-list">{workClients.map(client=><article key={client.id} className="work-client-row"><div className="work-client-monogram">{client.name.slice(0,1).toUpperCase()}</div><div className="work-client-info"><b>{client.name}</b><small>{client.organisation||client.email||'No organisation details'}</small></div><select aria-label={'Relationship status for '+client.name} value={client.status} onChange={e=>setWorkClients(list=>list.map(item=>item.id===client.id?{...item,status:e.target.value as WorkClient['status']}:item))}><option>Lead</option><option>Active</option><option>Past</option></select><button aria-label={'Remove '+client.name} onClick={()=>setWorkClients(list=>list.filter(item=>item.id!==client.id))}>×</button></article>)}{!workClients.length&&<div className="work-empty"><b>No client relationships yet</b><span>Add a client to start building a professional portfolio.</span><button onClick={createWorkClient}>Create client <ArrowUpRight size={12}/></button></div>}</div>
+          </section>
+          <section className="workspace-library-section"><div className="workspace-section-heading"><div><span>02 / DELIVERY CONTROL</span><h2>Deliverables</h2><p>Track the actual outputs you have committed to ship.</p></div><button onClick={createWorkDeliverable}><Plus size={13}/> New</button></div>
+            <div className="work-deliverable-list">{workDeliverables.map(item=><article className="work-deliverable-row" key={item.id}><div><b>{item.title}</b><small>{workClients.find(c=>c.id===item.clientId)?.name||'Independent'}{item.projectId?' · '+(projects.find(p=>p.id===item.projectId)?.title||'Project'):''}{item.dueDate?' · Due '+item.dueDate:''}</small></div><select aria-label={'Delivery status for '+item.title} value={item.status} onChange={e=>setWorkDeliverables(list=>list.map(d=>d.id===item.id?{...d,status:e.target.value as WorkDeliverable['status']}:d))}><option>Not started</option><option>In progress</option><option>In review</option><option>Delivered</option></select><button aria-label={'Remove '+item.title} onClick={()=>setWorkDeliverables(list=>list.filter(d=>d.id!==item.id))}>×</button></article>)}{!workDeliverables.length&&<div className="work-empty"><b>No deliverables tracked</b><span>Turn commitments into visible outputs with dates and status.</span><button onClick={createWorkDeliverable}>Add deliverable <ArrowUpRight size={12}/></button></div>}</div>
+          </section>
+        </div>
+        <section className="workspace-library-section work-content-section"><div className="workspace-section-heading"><div><span>03 / PUBLISHING STUDIO</span><h2>Content pipeline</h2><p>Move ideas from capture to publication without mixing them into client delivery.</p></div><button onClick={createContentItem}><Plus size={13}/> Add content</button></div>
+          <div className="work-content-board">{(['Idea','Drafting','Ready','Published'] as const).map(status=><div className="work-content-lane" key={status}><div className="work-lane-heading"><b>{status}</b><span>{contentPipeline.filter(item=>item.status===status).length.toString().padStart(2,'0')}</span></div>{contentPipeline.filter(item=>item.status===status).map(item=><article key={item.id} className="work-content-card"><b>{item.title}</b><small>{item.channel}{item.publishDate?' · '+item.publishDate:''}</small><select aria-label={'Content status for '+item.title} value={item.status} onChange={e=>setContentPipeline(list=>list.map(c=>c.id===item.id?{...c,status:e.target.value as ContentItem['status']}:c))}><option>Idea</option><option>Drafting</option><option>Ready</option><option>Published</option></select><button onClick={()=>setContentPipeline(list=>list.filter(c=>c.id!==item.id))}>Remove</button></article>)}</div>)}</div>
+          {!contentPipeline.length&&<div className="work-empty"><b>Nothing in production yet</b><span>Build a publishing rhythm by capturing ideas and moving them through a clear workflow.</span><button onClick={createContentItem}>Plan your first piece <ArrowUpRight size={12}/></button></div>}
+        </section>
+        <section className="workspace-library-section work-project-section"><div className="workspace-section-heading"><div><span>04 / ENGAGEMENTS</span><h2>Project portfolio</h2><p>Each engagement connects its client, tasks and deadline.</p></div><button onClick={createProject}><Plus size={13}/> New project</button></div>
+          <div className="project-board">{projects.map(project=><article className="project-board-card" key={project.id}><span>{project.status.toUpperCase()}</span><h3>{project.title}</h3><p>{project.description||'No project brief yet.'}</p><small>{workClients.find(c=>c.id===project.clientId)?.name||'Independent'} · {tasks.filter(t=>t.projectId===project.id&&!t.done).length} OPEN ACTIONS{project.dueDate?' · DUE '+project.dueDate:''}</small><button className="module-secondary" onClick={()=>setActive('Projects')}>Open project <ArrowUpRight size={13}/></button></article>)}</div>
+          {!projects.length&&<div className="work-empty"><b>No engagements created</b><span>Start a client or internal project and attach its next actions.</span><button onClick={createProject}>Start an engagement <ArrowUpRight size={12}/></button></div>}
+        </section>
       </section> : active === 'Intelligence' ? <section className="module-view intelligence-view">
         <div className="module-eyebrow">06 / CROSS-SYSTEM INTELLIGENCE</div><div className="module-heading"><div><h1>See the<em> connections.</em></h1><p>Insights grounded in the information you have actually recorded across FORMA.</p></div></div>
         <div className="workspace-intro"><div><span>OPEN ACTIONS</span><b>{String(openTasks.length).padStart(2,'0')}</b><small> ACROSS LIFE</small></div><div><span>ACTIVE PROJECTS</span><b>{String(projects.filter(p=>p.status==='Active'||p.status==='Planning').length).padStart(2,'0')}</b><small> IN MOTION</small></div><div><span>KNOWLEDGE ITEMS</span><b>{String(notes.length+pages.length+databases.reduce((n,d)=>n+d.records.length,0)).padStart(2,'0')}</b><small> CAPTURED</small></div><p>These signals update from your workspace. FORMA will not invent activity or infer personal scores from missing data.</p></div>
