@@ -943,3 +943,20 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .block-actions .block-move:hover:not(:disabled){background:var(--paper);color:var(--green)}
 .editor-block:focus-within{border-color:color-mix(in srgb,var(--green) 34%,var(--line))}
 @media(max-width:650px){.block-input{max-height:45vh}}
+
+
+/* Knowledge library: pages and captured thoughts share one searchable home */
+.knowledge-page-shelf{margin:26px 0 34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.knowledge-shelf-heading,.knowledge-library-section-label{display:flex;align-items:center;justify-content:space-between;padding:13px 0;color:var(--muted);font-size:10px;letter-spacing:.13em;font-weight:700}
+.knowledge-shelf-heading small,.knowledge-library-section-label small{font-size:9px;letter-spacing:.08em}
+.knowledge-page-card{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr) 18px;gap:14px;align-items:center;text-align:left;padding:16px 10px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;cursor:pointer;transition:background .16s ease}
+.knowledge-page-card:hover{background:var(--surface-soft)}
+.knowledge-page-card-index{font:11px ui-monospace,monospace;color:var(--muted)}
+.knowledge-page-card-main{display:grid;gap:6px;min-width:0}
+.knowledge-page-card-main b{font-size:14px;font-weight:600}
+.knowledge-page-card-main small{font-size:9px;letter-spacing:.07em;color:var(--muted)}
+.knowledge-page-card-main em{font-size:12px;font-style:normal;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.knowledge-page-card>svg{color:var(--muted)}
+.knowledge-shelf-empty{padding:18px 10px;color:var(--muted);font-size:12px;border-top:1px solid var(--line)}
+.knowledge-library-section-label{padding-top:0}
+@media(max-width:600px){.knowledge-page-card{grid-template-columns:25px minmax(0,1fr) 16px;gap:9px;padding:14px 4px}.knowledge-page-card-main small{font-size:8px}}
