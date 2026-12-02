@@ -831,3 +831,30 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .project-milestone-add input:focus{border-color:#a5b39b}
 .project-milestone-add button{width:29px;border:1px solid #d8dfd1;background:#e8ede3;color:#56694f;font-size:16px;cursor:pointer}
 @media(max-width:700px){.ref-work-board{grid-template-columns:1fr}.ref-work-column{min-height:0}.project-milestone-list label{font-size:11px}.project-milestone-add input{font-size:11px}}
+
+
+/* Finance — visual cash-flow and category intelligence */
+.finance-overview-grid{display:grid;grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);gap:12px;margin:0 0 17px}
+.finance-month-card,.finance-category-card{min-width:0;padding:20px 22px;background:#f4f1e8;border:1px solid #e2ddd0}
+.finance-month-card{background:#e8eadd;border-color:#d4dbc9;display:flex;flex-direction:column;justify-content:space-between;min-height:225px}
+.finance-month-flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 18px}
+.finance-month-flow>div{display:flex;flex-direction:column;gap:7px}
+.finance-month-flow small,.finance-month-net span{font:8px 'DM Mono',monospace;letter-spacing:.7px;color:#828777}
+.finance-month-flow b{font:clamp(17px,2vw,23px) Georgia,serif;font-weight:400;color:#485342;overflow-wrap:anywhere}
+.finance-month-net{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-top:12px;border-top:1px solid #d0d8c7}
+.finance-month-net strong{font:19px Georgia,serif;font-weight:400}.finance-month-net strong.income{color:#557451}.finance-month-net strong.expense{color:#a35e48}
+.finance-month-card>p{font:9px/1.5 'DM Sans',sans-serif;color:#909485;margin:12px 0 0}
+.finance-category-card .ref-section-head{margin-bottom:15px}.finance-category-card .ref-section-head h2{font:25px Georgia,serif;font-weight:400;margin:5px 0;color:#464b3e}
+.finance-category-layout{display:grid;grid-template-columns:145px minmax(0,1fr);gap:20px;align-items:center}
+.finance-donut{width:138px;height:138px;border-radius:50%;display:grid;place-items:center;position:relative}
+.finance-donut:before{content:"";position:absolute;inset:15px;border-radius:50%;background:#f4f1e8}
+.finance-donut>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;max-width:100px;text-align:center}
+.finance-donut b{font:15px Georgia,serif;font-weight:400;color:#4c5145;overflow-wrap:anywhere}.finance-donut small{font:6px 'DM Mono',monospace;letter-spacing:.4px;color:#929184}
+.finance-category-list{display:flex;flex-direction:column;gap:9px;min-width:0}
+.finance-category-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:7px;font:9px 'DM Sans',sans-serif;color:#77776b}
+.finance-category-list>div>span{display:flex;align-items:center;gap:7px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.finance-category-list i{width:7px;height:7px;border-radius:50%;flex:0 0 7px}.finance-category-list b{font:10px Georgia,serif;font-weight:400;color:#4f5348;white-space:nowrap}.finance-category-list small{text-align:right;color:#999587;font:8px 'DM Mono',monospace}
+.finance-category-empty{font:12px/1.6 Georgia,serif;color:#929184;padding:24px 0}
+.finance-largest-note{display:flex;align-items:center;gap:10px;border-top:1px solid #e4dfd4;margin-top:14px;padding-top:11px}.finance-largest-note span{font:7px 'DM Mono',monospace;color:#929184;letter-spacing:.5px}.finance-largest-note b{font:11px 'DM Sans',sans-serif;font-weight:500;color:#626956}.finance-largest-note strong{margin-left:auto;font:13px Georgia,serif;font-weight:400;color:#59634f}
+@media(max-width:760px){.finance-overview-grid{grid-template-columns:1fr}.finance-month-card,.finance-category-card{padding:16px}.finance-category-layout{grid-template-columns:115px minmax(0,1fr);gap:13px}.finance-donut{width:110px;height:110px}.finance-donut:before{inset:12px}.finance-donut b{font-size:12px}.finance-largest-note{flex-wrap:wrap}.finance-largest-note span{width:100%}}
+@media(max-width:380px){.finance-category-layout{grid-template-columns:1fr}.finance-donut{margin:0 auto}.finance-category-list{width:100%}}
