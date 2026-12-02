@@ -3487,3 +3487,71 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 @media(prefers-reduced-motion:reduce) {
   .forma-app :is(.system-launch,.header-add,.module-primary,.planner-primary,.student-primary,.money-submit,.command-primary) { transition:none!important; }
 }
+
+
+/* FORMA / COMMAND AUTHORITY — stronger composition, not just a palette */
+.forma-app{--system-core:#8ba6bf;--system-life:#55d9bd;--system-student:#72aaff;--system-creator:#d8b36c;--system-brain:#b19aff;--system-intelligence:#65d9d0;--sidebar-width:264px}
+.forma-app[data-appearance="dark-blue"],.forma-app.night{--paper:#080e16;--paper-deep:#0e1926;--ink:#edf4fb;--muted:#9aacc0;--quiet:#637990;--line:#24364a;--green:#5ce0c3;--blue:#75b5ff;--ochre:#e0bd78;--violet:#b5a2ff;--page-accent:#5ce0c3;--page-accent-soft:#102b30;--page-accent-line:#28605d;--surface-0:#080e16;--surface-1:#0e1926;--surface-2:#142338}
+.forma-app .forma-sidebar{width:var(--sidebar-width);padding:22px 15px 16px;background:#090f18;border-right:1px solid #1e3043}
+.forma-app .forma-symbol{width:100%;justify-content:flex-start;gap:13px;padding:8px 10px;border:0;background:transparent}
+.forma-app .brand-mark{width:35px;height:35px;display:grid;place-items:center;border:1px solid #3b786f;border-radius:5px;background:#102a2c;color:#6ce5c9;font:800 22px Manrope}
+.forma-app .brand-word{display:flex;flex-direction:column;gap:3px;color:#f0f5fa;font:800 12px Manrope;letter-spacing:2.6px}
+.forma-app .brand-word small{color:#70859a;font:7px 'DM Mono',monospace;letter-spacing:1.1px}
+.forma-app .sidebar-workspace{margin:23px 0 25px;padding:11px;border:1px solid #24384c;border-radius:5px;background:#0e1a28}
+.forma-app .sidebar-workspace-mark{border-radius:4px;background:#17333a;color:#73e3ce}
+.forma-app .sidebar-label{margin:0 0 8px 9px;color:#647d95;font:700 7px 'DM Mono',monospace;letter-spacing:1.6px}
+.forma-app .sidebar-group{margin-bottom:23px}
+.forma-app .system-nav-item{min-height:39px;margin:2px 0;padding:0 10px;border:1px solid transparent;border-radius:4px;color:#93a6ba;font-size:10px}
+.forma-app .system-nav-item.active{border-color:#28564f;background:#102b2d;color:#7ce7d0;box-shadow:inset 2px 0 #62dfc5}
+.forma-app .system-nav-item.active svg{color:#7ce7d0}
+.forma-app .sidebar-subnav{margin:4px 0 0 27px;padding-left:11px;border-left:1px solid #263b4e}
+.forma-app .sidebar-subnav button{min-height:29px;color:#8094a8;font-size:9px}
+.forma-app .sidebar-subnav button.selected{color:#7ce7d0;font-weight:700}
+.forma-app .sidebar-profile{padding-top:13px;border-color:#26384a}
+.forma-app .rail-avatar{border:1px solid #315d59;background:#112d30;color:#78e2ce}
+.forma-app .atlas-header{height:66px;padding:0 34px;background:#080e16;border-bottom:1px solid #203246}
+.forma-app .header-location-root{color:#6de1c8;font-weight:800;letter-spacing:2px}
+.forma-app .header-location b{color:#d9e5f0;font-size:10px}
+.forma-app .header-sync-state{color:#7d93a9}
+.forma-app .search-trigger{min-width:210px!important;border:1px solid #293d52!important;border-radius:4px;background:#101d2b!important;color:#91a7bb!important}
+.forma-app .header-add{min-height:37px!important;padding:0 15px!important;border:1px solid #64ddc3!important;border-radius:4px;background:#64ddc3!important;color:#071510!important;font-weight:800}
+.forma-app .atlas-content{max-width:1700px;padding:38px clamp(28px,4vw,64px) 44px}
+.forma-app .command-intro{min-height:245px;align-items:center;padding:30px 0 36px;border-bottom:1px solid #26384a}
+.forma-app .command-overline{color:#8ba2b8;font-size:8px;letter-spacing:1.5px}
+.forma-app .command-overline .status-pip{width:7px;height:7px;background:#5ce0c3;box-shadow:0 0 12px #5ce0c366}
+.forma-app .command-intro h1{margin:25px 0 15px;color:#f0f5fb;font:700 clamp(54px,6.3vw,88px)/.92 Manrope,sans-serif;letter-spacing:-.075em}
+.forma-app .command-intro h1 em{color:#66dfc6;font-weight:600}
+.forma-app .command-intro p{max-width:570px;color:#93a8bc;font-size:12px;line-height:1.8}
+.forma-app .command-actions{align-self:flex-end;padding-bottom:7px}
+.forma-app .command-actions button{min-height:41px;padding:0 15px;border:1px solid #30465c;border-radius:4px;background:#101d2b;color:#b1c1d0;font-size:9px;font-weight:650}
+.forma-app .command-actions .command-primary{border-color:#64ddc3;background:#64ddc3;color:#071510}
+.forma-app .system-switchboard{padding:27px 0 32px;border-color:#26384a}
+.forma-app .switchboard-heading{margin-bottom:17px}
+.forma-app .switchboard-heading>div>span{color:#73dfc9;font-size:8px;letter-spacing:1.7px}
+.forma-app .switchboard-heading h2{color:#eaf1f8;font-size:22px;letter-spacing:-.8px}
+.forma-app .switchboard-heading>small{color:#71869c;font-size:8px;letter-spacing:1.2px}
+.forma-app .system-switchboard-grid{gap:10px}
+.forma-app .system-launch{min-height:166px;padding:17px 17px 14px;border:1px solid #263a4e;border-top:2px solid var(--system-tone);border-radius:5px;background:#0e1926;color:#e8f0f8}
+.forma-app .system-launch:hover{border-color:var(--system-tone);background:#142438;box-shadow:0 10px 30px #0003}
+.forma-app .system-launch-index{color:#71869c;font-size:7px;letter-spacing:1.1px}
+.forma-app .system-launch-icon{width:33px;height:33px;margin-top:13px;border:1px solid color-mix(in srgb,var(--system-tone) 55%,#263a4e);background:color-mix(in srgb,var(--system-tone) 12%,#0e1926);color:var(--system-tone)}
+.forma-app .system-launch>b{margin-left:11px;color:#eff5fb;font-size:16px;letter-spacing:-.5px}
+.forma-app .system-launch>small{margin-left:11px;color:#8da2b7;font-size:9px;line-height:1.55}
+.forma-app .system-launch>strong{color:var(--system-tone);font:700 16px Manrope}
+.forma-app .system-launch>strong i{color:#758ba0;font-size:7px}
+.forma-app .planner-dashboard-grid{gap:12px}
+.forma-app .planner-dashboard-grid .planner-widget{padding:17px;border:1px solid #26394d;border-radius:5px;background:#0e1926}
+.forma-app .planner-dashboard-grid .planner-widget-heading{color:#8ba2b8;font-size:8px;letter-spacing:1.2px}
+.forma-app .planner-dashboard-grid .planner-widget-heading span{color:#65ddc4}
+.forma-app .planner-dashboard-grid .planner-task-line{border-color:#26384a}
+.forma-app .planner-dashboard-grid .planner-task-line:hover{background:#142438}
+.forma-app .module-view{max-width:1700px;padding:48px clamp(28px,4vw,64px) 70px}
+.forma-app .module-eyebrow{color:var(--page-accent);font-size:8px;letter-spacing:1.6px}
+.forma-app .module-heading{padding-bottom:30px}
+.forma-app .module-heading h1{color:#edf4fb;font-size:clamp(48px,5.2vw,76px);letter-spacing:-.075em}
+.forma-app .module-heading p{color:#94a8bc;font-size:12px}
+.forma-app :is(.planner-widget,.system-launch,.settings-card,.project-work-card,.goal-focus-card,.workspace-library-section,.student-panel,.student-course-card,.money-panel,.intelligence-section,.habit-register,.habit-week-panel,.habit-today-panel,.habit-history-section,.calendar-panel){box-shadow:none!important}
+.forma-app :is(input,select,textarea,.student-search){border:1px solid #2b4056;border-radius:4px;background:#0a1420;color:#e8f0f8}
+.forma-app :is(input,select,textarea):focus{outline:1px solid #438b87;border-color:#67dec7}
+@media(max-width:1120px){.forma-app{--sidebar-width:232px}.forma-app .atlas-content{padding:30px 28px}}
+@media(max-width:820px){.forma-app .forma-sidebar{width:56px;padding:12px 6px}.forma-app .brand-word,.forma-app .sidebar-workspace>span:nth-child(2),.forma-app .sidebar-workspace-menu,.forma-app .sidebar-label,.forma-app .system-nav-item span,.forma-app .system-nav-item small,.forma-app .system-nav-item kbd,.forma-app .sidebar-subnav,.forma-app .sidebar-utility span,.forma-app .sidebar-profile>span,.forma-app .sidebar-profile>button{display:none}.forma-app .forma-symbol{justify-content:center;padding:0}.forma-app .sidebar-workspace{justify-content:center;padding:7px 0}.forma-app .system-nav-item{justify-content:center;padding:0}.forma-app .atlas-content,.forma-app .module-view{padding:25px 17px 40px}.forma-app .command-intro{min-height:0;align-items:flex-start;flex-direction:column;gap:18px;padding:20px 0 27px}.forma-app .command-intro h1{font-size:clamp(43px,9vw,65px)}.forma-app .command-actions{width:100%}.forma-app .command-actions button{flex:1;justify-content:center}.forma-app .system-launch{min-height:142px}.forma-app .module-heading h1{font-size:44px}}
