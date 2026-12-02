@@ -9,7 +9,7 @@ export type StudentClass = { id:string; courseId:string; day:number; start:strin
 export type StudentData = { courses:StudentCourse[]; assignments:StudentAssignment[]; exams:StudentExam[]; sessions:StudentSession[]; schedule:StudentClass[] }
 type Props = { data:StudentData; onChange:(next:StudentData)=>void; onBack:()=>void; onCreateTask:(assignment:StudentAssignment)=>void }
 
-const empty:StudentData = {courses:[],assignments:[],exams:[],sessions:[],schedule:[],schedule:[]}
+const empty:StudentData = {courses:[],assignments:[],exams:[],sessions:[],schedule:[]}
 const todayKey = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` }
 const uid = () => crypto.randomUUID()
 const dateLabel = (value:string) => value ? new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}) : 'No date'
@@ -41,7 +41,7 @@ export default function StudentOS({data=empty,onChange,onBack,onCreateTask}:Prop
   const filteredCourses = useMemo(()=>courses.filter(c=>(c.name+' '+c.code+' '+c.lecturer).toLowerCase().includes(query.toLowerCase())),[courses,query])
   const patch = (fn:(d:StudentData)=>StudentData) => onChange(fn(data))
   const addCourse = () => { if(!courseDraft.name.trim()||!courseDraft.code.trim()) return; patch(d=>({...d,courses:[...d.courses,{id:uid(),name:courseDraft.name.trim(),code:courseDraft.code.trim().toUpperCase(),lecturer:courseDraft.lecturer.trim(),credits:Math.max(1,Number(courseDraft.credits)||3),color:colors[d.courses.length%colors.length]}]}));setCourseDraft({name:'',code:'',lecturer:'',credits:'3'});setShowCourseForm(false) }
-  const addAssignment = () => { if(!assignmentDraft.title.trim()||!assignmentDraft.courseId) return;patch(d=>({...d,assignments:[...d.assignments,{...assignmentDraft,id:uid(),title:assignmentDraft.title.trim()}]}));setAssignmentDraft({title:'',courseId:courses[0]?.id||'',dueDate:todayKey(),priority:'Normal',details:''});setShowAssignmentForm(false) }
+  const addAssignment = () => { if(!assignmentDraft.title.trim()||!assignmentDraft.courseId) return;patch(d=>({...d,assignments:[...d.assignments,{...assignmentDraft,id:uid(),title:assignmentDraft.title.trim(),status:'Not started'}]}));setAssignmentDraft({title:'',courseId:courses[0]?.id||'',dueDate:todayKey(),priority:'Normal',details:''});setShowAssignmentForm(false) }
   const addExam = () => { if(!examDraft.title.trim()||!examDraft.courseId) return;patch(d=>({...d,exams:[...d.exams,{...examDraft,id:uid()}]}));setExamDraft({title:'',courseId:courses[0]?.id||'',date:todayKey(),type:'Exam'});setShowExamForm(false) }
   const addSession = () => { if(!sessionDraft.courseId||!sessionDraft.focus.trim()) return;patch(d=>({...d,sessions:[...d.sessions,{...sessionDraft,id:uid(),date:todayKey(),minutes:Math.max(5,Number(sessionDraft.minutes)||45),focus:sessionDraft.focus.trim()}]}));setSessionDraft({courseId:courses[0]?.id||'',minutes:'45',focus:''});setShowSessionForm(false) }
   const addClass = () => { if(!classDraft.courseId||!classDraft.start||!classDraft.end) return;patch(d=>({...d,schedule:[...(d.schedule||[]),{...classDraft,id:uid(),day:Number(classDraft.day)}]}));setClassDraft({courseId:courses[0]?.id||'',day:'1',start:'09:00',end:'11:00',room:''});setShowClassForm(false) }
