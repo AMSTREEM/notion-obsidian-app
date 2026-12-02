@@ -12,7 +12,9 @@ const initialNotes: Note[] = [{id:'n1',title:'A note on becoming',body:'Growth i
 const today = new Intl.DateTimeFormat('en', { weekday:'long', month:'long', day:'numeric' }).format(new Date())
 const read = <T,>(key:string, fallback:T):T => { try { const raw=localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback } catch { return fallback } }
 
-export default function App() {
+type AppProps = { accountEmail: string; syncState: 'saved'|'saving'|'offline'|'error'|'conflict'; hasConflict: boolean; onReloadCloud: () => void; onDownloadLocalCopy: () => void; onSignOut: () => void }
+
+export default function App({ accountEmail, syncState, hasConflict, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [page,setPage]=useState('Today')
   const [entries,setEntries]=useState<Entry[]>(()=>read('forma.v2.entries',seed))
   const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',initialNotes))
@@ -28,7 +30,7 @@ export default function App() {
   const addEntry=()=>{const title=capture.trim();if(!title)return;setEntries(v=>[{id:crypto.randomUUID(),title,detail:'Captured just now',area:'Direction',done:false,date:'Today'},...v]);setCapture('')}
   const nav=['Today','Life','Notebook','Learning','Workroom','Review']
   return <div className="forma-shell">
-    <header className="masthead"><button className="wordmark" onClick={()=>setPage('Today')} aria-label="FORMA home">FORMA<span>®</span></button><div className="mast-meta"><span>AN OPERATING SYSTEM FOR BECOMING</span><span className="live-dot">● PRIVATE SPACE</span></div><button className="capture-trigger" onClick={()=>document.getElementById('quick-capture')?.focus()}>＋ <span>Capture</span></button></header>
+    <header className="masthead"><button className="wordmark" onClick={()=>setPage('Today')} aria-label="FORMA home">FORMA<span>®</span></button><div className="mast-meta"><span>AN OPERATING SYSTEM FOR BECOMING</span><span className="live-dot">● PRIVATE SPACE</span></div><div className="account-tools"><span className="sync-indicator">{syncState.toUpperCase()}</span><button className="capture-trigger" onClick={()=>document.getElementById('quick-capture')?.focus()}>＋ <span>Capture</span></button><button className="account-exit" title={accountEmail} onClick={onSignOut}>↗</button></div></header>{hasConflict&&<div className="conflict-strip">A newer cloud version exists. <button onClick={onDownloadLocalCopy}>SAVE LOCAL COPY</button><button onClick={onReloadCloud}>LOAD CLOUD VERSION</button></div>}
     <nav className="top-nav" aria-label="Main navigation">{nav.map((item,i)=><button key={item} className={page===item?'nav-active':''} onClick={()=>setPage(item)}><small>0{i+1}</small>{item}</button>)}</nav>
     <main>
       {page==='Today'&&<><section className="opening"><div className="eyebrow">{today.toUpperCase()} <i> / </i> YOUR DAILY EDITION</div><h1>Make room<br/><em>to become.</em></h1><div className="opening-aside"><span className="aside-index">01 — THE PRESENT</span><p>A considered place for the things you are building, learning, practising and becoming.</p><button onClick={()=>setPage('Review')}>A moment to reflect ↗</button></div></section>
