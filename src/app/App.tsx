@@ -8,7 +8,7 @@ import {
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
 type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string; startTime?: string; durationMinutes?: number }
-type Habit = { id: string; title: string; detail: string; done: boolean; history?: Record<string, boolean>; lastCheckInDate?: string }
+type Habit = { id: string; title: string; detail: string; done: boolean; kind?: 'good' | 'bad'; history?: Record<string, boolean | 'done' | 'missed' | 'slip'>; lastCheckInDate?: string }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout' | 'divider'; content: string; checked?: boolean }
 type Page = { id: string; title: string; blocks: Block[]; linkedPageIds: string[]; updatedAt: string }
@@ -85,6 +85,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [dialogValues, setDialogValues] = useState<Record<string, string>>({})
   const [draft, setDraft] = useState('')
   const [detail, setDetail] = useState('')
+  const [habitKind, setHabitKind] = useState<'good' | 'bad'>('good')
   const [priority, setPriority] = useState<'High' | 'Normal'>('Normal')
   const [taskProjectId, setTaskProjectId] = useState('')
   const [taskDueDate, setTaskDueDate] = useState('')
@@ -129,12 +130,13 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
   const habitWeekDays = Array.from({length:7},(_,index)=>{const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-(6-index));return {key:dateKey(date),label:date.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2).toUpperCase()}})
   const openTasks = tasks.filter(t => !t.done)
-  const completedHabits = habits.filter(isHabitDoneToday).length
+  const completedHabits = habits.filter(h=>h.kind!=='bad'&&isHabitDoneToday(h)).length
   const activePlace = places.find(p => p.name === active)
   const focusPlaces = (profile?.focus.length ? places.filter(place => profile.focus.includes(place.name)) : places.slice(0, 3))
   function toggleSetupFocus(name: string) { setSetupFocus(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]) }
-  function isHabitDoneToday(habit: Habit) { return habit.lastCheckInDate ? habit.lastCheckInDate === dateKey(new Date()) && habit.done : habit.done }
-  function toggleHabit(habitId: string) { const key = dateKey(new Date()); setHabits(current => current.map(habit => { if (habit.id !== habitId) return habit; const done = !isHabitDoneToday(habit); return { ...habit, done, lastCheckInDate: key, history: { ...(habit.history ?? {}), [key]: done } } })) }
+  function isHabitDoneToday(habit: Habit) { const value=habit.history?.[dateKey(new Date())]; return value==='done'||value===true||(habit.lastCheckInDate===dateKey(new Date())&&habit.done) }
+  function recordHabitDay(habitId: string, value: 'done' | 'missed' | 'slip') { const key=dateKey(new Date()); setHabits(current=>current.map(habit=>habit.id!==habitId?habit:{...habit,done:value==='done',lastCheckInDate:key,history:{...(habit.history??{}),[key]:value}})) }
+  function toggleHabit(habitId: string) { const habit=habits.find(item=>item.id===habitId); if(!habit)return; recordHabitDay(habitId,isHabitDoneToday(habit)?'missed':'done') }
   function finishSetup() {
     setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion }); setShowSetup(false)
   }
@@ -177,9 +179,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     const value = draft.trim()
     if (!value || !modal) return
     if (modal === 'task') setTasks(current => editingTaskId ? current.map(task => task.id === editingTaskId ? { ...task, title: value, priority, projectId: taskProjectId || undefined, dueDate: taskDueDate || undefined, startTime: taskStartTime || undefined, durationMinutes: taskStartTime ? taskDuration : undefined } : task) : [{ id: crypto.randomUUID(), title: value, area: 'Personal', done: false, priority, ...(taskProjectId ? { projectId: taskProjectId } : {}), ...(taskDueDate ? { dueDate: taskDueDate } : {}), ...(taskStartTime ? { startTime: taskStartTime, durationMinutes: taskDuration } : {}) }, ...current])
-    if (modal === 'habit') setHabits(current => [{ id: crypto.randomUUID(), title: value, detail: detail.trim() || 'Daily practice', done: false }, ...current])
+    if (modal === 'habit') setHabits(current => [{ id: crypto.randomUUID(), title: value, detail: detail.trim() || (habitKind==='good'?'Positive daily practice':'Pattern to reduce'), done: false, kind: habitKind }, ...current])
     if (modal === 'capture') setNotes(current => [{ id: crypto.randomUUID(), text: value, createdAt: new Date().toISOString() }, ...current])
-    setDraft(''); setDetail(''); setTaskStartTime(''); setTaskDuration(60); setEditingTaskId(null); setModal(null)
+    setDraft(''); setDetail(''); setHabitKind('good'); setTaskStartTime(''); setTaskDuration(60); setEditingTaskId(null); setModal(null)
   }
   function openWorkspaceDialog(dialog: WorkspaceDialog) {
     setDialogValues(Object.fromEntries(dialog.fields.map(field => [field.id, field.value ?? ''])))
@@ -508,7 +510,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           <article className="settings-card"><span>04 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div>{onSignOut && <button className="settings-text-action" onClick={onSignOut}>Sign out of FORMA <ArrowUpRight size={13}/></button>}</article>
         </div>
       </section> : active === 'Atlas' ? <div className="atlas-content planner-dashboard">
-<section className="planner-welcome"><div><div className="date-line">{today.toUpperCase()} <span>•</span> YOUR PERSONAL WORKSPACE</div><h1>{profile?.name ? <>Good to see you, <em>{profile.name}.</em></> : <>Your life, <em>in motion.</em></>}</h1><p>A practical overview of what needs attention today and what you’re building over time.</p></div><button className="dashboard-capture" onClick={()=>openModal('capture')}><Plus size={15}/> New note</button></section>
+<section className="planner-welcome"><div><div className="date-line">{today.toUpperCase()} <span>•</span> YOUR PERSONAL WORKSPACE</div><h1><em>Life,</em> in motion.</h1><p>A practical overview of what needs attention today and what you’re building over time.</p></div><button className="dashboard-capture" onClick={()=>openModal('capture')}><Plus size={15}/> New note</button></section>
 <div className="planner-dashboard-grid">
 <aside className="planner-left-column">
 <section className="planner-widget planner-navigation"><div className="planner-widget-heading">YOUR AREAS <span>{focusPlaces.length}</span></div>{focusPlaces.map(place=>{const Icon=place.icon;return <button key={place.name} onClick={()=>setActive(place.name)}><Icon size={15}/><span>{place.name}</span><ArrowUpRight size={12}/></button>})}<button className="planner-manage-link" onClick={()=>{setSetupName(profile?.name??'');setSetupFocus(profile?.focus??[]);setSetupCompanion(profile?.companion??false);setShowSetup(true)}}>Manage focus areas</button></section>
@@ -668,9 +670,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-eyebrow">LIFE / RHYTHM</div>
         <div className="module-heading"><div><h1>Habits<em>.</em></h1><p>Small practices, returned to often. Build a rhythm that feels sustainable.</p></div><button className="module-primary" onClick={() => openModal('habit')}><Plus size={15}/> Add a habit</button></div>
         <div className="habits-overview">
-          <div className="habits-overview-copy"><span className="overview-kicker">TODAY'S CHECK-IN</span><strong>{completedHabits}<i> / {habits.length}</i></strong><span>practices completed today</span></div>
-          <div className="habits-progress-wrap"><div className="habits-progress-label"><span>DAILY RHYTHM</span><b>{habits.length ? Math.round(completedHabits / habits.length * 100) : 0}%</b></div><div className="habits-progress-track"><i style={{width: `${habits.length ? completedHabits / habits.length * 100 : 0}%`}}/></div><small>Progress is a signal, not a score. Return when you're ready.</small></div>
-          <div className="habits-overview-stat"><span>TO GO</span><b>{Math.max(0,habits.length-completedHabits).toString().padStart(2,'0')}</b></div>
+          <div className="habits-overview-copy"><span className="overview-kicker">TODAY'S CHECK-IN</span><strong>{completedHabits}<i> / {habits.filter(h=>h.kind!=='bad').length}</i></strong><span>good habits completed</span><small>{habits.filter(h=>h.kind==='bad'&&h.history?.[dateKey(new Date())]==='slip').length} slips recorded today</small></div>
+          <div className="habits-progress-wrap"><div className="habits-progress-label"><span>DAILY RHYTHM</span><b>{habits.some(h=>h.kind!=='bad') ? Math.round(completedHabits / habits.filter(h=>h.kind!=='bad').length * 100) : 0}%</b></div><div className="habits-progress-track"><i style={{width: `${habits.some(h=>h.kind!=='bad') ? completedHabits / habits.filter(h=>h.kind!=='bad').length * 100 : 0}%`}}/></div><small>Progress is a signal, not a score. Return when you're ready.</small></div>
+          <div className="habits-overview-stat"><span>TO GO</span><b>{Math.max(0,habits.filter(h=>h.kind!=='bad').length-completedHabits).toString().padStart(2,'0')}</b></div>
         </div>
         <div className="habits-workspace">
           <div className="habits-checkin-panel">
