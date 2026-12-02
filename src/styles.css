@@ -2778,3 +2778,48 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
   .knowledge-view .knowledge-source-index { grid-column:1; grid-row:1; }
   .knowledge-view .knowledge-source-row select { grid-column:2; grid-row:2; }
 }
+
+
+/* Intelligence — live operational briefing */
+.intelligence-view { max-width:1480px; }
+.intelligence-briefing-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin:22px 0 30px; padding:17px 19px; border:1px solid var(--line); background:var(--surface); }
+.intelligence-briefing-bar > div { display:grid; gap:6px; min-width:0; }
+.intelligence-briefing-bar span,.intelligence-section-heading > div > span { color:var(--muted); font-size:9px; font-weight:750; letter-spacing:.13em; }
+.intelligence-briefing-bar b { color:var(--text); font-size:13px; font-weight:650; }
+.intelligence-section { min-width:0; margin:0 0 28px; }
+.intelligence-section-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin:0 0 13px; }
+.intelligence-section-heading h2 { margin:5px 0 0; color:var(--text); font-size:20px; font-weight:620; letter-spacing:-.035em; }
+.intelligence-section-heading p { margin:5px 0 0; color:var(--muted); font-size:11px; line-height:1.5; }
+.intelligence-window-label { color:var(--accent); font-size:9px; font-weight:750; letter-spacing:.1em; white-space:nowrap; }
+.intelligence-radar-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.intelligence-radar-grid article { display:flex; flex-direction:column; align-items:flex-start; min-height:178px; padding:15px; border:1px solid var(--line); background:var(--surface); }
+.intelligence-radar-grid article.attention { border-left:2px solid var(--accent); }
+.intelligence-radar-grid article > span { color:var(--muted); font-size:9px; font-weight:750; letter-spacing:.1em; }
+.intelligence-radar-grid article > b { margin:13px 0 5px; color:var(--text); font-size:29px; line-height:1; font-weight:600; font-variant-numeric:tabular-nums; }
+.intelligence-radar-grid article > p { flex:1; margin:0 0 13px; color:var(--muted); font-size:10px; line-height:1.55; }
+.intelligence-radar-grid article > button,.intelligence-text-link { display:inline-flex; align-items:center; gap:6px; padding:0; color:var(--accent); border:0; background:none; font-size:10px; font-weight:650; cursor:pointer; }
+.intelligence-deep-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 24px; }
+.intelligence-deep-grid > .intelligence-section { padding:20px 0; border-top:1px solid var(--line); }
+.intelligence-metric-stack { border-top:1px solid var(--line); }
+.intelligence-metric-stack > div { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 2px; border-bottom:1px solid var(--line); }
+.intelligence-metric-stack > div > span { display:grid; gap:4px; min-width:0; }
+.intelligence-metric-stack b { color:var(--text); font-size:12px; font-weight:650; }
+.intelligence-metric-stack small { color:var(--muted); font-size:10px; line-height:1.4; }
+.intelligence-metric-stack strong { color:var(--text); font-size:18px; font-weight:620; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.intelligence-footnote { margin:12px 0; padding:10px 12px; border-left:2px solid var(--line-strong,var(--line)); color:var(--muted); background:var(--surface-2); font-size:10px; line-height:1.5; }
+.intelligence-no-data { display:grid; gap:6px; padding:17px 0; }
+.intelligence-no-data b { color:var(--text); font-size:12px; }
+.intelligence-no-data span { color:var(--muted); font-size:10px; line-height:1.5; }
+.intelligence-coverage { padding-top:20px; border-top:1px solid var(--line); }
+.intelligence-view .intelligence-signal-list { border-top:1px solid var(--line); }
+.intelligence-view .intelligence-signal-list > button { min-height:58px; }
+.intelligence-disclaimer { margin:0 0 22px; color:var(--muted); font-size:10px; line-height:1.6; }
+@media(max-width:1000px) { .intelligence-radar-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:680px) {
+  .intelligence-briefing-bar { grid-template-columns:1fr; gap:12px; }
+  .intelligence-deep-grid { grid-template-columns:1fr; }
+  .intelligence-radar-grid { grid-template-columns:1fr 1fr; }
+  .intelligence-radar-grid article { min-height:165px; padding:12px; }
+  .intelligence-section-heading h2 { font-size:18px; }
+}
+@media(max-width:420px) { .intelligence-radar-grid { grid-template-columns:1fr; } }
