@@ -858,3 +858,18 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .finance-largest-note{display:flex;align-items:center;gap:10px;border-top:1px solid #e4dfd4;margin-top:14px;padding-top:11px}.finance-largest-note span{font:7px 'DM Mono',monospace;color:#929184;letter-spacing:.5px}.finance-largest-note b{font:11px 'DM Sans',sans-serif;font-weight:500;color:#626956}.finance-largest-note strong{margin-left:auto;font:13px Georgia,serif;font-weight:400;color:#59634f}
 @media(max-width:760px){.finance-overview-grid{grid-template-columns:1fr}.finance-month-card,.finance-category-card{padding:16px}.finance-category-layout{grid-template-columns:115px minmax(0,1fr);gap:13px}.finance-donut{width:110px;height:110px}.finance-donut:before{inset:12px}.finance-donut b{font-size:12px}.finance-largest-note{flex-wrap:wrap}.finance-largest-note span{width:100%}}
 @media(max-width:380px){.finance-category-layout{grid-template-columns:1fr}.finance-donut{margin:0 auto}.finance-category-list{width:100%}}
+
+
+/* Home daily momentum strip */
+.ref-today-pulse{display:grid;grid-template-columns:minmax(260px,.9fr) minmax(0,1.1fr);gap:22px;padding:20px 22px;margin:0 0 18px;background:#f0efe7;border:1px solid #e2dfd3;align-items:center}
+.ref-today-progress{display:flex;align-items:center;gap:17px;min-width:0}
+.ref-today-ring{width:92px;height:92px;flex:0 0 92px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ref-today-ring:before{content:"";position:absolute;inset:7px;background:#f0efe7;border-radius:50%}
+.ref-today-ring>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px}
+.ref-today-ring b{font:22px Georgia,serif;font-weight:400;color:#4e5c48}.ref-today-ring small{font:6px 'DM Mono',monospace;letter-spacing:.5px;color:#929184}
+.ref-today-progress h2{font:clamp(20px,2.5vw,27px) Georgia,serif;font-weight:400;color:#4b5145;margin:5px 0}.ref-today-progress p{font:10px 'DM Sans',sans-serif;color:#858577;margin:0}
+.ref-today-signals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.ref-today-signals button{min-width:0;text-align:left;border:0;border-left:1px solid #dcd9ce;background:transparent;padding:5px 10px;display:flex;flex-direction:column;gap:4px;cursor:pointer}
+.ref-today-signals button>span{font:7px 'DM Mono',monospace;letter-spacing:.6px;color:#929184}.ref-today-signals button>b{font:22px Georgia,serif;font-weight:400;color:#58644f}.ref-today-signals button>small{font:9px 'DM Sans',sans-serif;color:#858577;line-height:1.35}
+.ref-today-signals button:hover{background:#e8e9df}
+@media(max-width:760px){.ref-today-pulse{grid-template-columns:1fr;gap:14px;padding:16px}.ref-today-signals{gap:5px}.ref-today-signals button{padding:7px 8px}}
