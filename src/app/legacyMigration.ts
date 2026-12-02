@@ -1,4 +1,4 @@
-import type { Entry, Note } from './types'
+import type { Entry, Note, ProjectRecord } from './types'
 
 export function migrateLegacyEntries(legacy: unknown, fallback: Entry[]): Entry[] {
   if (!Array.isArray(legacy)) return fallback
@@ -43,4 +43,26 @@ export function migrateLegacyNotes(legacy: unknown, fallback: Note[]): Note[] {
     }]
   })
   return migrated.length ? migrated : fallback
+}
+
+export function migrateLegacyProjects(legacy: unknown): ProjectRecord[] {
+  if (!Array.isArray(legacy)) return []
+  return legacy.flatMap((item, index): ProjectRecord[] => {
+    if (!item || typeof item !== 'object') return []
+    const project = item as Record<string, unknown>
+    if (typeof project.title !== 'string' || !project.title.trim()) return []
+    const rawStatus = typeof project.status === 'string' ? project.status.toLowerCase() : ''
+    const status: ProjectRecord['status'] = rawStatus === 'active' ? 'Active'
+      : rawStatus === 'paused' ? 'Paused'
+      : rawStatus === 'complete' || rawStatus === 'completed' || rawStatus === 'shipped' ? 'Shipped' : 'Planning'
+    const details = typeof project.description === 'string' ? project.description.trim() : ''
+    const due = typeof project.dueDate === 'string' && project.dueDate ? 'Due ' + project.dueDate : ''
+    return [{
+      id: typeof project.id === 'string' ? project.id : `legacy-project-${index}`,
+      title: project.title,
+      client: typeof project.clientId === 'string' ? 'Previous client' : 'Carried over',
+      status,
+      nextAction: details || due || 'Choose the next concrete action.'
+    }]
+  })
 }
