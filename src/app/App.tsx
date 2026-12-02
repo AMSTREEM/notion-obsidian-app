@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useState } from 'react'
-import { migrateLegacyEntries, migrateLegacyNotes } from './legacyMigration'
-import type { Entry, Note } from './types'
+import { migrateLegacyEntries, migrateLegacyNotes, migrateLegacyProjects } from './legacyMigration'
+import type { Entry, Note, ProjectRecord } from './types'
 
 type Review = { continue: string; change: string; next: string }
 type LearningRecord = { id:string; title:string; source:string; status:'Exploring'|'Studying'|'Practising'|'Understood'; nextStep:string }
-type ProjectRecord = { id:string; title:string; client:string; status:'Planning'|'Active'|'Paused'|'Shipped'; nextAction:string }
 const seed: Entry[] = [
   { id:'e1', title:'Read 20 pages', detail:'Deepen the ideas you are carrying.', area:'Mind', done:false, date:'Today' },
   { id:'e2', title:'Build the first FORMA prototype', detail:'Turn one clear idea into something usable.', area:'Work', done:false, date:'Today' },
@@ -26,7 +25,7 @@ export default function App({ accountEmail, syncState, hasConflict, onReloadClou
   const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',migrateLegacyNotes(read<unknown>('forma.notes', []), initialNotes)))
   const [review,setReview]=useState<Review>(()=>read('forma.v2.review',emptyReview))
   const [learning,setLearning]=useState<LearningRecord[]>(()=>read('forma.v2.learning',[]))
-  const [projects,setProjects]=useState<ProjectRecord[]>(()=>read('forma.v2.projects',[]))
+  const [projects,setProjects]=useState<ProjectRecord[]>(()=>read('forma.v2.projects',migrateLegacyProjects(read<unknown>('forma.projects', []))))
   const [learningDraft,setLearningDraft]=useState({title:'',source:'',nextStep:''})
   const [projectDraft,setProjectDraft]=useState({title:'',client:'',nextAction:''})
   const [capture,setCapture]=useState('')
