@@ -78,6 +78,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [taskDuration, setTaskDuration] = useState(60)
   const [calendarDate, setCalendarDate] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()) })
   const [calendarMode, setCalendarMode] = useState<'day' | 'week' | 'month'>('month')
+  const [calendarLayout, setCalendarLayout] = useState<'monthly' | 'weekly'>(() => readStored('forma.calendar.layout', 'monthly'))
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
@@ -86,6 +87,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [knowledgeQuery, setKnowledgeQuery] = useState('')
 
   useEffect(() => { localStorage.setItem('forma.appearance.dark', JSON.stringify(dark)) }, [dark])
+  useEffect(() => { localStorage.setItem('forma.calendar.layout', JSON.stringify(calendarLayout)) }, [calendarLayout])
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
   useEffect(() => { if (profile) localStorage.setItem('forma.profile', JSON.stringify(profile)); window.dispatchEvent(new Event('forma:local-change')) }, [profile])
   useEffect(() => { localStorage.setItem('forma.projects', JSON.stringify(projects)); window.dispatchEvent(new Event('forma:local-change')) }, [projects])
@@ -540,7 +542,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-heading"><div><h1>Calendar<em>.</em></h1><p>Give important work a place in your time.</p></div><button className="module-primary" onClick={() => { setEditingTaskId(null); setTaskDueDate(dateKey(calendarDate)); setTaskStartTime(''); setTaskDuration(60); setDraft(''); setDetail(''); setPriority('Normal'); setTaskProjectId(''); setModal('task') }}><Plus size={14}/> Schedule task</button></div>
         <div className="calendar-toolbar">
           <div className="calendar-nav"><button onClick={() => setCalendarDate(d => calendarMode === 'month' ? new Date(d.getFullYear(), d.getMonth() - 1, 1) : new Date(d.getFullYear(), d.getMonth(), d.getDate() - (calendarMode === 'day' ? 1 : 7)))} aria-label="Previous period">←</button><button className="calendar-today" onClick={() => setCalendarDate(new Date())}>Today</button><button onClick={() => setCalendarDate(d => calendarMode === 'month' ? new Date(d.getFullYear(), d.getMonth() + 1, 1) : new Date(d.getFullYear(), d.getMonth(), d.getDate() + (calendarMode === 'day' ? 1 : 7)))} aria-label="Next period">→</button><strong>{calendarMode === 'day' ? calendarDate.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'}) : calendarMode === 'week' ? (() => { const start = new Date(calendarDate); start.setDate(start.getDate() - ((start.getDay()+6)%7)); const end = new Date(start); end.setDate(start.getDate()+6); return start.toLocaleDateString(undefined,{month:'short',day:'numeric'})+' — '+end.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}) })() : calendarDate.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</strong></div>
-          <div className="calendar-modes">{(['day','week','month'] as const).map(mode => <button key={mode} className={calendarMode===mode?'selected':''} onClick={() => setCalendarMode(mode)}>{mode}</button>)}</div>
+          <div className="calendar-layout-switch" aria-label="Calendar layout"><button className={calendarLayout==='monthly'?'selected':''} onClick={() => { setCalendarLayout('monthly'); setCalendarMode('month') }}>Monthly planner</button><button className={calendarLayout==='weekly'?'selected':''} onClick={() => { setCalendarLayout('weekly'); setCalendarMode('week') }}>Weekly schedule</button></div><div className="calendar-modes">{(['day','week','month'] as const).map(mode => <button key={mode} className={calendarMode===mode?'selected':''} onClick={() => setCalendarMode(mode)}>{mode}</button>)}</div>
         </div>
         <div className="calendar-legend"><span><i className="event-dot task-dot"/> TASKS</span><span><i className="event-dot project-dot"/> PROJECT DEADLINES</span><span><i className="event-dot goal-dot"/> GOAL TARGETS</span></div>
         {(() => {
