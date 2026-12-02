@@ -8,7 +8,7 @@ import App from './App'
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
-const STORAGE_KEYS = ['forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.pages','forma.databases'] as const
+const STORAGE_KEYS = ['forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.pages','forma.databases','forma.student'] as const
 
 type WorkspacePayload = Record<string, unknown>
 const pendingKey = (workspaceId: string) => `forma.pending-sync.${workspaceId}`
