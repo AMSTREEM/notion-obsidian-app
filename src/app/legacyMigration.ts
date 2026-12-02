@@ -66,3 +66,30 @@ export function migrateLegacyProjects(legacy: unknown): ProjectRecord[] {
     }]
   })
 }
+
+type LegacyRow = Record<string, any>
+const migrationToday = () => { const d=new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}` }
+const readLegacyArray = (key:string): any[] => { try { const value=JSON.parse(localStorage.getItem(key)||'null'); return Array.isArray(value)?value:[] } catch { return [] } }
+const writeMigratedArray = (key:string, value:unknown) => { if(!Array.isArray(value)||!value.length)return; const raw=localStorage.getItem(key); if(raw===null){localStorage.setItem(key,JSON.stringify(value));return} try { const current=JSON.parse(raw); if(Array.isArray(current)&&current.length===0)localStorage.setItem(key,JSON.stringify(value)) } catch { localStorage.setItem(key,JSON.stringify(value)) } }
+
+export function migrateLegacyFormaData() {
+  if(localStorage.getItem('forma.v3.migration.legacy-v2-complete')==='1') return
+  const legacyKeys=['forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.student','forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources','forma.pages','forma.databases','forma.v2.entries','forma.v2.notes','forma.v2.review','forma.v2.learning','forma.v2.projects']
+  const backup=Object.fromEntries(legacyKeys.flatMap(key=>{const raw=localStorage.getItem(key);return raw===null?[]:[[key,raw]]}))
+  if(Object.keys(backup).length) localStorage.setItem('forma.v3.migration-backup',JSON.stringify({format:'forma-legacy-migration-backup',createdAt:new Date().toISOString(),sourceKeys:backup}))
+  const area=(value:unknown)=>typeof value==='string'&&value.trim()?value:'Mind & Knowledge'
+  const tasks=readLegacyArray('forma.tasks').filter(x=>x&&typeof x.title==='string').map((x:LegacyRow)=>({id:String(x.id||crypto.randomUUID()),title:x.title,area:area(x.area),date:x.dueDate||x.date||migrationToday(),done:!!x.done,priority:x.priority==='High'?'High':x.priority==='Low'?'Low':'Normal',projectId:x.projectId||undefined}))
+  writeMigratedArray('forma.v3.tasks',tasks)
+  const goals=readLegacyArray('forma.goals').filter(x=>x&&typeof x.title==='string').map((x:LegacyRow)=>({id:String(x.id||crypto.randomUUID()),title:x.title,area:area(x.area),target:x.target?String(x.progress??0)+' / '+String(x.target)+' '+String(x.unit||''):String(x.description||''),done:typeof x.progress==='number'&&x.target>0&&x.progress>=x.target}))
+  writeMigratedArray('forma.v3.goals',goals)
+  const habits=readLegacyArray('forma.habits').filter(x=>x&&typeof x.title==='string').map((x:LegacyRow)=>({id:String(x.id||crypto.randomUUID()),title:x.title,area:area(x.area),days:Object.entries(x.history||{}).filter(([,v])=>v===true||v==='done').map(([date])=>date)}))
+  writeMigratedArray('forma.v3.habits',habits)
+  const notes=readLegacyArray('forma.notes').filter(x=>x&&typeof x.text==='string').map((x:LegacyRow)=>({id:String(x.id||crypto.randomUUID()),title:x.text.slice(0,90),body:x.text,space:'Inbox',updated:String(x.createdAt||migrationToday()).slice(0,10)}))
+  writeMigratedArray('forma.v3.notes',notes)
+  const projects=readLegacyArray('forma.projects').filter(x=>x&&typeof x.title==='string').map((x:LegacyRow)=>({id:String(x.id||crypto.randomUUID()),title:x.title,context:String(x.description||''),next:'',status:x.status==='Complete'?'Done':(['Planning','Active','Paused'].includes(x.status)?x.status:'Planning')}))
+  writeMigratedArray('forma.v3.projects',projects)
+  const transactions=readLegacyArray('forma.money.entries').filter(x=>x&&typeof x.title==='string'&&Number(x.amount)>0).map((x:LegacyRow)=>({id:String(x.id||crypto.randomUUID()),title:x.title,amount:Number(x.amount),kind:x.type==='Income'?'Income':'Expense',date:x.date||migrationToday(),category:x.category||'General'}))
+  writeMigratedArray('forma.v3.money',transactions)
+  localStorage.setItem('forma.v3.migration.legacy-v2-complete','1')
+  if(Object.keys(backup).length) window.dispatchEvent(new Event('forma:local-change'))
+}
