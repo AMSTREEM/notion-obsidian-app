@@ -14,12 +14,54 @@ const emptyReview: Review = { continue: '', change: '', next: '' }
 const today = new Intl.DateTimeFormat('en', { weekday:'long', month:'long', day:'numeric' }).format(new Date())
 const read = <T,>(key:string, fallback:T):T => { try { const raw=localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback } catch { return fallback } }
 
+function migrateLegacyEntries(): Entry[] {
+  const legacy = read<unknown>('forma.tasks', [])
+  if (!Array.isArray(legacy)) return seed
+  const migrated = legacy.flatMap((item): Entry[] => {
+    if (!item || typeof item !== 'object') return []
+    const task = item as Record<string, unknown>
+    if (typeof task.title !== 'string' || !task.title.trim()) return []
+    const rawArea = typeof task.area === 'string' ? task.area.toLowerCase() : ''
+    const area = rawArea.includes('learn') || rawArea.includes('study') ? 'Mind'
+      : rawArea.includes('health') || rawArea.includes('body') ? 'Body'
+      : rawArea.includes('work') || rawArea.includes('project') ? 'Work'
+      : rawArea.includes('money') || rawArea.includes('finance') ? 'Money'
+      : rawArea.includes('people') || rawArea.includes('relationship') ? 'People' : 'Direction'
+    return [{
+      id: typeof task.id === 'string' ? task.id : crypto.randomUUID(),
+      title: task.title,
+      detail: typeof task.priority === 'string' ? task.priority + ' priority' : 'Carried over from your previous workspace',
+      area,
+      done: task.done === true,
+      date: typeof task.dueDate === 'string' ? task.dueDate : 'Today'
+    }]
+  })
+  return migrated.length ? migrated : seed
+}
+function migrateLegacyNotes(): Note[] {
+  const legacy = read<unknown>('forma.notes', [])
+  if (!Array.isArray(legacy)) return initialNotes
+  const migrated = legacy.flatMap((item): Note[] => {
+    if (!item || typeof item !== 'object') return []
+    const note = item as Record<string, unknown>
+    if (typeof note.text !== 'string' || !note.text.trim()) return []
+    return [{
+      id: typeof note.id === 'string' ? note.id : crypto.randomUUID(),
+      title: note.text.trim().split(/\\s+/).slice(0, 7).join(' '),
+      body: note.text,
+      tag: 'Carried over',
+      date: typeof note.createdAt === 'string' ? new Date(note.createdAt).toLocaleDateString('en', {month:'short',day:'2-digit'}).toUpperCase() : 'SAVED'
+    }]
+  })
+  return migrated.length ? migrated : initialNotes
+}
+
 type AppProps = { accountEmail: string; syncState: 'saved'|'saving'|'offline'|'error'|'conflict'; hasConflict: boolean; onReloadCloud: () => void; onDownloadLocalCopy: () => void; onSignOut: () => void }
 
 export default function App({ accountEmail, syncState, hasConflict, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [page,setPage]=useState('Today')
-  const [entries,setEntries]=useState<Entry[]>(()=>read('forma.v2.entries',seed))
-  const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',initialNotes))
+  const [entries,setEntries]=useState<Entry[]>(()=>read('forma.v2.entries',migrateLegacyEntries()))
+  const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',migrateLegacyNotes()))
   const [review,setReview]=useState<Review>(()=>read('forma.v2.review',emptyReview))
   const [capture,setCapture]=useState('')
   const [noteTitle,setNoteTitle]=useState('')
