@@ -22,8 +22,8 @@ export default function App({ accountEmail, syncState, hasConflict, onReloadClou
   const [noteTitle,setNoteTitle]=useState('')
   const [noteBody,setNoteBody]=useState('')
   const [filter,setFilter]=useState('All')
-  useEffect(()=>{localStorage.setItem('forma.v2.entries',JSON.stringify(entries))},[entries])
-  useEffect(()=>{localStorage.setItem('forma.v2.notes',JSON.stringify(notes))},[notes])
+  useEffect(()=>{localStorage.setItem('forma.v2.entries',JSON.stringify(entries));window.dispatchEvent(new Event('forma:local-change'))},[entries])
+  useEffect(()=>{localStorage.setItem('forma.v2.notes',JSON.stringify(notes));window.dispatchEvent(new Event('forma:local-change'))},[notes])
   const completed=entries.filter(x=>x.done).length
   const progress=entries.length?Math.round(completed/entries.length*100):0
   const visible=useMemo(()=>entries.filter(x=>filter==='All'||x.area===filter),[entries,filter])
