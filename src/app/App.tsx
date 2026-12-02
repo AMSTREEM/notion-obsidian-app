@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
+import StudentOS, { type StudentData } from './StudentOS'
 import {
-  Activity, ArrowUpRight, BookOpen, CalendarDays, Check,
+  Activity, ArrowUpRight, BookOpen, CalendarDays, Check, GraduationCap,
   Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
   Settings2, Sparkles, Sun, Target, X, Trash2, NotebookPen, Network, Wallet
 } from 'lucide-react'
@@ -60,6 +61,7 @@ type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|
 
 export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
+  const [studentData, setStudentData] = useState<StudentData>(() => readStored<StudentData>('forma.student', { courses:[], assignments:[], exams:[], sessions:[] }))
   const [appearancePreset, setAppearancePreset] = useState<'light'|'dark'|'blue'|'light-blue'|'dark-blue'>(() => readStored('forma.appearance.preset', readStored('forma.appearance.dark', false) ? 'dark' : 'light'))
   const dark = appearancePreset === 'dark' || appearancePreset === 'dark-blue' || appearancePreset === 'blue'
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
@@ -115,6 +117,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   useEffect(() => { localStorage.setItem('forma.notes', JSON.stringify(notes)); window.dispatchEvent(new Event('forma:local-change')) }, [notes])
   useEffect(() => { localStorage.setItem('forma.pages', JSON.stringify(pages)); window.dispatchEvent(new Event('forma:local-change')) }, [pages])
   useEffect(() => { localStorage.setItem('forma.databases', JSON.stringify(databases)); window.dispatchEvent(new Event('forma:local-change')) }, [databases])
+  useEffect(() => { localStorage.setItem('forma.student', JSON.stringify(studentData)); window.dispatchEvent(new Event('forma:local-change')) }, [studentData])
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
@@ -481,7 +484,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function exportWorkspace() {
     const backup = {
       format: 'forma-workspace-backup', version: 1, exportedAt: new Date().toISOString(),
-      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, pages, databases }
+      workspace: { profile, tasks, projects, goals, habits, moneyEntries, monthlyBudget, notes, pages, databases, studentData }
     }
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
     const url = URL.createObjectURL(blob)
@@ -510,7 +513,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         onConfirm: () => {
           setProfile(data.profile ?? null)
           setTasks(data.tasks); setProjects(data.projects); setGoals(data.goals)
-          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases)
+          setHabits(data.habits); setMoneyEntries(data.moneyEntries ?? []); setMonthlyBudget(data.monthlyBudget ?? 0); setNotes(data.notes); setPages(data.pages); setDatabases(data.databases); setStudentData(data.studentData ?? { courses:[], assignments:[], exams:[], sessions:[] })
           setSelectedPageId(null); setSelectedDatabaseId(null); setActive('Atlas')
           openWorkspaceDialog({ title: 'Backup restored', description: 'Your workspace has been imported. FORMA will sync the restored data.', confirmLabel: 'Done', fields: [], onConfirm: () => {} })
         }
@@ -575,6 +578,9 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <button className={active === 'Projects' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Projects')}><FolderKanban size={17}/><span>Projects</span></button>
         <button className={active === 'Money' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Money')}><Wallet size={17}/><span>Money</span></button>
       </div>
+      <div className="rail-group"><span className="rail-group-label">SPECIALISED SPACES</span>
+        <button className={active === 'Student OS' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Student OS')}><GraduationCap size={17}/><span>Student OS</span><kbd>NEW</kbd></button>
+      </div>
       <div className="rail-group"><span className="rail-group-label">THINK & CREATE</span>
         <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Workspace</span></button>
         <button className={active === 'Knowledge' || active === 'Journal' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')}><BookOpen size={17}/><span>Knowledge</span></button>
@@ -634,7 +640,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
 <section className="planner-widget planner-quick-widget"><div className="planner-widget-heading">QUICK ACTIONS</div><button onClick={()=>{setCalendarDate(new Date());setCalendarMode('day');setActive('Calendar')}}><Plus size={14}/> Plan my day</button><button onClick={()=>openModal('task')}><Plus size={14}/> New task</button><button onClick={()=>openModal('capture')}><Plus size={14}/> New note</button><button onClick={()=>openModal('habit')}><Plus size={14}/> New habit</button><button onClick={createProject}><Plus size={14}/> New project</button><button onClick={createGoal}><Plus size={14}/> New goal</button><button onClick={createPage}><Plus size={14}/> New page</button></section>
 <section className="planner-widget planner-projects-widget"><div className="planner-widget-heading">ACTIVE PROJECTS <button onClick={()=>setActive('Projects')}>VIEW ALL ↗</button></div>{projects.filter(p=>p.status==='Active'||p.status==='Planning').slice(0,4).map(project=>{const linked=tasks.filter(task=>task.projectId===project.id);const done=linked.filter(task=>task.done).length;const pct=linked.length?Math.round(done/linked.length*100):0;return <button className="planner-project-item" key={project.id} onClick={()=>setActive('Projects')}><b>{project.title||'Untitled project'}</b><small>{project.status} · {linked.length} actions</small><i><span style={{width:pct+'%'}}/></i></button>})}{!projects.length&&<p className="planner-muted">Start a project to keep related actions together.</p>}<button className="planner-widget-add" onClick={createProject}><Plus size={13}/> New project</button></section>
 <section className="planner-widget planner-week-widget"><div className="planner-widget-heading">COMING UP <button onClick={()=>setActive('Calendar')}>CALENDAR ↗</button></div>{Array.from({length:5},(_,index)=>{const day=new Date();day.setHours(0,0,0,0);day.setDate(day.getDate()+index);const key=dateKey(day);const events=[...tasks.filter(t=>t.dueDate===key&&!t.done).map(t=>({id:t.id,title:t.title,kind:'TASK'})),...projects.filter(p=>p.dueDate===key).map(p=>({id:p.id,title:p.title,kind:'PROJECT'})),...goals.filter(g=>g.dueDate===key).map(g=>({id:g.id,title:g.title,kind:'GOAL'}))];return <div className="planner-upcoming-day" key={key}><b>{index===0?'TODAY':day.toLocaleDateString(undefined,{weekday:'short'}).toUpperCase()}</b><span>{day.getDate()}</span><div>{events.slice(0,2).map(event=><small key={event.kind+event.id}>{event.title}</small>)}{!events.length&&<small className="planner-no-event">Nothing scheduled</small>}</div></div>})}</section>
-</aside></div><section className="planner-footer-line"><span>FORMA / YOUR PERSONAL SYSTEM</span><span>PLAN WITH CLARITY · MOVE AT YOUR OWN PACE</span></section></div>: active === 'Workspace' ? <section className="module-view workspace-view">
+</aside></div><section className="planner-footer-line"><span>FORMA / YOUR PERSONAL SYSTEM</span><span>PLAN WITH CLARITY · MOVE AT YOUR OWN PACE</span></section></div>: active === 'Student OS' ? <StudentOS data={studentData} onChange={setStudentData} onBack={() => setActive('Atlas')}/> : active === 'Workspace' ? <section className="module-view workspace-view">
         <div className="module-eyebrow">WORKSPACE / CREATION</div><div className="module-heading"><div><h1>Workspace<em>.</em></h1><p>Pages and collections — two ways to shape your own system.</p></div><div className="workspace-actions"><button className="module-secondary" onClick={createDatabase}><Grid2X2 size={14}/> New collection</button><button className="module-primary" onClick={createPage}><Plus size={15}/> New page</button></div></div>
         <div className="workspace-intro"><div><span>YOUR LIBRARY</span><b>{String(pages.length).padStart(2, '0')}</b><small> PAGES</small></div><div><span>COLLECTIONS</span><b>{String(databases.length).padStart(2, '0')}</b><small> DATABASES</small></div><p>Pages hold your thinking. Collections organise information you want to track.</p></div>
         <div className="workspace-library-grid">
