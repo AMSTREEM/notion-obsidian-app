@@ -434,6 +434,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const visibleGraphEdges = graphEdges.filter(edge => visibleGraphIds.has(edge.from) && visibleGraphIds.has(edge.to))
   const selectedGraphNode = graphNodes.find(node => node.id === selectedGraphNodeId)
   const filteredKnowledgeNotes = notes.filter(note => note.text.toLowerCase().includes(knowledgeQuery.toLowerCase())).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
+  const filteredKnowledgePages = pages.filter(page => page.title.toLowerCase().includes(knowledgeQuery.toLowerCase()) || page.blocks.some(block => block.content.toLowerCase().includes(knowledgeQuery.toLowerCase()))).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt))
 
   return <div className={`forma-app ${dark ? 'night' : ''}`}>
     <aside className="icon-rail">
@@ -677,12 +678,21 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-eyebrow">THINK / CAPTURE / RECALL</div>
         <div className="module-heading"><div><h1>{active === 'Knowledge' ? <>Your second <em>mind.</em></> : <>Daily <em>journal.</em></>}</h1><p>{active === 'Knowledge' ? 'A quiet library for ideas worth keeping. Capture first; organise when it becomes useful.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> Capture an idea</button></div>
         <div className="knowledge-overview">
-          <div className="knowledge-overview-main"><span>YOUR KNOWLEDGE BASE</span><b>{notes.length.toString().padStart(2,'0')}</b><small>captured thoughts and fragments</small></div>
+          <div className="knowledge-overview-main"><span>YOUR KNOWLEDGE BASE</span><b>{(notes.length + pages.length).toString().padStart(2,'0')}</b><small>captured thoughts and pages</small></div>
           <div><span>ACTIVE DAYS</span><b>{new Set(notes.map(n => new Date(n.createdAt).toDateString())).size.toString().padStart(2,'0')}</b></div>
           <div><span>PAGES IN WORKSPACE</span><b>{pages.length.toString().padStart(2,'0')}</b></div>
           <button onClick={() => setActive('Graph')}><Network size={15}/><span>Explore your connections</span><ArrowUpRight size={13}/></button>
         </div>
         <div className="knowledge-library-head"><div><span>THE LIBRARY</span><h2>{active === 'Knowledge' ? 'Captured ideas' : 'Journal entries'}</h2></div><label><Search size={14}/><input value={knowledgeQuery} onChange={e=>setKnowledgeQuery(e.target.value)} placeholder="Find a thought..."/><kbd>/</kbd></label></div>
+        <div className="knowledge-page-shelf">
+          <div className="knowledge-shelf-heading"><span>YOUR PAGES</span><small>{filteredKnowledgePages.length} MATCHING</small></div>
+          {filteredKnowledgePages.map((page,index)=><button className="knowledge-page-card" key={page.id} onClick={()=>{setSelectedPageId(page.id);setActive('Page')}}>
+            <span className="knowledge-page-card-index">{String(index+1).padStart(2,'0')}</span>
+            <span className="knowledge-page-card-main"><b>{page.title || 'Untitled page'}</b><small>{page.blocks.length} BLOCKS · {page.linkedPageIds.length} OUTGOING LINKS · EDITED {new Date(page.updatedAt).toLocaleDateString()}</small><em>{page.blocks.find(block=>block.content.trim())?.content.slice(0,110) || 'An empty page, ready for your ideas.'}</em></span><ArrowUpRight size={15}/>
+          </button>)}
+          {!filteredKnowledgePages.length&&<div className="knowledge-shelf-empty">{pages.length?'No pages match this search.':'Your pages will appear here as you create them.'}</div>}
+        </div>
+        <div className="knowledge-library-section-label"><span>CAPTURED THOUGHTS</span><small>{filteredKnowledgeNotes.length} MATCHING</small></div>
         <div className="knowledge-note-library">{filteredKnowledgeNotes.map((note,index)=><article className="knowledge-note" key={note.id}>
           <div className="knowledge-note-index">{String(index+1).padStart(2,'0')}</div>
           <div className="knowledge-note-body"><div className="knowledge-note-meta"><span>{new Date(note.createdAt).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric',year:'numeric'})}</span><span>CAPTURE</span></div><p>{note.text}</p></div>
