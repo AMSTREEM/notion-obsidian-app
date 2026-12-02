@@ -128,6 +128,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const today = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' }).format(new Date())
   const habitWeekDays = Array.from({length:7},(_,index)=>{const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-(6-index));return {key:dateKey(date),label:date.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2).toUpperCase()}})
   const openTasks = tasks.filter(t => !t.done)
+  const goodHabits = habits.filter(h => h.kind !== 'bad')
+  const badHabits = habits.filter(h => h.kind === 'bad')
   const lifeAssessment = lifeAreas.map(area => {
     const matches = (value: string, terms: string[]) => terms.some(term => value.toLowerCase().includes(term))
     let evidence = 0
@@ -203,8 +205,6 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const assessedAreas=lifeAssessment.filter(area=>area.score!==null)
   const lifeIndex=assessedAreas.length?Math.round(assessedAreas.reduce((sum,area)=>sum+(area.score??0),0)/assessedAreas.length*10):null
   const completedHabits = habits.filter(h=>h.kind!=='bad'&&isHabitDoneToday(h)).length
-  const goodHabits = habits.filter(h => h.kind !== 'bad')
-  const badHabits = habits.filter(h => h.kind === 'bad')
   const todayKey = dateKey(new Date())
   const todayMissed = goodHabits.filter(h => h.history?.[todayKey] === 'missed').length
   const todaySlips = badHabits.reduce((total,h) => total + (h.slips?.[todayKey] ?? (h.history?.[todayKey] === 'slip' ? 1 : 0)), 0)
