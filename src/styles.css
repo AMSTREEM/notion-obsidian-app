@@ -918,3 +918,13 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .planner-deadline-panel>button>i{grid-column:2;grid-row:2/4;align-self:center;font:8px 'DM Mono',monospace;color:#77836f;font-style:normal}
 .ref-week-task-stack i.deadline{background:#f1e7dc;color:#945e3f;border-left:2px solid #b27c58}
 @media(max-width:700px){.planner-deadline-panel{padding:13px}.planner-deadline-panel>button{grid-template-columns:1fr}.planner-deadline-panel>button>i{grid-column:1;grid-row:auto}}
+
+
+/* Home / upcoming academic deadlines */
+.home-upcoming-deadlines{margin-top:15px;padding-top:13px;border-top:1px solid #e4e0d6}
+.home-upcoming-deadlines>span{display:block;margin-bottom:7px;font:8px 'DM Mono',monospace;letter-spacing:.12em;color:#9b765d}
+.home-upcoming-deadlines>button{display:grid;width:100%;grid-template-columns:54px minmax(0,1fr);gap:3px 9px;padding:9px 0;border:0;border-bottom:1px solid #ece8df;background:transparent;text-align:left;cursor:pointer}
+.home-upcoming-deadlines>button>span{grid-row:1/3;align-self:center;font:9px 'DM Mono',monospace;color:#9b765d}
+.home-upcoming-deadlines>button>b{font:600 11px 'DM Sans',sans-serif;color:#34372f}
+.home-upcoming-deadlines>button>small{font:9px 'DM Sans',sans-serif;color:#85877e}
+@media(max-width:700px){.home-upcoming-deadlines>button{grid-template-columns:48px minmax(0,1fr)}}
