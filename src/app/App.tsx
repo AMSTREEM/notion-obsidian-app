@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import {
-  Activity, ArrowUpRight, ArrowDownLeft, ArrowUpLeft, BookOpen, CalendarDays, Check,
+  Activity, ArrowUpRight, BookOpen, CalendarDays, Check,
   Circle, Compass, FileText, FolderKanban, Grid2X2, Moon, Plus, Search,
   Settings2, Sparkles, Sun, Target, X, Trash2, NotebookPen, Network, Wallet
 } from 'lucide-react'
