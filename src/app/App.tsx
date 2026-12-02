@@ -684,7 +684,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
               <span className="habit-status">{habit.kind==='bad'?(habit.history?.[dateKey(new Date())]==='slip'?'SLIP RECORDED':'NO SLIP RECORDED'):(habit.history?.[dateKey(new Date())]==='missed'?'MISSED':isHabitDoneToday(habit)?'COMPLETED':'NOT RECORDED')}</span>
               <button className="task-delete" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
             </div>
-            </div>)}
+            )}
             {!habits.length && <div className="habits-empty-state"><span>01</span><b>Start with one meaningful practice</b><p>Choose something small enough to return to, even on a busy day.</p><button onClick={() => openModal('habit')}><Plus size={13}/> Create your first habit</button></div>}
             </div>
             <section className="habits-history-panel">
