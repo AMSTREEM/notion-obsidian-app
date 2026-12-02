@@ -9,7 +9,8 @@ const seed: Entry[] = [
   { id:'e3', title:'Strength session', detail:'Train with patience and intention.', area:'Body', done:true, date:'Today' },
 ]
 const areas = [{name:'Mind',sub:'Learning & ideas',n:'01'},{name:'Body',sub:'Health & energy',n:'02'},{name:'Work',sub:'Craft & enterprise',n:'03'},{name:'Money',sub:'Financial wellbeing',n:'04'},{name:'People',sub:'Relationships',n:'05'},{name:'Direction',sub:'Values & inner life',n:'06'}]
-const initialNotes: Note[] = [{id:'n1',title:'A note on becoming',body:'Growth is not a performance. It is the quiet accumulation of choices that begin to agree with the person you want to become.',tag:'Reflection',date:'DEC 02'}]\nconst emptyReview: Review = { continue: '', change: '', next: '' }
+const initialNotes: Note[] = [{id:'n1',title:'A note on becoming',body:'Growth is not a performance. It is the quiet accumulation of choices that begin to agree with the person you want to become.',tag:'Reflection',date:'DEC 02'}]
+const emptyReview: Review = { continue: '', change: '', next: '' }
 const today = new Intl.DateTimeFormat('en', { weekday:'long', month:'long', day:'numeric' }).format(new Date())
 const read = <T,>(key:string, fallback:T):T => { try { const raw=localStorage.getItem(key); return raw ? JSON.parse(raw) as T : fallback } catch { return fallback } }
 
@@ -18,13 +19,15 @@ type AppProps = { accountEmail: string; syncState: 'saved'|'saving'|'offline'|'e
 export default function App({ accountEmail, syncState, hasConflict, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [page,setPage]=useState('Today')
   const [entries,setEntries]=useState<Entry[]>(()=>read('forma.v2.entries',seed))
-  const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',initialNotes))\n  const [review,setReview]=useState<Review>(()=>read('forma.v2.review',emptyReview))
+  const [notes,setNotes]=useState<Note[]>(()=>read('forma.v2.notes',initialNotes))
+  const [review,setReview]=useState<Review>(()=>read('forma.v2.review',emptyReview))
   const [capture,setCapture]=useState('')
   const [noteTitle,setNoteTitle]=useState('')
   const [noteBody,setNoteBody]=useState('')
   const [filter,setFilter]=useState('All')
   useEffect(()=>{localStorage.setItem('forma.v2.entries',JSON.stringify(entries));window.dispatchEvent(new Event('forma:local-change'))},[entries])
-  useEffect(()=>{localStorage.setItem('forma.v2.notes',JSON.stringify(notes));window.dispatchEvent(new Event('forma:local-change'))},[notes])\n  useEffect(()=>{localStorage.setItem('forma.v2.review',JSON.stringify(review));window.dispatchEvent(new Event('forma:local-change'))},[review])
+  useEffect(()=>{localStorage.setItem('forma.v2.notes',JSON.stringify(notes));window.dispatchEvent(new Event('forma:local-change'))},[notes])
+  useEffect(()=>{localStorage.setItem('forma.v2.review',JSON.stringify(review));window.dispatchEvent(new Event('forma:local-change'))},[review])
   const completed=entries.filter(x=>x.done).length
   const progress=entries.length?Math.round(completed/entries.length*100):0
   const visible=useMemo(()=>entries.filter(x=>filter==='All'||x.area===filter),[entries,filter])
