@@ -894,3 +894,14 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .student-deadline-bars>div>small{font:8px 'DM Mono',monospace;color:#8d8b7d}
 .student-deadline-caption{display:block;margin-top:10px;font:7px 'DM Mono',monospace;letter-spacing:.5px;color:#969383}
 @media(max-width:760px){.student-study-desk{grid-template-columns:1fr}.student-study-queue,.student-deadline-week{padding:14px}.student-queue-row{grid-template-columns:23px minmax(0,1fr);}.student-queue-row>button{grid-column:2;justify-self:start}.student-deadline-bars{height:84px}}
+
+
+/* Growth habit targets: personal weekly cadence and visible follow-through */
+.growth-habit-form{grid-template-columns:minmax(150px,1.5fr) minmax(130px,1fr) minmax(105px,.75fr) auto}
+.growth-habit-form select{min-width:0;width:100%;border:1px solid #ded8cc;background:#fffdf8;padding:10px;font:11px 'DM Sans',sans-serif;color:#292a24}
+.growth-habit-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
+.growth-habit-target{display:flex;align-items:center;gap:9px;margin-top:4px;max-width:240px}
+.growth-habit-target span{white-space:nowrap;font:8px 'DM Mono',monospace;color:#7d8578}
+.growth-habit-meter{height:5px;min-width:55px;flex:1;background:#e9e9df;overflow:hidden;border-radius:8px}
+.growth-habit-meter i{display:block;height:100%;background:#718b70;border-radius:8px;transition:width .2s ease}
+@media(max-width:700px){.growth-habit-form{grid-template-columns:1fr}.growth-habit-target{max-width:100%}.ref-habit-row{align-items:flex-start;flex-wrap:wrap}.ref-habit-row>.ref-habit-checks{margin-left:auto}}
