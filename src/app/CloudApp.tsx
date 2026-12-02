@@ -11,13 +11,15 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 const STORAGE_KEYS = [
   'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes',
   'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
-  'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources'
+  'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources',
+  'forma.appearance.preset','forma.appearance.dark','forma.calendar.layout','forma.walkthrough.completed'
 ] as const
 // These records were introduced after the first cloud-sync version. Preserve existing
 // browser copies once when upgrading an older cloud snapshot that has no matching key.
 const LEGACY_LOCAL_KEYS = [
   'forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables',
-  'forma.work.content','forma.knowledge.sources'
+  'forma.work.content','forma.knowledge.sources','forma.appearance.preset','forma.appearance.dark',
+  'forma.calendar.layout','forma.walkthrough.completed'
 ] as const
 
 type WorkspacePayload = Record<string, unknown>
