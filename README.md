@@ -1,18 +1,27 @@
 # FORMA
 
-FORMA is a personal operating system: a flexible workspace for notes and knowledge, connected to practical tools for tasks, habits, goals and projects.
+FORMA is a connected personal operating system built around six systems:
 
-## Current status
+- **Core OS** — the command centre and cross-system overview.
+- **Life OS** — tasks, calendar, habits, goals, projects and money.
+- **Student OS** — courses, assignments, timetable, exams, grades, attendance, lecture notes and study log.
+- **Creator / Work OS** — clients, projects, deliverables and content pipeline.
+- **Second Brain** — captured thoughts, pages, collections, saved sources and reading queue.
+- **Intelligence** — operational signals and summaries derived from the records across the system.
 
-This repository contains the first deployable frontend foundation. It is an interactive preview, not yet the complete product:
-- Responsive application shell and navigation
-- Overview dashboard
-- Local task and habit interactions
-- Quick capture saved in the browser
-- Light/dark theme toggle
-- Placeholder destinations for the larger modules
+## Current implementation
 
-Data in this foundation is stored in the current browser only. There is no account system, cloud sync, shared workspace, or production database yet.
+The application is a React 19 + TypeScript + Vite single-page app. It includes:
+
+- Responsive navigation and five appearance presets.
+- Local-first workspace state with Supabase authentication and cloud workspace sync.
+- Workspace backup export/import.
+- Cross-device conflict detection and three-way merge support.
+- Connected task, project, goal, habit, calendar, academic, work and knowledge records.
+- Search, quick capture, page editing, structured collections and relationship graph.
+- Production build checks using Vitest, TypeScript and Vite.
+
+User records are not populated with sample tasks or habits on a fresh workspace. Metrics are derived from recorded activity; missing records are not treated as completed or missed.
 
 ## Run locally
 
@@ -23,28 +32,22 @@ npm install
 npm run dev
 ```
 
-## Build
+## Verify and build
 
 ```bash
+npm test
 npm run typecheck
 npm run build
 npm run preview
 ```
 
-## Cloudflare Pages
+## Deployment
 
-- Framework preset: Vite
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Production branch: `main`
+The production application is hosted on Render. The service builds with `npm install && npm run build` and publishes the Vite `dist` output.
 
-## Planned implementation sequence
+## Data and security notes
 
-1. Foundation and hosted preview
-2. Fresh Supabase project, authentication, workspace provisioning and security policies
-3. Universal pages, blocks, databases, records and relations
-4. Tasks, projects, goals, habits, calendar and journal
-5. Knowledge graph, search, custom views, offline and sync
-6. Optional AI layer, collaboration and production hardening
-
-Never commit secrets. Only public client configuration belongs in frontend environment variables; service-role keys must remain server-side.
+- Supabase browser configuration uses the public project URL and publishable/anon key.
+- Never commit service-role keys or other private credentials.
+- Workspace state is stored in the authenticated user's private cloud workspace and cached locally for continuity.
+- Keep workspace backups somewhere safe before importing a replacement snapshot.
