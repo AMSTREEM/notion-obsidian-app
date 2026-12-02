@@ -637,3 +637,15 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .ref-home-upcoming>p{font:12px/1.6 Georgia,serif;color:#898478}
 @media(max-width:900px){.ref-home-week-layout{grid-template-columns:1fr}.ref-home-upcoming{border-left:0;border-top:1px solid #ded8cd;padding:15px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:16px}.ref-home-upcoming>.ref-eyebrow{grid-column:1/-1}.ref-home-upcoming>p{grid-column:1/-1}}
 @media(max-width:600px){.ref-home-week{padding:15px 12px}.ref-home-week .ref-section-head{flex-direction:column}.ref-home-week .ref-section-head h2{font-size:21px}.ref-home-week-grid>button{min-height:112px;padding:9px 5px;gap:6px}.ref-home-week-grid>button>span{font-size:7px;letter-spacing:0}.ref-home-week-grid>button>b{font-size:22px}.ref-home-week-grid>button>small{font-size:7px}.ref-home-week-grid>button>i>em{height:3px}.ref-home-upcoming{grid-template-columns:1fr 1fr;column-gap:12px}}
+
+
+/* Home life areas — real activity signals */
+.ref-area-grid button{min-height:166px;padding:18px 19px 15px;transition:background .18s ease,transform .18s ease}
+.ref-area-grid button:hover{background:#ebe6dc;transform:translateY(-2px)}
+.ref-area-grid button>b{max-width:85%;font-size:23px;line-height:1.08}
+.ref-area-signals{display:flex;flex-wrap:wrap;gap:5px;margin-top:auto;padding-top:9px}
+.ref-area-signals span{font:8px 'DM Mono',monospace;color:#777367;background:#e9e4da;padding:5px 6px}
+.ref-area-grid button>i{transition:transform .18s ease}
+.ref-area-grid button:hover>i{transform:translate(2px,-2px)}
+@media(max-width:680px){.ref-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-area-grid button{min-height:154px;padding:14px 12px}.ref-area-grid button>b{font-size:19px}.ref-area-signals span{font-size:7px;padding:4px}}
+@media(max-width:390px){.ref-area-grid{grid-template-columns:1fr}.ref-area-grid button{min-height:138px}}
