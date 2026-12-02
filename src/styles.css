@@ -2615,3 +2615,9 @@ button{font:inherit;cursor:pointer}.icon-rail{width:68px;flex:0 0 68px;min-heigh
 .forma-app .student-week-grid section>p { color:var(--quiet);font-size:8px;line-height:1.5; }
 @media(max-width:1000px){.forma-app .student-course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-app .student-week-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:680px){.forma-app .student-os-masthead,.forma-app .student-welcome-line,.forma-app .student-section-heading{align-items:flex-start;flex-direction:column}.forma-app .student-term{display:none}.forma-app .student-metrics{grid-template-columns:repeat(2,1fr)}.forma-app .student-metrics>div:nth-child(2){border-right:0}.forma-app .student-metrics>div:nth-child(n+3){border-top:1px solid var(--line)}.forma-app .student-main-grid{grid-template-columns:1fr}.forma-app .student-deadlines{grid-row:auto}.forma-app .student-course-grid{grid-template-columns:1fr}.forma-app .student-form{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-app .student-week-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-app .student-deadline-date{display:none}}
+
+
+.forma-app .student-row-actions { display:flex;align-items:center;justify-content:flex-end;gap:4px; }
+.forma-app .student-link-task { min-height:25px;padding:0 7px;border:1px solid var(--line);border-radius:3px;background:var(--paper);color:var(--forma-accent);font:600 7px "DM Mono",monospace;letter-spacing:.04em;white-space:nowrap; }
+.forma-app .student-link-task:hover:not(:disabled) { border-color:var(--forma-accent);background:var(--forma-accent-soft); }
+.forma-app .student-link-task:disabled { color:var(--quiet);background:var(--paper-deep); }
