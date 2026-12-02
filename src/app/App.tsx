@@ -1090,7 +1090,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       </section>: <section className="module-view settings-view">
         <div className="module-eyebrow">FORMA / NAVIGATION</div>
         <div className="module-heading"><div><h1>Section <em>unavailable.</em></h1><p>This destination is not part of the current six-system map. Your saved workspace data is unchanged.</p></div><button className="module-primary" onClick={() => setActive('Atlas')}><Compass size={14}/> Return to command centre</button></div>
-      </section>
+      </section>}
     </main>
 
     {showWalkthrough && <div className="forma-overlay walkthrough-overlay"><section className="walkthrough-panel" role="dialog" aria-modal="true" aria-labelledby="walkthrough-title">
