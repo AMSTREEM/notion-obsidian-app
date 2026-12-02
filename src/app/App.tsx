@@ -60,7 +60,8 @@ type AppProps = { accountEmail?: string; syncState?: 'saved'|'saving'|'offline'|
 
 export default function App({ accountEmail, syncState = 'saved', hasConflict = false, onReloadCloud, onDownloadLocalCopy, onSignOut }: AppProps) {
   const [active, setActive] = useState('Atlas')
-  const [dark, setDark] = useState(() => readStored('forma.appearance.dark', false))
+  const [appearancePreset, setAppearancePreset] = useState<'light'|'dark'|'blue'|'light-blue'|'dark-blue'>(() => readStored('forma.appearance.preset', readStored('forma.appearance.dark', false) ? 'dark' : 'light'))
+  const dark = appearancePreset === 'dark' || appearancePreset === 'dark-blue' || appearancePreset === 'blue'
   const [profile, setProfile] = useState<Profile | null>(() => readStored<Profile | null>('forma.profile', null))
   const [showSetup, setShowSetup] = useState(() => !readStored<Profile | null>('forma.profile', null))
   const [setupName, setSetupName] = useState('')
@@ -93,7 +94,6 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [calendarDate, setCalendarDate] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()) })
   const [calendarMode, setCalendarMode] = useState<'day' | 'week' | 'month'>('month')
   const [calendarLayout, setCalendarLayout] = useState<'block' | 'scroll'>(() => readStored('forma.calendar.layout', 'block'))
-  const [accentPalette, setAccentPalette] = useState<'onyx' | 'alabaster' | 'violet' | 'berry' | 'steel'>(() => readStored('forma.palette', 'alabaster'))
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
@@ -101,9 +101,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null)
   const [knowledgeQuery, setKnowledgeQuery] = useState('')
 
-  useEffect(() => { localStorage.setItem('forma.appearance.dark', JSON.stringify(dark)) }, [dark])
+  useEffect(() => { localStorage.setItem('forma.appearance.preset', JSON.stringify(appearancePreset)); localStorage.setItem('forma.appearance.dark', JSON.stringify(dark)) }, [appearancePreset, dark])
   useEffect(() => { localStorage.setItem('forma.calendar.layout', JSON.stringify(calendarLayout)) }, [calendarLayout])
-  useEffect(() => { localStorage.setItem('forma.palette', JSON.stringify(accentPalette)) }, [accentPalette])
   useEffect(() => { localStorage.setItem('forma.money.entries', JSON.stringify(moneyEntries)); window.dispatchEvent(new Event('forma:local-change')) }, [moneyEntries])
   useEffect(() => { localStorage.setItem('forma.money.budget', JSON.stringify(monthlyBudget)) }, [monthlyBudget])
   useEffect(() => { localStorage.setItem('forma.tasks', JSON.stringify(tasks)); window.dispatchEvent(new Event('forma:local-change')) }, [tasks])
@@ -548,7 +547,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const filteredKnowledgeNotes = notes.filter(note => note.text.toLowerCase().includes(knowledgeQuery.toLowerCase())).sort((a,b) => b.createdAt.localeCompare(a.createdAt))
   const filteredKnowledgePages = pages.filter(page => page.title.toLowerCase().includes(knowledgeQuery.toLowerCase()) || page.blocks.some(block => block.content.toLowerCase().includes(knowledgeQuery.toLowerCase()))).sort((a,b) => b.updatedAt.localeCompare(a.updatedAt))
 
-  return <div className={`forma-app ${dark ? 'night' : ''}`} data-palette={accentPalette}>
+  return <div className={`forma-app ${dark ? 'night' : ''}`} data-appearance={appearancePreset}>
     <aside className="icon-rail">
       <button className="forma-symbol" onClick={() => setActive('Atlas')} aria-label="FORMA home"><span className="brand-mark">f.</span><span className="brand-word">FORMA<small>PERSONAL SYSTEM</small></span></button>
       <div className="rail-rule" />
@@ -568,7 +567,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       </div>
       <div className="rail-spacer" />
       <div className="rail-bottom">
-        <button className="rail-button" onClick={() => setDark(v => !v)}><span className="rail-theme-icon">{dark ? <Sun size={17}/> : <Moon size={17}/>}</span><span>{dark ? 'Light appearance' : 'Dark appearance'}</span></button>
+        <button className="rail-button" onClick={() => setAppearancePreset(value => value === 'light' ? 'dark' : value === 'dark' ? 'light' : value === 'light-blue' ? 'dark-blue' : value === 'dark-blue' ? 'light-blue' : 'blue')}><span className="rail-theme-icon">{dark ? <Sun size={17}/> : <Moon size={17}/>}</span><span>{dark ? 'Light appearance' : 'Dark appearance'}</span></button>
         <button className={active === 'Settings' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Settings')}><Settings2 size={17}/><span>Settings</span></button>
       </div>
       <div className="rail-profile"><div className="rail-avatar">A</div><span><b>{profile?.name || 'Your space'}</b><small>{accountEmail || 'PERSONAL WORKSPACE'}</small></span><span className="profile-more">···</span></div>
@@ -590,7 +589,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="module-eyebrow">FORMA / PREFERENCES</div>
         <div className="module-heading"><div><h1>Your<em> settings.</em></h1><p>Manage your workspace appearance and keep a portable copy of your data.</p></div></div>
         <div className="settings-grid">
-          <article className="settings-card"><span>01 / APPEARANCE</span><h2>Make it yours.</h2><p>Choose the visual mode for this device. Your workspace content remains unchanged.</p><button className="module-primary" onClick={() => setDark(value => !value)}>{dark ? <Sun size={14}/> : <Moon size={14}/>} Switch to {dark ? 'light' : 'dark'} mode</button><div className="palette-picker"><span>COLOUR SYSTEM</span><div className="palette-options">{([{id:'alabaster',label:'Warm Alabaster'},{id:'onyx',label:'Onyx'},{id:'steel',label:'Steel Sky'},{id:'violet',label:'Violet'},{id:'berry',label:'Berry'}] as const).map(palette=><button key={palette.id} className={accentPalette===palette.id?'active':''} onClick={()=>setAccentPalette(palette.id)} aria-label={palette.label} title={palette.label}><i className={palette.id}/><small>{palette.label}</small></button>)}</div></div></article>
+          <article className="settings-card"><span>01 / APPEARANCE</span><h2>Choose your atmosphere.</h2><p>Five complete visual presets. Your workspace data stays the same.</p><div className="appearance-presets">{([{id:'light',label:'Light',detail:'White · neutral grey'},{id:'dark',label:'Dark',detail:'Black · neutral grey'},{id:'blue',label:'Blue',detail:'Slate · cyan · white'},{id:'light-blue',label:'Light + Blue',detail:'Light surfaces · cyan signal'},{id:'dark-blue',label:'Dark + Blue',detail:'Dark surfaces · cyan signal'}] as const).map(preset=><button key={preset.id} className={appearancePreset===preset.id?'active':''} onClick={()=>setAppearancePreset(preset.id)}><i className={'appearance-swatch '+preset.id}/><span><b>{preset.label}</b><small>{preset.detail}</small></span>{appearancePreset===preset.id?<span className="appearance-selected">SELECTED</span>:null}</button>)}</div></article>
           <article className="settings-card"><span>02 / DATA PORTABILITY</span><h2>Your work belongs to you.</h2><p>Export pages, tasks, projects, goals, habits, money entries, notes, collections and your profile as a JSON backup.</p><button className="module-primary" onClick={exportWorkspace}><FileText size={14}/> Export workspace backup</button><label className="settings-import"><input type="file" accept="application/json,.json" onChange={event => { void importWorkspace(event.target.files?.[0]); event.currentTarget.value = '' }}/> <Plus size={14}/> Import a FORMA backup</label></article>
           <article className="settings-card"><span>03 / PERSONALISATION</span><h2>Shape your space.</h2><p>Update the name, life areas and optional guidance you chose when you first arrived. Your existing work stays untouched.</p><button className="module-primary" onClick={() => { setSetupName(profile?.name || ''); setSetupFocus(profile?.focus || []); setSetupCompanion(profile?.companion || false); setShowSetup(true) }}><Settings2 size={14}/> Adjust your setup</button></article>
           <article className="settings-card"><span>04 / ACCOUNT & PRIVACY</span><h2>Private by default.</h2><p>Your signed-in workspace is stored in your private cloud workspace. Account access is controlled by your sign-in.</p><div className="settings-account">{accountEmail || 'Local workspace'}<small>{syncState === 'saved' ? 'CLOUD SYNC READY' : syncState.toUpperCase()}</small></div>{onSignOut && <button className="settings-text-action" onClick={onSignOut}>Sign out of FORMA <ArrowUpRight size={13}/></button>}</article>
