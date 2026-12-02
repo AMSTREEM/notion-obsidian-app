@@ -873,3 +873,24 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .ref-today-signals button>span{font:7px 'DM Mono',monospace;letter-spacing:.6px;color:#929184}.ref-today-signals button>b{font:22px Georgia,serif;font-weight:400;color:#58644f}.ref-today-signals button>small{font:9px 'DM Sans',sans-serif;color:#858577;line-height:1.35}
 .ref-today-signals button:hover{background:#e8e9df}
 @media(max-width:760px){.ref-today-pulse{grid-template-columns:1fr;gap:14px;padding:16px}.ref-today-signals{gap:5px}.ref-today-signals button{padding:7px 8px}}
+
+
+/* Student learning command centre: study queue + deadline rhythm */
+.student-study-desk{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(230px,.75fr);gap:14px;margin:0 0 18px}
+.student-study-queue,.student-deadline-week{background:#f3f1e9;border:1px solid #e4e0d5;padding:17px 19px;min-width:0}
+.student-study-queue .student-board-head,.student-deadline-week .student-board-head{margin-bottom:12px}
+.student-study-queue .student-board-head button{border:0;background:transparent;color:#78846c;font:9px 'DM Mono',monospace;cursor:pointer}
+.student-queue-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-top:1px solid #e3dfd3}
+.student-queue-mark{width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#e2e7db;color:#68775f;font-size:12px}
+.student-queue-row>div{min-width:0;display:flex;flex-direction:column;gap:4px}.student-queue-row>div b{font:13px Georgia,serif;font-weight:400;color:#50594b}.student-queue-row>div small{font:9px 'DM Sans',sans-serif;color:#888779;overflow-wrap:anywhere}
+.student-queue-row>button{border:1px solid #d5d9ca;background:transparent;padding:7px 9px;color:#66745c;font:7px 'DM Mono',monospace;letter-spacing:.3px;cursor:pointer}.student-queue-row>button:hover{background:#e7eadf}
+.student-queue-empty{font:11px 'DM Sans',sans-serif;color:#898879;padding:10px 0 3px;border-top:1px solid #e3dfd3}
+.student-deadline-week .student-board-head> b{font:24px Georgia,serif;font-weight:400;color:#68765e}
+.student-deadline-bars{height:94px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;padding:5px 0 0}
+.student-deadline-bars>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;min-width:0}
+.student-deadline-bars>div>b{height:12px;font:9px 'DM Mono',monospace;color:#7d806f}
+.student-deadline-bars>div>i{height:58px;width:100%;max-width:18px;display:flex;align-items:flex-end;background:#e5e3d9;border-radius:2px 2px 0 0;overflow:hidden}
+.student-deadline-bars>div>i>em{display:block;width:100%;background:#87977a;border-radius:2px 2px 0 0;min-height:3px}
+.student-deadline-bars>div>small{font:8px 'DM Mono',monospace;color:#8d8b7d}
+.student-deadline-caption{display:block;margin-top:10px;font:7px 'DM Mono',monospace;letter-spacing:.5px;color:#969383}
+@media(max-width:760px){.student-study-desk{grid-template-columns:1fr}.student-study-queue,.student-deadline-week{padding:14px}.student-queue-row{grid-template-columns:23px minmax(0,1fr);}.student-queue-row>button{grid-column:2;justify-self:start}.student-deadline-bars{height:84px}}
