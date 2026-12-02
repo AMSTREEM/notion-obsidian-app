@@ -47,7 +47,7 @@ function migrateLegacyNotes(): Note[] {
     if (typeof note.text !== 'string' || !note.text.trim()) return []
     return [{
       id: typeof note.id === 'string' ? note.id : crypto.randomUUID(),
-      title: note.text.trim().split(/\\s+/).slice(0, 7).join(' '),
+      title: note.text.trim().split(/\s+/).slice(0, 7).join(' '),
       body: note.text,
       tag: 'Carried over',
       date: typeof note.createdAt === 'string' ? new Date(note.createdAt).toLocaleDateString('en', {month:'short',day:'2-digit'}).toUpperCase() : 'SAVED'
