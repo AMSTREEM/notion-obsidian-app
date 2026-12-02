@@ -131,6 +131,20 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const habitWeekDays = Array.from({length:7},(_,index)=>{const date=new Date();date.setHours(0,0,0,0);date.setDate(date.getDate()-(6-index));return {key:dateKey(date),label:date.toLocaleDateString(undefined,{weekday:'short'}).slice(0,2).toUpperCase()}})
   const openTasks = tasks.filter(t => !t.done)
   const completedHabits = habits.filter(h=>h.kind!=='bad'&&isHabitDoneToday(h)).length
+  const goodHabits = habits.filter(h => h.kind !== 'bad')
+  const badHabits = habits.filter(h => h.kind === 'bad')
+  const todayKey = dateKey(new Date())
+  const todayMissed = goodHabits.filter(h => h.history?.[todayKey] === 'missed').length
+  const todaySlips = badHabits.reduce((total,h) => total + (h.slips?.[todayKey] ?? (h.history?.[todayKey] === 'slip' ? 1 : 0)), 0)
+  const weekDone = goodHabits.reduce((total,h) => total + habitWeekDays.filter(day => h.history?.[day.key] === 'done' || h.history?.[day.key] === true).length, 0)
+  const weekRecorded = goodHabits.reduce((total,h) => total + habitWeekDays.filter(day => ['done','missed',true].includes(h.history?.[day.key] as string | boolean)).length, 0)
+  const weekSlips = badHabits.reduce((total,h) => total + habitWeekDays.reduce((sum,day) => sum + (h.slips?.[day.key] ?? (h.history?.[day.key] === 'slip' ? 1 : 0)), 0), 0)
+  const weekRate = weekRecorded ? Math.round(weekDone / weekRecorded * 100) : 0
+  const daySignals = habitWeekDays.map(day => {
+    const recorded = goodHabits.filter(h => ['done','missed',true].includes(h.history?.[day.key] as string | boolean))
+    const done = recorded.filter(h => h.history?.[day.key] === 'done' || h.history?.[day.key] === true).length
+    return { ...day, rate: recorded.length ? done / recorded.length : 0, count: done, recorded: recorded.length }
+  })
   const activePlace = places.find(p => p.name === active)
   const focusPlaces = (profile?.focus.length ? places.filter(place => profile.focus.includes(place.name)) : places.slice(0, 3))
   function toggleSetupFocus(name: string) { setSetupFocus(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]) }
@@ -667,40 +681,61 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
           </aside>
         </div>
       </section> : active === 'Habits' ? <section className="module-view life-module habits-experience">
-        <div className="module-eyebrow">LIFE / RHYTHM</div>
-        <div className="module-heading"><div><h1>Habits<em>.</em></h1><p>Small practices, returned to often. Build a rhythm that feels sustainable.</p></div><button className="module-primary" onClick={() => openModal('habit')}><Plus size={15}/> Add a habit</button></div>
-        <div className="habits-overview">
-          <div className="habits-overview-copy"><span className="overview-kicker">TODAY'S CHECK-IN</span><strong>{completedHabits}<i> / {habits.filter(h=>h.kind!=='bad').length}</i></strong><span>good habits completed</span><small>{habits.filter(h=>h.kind==='bad').reduce((total,h)=>total+(h.slips?.[dateKey(new Date())]??(h.history?.[dateKey(new Date())]==='slip'?1:0)),0)} slips recorded today</small></div>
-          <div className="habits-progress-wrap"><div className="habits-progress-label"><span>DAILY RHYTHM</span><b>{habits.some(h=>h.kind!=='bad') ? Math.round(completedHabits / habits.filter(h=>h.kind!=='bad').length * 100) : 0}%</b></div><div className="habits-progress-track"><i style={{width: `${habits.some(h=>h.kind!=='bad') ? completedHabits / habits.filter(h=>h.kind!=='bad').length * 100 : 0}%`}}/></div><small>Progress is a signal, not a score. Return when you're ready.</small></div>
-          <div className="habits-overview-stat"><span>TO GO</span><b>{Math.max(0,habits.filter(h=>h.kind!=='bad').length-completedHabits).toString().padStart(2,'0')}</b></div>
+        <header className="habit-page-head">
+          <div><div className="module-eyebrow">PERSONAL SYSTEM / HABIT REGISTER</div><h1>Habits<span>.</span></h1><p>Build what you want to repeat. Keep an honest record of what you want to leave behind.</p></div>
+          <button className="module-primary" onClick={() => openModal('habit')}><Plus size={15}/> New habit</button>
+        </header>
+        <div className="habit-control-line">
+          <div className="habit-current-date"><span className="habit-live-mark"/> TODAY <b>{new Date().toLocaleDateString(undefined,{weekday:'long',day:'numeric',month:'long'})}</b></div>
+          <div className="habit-status-legend"><span><i className="legend-done"/> Completed</span><span><i className="legend-missed"/> Missed</span><span><i className="legend-slip"/> Slip</span><span><i className="legend-empty"/> No record</span></div>
         </div>
-        <div className="habits-workspace">
-          <div className="habits-checkin-panel">
-            <div className="habits-panel-heading"><div><span className="panel-index">01 / DAILY PRACTICE</span><h2>Today's rhythm</h2></div><span>{today}</span></div>
-            <div className="habits-checkin-list">{habits.map((habit,index) => <div className={`habits-checkin-row ${isHabitDoneToday(habit) ? 'is-done' : ''} ${habit.kind==='bad'?'is-bad-habit':''}`} key={habit.id}>
-              <span className="habit-sequence">{String(index+1).padStart(2,'0')}</span>
-              <div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span><small className="habit-kind-label">{habit.kind==='bad'?'REDUCE / BREAK':'BUILD / PRACTISE'}</small></div>
-              <div className="habit-row-actions">{habit.kind==='bad'?<button className="habit-slip-button" onClick={()=>recordHabitDay(habit.id,'slip')}>Record slip</button>:<><button className={`habit-check ${isHabitDoneToday(habit)?'checked':''}`} onClick={()=>recordHabitDay(habit.id,'done')} aria-label="Mark completed">{isHabitDoneToday(habit)&&<Check size={15}/>}</button><button className="habit-missed-button" onClick={()=>recordHabitDay(habit.id,'missed')}>Missed</button></>}</div>
-              <span className="habit-status">{habit.kind==='bad'?(habit.history?.[dateKey(new Date())]==='slip'?(habit.slips?.[dateKey(new Date())]??1)+' SLIP(S)':'NO SLIP RECORDED'):(habit.history?.[dateKey(new Date())]==='missed'?'MISSED':isHabitDoneToday(habit)?'COMPLETED':'NOT RECORDED')}</span>
-              <button className="task-delete" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
-            </div>
-            )}
-            {!habits.length && <div className="habits-empty-state"><span>01</span><b>Start with one meaningful practice</b><p>Choose something small enough to return to, even on a busy day.</p><button onClick={() => openModal('habit')}><Plus size={13}/> Create your first habit</button></div>}
-            </div>
-            <section className="habits-history-panel">
-              <div className="habits-panel-heading"><div><span className="panel-index">02 / CONSISTENCY HISTORY</span><h2>Last seven days</h2></div><span>RECORDED CHECK-INS</span></div>
-              <div className="habit-history-grid"><div className="habit-history-label"><span>HABIT</span>{habitWeekDays.map(day=><small key={day.key}>{day.label}</small>)}</div>
-                {habits.map(habit=><div className={`habit-history-row ${habit.kind==='bad'?'bad-history-row':''}`} key={habit.id}><b title={habit.title}>{habit.title}</b>{habitWeekDays.map(day=>{const value=habit.history?.[day.key];const state=value==='done'||value===true||(day.key===dateKey(new Date())&&isHabitDoneToday(habit))?'done':value==='missed'?'missed':value==='slip'?'slip':'unknown';return <span key={day.key} className={state} title={day.key+': '+state}>{state==='done'?'✓':state==='missed'?'–':state==='slip'?(habit.slips?.[day.key]??1)+'!':''}</span>})}</div>)}
-                {!habits.length&&<p className="habit-history-empty">Your recorded check-ins will build a history here.</p>}
-              </div>
-              <p className="habit-history-note">History starts when you record a check-in. Earlier days are left blank rather than guessed.</p>
+        <div className="habit-command-layout">
+          <div className="habit-registers">
+            <section className="habit-register habit-register-build">
+              <div className="habit-register-head"><div><span className="habit-section-code">01 — BUILD</span><h2>Practices to keep</h2><p>Record the days you show up — and the days you don't.</p></div><b>{String(goodHabits.length).padStart(2,'0')} <small>HABITS</small></b></div>
+              {goodHabits.length ? <div className="habit-register-list">{goodHabits.map((habit,index) => <article className="habit-register-row" key={habit.id}>
+                <span className="habit-row-number">{String(index+1).padStart(2,'0')}</span>
+                <div className="habit-register-copy"><b>{habit.title}</b><span>{habit.detail || 'Daily practice'}</span><small>{habit.history?.[todayKey] === 'done' || isHabitDoneToday(habit) ? 'COMPLETED TODAY' : habit.history?.[todayKey] === 'missed' ? 'MARKED AS MISSED' : 'AWAITING TODAY’S RECORD'}</small></div>
+                <div className="habit-register-actions"><button className={isHabitDoneToday(habit) ? 'habit-action-complete is-active' : 'habit-action-complete'} onClick={() => recordHabitDay(habit.id,'done')}><Check size={13}/>{isHabitDoneToday(habit) ? 'Done' : 'Complete'}</button><button className="habit-action-missed" onClick={() => recordHabitDay(habit.id,'missed')}>Missed</button></div>
+                <button className="habit-remove" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
+              </article>)}</div> : <div className="habit-register-empty"><span>NO PRACTICES YET</span><p>Add one small action you want to make part of your life.</p><button onClick={() => {setHabitKind('good');openModal('habit')}}><Plus size={13}/> Add a practice</button></div>}
+            </section>
+            <section className="habit-register habit-register-reduce">
+              <div className="habit-register-head"><div><span className="habit-section-code">02 — REDUCE</span><h2>Patterns to leave behind</h2><p>Log each slip when it happens. More than one can be recorded per day.</p></div><b>{String(badHabits.length).padStart(2,'0')} <small>HABITS</small></b></div>
+              {badHabits.length ? <div className="habit-register-list">{badHabits.map((habit,index) => {
+                const slipsToday = habit.slips?.[todayKey] ?? (habit.history?.[todayKey] === 'slip' ? 1 : 0)
+                return <article className="habit-register-row" key={habit.id}>
+                  <span className="habit-row-number">{String(index+1).padStart(2,'0')}</span>
+                  <div className="habit-register-copy"><b>{habit.title}</b><span>{habit.detail || 'Pattern to reduce'}</span><small>{slipsToday ? `${slipsToday} SLIP${slipsToday===1?'':'S'} LOGGED TODAY` : 'NO SLIPS RECORDED TODAY'}</small></div>
+                  <div className="habit-register-actions"><span className="habit-slip-count">{String(slipsToday).padStart(2,'0')} <small>TODAY</small></span><button className="habit-action-slip" onClick={() => recordHabitDay(habit.id,'slip')}>＋ Log slip</button></div>
+                  <button className="habit-remove" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
+                </article>
+              })}</div> : <div className="habit-register-empty"><span>NO PATTERNS TRACKED</span><p>If there's something you want to reduce, keep its record here without judgement.</p><button onClick={() => {setHabitKind('bad');openModal('habit')}}><Plus size={13}/> Add a pattern</button></div>}
             </section>
           </div>
-          <aside className="habits-side-panel">
-            <div className="habits-side-card"><span className="panel-index">02 / A GENTLE REMINDER</span><div className="habits-quote-mark">“</div><blockquote>Consistency is built by returning, not by being perfect.</blockquote><span className="habits-quote-rule"/></div>
-            <div className="habits-side-card habits-library-card"><span className="panel-index">03 / YOUR PRACTICES</span><h3>Habit library</h3><p>{habits.length ? `You have ${habits.length} practice${habits.length === 1 ? '' : 's'} in your rhythm.` : 'Your habit library is ready for its first practice.'}</p><div className="habit-library-count"><b>{habits.length.toString().padStart(2,'0')}</b><span>ACTIVE HABITS</span></div><button onClick={() => openModal('habit')}><Plus size={13}/> Add another habit</button></div>
+          <aside className="habit-insight-rail">
+            <section className="habit-week-panel">
+              <span className="habit-section-code">03 — THE LAST SEVEN DAYS</span><h2>Weekly signal</h2>
+              <div className="habit-week-rate"><strong>{weekRate}<i>%</i></strong><span>of recorded good-habit days completed</span></div>
+              <div className="habit-week-bars">{daySignals.map(day=><div key={day.key} title={`${day.label}: ${day.count} completed of ${day.recorded} recorded`}><i style={{height:`${Math.max(4,day.rate*100)}%`}}/><small>{day.label}</small></div>)}</div>
+              <div className="habit-week-facts"><div><b>{weekDone}</b><span>COMPLETED</span></div><div><b>{weekRecorded-weekDone}</b><span>MISSED</span></div><div><b>{weekSlips}</b><span>SLIPS</span></div></div>
+            </section>
+            <section className="habit-today-panel">
+              <span className="habit-section-code">04 — TODAY</span><h2>Daily record</h2>
+              <div><b>{completedHabits}<small> / {goodHabits.length}</small></b><span>good habits completed</span></div>
+              <div><b>{todayMissed}</b><span>good habits missed</span></div>
+              <div><b>{todaySlips}</b><span>slips recorded</span></div>
+            </section>
           </aside>
         </div>
+        <section className="habit-history-section">
+          <div className="habit-history-heading"><div><span className="habit-section-code">05 — HISTORY</span><h2>Your record, day by day</h2><p>Only recorded activity is shown. Empty cells mean no entry was made.</p></div><span>7 DAY WINDOW</span></div>
+          <div className="habit-history-grid habit-history-grid-new">
+            <div className="habit-history-label"><span>HABIT</span>{habitWeekDays.map(day=><small key={day.key}>{day.label}</small>)}</div>
+            {habits.map(habit=><div className={`habit-history-row ${habit.kind==='bad'?'bad-history-row':''}`} key={habit.id}><b title={habit.title}>{habit.title}</b>{habitWeekDays.map(day=>{const value=habit.history?.[day.key];const slips=habit.slips?.[day.key]??(value==='slip'?1:0);const state=value==='done'||value===true?'done':value==='missed'?'missed':value==='slip'?'slip':'unknown';return <span key={day.key} className={state} title={day.key+': '+(state==='slip'?`${slips} slips`:state)}>{state==='done'?'✓':state==='missed'?'–':state==='slip'?slips:''}</span>})}</div>)}
+            {!habits.length&&<p className="habit-history-empty">Your history will appear here when you begin recording.</p>}
+          </div>
+        </section>
       </section> : active === 'Knowledge' || active === 'Journal' ? <section className="module-view knowledge-view">
         <div className="module-eyebrow">THINK / CAPTURE / RECALL</div>
         <div className="module-heading"><div><h1>{active === 'Knowledge' ? <>Your second <em>mind.</em></> : <>Daily <em>journal.</em></>}</h1><p>{active === 'Knowledge' ? 'A quiet library for ideas worth keeping. Capture first; organise when it becomes useful.' : 'A private space to record what is happening and what you are learning.'}</p></div><button className="module-primary" onClick={() => openModal('capture')}><Plus size={15}/> Capture an idea</button></div>
