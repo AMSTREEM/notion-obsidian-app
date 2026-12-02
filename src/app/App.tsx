@@ -615,7 +615,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <button className={active === 'Creator OS' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Creator OS')}><BriefcaseBusiness size={17}/><span>Work & creator hub</span></button>
       </div>
       <div className="rail-group"><span className="rail-group-label">SECOND BRAIN</span>
-        <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Workspace</span></button>
+        <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Library</span></button>
         <button className={active === 'Knowledge' || active === 'Journal' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')}><BookOpen size={17}/><span>Second Brain</span></button>
         <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')}><Network size={17}/><span>Connections</span></button>
       </div>
@@ -633,7 +633,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
     <main className="atlas-main">
       <header className="atlas-header">
         <div className="header-brand"><span>FORMA</span><i>PERSONAL SYSTEM</i></div>
-        <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active === 'Knowledge' || active === 'Journal' ? 'SECOND BRAIN' : active === 'Creator OS' ? 'CREATOR / WORK OS' : active === 'Student OS' ? 'STUDENT OS' : active.toUpperCase()}</div>
+        <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active === 'Knowledge' || active === 'Journal' ? 'SECOND BRAIN' : active === 'Workspace' || active === 'Page' || active === 'Database' ? 'LIBRARY' : active === 'Creator OS' ? 'CREATOR / WORK OS' : active === 'Student OS' ? 'STUDENT OS' : active.toUpperCase()}</div>
         <div className="header-tools">
           <button className="header-tour" onClick={() => { setWalkthroughStep(0); setShowWalkthrough(true) }}><Compass size={14}/><span>Tour</span></button><button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search</span><kbd>⌘ K</kbd></button>
           <button className="header-add" onClick={newForActive}><Plus size={15}/><span>New</span></button>
@@ -1097,7 +1097,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       <div className="walkthrough-top"><span>FORMA / GUIDED TOUR</span><button onClick={finishWalkthrough} aria-label="Close walkthrough"><X size={17}/></button></div>
       <div className="walkthrough-progress">{walkthrough.map((item,index)=><i key={item.route} className={index<=walkthroughStep?'complete':''}/>)}</div>
       <div className="walkthrough-body"><div className="walkthrough-kicker">{walkthrough[walkthroughStep].eyebrow}</div><div className="walkthrough-count">{String(walkthroughStep+1).padStart(2,'0')} <span>/ {String(walkthrough.length).padStart(2,'0')}</span></div><h2 id="walkthrough-title">{walkthrough[walkthroughStep].title}</h2><p>{walkthrough[walkthroughStep].body}</p></div>
-      <div className="walkthrough-map"><span>IN THIS TOUR</span><div>{walkthrough.map((item,index)=><button key={item.route} className={index===walkthroughStep?'active':index<walkthroughStep?'visited':''} onClick={()=>{setWalkthroughStep(index);setActive(item.route)}}>{String(index+1).padStart(2,'0')} <b>{item.route==='Atlas'?'Command centre':item.route}</b></button>)}</div></div>
+      <div className="walkthrough-map"><span>IN THIS TOUR</span><div>{walkthrough.map((item,index)=><button key={item.route} className={index===walkthroughStep?'active':index<walkthroughStep?'visited':''} onClick={()=>{setWalkthroughStep(index);setActive(item.route)}}>{String(index+1).padStart(2,'0')} <b>{item.route==='Atlas'?'Command centre':item.route==='Workspace'?'Library':item.route==='Knowledge'?'Second Brain':item.route}</b></button>)}</div></div>
       <div className="walkthrough-actions"><button className="walkthrough-skip" onClick={finishWalkthrough}>Skip tour</button><div><button className="walkthrough-back" disabled={walkthroughStep===0} onClick={()=>{const next=walkthroughStep-1;setWalkthroughStep(next);setActive(walkthrough[next].route)}}>Back</button><button className="walkthrough-next" onClick={()=>{if(walkthroughStep===walkthrough.length-1){finishWalkthrough();setActive('Atlas')}else{const next=walkthroughStep+1;setWalkthroughStep(next);setActive(walkthrough[next].route)}}}>{walkthroughStep===walkthrough.length-1?'Finish tour':'Next'} <ArrowUpRight size={14}/></button></div></div>
     </section></div>}
     {showSetup && <div className="forma-overlay setup-overlay"><section className="setup-panel">
