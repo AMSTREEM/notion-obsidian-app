@@ -8,7 +8,7 @@ import {
 type Project = { id: string; title: string; description: string; status: 'Planning' | 'Active' | 'Paused' | 'Complete'; dueDate: string }
 type Goal = { id: string; title: string; description: string; progress: number; target: number; unit: string; dueDate: string }
 type Task = { id: string; title: string; area: string; done: boolean; priority: 'High' | 'Normal'; projectId?: string; dueDate?: string; startTime?: string; durationMinutes?: number }
-type Habit = { id: string; title: string; detail: string; done: boolean; kind?: 'good' | 'bad'; history?: Record<string, boolean | 'done' | 'missed' | 'slip'>; lastCheckInDate?: string }
+type Habit = { id: string; title: string; detail: string; done: boolean; kind?: 'good' | 'bad'; history?: Record<string, boolean | 'done' | 'missed' | 'slip'>; slips?: Record<string, number>; lastCheckInDate?: string }
 type Note = { id: string; text: string; createdAt: string }
 type Block = { id: string; type: 'text' | 'heading' | 'bullet' | 'todo' | 'callout' | 'divider'; content: string; checked?: boolean }
 type Page = { id: string; title: string; blocks: Block[]; linkedPageIds: string[]; updatedAt: string }
@@ -135,7 +135,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const focusPlaces = (profile?.focus.length ? places.filter(place => profile.focus.includes(place.name)) : places.slice(0, 3))
   function toggleSetupFocus(name: string) { setSetupFocus(current => current.includes(name) ? current.filter(item => item !== name) : [...current, name]) }
   function isHabitDoneToday(habit: Habit) { const value=habit.history?.[dateKey(new Date())]; return value==='done'||value===true||(habit.lastCheckInDate===dateKey(new Date())&&habit.done) }
-  function recordHabitDay(habitId: string, value: 'done' | 'missed' | 'slip') { const key=dateKey(new Date()); setHabits(current=>current.map(habit=>habit.id!==habitId?habit:{...habit,done:value==='done',lastCheckInDate:key,history:{...(habit.history??{}),[key]:value}})) }
+  function recordHabitDay(habitId: string, value: 'done' | 'missed' | 'slip') { const key=dateKey(new Date()); setHabits(current=>current.map(habit=>habit.id!==habitId?habit:{...habit,done:value==='done',lastCheckInDate:key,history:{...(habit.history??{}),[key]:value},...(value==='slip'?{slips:{...(habit.slips??{}),[key]:(habit.slips?.[key]??0)+1}}:{})})) }
   function toggleHabit(habitId: string) { const habit=habits.find(item=>item.id===habitId); if(!habit)return; recordHabitDay(habitId,isHabitDoneToday(habit)?'missed':'done') }
   function finishSetup() {
     setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion }); setShowSetup(false)
@@ -681,7 +681,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
               <span className="habit-sequence">{String(index+1).padStart(2,'0')}</span>
               <div className="habit-copy"><b>{habit.title}</b><span>{habit.detail}</span><small className="habit-kind-label">{habit.kind==='bad'?'REDUCE / BREAK':'BUILD / PRACTISE'}</small></div>
               <div className="habit-row-actions">{habit.kind==='bad'?<button className="habit-slip-button" onClick={()=>recordHabitDay(habit.id,'slip')}>Record slip</button>:<><button className={`habit-check ${isHabitDoneToday(habit)?'checked':''}`} onClick={()=>recordHabitDay(habit.id,'done')} aria-label="Mark completed">{isHabitDoneToday(habit)&&<Check size={15}/>}</button><button className="habit-missed-button" onClick={()=>recordHabitDay(habit.id,'missed')}>Missed</button></>}</div>
-              <span className="habit-status">{habit.kind==='bad'?(habit.history?.[dateKey(new Date())]==='slip'?'SLIP RECORDED':'NO SLIP RECORDED'):(habit.history?.[dateKey(new Date())]==='missed'?'MISSED':isHabitDoneToday(habit)?'COMPLETED':'NOT RECORDED')}</span>
+              <span className="habit-status">{habit.kind==='bad'?(habit.history?.[dateKey(new Date())]==='slip'?(habit.slips?.[dateKey(new Date())]??1)+' SLIP(S)':'NO SLIP RECORDED'):(habit.history?.[dateKey(new Date())]==='missed'?'MISSED':isHabitDoneToday(habit)?'COMPLETED':'NOT RECORDED')}</span>
               <button className="task-delete" aria-label={`Delete ${habit.title}`} onClick={() => setHabits(list => list.filter(h => h.id !== habit.id))}><Trash2 size={14}/></button>
             </div>
             )}
@@ -690,7 +690,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
             <section className="habits-history-panel">
               <div className="habits-panel-heading"><div><span className="panel-index">02 / CONSISTENCY HISTORY</span><h2>Last seven days</h2></div><span>RECORDED CHECK-INS</span></div>
               <div className="habit-history-grid"><div className="habit-history-label"><span>HABIT</span>{habitWeekDays.map(day=><small key={day.key}>{day.label}</small>)}</div>
-                {habits.map(habit=><div className={`habit-history-row ${habit.kind==='bad'?'bad-history-row':''}`} key={habit.id}><b title={habit.title}>{habit.title}</b>{habitWeekDays.map(day=>{const value=habit.history?.[day.key];const state=value==='done'||value===true||(day.key===dateKey(new Date())&&isHabitDoneToday(habit))?'done':value==='missed'?'missed':value==='slip'?'slip':'unknown';return <span key={day.key} className={state} title={day.key+': '+state}>{state==='done'?'✓':state==='missed'?'–':state==='slip'?'!':''}</span>})}</div>)}
+                {habits.map(habit=><div className={`habit-history-row ${habit.kind==='bad'?'bad-history-row':''}`} key={habit.id}><b title={habit.title}>{habit.title}</b>{habitWeekDays.map(day=>{const value=habit.history?.[day.key];const state=value==='done'||value===true||(day.key===dateKey(new Date())&&isHabitDoneToday(habit))?'done':value==='missed'?'missed':value==='slip'?'slip':'unknown';return <span key={day.key} className={state} title={day.key+': '+state}>{state==='done'?'✓':state==='missed'?'–':state==='slip'?(habit.slips?.[day.key]??1)+'!':''}</span>})}</div>)}
                 {!habits.length&&<p className="habit-history-empty">Your recorded check-ins will build a history here.</p>}
               </div>
               <p className="habit-history-note">History starts when you record a check-in. Earlier days are left blank rather than guessed.</p>
