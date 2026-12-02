@@ -26,15 +26,6 @@ type ContentItem = { id: string; title: string; channel: string; publishDate: st
 type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[]; optionLabels?: Record<string,string> }
 type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
-const lifeAreas = [
-  {id:'health',label:'Health'},
-  {id:'growth',label:'Growth'},
-  {id:'work',label:'Work'},
-  {id:'purpose',label:'Purpose'},
-  {id:'relationships',label:'People'},
-  {id:'balance',label:'Balance'},
-] as const
-
 const places = [
   { name: 'Tasks', note: 'Things that move', icon: Check, x: '17%', y: '24%', tone: 'ochre' },
   { name: 'Projects', note: 'Work in progress', icon: FolderKanban, x: '72%', y: '18%', tone: 'moss' },
@@ -155,80 +146,47 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const knowledgeInQueue = knowledgeSources.filter(source=>source.status==='Inbox'||source.status==='Reading').length
   const goodHabits = habits.filter(h => h.kind !== 'bad')
   const badHabits = habits.filter(h => h.kind === 'bad')
-  const lifeAssessment = lifeAreas.map(area => {
-    const matches = (value: string, terms: string[]) => terms.some(term => value.toLowerCase().includes(term))
-    let evidence = 0
-    let score: number | null = null
-    let basis = ''
-    if (area.id === 'health') {
-      const hs = habits.filter(h => matches(h.title+' '+h.detail,['health','workout','exercise','fitness','gym','run','walk','sleep','water','stretch','meditat','nutrition']))
-      const ts = tasks.filter(t => matches(t.area+' '+t.title,['health','fitness','exercise','workout','wellness']))
-      evidence = hs.length + ts.length
-      if (evidence) {
-        const records = hs.flatMap(h => habitWeekDays.map(day => h.history?.[day.key])).filter(v => v === 'done' || v === true || v === 'missed')
-        const taskRate = ts.length ? ts.filter(t=>t.done).length/ts.length : null
-        const habitRate = records.length ? records.filter(v=>v==='done'||v===true).length/records.length : null
-        const signals = [taskRate,habitRate].filter((v):v is number=>v!==null)
-        score = signals.reduce((sum,v)=>sum+v,0)/signals.length*10
-      }
-      basis = `${hs.length} related habits · ${ts.length} related tasks`
-    } else if (area.id === 'growth') {
-      const hs = habits.filter(h => matches(h.title+' '+h.detail,['learn','read','study','practice','course','skill']))
-      const ts = tasks.filter(t => matches(t.area+' '+t.title,['learning','study','growth','education','course','skill']))
-      evidence = hs.length + ts.length + notes.length + pages.length
-      if (evidence) {
-        const records = hs.flatMap(h => habitWeekDays.map(day=>h.history?.[day.key])).filter(v=>v==='done'||v===true||v==='missed')
-        const signals:number[] = []
-        if(records.length) signals.push(records.filter(v=>v==='done'||v===true).length/records.length)
-        if(ts.length) signals.push(ts.filter(t=>t.done).length/ts.length)
-        signals.push(Math.min(1,(notes.length+pages.length)/10))
-        score=signals.reduce((sum,v)=>sum+v,0)/signals.length*10
-      }
-      basis = `${hs.length} learning habits · ${ts.length} learning tasks · ${notes.length+pages.length} knowledge items`
-    } else if (area.id === 'work') {
-      const ts = tasks.filter(t => t.area.toLowerCase().includes('work') || !!t.projectId)
-      const ps = projects.filter(p => p.status !== 'Paused')
-      evidence = ts.length + ps.length
-      if(evidence) {
-        const taskRate=ts.length?ts.filter(t=>t.done).length/ts.length:null
-        const projectRate=ps.length?ps.filter(p=>p.status==='Complete').length/ps.length:null
-        const signals=[taskRate,projectRate].filter((v):v is number=>v!==null)
-        score=signals.reduce((sum,v)=>sum+v,0)/signals.length*10
-      }
-      basis = `${ts.length} work tasks · ${ps.length} active or planned projects`
-    } else if (area.id === 'purpose') {
-      evidence=goals.length
-      if(goals.length) score=goals.reduce((sum,g)=>sum+(g.target>0?Math.min(1,g.progress/g.target):0),0)/goals.length*10
-      basis=`${goals.length} tracked goals`
-    } else if (area.id === 'relationships') {
-      const hs=habits.filter(h=>matches(h.title+' '+h.detail,['family','friend','relationship','people','connect','call','community']))
-      const ts=tasks.filter(t=>matches(t.area+' '+t.title,['people','relationship','family','friend','social','community']))
-      evidence=hs.length+ts.length
-      if(evidence) {
-        const records=hs.flatMap(h=>habitWeekDays.map(day=>h.history?.[day.key])).filter(v=>v==='done'||v===true||v==='missed')
-        const signals:number[]=[]
-        if(records.length) signals.push(records.filter(v=>v==='done'||v===true).length/records.length)
-        if(ts.length) signals.push(ts.filter(t=>t.done).length/ts.length)
-        if(signals.length) score=signals.reduce((sum,v)=>sum+v,0)/signals.length*10
-      }
-      basis=`${hs.length} connection habits · ${ts.length} people-related tasks`
-    } else {
-      const tracked=[habits.length>0,tasks.length>0,goals.length>0,projects.length>0,notes.length+pages.length>0].filter(Boolean).length
-      evidence=tracked
-      if(tracked) {
-        const taskRate=tasks.length?tasks.filter(t=>t.done).length/tasks.length:null
-        const records=goodHabits.flatMap(h=>habitWeekDays.map(day=>h.history?.[day.key])).filter(v=>v==='done'||v===true||v==='missed')
-        const habitRate=records.length?records.filter(v=>v==='done'||v===true).length/records.length:null
-        const activity=[taskRate,habitRate].filter((v):v is number=>v!==null)
-        const consistency=activity.length?activity.reduce((sum,v)=>sum+v,0)/activity.length:0
-        score=(tracked/5*.55+consistency*.45)*10
-      }
-      basis=`${tracked} of 5 life systems in use · based on recorded consistency`
-    }
-    return {...area,score:score===null?null:Math.round(score*10)/10,evidence,basis}
-  })
-  const assessedAreas=lifeAssessment.filter(area=>area.score!==null)
-  const lifeIndex=assessedAreas.length?Math.round(assessedAreas.reduce((sum,area)=>sum+(area.score??0),0)/assessedAreas.length*10):null
+  const taskProjectLinks = tasks.filter(task => task.projectId && projects.some(project => project.id === task.projectId)).length
+  const projectClientLinks = projects.filter(project => project.clientId && workClients.some(client => client.id === project.clientId)).length
+  const sourcePageLinks = knowledgeSources.filter(source => source.pageId && pages.some(page => page.id === source.pageId)).length
+  const sourceProjectLinks = knowledgeSources.filter(source => source.projectId && projects.some(project => project.id === source.projectId)).length
+  const pageLinks = pages.reduce((total,page) => total + page.linkedPageIds.filter(id => pages.some(other => other.id === id)).length,0)
+  const databaseLinks = databases.reduce((total,db) => total + db.records.reduce((count,record) => count + db.properties.filter(property => {
+    const value=record.values[property.id]
+    return (property.type==='page' && typeof value==='string' && pages.some(page=>page.id===value)) ||
+      (property.type==='task' && typeof value==='string' && tasks.some(task=>task.id===value))
+  }).length,0),0)
+  const relationSignals = [
+    ['Task ↔ project',taskProjectLinks],
+    ['Project ↔ client',projectClientLinks],
+    ['Source ↔ page',sourcePageLinks],
+    ['Source ↔ project',sourceProjectLinks],
+    ['Page ↔ page',pageLinks],
+    ['Collection relations',databaseLinks]
+  ] as const
+  const coverageItem = (id:string,label:string,domains:Array<readonly [string,number]>) => {
+    const active=domains.filter(([,count])=>count>0)
+    return {id,label,score:active.length?Math.round(active.length/domains.length*100)/10:null,evidence:active.length,basis:`${active.length} of ${domains.length} data areas active${active.length?' · '+active.map(([name])=>name).join(' · '):''}`}
+  }
+  const lifeDomains = [['Tasks',tasks.length],['Habits',habits.length],['Goals',goals.length],['Projects',projects.length],['Money',moneyEntries.length]] as const
+  const studentDomains = [['Courses',studentData.courses.length],['Assignments',studentData.assignments.length],['Exams',studentData.exams.length],['Study log',studentData.sessions.length],['Timetable',studentData.schedule.length],['Gradebook',(studentData.grades??[]).length],['Attendance',(studentData.attendance??[]).length],['Lecture notes',(studentData.lectureNotes??[]).length]] as const
+  const creatorDomains = [['Clients',workClients.length],['Client projects',projects.filter(project=>!!project.clientId).length],['Deliverables',workDeliverables.length],['Content pipeline',contentPipeline.length]] as const
+  const brainDomains = [['Captured thoughts',notes.length],['Pages',pages.length],['Sources',knowledgeSources.length],['Collections',databases.length],['Knowledge links',pageLinks+sourcePageLinks+sourceProjectLinks]] as const
+  const lifeInUse = lifeDomains.some(([,count])=>count>0)
+  const studentInUse = studentDomains.some(([,count])=>count>0)
+  const creatorInUse = creatorDomains.some(([,count])=>count>0)
+  const brainInUse = brainDomains.some(([,count])=>count>0)
+  const intelligenceInUse = relationSignals.some(([,count])=>count>0)
+  const systemAssessment = [
+    coverageItem('core','Core OS',[['Life OS',Number(lifeInUse)],['Student OS',Number(studentInUse)],['Creator / Work OS',Number(creatorInUse)],['Second Brain',Number(brainInUse)],['Intelligence',Number(intelligenceInUse)]]),
+    coverageItem('life','Life OS',lifeDomains),
+    coverageItem('student','Student OS',studentDomains),
+    coverageItem('creator','Creator / Work OS',creatorDomains),
+    coverageItem('brain','Second Brain',brainDomains),
+    coverageItem('intelligence','Intelligence',relationSignals)
+  ]
+  const activeSystems = systemAssessment.filter(system=>system.score!==null).length
+  const systemCoverageIndex = activeSystems?Math.round(systemAssessment.reduce((sum,system)=>sum+(system.score??0),0)/activeSystems*10):null
   const completedHabits = habits.filter(h=>h.kind!=='bad'&&isHabitDoneToday(h)).length
   const todayKey = dateKey(new Date())
   const todayMissed = goodHabits.filter(h => h.history?.[todayKey] === 'missed').length
@@ -695,12 +653,12 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
 <main className="planner-main-column">
 <section className="planner-widget life-balance-widget system-assessment-widget">
 <div className="planner-widget-heading">WHEEL OF LIFE <span>SYSTEM ASSESSMENT</span></div>
-<div className="system-assessment-intro"><div><h2>What your activity is telling us.</h2><p>FORMA reads patterns across your workspace. Scores reflect recorded activity, not a judgement of your wellbeing.</p></div><div className="system-assessment-index"><strong>{lifeIndex===null?'—':lifeIndex}</strong><span>{lifeIndex===null?'AWAITING SIGNALS':'SYSTEM INDEX / 100'}</span></div></div>
+<div className="system-assessment-intro"><div><h2>How your systems are taking shape.</h2><p>FORMA reads patterns across your workspace. Scores reflect recorded activity, not a judgement of your wellbeing.</p></div><div className="system-assessment-index"><strong>{systemCoverageIndex===null?'—':systemCoverageIndex}</strong><span>{systemCoverageIndex===null?'AWAITING SIGNALS':'SYSTEM COVERAGE / 100'}</span></div></div>
 <div className="life-balance-layout">
-<div className="life-radar-wrap"><svg className="life-radar" viewBox="0 0 320 290" role="img" aria-label="System-generated assessment from recorded workspace activity"><defs><linearGradient id="lifeRadarFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="var(--green)"/><stop offset="100%" stopColor="var(--violet)"/></linearGradient></defs>{[2,4,6,8,10].map(level=><polygon key={level} points={lifeAssessment.map((_,index)=>{const angle=(Math.PI*2*index/lifeAssessment.length)-Math.PI/2;const radius=level/10*94;return (160+Math.cos(angle)*radius)+','+(137+Math.sin(angle)*radius)}).join(' ')} className="life-radar-grid"/>)}{lifeAssessment.map((area,index)=>{const angle=(Math.PI*2*index/lifeAssessment.length)-Math.PI/2;return <line key={area.id} x1="160" y1="137" x2={160+Math.cos(angle)*94} y2={137+Math.sin(angle)*94} className="life-radar-axis"/>})}<polygon points={lifeAssessment.map((area,index)=>{const angle=(Math.PI*2*index/lifeAssessment.length)-Math.PI/2;const radius=(area.score??0)/10*94;return (160+Math.cos(angle)*radius)+','+(137+Math.sin(angle)*radius)}).join(' ')} className="life-radar-shape"/>{lifeAssessment.map((area,index)=>{const angle=(Math.PI*2*index/lifeAssessment.length)-Math.PI/2;const x=160+Math.cos(angle)*115;const y=137+Math.sin(angle)*115;return <text key={area.id} x={x} y={y} className="life-radar-label" textAnchor="middle" dominantBaseline="middle">{area.label}</text>})}</svg><div className="life-radar-center"><b>{assessedAreas.length}/6</b><small>WITH SIGNALS</small></div></div>
-<div className="system-assessment-list">{lifeAssessment.map(area=><div className="system-assessment-row" key={area.id}><div className="system-assessment-row-top"><b>{area.label}</b><strong>{area.score===null?'—':area.score.toFixed(1)}</strong></div><div className="system-assessment-track"><i style={{width:(area.score??0)*10+'%'}}/></div><small>{area.score===null?'Not enough activity to assess':area.basis}</small></div>)}</div>
+<div className="life-radar-wrap"><svg className="life-radar" viewBox="0 0 320 290" role="img" aria-label="System-generated assessment from recorded workspace activity"><defs><linearGradient id="lifeRadarFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stopColor="var(--green)"/><stop offset="100%" stopColor="var(--violet)"/></linearGradient></defs>{[2,4,6,8,10].map(level=><polygon key={level} points={systemAssessment.map((_,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;const radius=level/10*94;return (160+Math.cos(angle)*radius)+','+(137+Math.sin(angle)*radius)}).join(' ')} className="life-radar-grid"/>)}{systemAssessment.map((area,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;return <line key={area.id} x1="160" y1="137" x2={160+Math.cos(angle)*94} y2={137+Math.sin(angle)*94} className="life-radar-axis"/>})}<polygon points={systemAssessment.map((area,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;const radius=(area.score??0)/10*94;return (160+Math.cos(angle)*radius)+','+(137+Math.sin(angle)*radius)}).join(' ')} className="life-radar-shape"/>{systemAssessment.map((area,index)=>{const angle=(Math.PI*2*index/systemAssessment.length)-Math.PI/2;const x=160+Math.cos(angle)*115;const y=137+Math.sin(angle)*115;return <text key={area.id} x={x} y={y} className="life-radar-label" textAnchor="middle" dominantBaseline="middle">{area.label}</text>})}</svg><div className="life-radar-center"><b>{activeSystems.length}/6</b><small>ACTIVE SYSTEMS</small></div></div>
+<div className="system-assessment-list">{systemAssessment.map(area=><div className="system-assessment-row" key={area.id}><div className="system-assessment-row-top"><b>{area.label}</b><strong>{area.score===null?'—':area.score.toFixed(1)}</strong></div><div className="system-assessment-track"><i style={{width:(area.score??0)*10+'%'}}/></div><small>{area.score===null?'Not enough activity to assess':area.basis}</small></div>)}</div>
 </div>
-<div className="system-assessment-foot"><span>HOW THIS WORKS</span><p>Scores are calculated from saved habits and check-ins, task completion, project status, goal progress and knowledge activity. An area stays unscored until there is relevant data. Add or update records to refresh the assessment.</p></div>
+<div className="system-assessment-foot"><span>HOW THIS WORKS</span><p>Coverage reflects which capabilities are actually in use and which records are connected across the six FORMA systems. It describes system adoption and connected data, not your personal performance or wellbeing.</p></div>
 </section><section className="planner-widget planner-tasks-widget"><div className="planner-widget-heading">TODAY’S TASKS <button onClick={()=>setActive('Tasks')}>OPEN TASK REGISTER ↗</button></div><div className="planner-task-list">{openTasks.slice(0,7).map(task=><div className="planner-task-line" key={task.id}><button aria-label={'Complete '+task.title} onClick={()=>setTasks(list=>list.map(t=>t.id===task.id?{...t,done:true}:t))}><Circle size={15}/></button><span>{task.title}</span>{task.dueDate&&<small>{task.dueDate}</small>}<i className={task.priority==='High'?'high':''}>{task.priority}</i></div>)}{!openTasks.length&&<p className="planner-muted">No open tasks. Add one whenever something needs your attention.</p>}</div><button className="planner-widget-add" onClick={()=>openModal('task')}><Plus size={13}/> New task</button></section>
 <section className="planner-widget planner-habits-widget"><div className="planner-widget-heading">HABIT TRACKER <button onClick={()=>setActive('Habits')}>OPEN ANALYTICS ↗</button></div><div className="planner-habit-summary"><div><b>{completedHabits}<small> / {habits.length}</small></b><span>completed today</span></div><div className="planner-habit-progress"><i style={{width:(habits.length?completedHabits/habits.length*100:0)+'%'}}/></div><strong>{habits.length?Math.round(completedHabits/habits.length*100):0}%</strong></div><div className="planner-habit-list">{habits.slice(0,6).map(habit=><button key={habit.id} className={isHabitDoneToday(habit)?'done':''} onClick={()=>toggleHabit(habit.id)}><span className="planner-habit-check">{isHabitDoneToday(habit)&&<Check size={12}/>}</span><span><b>{habit.title}</b><small>{habit.detail}</small></span><i>{isHabitDoneToday(habit)?'DONE':'CHECK IN'}</i></button>)}</div><div className="planner-history"><div className="planner-history-title"><b>LAST 7 DAYS</b><span>RECORDED CHECK-INS</span></div><div className="planner-history-head"><span>HABIT</span>{habitWeekDays.map(day=><small key={day.key}>{day.label}</small>)}</div>{habits.slice(0,6).map(habit=><div className="planner-history-row" key={habit.id}><b>{habit.title}</b>{habitWeekDays.map(day=>{const checked=habit.history?.[day.key]??(day.key===dateKey(new Date())&&isHabitDoneToday(habit));return <span className={checked?'checked':''} key={day.key} title={day.key+(checked?' completed':' not recorded')}>{checked?'✓':''}</span>})}</div>)}{!habits.length&&<p className="planner-muted">Your recorded habit check-ins will build this history.</p>}</div><p className="planner-data-note">Past check-ins appear only when recorded. No history is guessed.</p></section>
 <section className="planner-widget planner-goals-widget"><div className="planner-widget-heading">GOALS IN PROGRESS <button onClick={()=>setActive('Goals')}>VIEW GOALS ↗</button></div>{goals.slice(0,4).map(goal=>{const pct=goal.target>0?Math.min(100,Math.round(goal.progress/goal.target*100)):0;return <button className="planner-goal-row" key={goal.id} onClick={()=>setActive('Goals')}><span>{goal.title}</span><b>{pct}%</b><i><span style={{width:pct+'%'}}/></i></button>})}{!goals.length&&<p className="planner-muted">Goals you set will appear here.</p>}</section>
