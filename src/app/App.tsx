@@ -660,7 +660,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       </div>
       <div className="rail-group"><span className="rail-group-label">SECOND BRAIN</span>
         <button className={active === 'Workspace' || active === 'Page' || active === 'Database' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Workspace')}><Grid2X2 size={17}/><span>Workspace</span></button>
-        <button className={active === 'Knowledge' || active === 'Journal' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')}><BookOpen size={17}/><span>Knowledge library</span></button>
+        <button className={active === 'Knowledge' || active === 'Journal' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Knowledge')}><BookOpen size={17}/><span>Second Brain</span></button>
         <button className={active === 'Graph' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Graph')}><Network size={17}/><span>Connections</span></button>
       </div>
       <div className="rail-group"><span className="rail-group-label">INTELLIGENCE</span>
