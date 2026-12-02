@@ -97,6 +97,8 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [filter, setFilter] = useState<'All' | 'Open' | 'Done'>('Open')
   const [search, setSearch] = useState('')
   const [showSearch, setShowSearch] = useState(false)
+  const [showWalkthrough, setShowWalkthrough] = useState(false)
+  const [walkthroughStep, setWalkthroughStep] = useState(0)
   const [graphFilter, setGraphFilter] = useState<'All' | 'Pages' | 'Life' | 'Knowledge'>('All')
   const [selectedGraphNodeId, setSelectedGraphNodeId] = useState<string | null>(null)
   const [knowledgeQuery, setKnowledgeQuery] = useState('')
@@ -224,7 +226,20 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   function toggleHabit(habitId: string) { const habit=habits.find(item=>item.id===habitId); if(!habit)return; recordHabitDay(habitId,isHabitDoneToday(habit)?'missed':'done') }
   function finishSetup() {
     setProfile({ name: setupName.trim(), focus: setupFocus.length ? setupFocus : ['Tasks', 'Projects', 'Goals'], companion: setupCompanion }); setShowSetup(false)
+    if (!readStored('forma.walkthrough.completed', false)) { setWalkthroughStep(0); setShowWalkthrough(true) }
   }
+  const walkthrough = [
+    { route:'Atlas', eyebrow:'01 / YOUR COMMAND CENTRE', title:'See the whole picture.', body:'Life Atlas brings today’s tasks, habit activity, goals, projects and your system assessment into one considered overview. It is a live summary of your own workspace, not a set of demo metrics.' },
+    { route:'Tasks', eyebrow:'02 / EXECUTION', title:'Turn intention into action.', body:'Capture tasks, set priority and due dates, connect work to projects, and move items from open to complete. Search and filters help keep the register focused.' },
+    { route:'Habits', eyebrow:'03 / DAILY RHYTHM', title:'Build consistency. Notice patterns.', body:'Track good habits as completed or missed. Record slips for habits you want to reduce, including more than one slip in a day. History only shows records you actually entered.' },
+    { route:'Calendar', eyebrow:'04 / TIME & ATTENTION', title:'Give your plans a place in time.', body:'Switch between the block calendar and the scrollable hourly schedule. Tasks and dated work can be reviewed in context, and you can create or edit from the calendar.' },
+    { route:'Projects', eyebrow:'05 / LONGER WORK', title:'Keep outcomes moving.', body:'Projects organise related actions through active, planning, paused and complete states. Goals give longer-term outcomes a measurable direction.' },
+    { route:'Workspace', eyebrow:'06 / THINK & CREATE', title:'Build your own knowledge space.', body:'Create freeform pages and structured collections. Knowledge gathers captured notes and pages; Connections reveals relationships that exist between saved items.' },
+    { route:'Money', eyebrow:'07 / PERSONAL FINANCE', title:'Keep an eye on the numbers.', body:'Record income and expenses, organise categories and monitor your monthly budget. Your entries are part of your private workspace data.' },
+    { route:'Settings', eyebrow:'08 / MAKE IT YOURS', title:'Your system. Your rules.', body:'Choose one of five appearance presets, adjust your focus areas, and export or restore a workspace backup. You can replay this walkthrough any time from the top bar.' },
+  ] as const
+  function finishWalkthrough() { setShowWalkthrough(false); localStorage.setItem('forma.walkthrough.completed', JSON.stringify(true)) }
+
   const visibleTasks = useMemo(() => tasks.filter(t => t.title.toLowerCase().includes(search.toLowerCase()) || t.area.toLowerCase().includes(search.toLowerCase()) || (t.projectId ? projects.find(p => p.id === t.projectId)?.title.toLowerCase().includes(search.toLowerCase()) : false)), [tasks, projects, search])
   const visibleProjects = useMemo(() => projects.filter(p => p.title.toLowerCase().includes(search.toLowerCase()) || p.description.toLowerCase().includes(search.toLowerCase())), [projects, search])
   const visibleGoals = useMemo(() => goals.filter(g => g.title.toLowerCase().includes(search.toLowerCase()) || g.description.toLowerCase().includes(search.toLowerCase())), [goals, search])
@@ -578,7 +593,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
         <div className="header-brand"><span>FORMA</span><i>PERSONAL SYSTEM</i></div>
         <div className="header-center"><span className="status-pip"/> YOUR SPACE <span className="header-slash">/</span> {active.toUpperCase()}</div>
         <div className="header-tools">
-          <button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search</span><kbd>⌘ K</kbd></button>
+          <button className="header-tour" onClick={() => { setWalkthroughStep(0); setShowWalkthrough(true) }}><Compass size={14}/><span>Tour</span></button><button className="search-trigger" onClick={() => setShowSearch(true)}><Search size={15}/><span>Search</span><kbd>⌘ K</kbd></button>
           <button className="header-add" onClick={newForActive}><Plus size={15}/><span>New</span></button>
           {accountEmail && <div className="header-account"><span className={syncState === 'error' || syncState === 'conflict' ? 'account-sync-dot issue' : 'account-sync-dot'}/><span className="account-sync-label">{syncState === 'saving' ? 'SAVING' : syncState === 'error' ? 'SYNC ISSUE' : syncState === 'conflict' ? 'CONFLICT' : syncState === 'offline' ? 'OFFLINE · QUEUED' : 'SYNCED'}</span><span className="account-email" title={accountEmail}>{accountEmail}</span><button onClick={onSignOut}>Sign out</button></div>}
         </div>
@@ -933,6 +948,13 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       </section>}
     </main>
 
+    {showWalkthrough && <div className="forma-overlay walkthrough-overlay"><section className="walkthrough-panel" role="dialog" aria-modal="true" aria-labelledby="walkthrough-title">
+      <div className="walkthrough-top"><span>FORMA / GUIDED TOUR</span><button onClick={finishWalkthrough} aria-label="Close walkthrough"><X size={17}/></button></div>
+      <div className="walkthrough-progress">{walkthrough.map((item,index)=><i key={item.route} className={index<=walkthroughStep?'complete':''}/>)}</div>
+      <div className="walkthrough-body"><div className="walkthrough-kicker">{walkthrough[walkthroughStep].eyebrow}</div><div className="walkthrough-count">{String(walkthroughStep+1).padStart(2,'0')} <span>/ {String(walkthrough.length).padStart(2,'0')}</span></div><h2 id="walkthrough-title">{walkthrough[walkthroughStep].title}</h2><p>{walkthrough[walkthroughStep].body}</p></div>
+      <div className="walkthrough-map"><span>IN THIS TOUR</span><div>{walkthrough.map((item,index)=><button key={item.route} className={index===walkthroughStep?'active':index<walkthroughStep?'visited':''} onClick={()=>{setWalkthroughStep(index);setActive(item.route)}}>{String(index+1).padStart(2,'0')} <b>{item.route==='Atlas'?'Life Atlas':item.route==='Graph'?'Connections':item.route}</b></button>)}</div></div>
+      <div className="walkthrough-actions"><button className="walkthrough-skip" onClick={finishWalkthrough}>Skip tour</button><div><button className="walkthrough-back" disabled={walkthroughStep===0} onClick={()=>{const next=walkthroughStep-1;setWalkthroughStep(next);setActive(walkthrough[next].route)}}>Back</button><button className="walkthrough-next" onClick={()=>{if(walkthroughStep===walkthrough.length-1){finishWalkthrough();setActive('Atlas')}else{const next=walkthroughStep+1;setWalkthroughStep(next);setActive(walkthrough[next].route)}}}>{walkthroughStep===walkthrough.length-1?'Finish tour':'Next'} <ArrowUpRight size={14}/></button></div></div>
+    </section></div>}
     {showSetup && <div className="forma-overlay setup-overlay"><section className="setup-panel">
       <div className="setup-kicker">FORMA / FIRST ARRIVAL</div>
       <div className="setup-progress"><i/></div>
