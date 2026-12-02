@@ -26,17 +26,6 @@ type ContentItem = { id: string; title: string; channel: string; publishDate: st
 type DialogField = { id: string; label: string; type?: 'text' | 'select'; value?: string; placeholder?: string; options?: string[]; optionLabels?: Record<string,string> }
 type WorkspaceDialog = { title: string; description: string; confirmLabel: string; fields: DialogField[]; onConfirm: (values: Record<string, string>) => void }
 
-const seedTasks: Task[] = [
-  { id: 't1', title: 'Review weekly direction', area: 'Personal', done: false, priority: 'High' },
-  { id: 't2', title: 'Finish the project outline', area: 'Work', done: false, priority: 'Normal' },
-  { id: 't3', title: 'Read and capture key ideas', area: 'Learning', done: true, priority: 'Normal' },
-]
-const seedHabits: Habit[] = [
-  { id: 'h1', title: 'Read', detail: '20 minutes', done: true },
-  { id: 'h2', title: 'Plan the day', detail: 'Daily reset', done: true },
-  { id: 'h3', title: 'Focused work', detail: 'One deep-work block', done: false },
-  { id: 'h4', title: 'Reflect', detail: 'Evening journal', done: false },
-]
 const lifeAreas = [
   {id:'health',label:'Health'},
   {id:'growth',label:'Growth'},
@@ -73,7 +62,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [setupName, setSetupName] = useState('')
   const [setupFocus, setSetupFocus] = useState<string[]>([])
   const [setupCompanion, setSetupCompanion] = useState(false)
-  const [tasks, setTasks] = useState<Task[]>(() => readStored('forma.tasks', seedTasks))
+  const [tasks, setTasks] = useState<Task[]>(() => readStored<Task[]>('forma.tasks', []))
   const [projects, setProjects] = useState<Project[]>(() => readStored('forma.projects', []))
   const [workClients, setWorkClients] = useState<WorkClient[]>(() => readStored('forma.work.clients', []))
   const [workDeliverables, setWorkDeliverables] = useState<WorkDeliverable[]>(() => readStored('forma.work.deliverables', []))
@@ -82,7 +71,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
   const [moneyEntries, setMoneyEntries] = useState<MoneyEntry[]>(() => readStored('forma.money.entries', []))
   const [monthlyBudget, setMonthlyBudget] = useState<number>(() => readStored('forma.money.budget', 0))
   const [moneyDraft, setMoneyDraft] = useState({ title: '', amount: '', type: 'Expense' as 'Income' | 'Expense', category: 'Food', date: dateKey(new Date()) })
-  const [habits, setHabits] = useState<Habit[]>(() => readStored<Habit[]>('forma.habits', seedHabits).map(habit => ({ ...habit, lastCheckInDate: habit.lastCheckInDate ?? (habit.done ? dateKey(new Date()) : undefined) })))
+  const [habits, setHabits] = useState<Habit[]>(() => readStored<Habit[]>('forma.habits', []).map(habit => ({ ...habit, lastCheckInDate: habit.lastCheckInDate ?? (habit.done ? dateKey(new Date()) : undefined) })))
   const [notes, setNotes] = useState<Note[]>(() => readStored('forma.notes', []))
   const [knowledgeSources, setKnowledgeSources] = useState<KnowledgeSource[]>(() => readStored('forma.knowledge.sources', []))
   const [sourceFilter, setSourceFilter] = useState<'All' | KnowledgeSource['status']>('All')
@@ -668,7 +657,7 @@ export default function App({ accountEmail, syncState = 'saved', hasConflict = f
       </div>
       <div className="rail-spacer" />
       <div className="rail-bottom">
-        <button className="rail-button" onClick={() => setAppearancePreset(value => value === 'light' ? 'dark' : value === 'dark' ? 'light' : value === 'light-blue' ? 'dark-blue' : value === 'dark-blue' ? 'light-blue' : 'blue')}><span className="rail-theme-icon">{dark ? <Sun size={17}/> : <Moon size={17}/>}</span><span>{dark ? 'Light appearance' : 'Dark appearance'}</span></button>
+        <button className="rail-button" onClick={() => setAppearancePreset(value => value === 'light' ? 'dark' : value === 'dark' ? 'light' : value === 'light-blue' ? 'dark-blue' : 'light-blue')}><span className="rail-theme-icon">{dark ? <Sun size={17}/> : <Moon size={17}/>}</span><span>{dark ? 'Light appearance' : 'Dark appearance'}</span></button>
         <button className={active === 'Settings' ? 'rail-button active' : 'rail-button'} onClick={() => setActive('Settings')}><Settings2 size={17}/><span>Settings</span></button>
       </div>
       <div className="rail-profile"><div className="rail-avatar">A</div><span><b>{profile?.name || 'Your space'}</b><small>{accountEmail || 'PERSONAL WORKSPACE'}</small></span><span className="profile-more">···</span></div>
