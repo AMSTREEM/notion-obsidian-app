@@ -578,3 +578,21 @@
 @media (prefers-reduced-motion:reduce) {
   .forma-v3 .forma-touch-dragging,.forma-v3 .forma-drop-preview {transform:none;filter:none}
 }
+
+.forma-v3 .v3-task-date {
+  width:132px;
+  min-width:0;
+  border:1px solid var(--v3-line,#deded8);
+  border-radius:7px;
+  background:var(--v3-paper,#fff);
+  color:inherit;
+  padding:6px 7px;
+  font:10px 'DM Mono',monospace;
+}
+.forma-v3 .v3-task-date:focus-visible {
+  outline:2px solid var(--v3-accent,#9a805f);
+  outline-offset:2px;
+}
+@media(max-width:700px) {
+  .forma-v3 .v3-task-date {width:118px;font-size:9px}
+}
