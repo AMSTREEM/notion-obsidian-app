@@ -194,7 +194,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
   const selectedNote=notes.find(n=>n.id===selectedNoteId)
   const brainLinkedNotes=notes.filter(n=>(n.relatedNoteIds||[]).length>0||n.area||n.projectId||n.studyId).length
   const brainUnlinkedNotes=notes.length-brainLinkedNotes
-  const brainRecentNotes=[...notes].sort((x,y)=>y.updated.localeCompare(x.updated)).slice(0,3)
+  const brainRecentNotes=[...notes].sort((x,y)=>y.updated.localeCompare(x.updated)).slice(0,3),brainTopics=Array.from(new Set(notes.map(n=>n.topic).filter((topic):topic is string=>Boolean(topic))))
   const brainRecentResources=[...resources].sort((x,y)=>y.saved.localeCompare(x.saved)).slice(0,2)
    const {nodes:brainGraphNodes,edges:brainGraphEdges}=buildKnowledgeGraph(notes)
   const updateNote=(id:string,patch:Partial<Note>)=>setNotes(v=>v.map(n=>n.id===id?{...n,...patch}:n))
