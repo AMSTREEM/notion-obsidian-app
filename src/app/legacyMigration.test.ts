@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { migrateLegacyEntries, migrateLegacyNotes, migrateLegacyProjects } from './legacyMigration'
+import { migrateLegacyEntries, migrateLegacyNotes, migrateLegacyProjects, migrateLegacyV2Notes, migrateLegacyV2Tasks } from './legacyMigration'
 import type { Entry, Note } from './types'
 
 const fallbackEntries: Entry[] = [{ id: 'seed', title: 'Seed', detail: '', area: 'Mind', done: false, date: 'Today' }]
@@ -27,6 +27,23 @@ describe('FORMA legacy data migration', () => {
   it('uses safe fallbacks for empty or malformed legacy data', () => {
     expect(migrateLegacyEntries([{ title: '' }, null], fallbackEntries)).toEqual(fallbackEntries)
     expect(migrateLegacyNotes('not-an-array', fallbackNotes)).toEqual(fallbackNotes)
+  })
+
+  it('migrates v2 task records into the current task shape without losing ids or completion', () => {
+    expect(migrateLegacyV2Tasks([{id:'task-3',title:'Finish reading',area:'Mind & Knowledge',date:'2026-12-02',done:true,detail:'High priority'}])).toEqual([
+      {id:'task-3',title:'Finish reading',area:'Mind & Knowledge',date:'2026-12-02',done:true,priority:'High'}
+    ])
+  })
+
+  it('migrates v2 notes into the current note shape without losing the body or tag', () => {
+    expect(migrateLegacyV2Notes([{id:'note-4',title:'A useful idea',body:'Keep this thought',tag:'Reading',date:'2026-12-01'}])).toEqual([
+      {id:'note-4',title:'A useful idea',body:'Keep this thought',space:'Reading',updated:'2026-12-01'}
+    ])
+  })
+
+  it('ignores malformed v2 records safely', () => {
+    expect(migrateLegacyV2Tasks([{title:''},null])).toEqual([])
+    expect(migrateLegacyV2Notes('not-an-array')).toEqual([])
   })
 })
 
