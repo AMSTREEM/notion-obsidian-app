@@ -70,8 +70,100 @@ function markScrollRails(root: ParentNode = document) {
   })
 }
 
+type TouchDrag = {
+  item: HTMLElement
+  kind: 'task' | 'project'
+  id: string
+  startX: number
+  startY: number
+  timer: number
+  active: boolean
+  target?: HTMLElement
+}
+
+let touchDrag: TouchDrag | null = null
+
+function resetTouchDrag() {
+  if (!touchDrag) return
+  window.clearTimeout(touchDrag.timer)
+  touchDrag.item.classList.remove('forma-touch-dragging')
+  touchDrag.item.removeAttribute('aria-grabbed')
+  touchDrag.target?.classList.remove('forma-drop-preview')
+  document.body.classList.remove('forma-has-touch-drag')
+  touchDrag = null
+}
+
+function installTouchDrag() {
+  document.addEventListener('pointerdown', (event) => {
+    if (event.pointerType !== 'touch' || !(event.target instanceof Element)) return
+    const item = event.target.closest<HTMLElement>('[data-forma-task-drag],[data-forma-project-drag]')
+    if (!item) return
+    const taskId = item.dataset.formaTaskDrag
+    const projectId = item.dataset.formaProjectDrag
+    if (!taskId && !projectId) return
+
+    resetTouchDrag()
+    const drag: TouchDrag = {
+      item,
+      kind: taskId ? 'task' : 'project',
+      id: taskId || projectId || '',
+      startX: event.clientX,
+      startY: event.clientY,
+      timer: 0,
+      active: false,
+    }
+    drag.timer = window.setTimeout(() => {
+      drag.active = true
+      item.classList.add('forma-touch-dragging')
+      item.setAttribute('aria-grabbed', 'true')
+      document.body.classList.add('forma-has-touch-drag')
+    }, 430)
+    touchDrag = drag
+  }, { passive: true })
+
+  document.addEventListener('pointermove', (event) => {
+    const drag = touchDrag
+    if (!drag || event.pointerType !== 'touch') return
+    if (!drag.active) {
+      if (Math.hypot(event.clientX - drag.startX, event.clientY - drag.startY) > 12) resetTouchDrag()
+      return
+    }
+    event.preventDefault()
+    const hovered = document.elementFromPoint(event.clientX, event.clientY)
+      ?.closest<HTMLElement>('[data-forma-drop-date],[data-forma-drop-status]') || undefined
+    if (hovered !== drag.target) {
+      drag.target?.classList.remove('forma-drop-preview')
+      drag.target = hovered
+      drag.target?.classList.add('forma-drop-preview')
+    }
+  }, { passive: false })
+
+  document.addEventListener('pointerup', (event) => {
+    const drag = touchDrag
+    if (!drag || event.pointerType !== 'touch') return
+    if (drag.active) {
+      const target = document.elementFromPoint(event.clientX, event.clientY)
+        ?.closest<HTMLElement>('[data-forma-drop-date],[data-forma-drop-status]')
+      if (drag.kind === 'task' && target?.dataset.formaDropDate) {
+        window.dispatchEvent(new CustomEvent('forma:drop-task', {
+          detail: { taskId: drag.id, date: target.dataset.formaDropDate },
+        }))
+      }
+      if (drag.kind === 'project' && target?.dataset.formaDropStatus) {
+        window.dispatchEvent(new CustomEvent('forma:drop-project', {
+          detail: { projectId: drag.id, status: target.dataset.formaDropStatus },
+        }))
+      }
+    }
+    resetTouchDrag()
+  }, { passive: true })
+
+  document.addEventListener('pointercancel', resetTouchDrag, { passive: true })
+}
+
 function startInteractionLayer() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    installTouchDrag()
     installScrollProgress()
     markScrollRails()
     return
@@ -79,6 +171,7 @@ function startInteractionLayer() {
 
   installScrollProgress()
   installButtonFeedback()
+  installTouchDrag()
   markScrollRails()
 
   const appRoot = document.getElementById('root')
