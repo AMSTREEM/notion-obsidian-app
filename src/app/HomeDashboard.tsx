@@ -4,14 +4,14 @@ import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles } from
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High' }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
 type Habit = { id:string; title:string; area:string; days:string[] }
-type Note = { id:string; title:string; body:string; space:string; updated:string; processed?:boolean }
+type Note = { id:string; title:string; body:string; space:string; updated:string; area?:string; processed?:boolean }
 type Project = { id:string; title:string; area?:string; context:string; next:string; status:string }
 type Assignment = { id:string; title:string; course:string; kind:string; dueDate:string; status:string }
 type Course = { id:string; name:string; code:string }
 type Session = { id:string; courseId:string; date:string; start:string; end:string; topic:string; done:boolean }
 type ClassSession = { id:string; courseId:string; day:string; start:string; end:string; room:string; kind:string }
 type Props = {
- today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[];
+ today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[]; areas:string[];
  assignments:Assignment[]; courses:Course[]; classes:ClassSession[]; studySessions:Session[];
  onNavigate:(page:string)=>void; onToggleTask:(task:Task)=>void; onToggleHabit:(id:string)=>void; onCapture:()=>void;
 }
