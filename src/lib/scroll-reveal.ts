@@ -73,8 +73,8 @@ function startScrollReveals() {
     })
   }, {
     root: null,
-    rootMargin: '0px 0px -7% 0px',
-    threshold: 0.08,
+    rootMargin: '0px 0px 0px 0px',
+    threshold: 0.01,
   })
 
   scan()
