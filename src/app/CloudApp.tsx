@@ -196,7 +196,7 @@ export default function CloudApp() {
   }, [session?.user?.id])
 
   const syncWorkspace = useCallback(async () => {
-    if (!supabase || !session?.user || !workspaceId || !workspaceReady || conflictRef.current) return
+    if (!supabase || !session?.user || sessionUserId.current !== session.user.id || !workspaceId || !workspaceReady || conflictRef.current) return
     if (!navigator.onLine) { setSyncState('offline'); return }
     if (syncInFlight.current) { syncRequested.current = true; return }
     syncInFlight.current = true
@@ -285,7 +285,13 @@ export default function CloudApp() {
         setMessage('')
       } while (syncRequested.current && navigator.onLine && !conflictRef.current)
     } finally {
+      const accountChangedDuringSync = sessionUserId.current !== syncUserId
+      const retryQueuedForNextAccount = accountChangedDuringSync && syncRequested.current
+      if (accountChangedDuringSync) syncRequested.current = false
       syncInFlight.current = false
+      // A new account may have queued its pending snapshot while the previous
+      // account's request was still in flight. Wake the new workspace listener.
+      if (retryQueuedForNextAccount && navigator.onLine) window.dispatchEvent(new Event('online'))
     }
   }, [session?.user?.id, workspaceId, workspaceReady])
 
