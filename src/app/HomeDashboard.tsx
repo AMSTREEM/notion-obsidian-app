@@ -17,7 +17,7 @@ type Props = {
 }
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
-export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
+export default function HomeDashboard({today,tasks,goals,habits,notes,projects,areas,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.date.localeCompare(b.date))||(a.priority==='High'?-1:1)).slice(0,7)
  const inbox=notes.filter(n=>n.space==='Inbox'||!n.processed).slice(0,5)
@@ -57,6 +57,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
     {habits.slice(0,7).map(h=><button className={'fh-habit-row '+(h.days.includes(today)?'done':'')} key={h.id} onClick={()=>onToggleHabit(h.id)}><span>{h.days.includes(today)?<Check size={14}/>:<Circle size={14}/>}</span><b>{h.title}</b><small>{h.area}</small></button>)}
     {!habits.length&&<div className="fh-empty">Add a daily practice in Growth to build your rhythm.</div>}
    </section>
+   <section className="fh-panel fh-life-areas"><header><div><span className="fh-eyebrow">06 / LIFE ARCHITECTURE</span><h2>Areas of your life</h2><p>Keep ongoing responsibilities visible beyond today's task list.</p></div><button onClick={()=>onNavigate('Life & Work')}>Life systems <ArrowUpRight size={13}/></button></header><div className="fh-life-area-grid">{areas.map(area=>{const taskCount=tasks.filter(t=>t.area===area&&!t.done).length,goalCount=goals.filter(g=>g.area===area&&!g.done).length,habitCount=habits.filter(h=>h.area===area).length,noteCount=notes.filter(n=>n.area===area).length,projectCount=projects.filter(p=>p.area===area&&p.status!=='Done').length;return <button key={area} onClick={()=>onNavigate('Life & Work')}><b>{area}</b><span>{taskCount} open tasks · {goalCount} goals</span><small>{habitCount} practices · {noteCount} notes · {projectCount} projects</small></button>})}</div></section>
   </div>
   <footer className="fh-footer"><span><Sparkles size={13}/> Quiet consistency. Unreasonable standards.</span><span>{weekCount} open items across the week <button onClick={()=>onNavigate('Planner')}>Plan the week <ArrowUpRight size={12}/></button></span></footer>
  </div>
