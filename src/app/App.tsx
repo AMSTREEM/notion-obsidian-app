@@ -37,7 +37,7 @@ const themeOptions = [
  {id:'amethyst',name:'Amethyst',mood:'Midnight violet',bg:'#0e0b1d',surface:'#1b1530',accent:'#a98be8',ink:'#f0ecfa'},
  {id:'black-burgundy',name:'Black & Burgundy',mood:'Decisive contrast',bg:'#080607',surface:'#171014',accent:'#8f1737',ink:'#f5edf0'},
  {id:'black-cyan',name:'Black & Cyan',mood:'Technical clarity',bg:'#05080b',surface:'#0e1a24',accent:'#00b4f0',ink:'#f0f8fc'},
- {id:'dark-knight',name:'Dark Knight',mood:'Stealth / gunmetal',bg:'#000000',surface:'#090b0f',accent:'#aeb8c6',ink:'#eef1f5'},
+ {id:'dark-knight',name:'Dark Knight',mood:'Absolute black / silver',bg:'#000000',surface:'#080808',accent:'#c7c7c7',ink:'#f2f2f2'},
  {id:'porcelain',name:'Porcelain',mood:'Crisp neutral light',bg:'#f5f5f5',surface:'#ffffff',accent:'#262626',ink:'#171717'},
  {id:'sandstone',name:'Sandstone',mood:'Warm mineral light',bg:'#f1eee8',surface:'#fffdf9',accent:'#a45c3c',ink:'#29281f'},
  {id:'slate',name:'Slate',mood:'Cool professional',bg:'#eef3f7',surface:'#ffffff',accent:'#0084c8',ink:'#101820'}
