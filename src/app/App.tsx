@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { migrateLegacyFormaData } from './legacyMigration'
-import { localDateKey, localMonthKey } from './date'
+import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High'; repeat?:'None'|'Daily'|'Weekly'|'Monthly'; seriesId?:string }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
@@ -46,7 +46,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const insightDays=Array.from({length:28},(_,i)=>dateShift(today,i-27))
  const habitActivity=insightDays.map(date=>({date,count:habits.filter(h=>h.days.includes(date)).length+challenges.filter(c=>c.completedDays.includes(date)).length}))
  const activeHabitDays=habitActivity.filter(d=>d.count>0).length
- const insightWeeks=Array.from({length:4},(_,i)=>{const start=dateShift(today,-(3-i)*7-6);const end=dateShift(today,-(3-i)*7);const habit=habits.reduce((n,h)=>n+h.days.filter(d=>d>=start&&d<=end).length,0);const challenge=challenges.reduce((n,c)=>n+c.completedDays.filter(d=>d>=start&&d<=end).length,0);const studyMinutes=studySessions.filter(x=>x.done&&x.date>=start&&x.date<=end).reduce((n,x)=>n+minutesBetween(x.start,x.end),0);const days=new Set([...habits.flatMap(h=>h.days.filter(d=>d>=start&&d<=end)),...challenges.flatMap(c=>c.completedDays.filter(d=>d>=start&&d<=end)),...studySessions.filter(x=>x.done&&x.date>=start&&x.date<=end).map(x=>x.date)]);return {start,end,label:new Date(start+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}),habit,challenge,studyMinutes,activeDays:days.size,total:habit+challenge}})
+ const insightWeeks=Array.from({length:4},(_,i)=>{const start=dateShift(today,-(3-i)*7-6);const end=dateShift(today,-(3-i)*7);const habit=habits.reduce((n,h)=>n+h.days.filter(d=>d>=start&&d<=end).length,0);const challenge=challenges.reduce((n,c)=>n+c.completedDays.filter(d=>d>=start&&d<=end).length,0);const studyMinutes=studySessions.filter(x=>x.done&&x.date>=start&&x.date<=end).reduce((n,x)=>n+studyDurationMinutes(x.start,x.end),0);const days=new Set([...habits.flatMap(h=>h.days.filter(d=>d>=start&&d<=end)),...challenges.flatMap(c=>c.completedDays.filter(d=>d>=start&&d<=end)),...studySessions.filter(x=>x.done&&x.date>=start&&x.date<=end).map(x=>x.date)]);return {start,end,label:new Date(start+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}),habit,challenge,studyMinutes,activeDays:days.size,total:habit+challenge}})
  const insightWeekMax=Math.max(1,...insightWeeks.map(w=>w.total))
  const insightTotalPractice=insightWeeks.reduce((n,w)=>n+w.total,0)
  const insightTotalStudyMinutes=insightWeeks.reduce((n,w)=>n+w.studyMinutes,0)
@@ -70,15 +70,14 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const studentStudyQueue=study.filter(x=>x.status!=='Completed'&&x.next.trim()).slice(0,4)
  const studentWeek=Array.from({length:7},(_,i)=>dateShift(today,i))
  const studyWeekStart=weekStart(today),studyWeekEnd=dateShift(studyWeekStart,6)
- function minutesBetween(start:string,end:string){const [sh,sm]=start.split(':').map(Number),[eh,em]=end.split(':').map(Number);return Math.max(0,(eh*60+em)-(sh*60+sm))}
  const completedStudySessions=studySessions.filter(x=>x.done&&x.date>=studyWeekStart&&x.date<=studyWeekEnd)
- const weeklyStudyMinutes=completedStudySessions.reduce((sum,x)=>sum+minutesBetween(x.start,x.end),0)
+ const weeklyStudyMinutes=completedStudySessions.reduce((sum,x)=>sum+studyDurationMinutes(x.start,x.end),0)
  const weeklyStudyTarget=courseTargets.filter(x=>courses.some(c=>c.id===x.courseId)).reduce((sum,x)=>sum+x.hours,0)
  const weeklyStudyProgress=weeklyStudyTarget?Math.min(100,Math.round(weeklyStudyMinutes/(weeklyStudyTarget*60)*100)):0
- const courseStudyProgress=courses.map(course=>{const target=courseTargets.find(x=>x.courseId===course.id)?.hours||0;const minutes=completedStudySessions.filter(x=>x.courseId===course.id).reduce((sum,x)=>sum+minutesBetween(x.start,x.end),0);return {course,target,minutes}})
+ const courseStudyProgress=courses.map(course=>{const target=courseTargets.find(x=>x.courseId===course.id)?.hours||0;const minutes=completedStudySessions.filter(x=>x.courseId===course.id).reduce((sum,x)=>sum+studyDurationMinutes(x.start,x.end),0);return {course,target,minutes}})
  const upcomingExams=assignments.filter(x=>x.kind==='Exam'&&x.status==='Upcoming').sort((a,b)=>a.dueDate.localeCompare(b.dueDate))
  const studyWeekDays=Array.from({length:7},(_,i)=>dateShift(studyWeekStart,i))
- const studentStudyByDay=studyWeekDays.map(date=>({date,minutes:studySessions.filter(x=>x.done&&x.date===date).reduce((sum,x)=>sum+minutesBetween(x.start,x.end),0)}))
+ const studentStudyByDay=studyWeekDays.map(date=>({date,minutes:studySessions.filter(x=>x.done&&x.date===date).reduce((sum,x)=>sum+studyDurationMinutes(x.start,x.end),0)}))
  const maxStudyDay=Math.max(1,...studentStudyByDay.map(x=>x.minutes))
  const studentDeadlineLoad=studentWeek.map(date=>({date,count:assignments.filter(x=>x.status==='Upcoming'&&x.dueDate===date).length}))
  const studentPeakLoad=Math.max(1,...studentDeadlineLoad.map(x=>x.count))
@@ -88,8 +87,8 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
   const dayStudy=studySessions.filter(x=>x.date===date)
   const due=assignments.filter(x=>x.status==='Upcoming'&&x.dueDate===date)
   const personal=tasks.filter(x=>!x.done&&x.date===date)
-  const classMinutes=dayClasses.reduce((n,x)=>n+minutesBetween(x.start,x.end),0)
-  const studyMinutes=dayStudy.reduce((n,x)=>n+minutesBetween(x.start,x.end),0)
+  const classMinutes=dayClasses.reduce((n,x)=>n+studyDurationMinutes(x.start,x.end),0)
+  const studyMinutes=dayStudy.reduce((n,x)=>n+studyDurationMinutes(x.start,x.end),0)
   const blocks=[...dayClasses.map(x=>({start:x.start,end:x.end,label:x.kind})),...dayStudy.map(x=>({start:x.start,end:x.end,label:'Study'}))].sort((a,b)=>a.start.localeCompare(b.start))
   const conflicts=blocks.reduce((count,block,index)=>count+blocks.slice(index+1).filter(other=>block.start<other.end&&other.start<block.end).length,0)
   const hours=(classMinutes+studyMinutes)/60
