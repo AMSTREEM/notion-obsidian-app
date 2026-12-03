@@ -9,3 +9,5 @@ import './lib/interaction-layer'
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><CloudApp /></React.StrictMode>,
 )
+
+import './styles/command-centre.css'
