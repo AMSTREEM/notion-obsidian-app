@@ -1515,3 +1515,116 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .v3-theme-grid small{font-size:10px;color:var(--theme-muted)}
 .v3-theme-grid em{position:absolute;right:9px;top:9px;padding:4px 6px;background:var(--theme-accent);color:var(--theme-bg);border-radius:4px;font:8px var(--mono);font-style:normal}
 @media(max-width:700px){.v3-theme-studio{top:58px;right:8px;padding:15px}.v3-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.v3-theme-studio-head h2{font-size:19px}}
+
+
+/* Theme Studio coverage for the legacy editorial workspaces */
+.forma-v3[data-theme] .ref-paper,
+.forma-v3[data-theme] .ref-task-rail,
+.forma-v3[data-theme] .ref-work-column,
+.forma-v3[data-theme] .ref-project-card,
+.forma-v3[data-theme] .ref-home-week,
+.forma-v3[data-theme] .ref-home-upcoming,
+.forma-v3[data-theme] .ref-brain-capture-visual,
+.forma-v3[data-theme] .ref-brain-map,
+.forma-v3[data-theme] .ref-brain-collections,
+.forma-v3[data-theme] .ref-review-form,
+.forma-v3[data-theme] .finance-month-card,
+.forma-v3[data-theme] .finance-category-card,
+.forma-v3[data-theme] .finance-trend-card,
+.forma-v3[data-theme] .student-study-targets,
+.forma-v3[data-theme] .student-session-editor,
+.forma-v3[data-theme] .student-exam-prep,
+.forma-v3[data-theme] .student-stage-board,
+.forma-v3[data-theme] .student-deadline-board,
+.forma-v3[data-theme] .insight-momentum-panel,
+.forma-v3[data-theme] .insight-heatmap,
+.forma-v3[data-theme] .ref-insight-stats>div,
+.forma-v3[data-theme] .ref-money-stats>div{
+ background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-ink)
+}
+.forma-v3[data-theme] .ref-cover,
+.forma-v3[data-theme] .ref-planner-banner,
+.forma-v3[data-theme] .ref-growth-intro,
+.forma-v3[data-theme] .ref-student-banner,
+.forma-v3[data-theme] .ref-work-banner,
+.forma-v3[data-theme] .ref-finance-banner,
+.forma-v3[data-theme] .ref-insight-banner,
+.forma-v3[data-theme] .ref-brain-cover{
+ background:var(--theme-soft);border-color:var(--theme-line);color:var(--theme-ink)
+}
+.forma-v3[data-theme] .ref-cover-copy h2,
+.forma-v3[data-theme] .ref-planner-banner h2,
+.forma-v3[data-theme] .ref-growth-intro h2,
+.forma-v3[data-theme] .ref-student-banner h2,
+.forma-v3[data-theme] .ref-work-banner h2,
+.forma-v3[data-theme] .ref-finance-banner h2,
+.forma-v3[data-theme] .ref-insight-banner h2,
+.forma-v3[data-theme] .ref-brain-cover h2,
+.forma-v3[data-theme] .ref-brain-overview h2,
+.forma-v3[data-theme] .ref-section-head h2,
+.forma-v3[data-theme] .ref-paper h2,
+.forma-v3[data-theme] .ref-project-card h3{color:var(--theme-ink)}
+.forma-v3[data-theme] .ref-cover-copy h2 em,
+.forma-v3[data-theme] .ref-planner-banner h2 em,
+.forma-v3[data-theme] .ref-growth-intro h2 em,
+.forma-v3[data-theme] .ref-student-banner h2 em,
+.forma-v3[data-theme] .ref-work-banner h2 em,
+.forma-v3[data-theme] .ref-finance-banner h2 em,
+.forma-v3[data-theme] .ref-insight-banner h2 em,
+.forma-v3[data-theme] .ref-brain-cover h2 em,
+.forma-v3[data-theme] .ref-eyebrow,
+.forma-v3[data-theme] .ref-project-card>span{color:var(--theme-accent)}
+.forma-v3[data-theme] .ref-cover-copy p,
+.forma-v3[data-theme] .ref-planner-banner p,
+.forma-v3[data-theme] .ref-growth-intro p,
+.forma-v3[data-theme] .ref-student-banner p,
+.forma-v3[data-theme] .ref-work-banner p,
+.forma-v3[data-theme] .ref-finance-banner p,
+.forma-v3[data-theme] .ref-insight-banner p,
+.forma-v3[data-theme] .ref-brain-cover p,
+.forma-v3[data-theme] .ref-paper p,
+.forma-v3[data-theme] .ref-paper small,
+.forma-v3[data-theme] .ref-paper span,
+.forma-v3[data-theme] .ref-section-head>span,
+.forma-v3[data-theme] .ref-task-main small{color:var(--theme-muted)}
+.forma-v3[data-theme] .ref-cover-copy button,
+.forma-v3[data-theme] .ref-action-button,
+.forma-v3[data-theme] .ref-cover-copy button{background:var(--theme-accent);border-color:var(--theme-accent);color:var(--theme-bg)}
+.forma-v3[data-theme] .ref-task-form input,
+.forma-v3[data-theme] .ref-task-form select,
+.forma-v3[data-theme] .ref-inline-form input,
+.forma-v3[data-theme] .ref-inline-form select,
+.forma-v3[data-theme] .ref-goal-form input,
+.forma-v3[data-theme] .ref-goal-form select,
+.forma-v3[data-theme] .ref-student-form input,
+.forma-v3[data-theme] .ref-deadline-form input,
+.forma-v3[data-theme] .ref-deadline-form select,
+.forma-v3[data-theme] .ref-brain-form input,
+.forma-v3[data-theme] .ref-brain-form select,
+.forma-v3[data-theme] .ref-brain-form textarea,
+.forma-v3[data-theme] .ref-project-form input,
+.forma-v3[data-theme] .ref-ledger-form input,
+.forma-v3[data-theme] .ref-ledger-form select,
+.forma-v3[data-theme] .brain-library-toolbar>input,
+.forma-v3[data-theme] .ref-review-form textarea{
+ background:var(--theme-bg);border-color:var(--theme-line);color:var(--theme-ink)
+}
+.forma-v3[data-theme] .ref-task-form,.forma-v3[data-theme] .ref-record-row,
+.forma-v3[data-theme] .ref-project-card,.forma-v3[data-theme] .ref-home-upcoming>button,
+.forma-v3[data-theme] .ref-section-head,.forma-v3[data-theme] .ref-task-rail .v3-task{border-color:var(--theme-line)}
+.forma-v3[data-theme] .ref-para-grid button,
+.forma-v3[data-theme] .brain-related-grid button,
+.forma-v3[data-theme] .ref-area-grid button,
+.forma-v3[data-theme] .ref-money-stats>div,
+.forma-v3[data-theme] .ref-insight-stats>div{background:var(--theme-soft);border-color:var(--theme-line);color:var(--theme-ink)}
+.forma-v3[data-theme] .ref-para-grid button>b,
+.forma-v3[data-theme] .brain-related-grid button>b,
+.forma-v3[data-theme] .ref-area-grid button>b,
+.forma-v3[data-theme] .ref-home-upcoming>button>b{color:var(--theme-ink)}
+.forma-v3[data-theme] .ref-note-sign,.forma-v3[data-theme] .ref-home-upcoming>button>small{color:var(--theme-muted)}
+.forma-v3[data-theme] .ref-brain .ref-paper{background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-ink)}
+.forma-v3[data-theme] .ref-brain .ref-section-head h2,.forma-v3[data-theme] .ref-brain .ref-paper h2{color:var(--theme-ink)}
+.forma-v3[data-theme] .ref-brain-form input,.forma-v3[data-theme] .ref-brain-form select,.forma-v3[data-theme] .ref-brain-form textarea{background:var(--theme-bg);border-color:var(--theme-line);color:var(--theme-ink)}
+.forma-v3[data-theme] .ref-brain-form .ref-action-button{background:var(--theme-accent);color:var(--theme-bg)}
+.forma-v3[data-theme] .ref-home-week-grid>button.is-today,.forma-v3[data-theme] .v3-week-strip button.active{background:var(--theme-accent);color:var(--theme-bg)}
+.forma-v3[data-theme] .ref-cover-top,.forma-v3[data-theme] .ref-cover-bottom,.forma-v3[data-theme] .ref-net-number,.forma-v3[data-theme] .ref-money-stats{border-color:var(--theme-line)}
