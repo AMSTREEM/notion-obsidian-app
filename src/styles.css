@@ -1289,3 +1289,5 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 @media(prefers-reduced-motion:reduce){
  .forma-v3 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
 }
+
+.brain-graph-link.project{stroke:#b18a5f;stroke-width:1.15;opacity:.95}.brain-graph-link.learning{stroke:#7b8eaa;stroke-width:1;stroke-dasharray:2.2 1.3;opacity:.9}.brain-graph-link.area{stroke:#a4a18e;stroke-width:.7;stroke-dasharray:1 2;opacity:.65}
