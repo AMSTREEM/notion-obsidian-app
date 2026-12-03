@@ -84,7 +84,6 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const dateShift=(value:string,amount:number,unit:'day'|'month'='day')=>{const d=new Date(value+'T12:00:00');if(unit==='month'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+amount);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+amount);return localDateKey(d)}
  const weekStart=(value:string)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return localDateKey(d)}
  const completed=tasks.filter(t=>t.done).length, todayTasks=tasks.filter(t=>t.date===today), dueTasks=tasks.filter(t=>!t.done&&t.date<=today), income=transactions.filter(t=>t.kind==='Income').reduce((s,t)=>s+t.amount,0),expenses=transactions.filter(t=>t.kind==='Expense').reduce((s,t)=>s+t.amount,0)
- const activeProjects=projects.filter(p=>p.status==='Active').length
  const insightDays=Array.from({length:28},(_,i)=>dateShift(today,i-27))
  const habitActivity=insightDays.map(date=>({date,count:habits.filter(h=>h.days.includes(date)).length+challenges.filter(c=>c.completedDays.includes(date)).length}))
  const activeHabitDays=habitActivity.filter(d=>d.count>0).length
