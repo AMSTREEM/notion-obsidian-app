@@ -46,6 +46,18 @@ function applyPayload(payload: WorkspacePayload) {
     if (Object.prototype.hasOwnProperty.call(payload, key)) localStorage.setItem(key, JSON.stringify(payload[key]))
   }
 }
+function restoreAccountBackup(userId: string, workspaceId: string): boolean {
+  try {
+    const raw = localStorage.getItem('forma.account-backup.' + userId)
+    if (!raw) return false
+    const backup = JSON.parse(raw) as { userId?: string; workspaceId?: string | null; payload?: WorkspacePayload }
+    if (backup.userId !== userId || backup.workspaceId !== workspaceId || !backup.payload || typeof backup.payload !== 'object') return false
+    applyPayload(backup.payload)
+    return true
+  } catch {
+    return false
+  }
+}
 
 export default function CloudApp() {
   const [session, setSession] = useState<Session | null>(null)
@@ -125,6 +137,7 @@ export default function CloudApp() {
       if (lookupError) {
         if (!navigator.onLine && cachedId) {
           if (cancelled || sessionUserId.current !== user.id) return
+          restoreAccountBackup(user.id, cachedId)
           const cachedVersion = Number(localStorage.getItem(versionKey(cachedId)) || 0)
           cloudVersion.current = cachedVersion || null
           setWorkspaceId(cachedId); setWorkspaceReady(true); setSyncState('offline')
@@ -145,6 +158,7 @@ export default function CloudApp() {
       if (stateError) {
         if (!navigator.onLine && cachedId) {
           if (cancelled || sessionUserId.current !== user.id) return
+          restoreAccountBackup(user.id, cachedId)
           const cachedVersion = Number(localStorage.getItem(versionKey(cachedId)) || 0)
           cloudVersion.current = cachedVersion || null
           setWorkspaceId(cachedId); setWorkspaceReady(true); setSyncState('offline')
@@ -175,7 +189,18 @@ export default function CloudApp() {
       localStorage.setItem(versionKey(id), String(cloudState.version))
       localStorage.setItem(baseKey(id), JSON.stringify(cloudState.payload))
       // A pending local snapshot must survive reloads; never replace it with cloud data on startup.
-      const hasPendingLocalChanges = localStorage.getItem(pendingKey(id)) === '1'
+      let hasPendingLocalChanges = localStorage.getItem(pendingKey(id)) === '1'
+      if (hasPendingLocalChanges) {
+        const restored = restoreAccountBackup(user.id, id)
+        // If an old pending marker survived but neither local data nor its
+        // account backup exists, prefer the authoritative cloud copy over
+        // syncing an empty workspace.
+        if (!restored && Object.keys(readLocal()).length === 0) {
+          applyPayload(cloudState.payload as WorkspacePayload)
+          localStorage.removeItem(pendingKey(id))
+          hasPendingLocalChanges = false
+        }
+      }
       if (!hasPendingLocalChanges) {
         const cloudPayload = cloudState.payload as WorkspacePayload
         const localPayload = readLocal()
