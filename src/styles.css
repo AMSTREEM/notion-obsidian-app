@@ -1044,3 +1044,14 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .ref-deadline-form input,.ref-deadline-form select{min-width:0}
 .student-assessment-details{display:block;margin-top:4px;max-width:440px;line-height:1.5;color:#777367!important;white-space:normal}
 @media(max-width:560px){.student-term-form{display:grid;grid-template-columns:1fr 1fr}.student-term-form input:first-child{grid-column:1/-1}.ref-deadline-form>div{grid-template-columns:1fr}.ref-deadline-form textarea{box-sizing:border-box}}
+
+/* Unified academic calendar signals */
+.ref-week-task-stack>i.academic-class{background:#e4eadf;border-left:2px solid #75896d;color:#4c6249;font-style:normal}
+.planner-class-panel{margin:16px 0;padding:13px;background:#edf0e8;border:1px solid #d9e0d2}
+.planner-class-panel .planner-deadline-heading{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:8px 'DM Mono',monospace;letter-spacing:.8px;color:#697b61}
+.planner-class-panel>button{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px;padding:9px 0;text-align:left;background:none;border:0;border-top:1px solid #dce3d6;cursor:pointer}
+.planner-class-panel>button .planner-deadline-kind{font:8px 'DM Mono',monospace;color:#718269}
+.planner-class-panel>button b{grid-column:1;font:14px Georgia,serif;color:#343a30}
+.planner-class-panel>button small{grid-column:1;font:9px 'DM Mono',monospace;color:#7b8273}
+.planner-class-panel>button i{grid-column:2;grid-row:1/4;align-self:center;font:8px 'DM Mono',monospace;color:#718269}
+@media(max-width:600px){.planner-class-panel{padding:10px}}
