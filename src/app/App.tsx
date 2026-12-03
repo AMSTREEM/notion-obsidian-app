@@ -4,6 +4,7 @@ import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 import { moveTaskToDate } from '../lib/planner-dnd'
 import { moveProjectToStatus } from '../lib/planner-dnd'
 import CommandCentre from './CommandCentre'
+import DailyBriefing from './DailyBriefing'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High'; repeat?:'None'|'Daily'|'Weekly'|'Monthly'; seriesId?:string }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
@@ -226,6 +227,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
           </section>
         </div>
       </section>
+      <DailyBriefing today={today} tasks={tasks} assignments={assignments} projects={projects} classes={classes} studySessions={studySessions} courses={courses} onNavigate={setPage}/>
 <section className="ref-home-growth"><div className="ref-home-growth-head"><div><span className="ref-eyebrow">YOUR DEVELOPMENT / NOT A SCORE</span><h2>Small changes, becoming visible.</h2></div><button type="button" onClick={()=>setPage('Growth')}>Open Growth ↗</button></div><div className="ref-home-growth-grid"><article><span>HABIT PRACTICE</span><b>{habits.reduce((n,h)=>n+h.days.length,0)}</b><small>recorded check-ins</small><div className="ref-home-spark">{habitDays.slice(-14).map(d=><i key={d} style={{height:(habits.filter(h=>h.days.includes(d)).length?12+habits.filter(h=>h.days.includes(d)).length*8:4)+'px'}}/>)}</div></article><article><span>CHALLENGES UNDERWAY</span><b>{challenges.length}</b><small>{challenges.reduce((n,c)=>n+c.completedDays.length,0)} total challenge check-ins</small><div className="ref-home-textline">{challenges.slice(0,2).map(c=><small key={c.id}>{c.title} · {Math.min(100,Math.round(c.completedDays.length/c.duration*100))}%</small>)}</div></article><article><span>SKILLS IN DEVELOPMENT</span><b>{skills.length}</b><small>{skills.filter(x=>x.stage==='Practising'||x.stage==='Applying').length} in practice or application</small><div className="ref-home-textline">{skills.slice(0,2).map(x=><small key={x.id}>{x.title} · {x.stage}</small>)}</div></article><article><span>BEHAVIOUR AWARENESS</span><b>{badHabits.length}</b><small>observations recorded</small><div className="ref-home-textline"><small>{badHabits[0]?'Latest: '+badHabits[0].title:'Patterns become clearer as you record them.'}</small></div></article></div></section>
       <div className="ref-home-layout">
         <section className="ref-paper ref-agenda"><div className="ref-section-head"><div><span className="ref-eyebrow">TODAY'S AGENDA</span><h2>On the table</h2></div><button type="button" onClick={()=>setPage('Planner')}>Full planner ↗</button></div>
