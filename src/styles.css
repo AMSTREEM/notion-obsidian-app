@@ -941,3 +941,36 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .brain-map-live .brain-map-note:hover,.brain-map-live .brain-map-note.active{transform:translate(-50%,-55%);z-index:4}
 .brain-map-live .brain-map-legend{position:absolute;left:10px;right:10px;bottom:9px;z-index:4;gap:5px 14px;font-size:7px}
 @media(max-width:600px){.brain-map-live{height:330px;min-height:330px;padding:0}.brain-map-live .brain-map-note{width:92px;padding:7px 8px}.brain-map-live .brain-map-note b{font-size:8px}.brain-map-live .brain-map-note small{font-size:6px}.brain-map-live .brain-map-hub{width:62px;height:62px}.brain-map-live .brain-map-hub span{font-size:21px}.brain-map-live .brain-map-legend{font-size:6px;gap:4px 9px}}
+
+
+/* Workroom — project momentum at a glance */
+.workroom-pulse{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(180px,1.3fr);gap:10px 22px;align-items:center;padding:18px 21px;margin:0 0 14px;background:#f0ece3;border:1px solid #ddd5c8}
+.workroom-pulse-head{display:grid;grid-template-columns:1fr auto;align-items:center;gap:4px 12px}
+.workroom-pulse-head .ref-eyebrow{grid-column:1/-1}
+.workroom-pulse-head>b{font:32px Georgia,serif;font-weight:400;color:#596d54}
+.workroom-pulse-head>small{font:7px 'DM Mono',monospace;color:#898477;letter-spacing:.6px}
+.workroom-pulse-track{height:7px;background:#ddd9ce;overflow:hidden}
+.workroom-pulse-track i{display:block;height:100%;background:linear-gradient(90deg,#9ba98d,#657b5e);transition:width .25s}
+.workroom-pulse-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid #ddd6c9;padding-top:13px;gap:8px}
+.workroom-pulse-stats>div{display:flex;align-items:baseline;gap:8px}
+.workroom-pulse-stats b{font:19px Georgia,serif;font-weight:400;color:#4d5748}
+.workroom-pulse-stats span{font:7px 'DM Mono',monospace;color:#8d887b;letter-spacing:.4px}
+@media(max-width:600px){.workroom-pulse{grid-template-columns:1fr;gap:12px;padding:15px}.workroom-pulse-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.workroom-pulse-stats>div{gap:6px}.workroom-pulse-stats span{font-size:6px}}
+
+/* Finance — six-month cash-flow comparison */
+.finance-trend-card{margin:0 0 17px;padding:20px 22px;background:#f5f2e9;border:1px solid #e0dbcf}
+.finance-trend-card .ref-section-head{margin-bottom:8px}
+.finance-trend-card .ref-section-head h2{font:25px Georgia,serif;font-weight:400;color:#464b3e;margin:5px 0}
+.finance-trend-card .ref-section-head>span{font:8px 'DM Mono',monospace;color:#898477}
+.finance-trend-legend{display:flex;gap:17px;margin:8px 0 13px}
+.finance-trend-legend>span{display:flex;align-items:center;gap:6px;font:8px 'DM Mono',monospace;color:#858174}
+.finance-trend-legend i{width:8px;height:8px;display:inline-block}
+.trend-income{background:#7c9272}.trend-expense{background:#c28a6c}
+.finance-trend-chart{height:190px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;border-bottom:1px solid #d8d2c6;padding:0 4px}
+.finance-trend-month{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px}
+.finance-trend-bars{height:142px;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:5px;border-bottom:1px solid #e1dbcf}
+.finance-trend-bars i{width:min(24px,35%);min-height:2px;max-height:100%;display:block;transition:height .2s}
+.finance-trend-month>span{font:8px 'DM Mono',monospace;color:#77766b}
+.finance-trend-month>small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:7px 'DM Mono',monospace;color:#9a9386}
+.finance-trend-note{font:9px/1.5 'DM Sans',sans-serif;color:#969083;margin:12px 0 0}
+@media(max-width:600px){.finance-trend-card{padding:15px}.finance-trend-chart{gap:4px;height:175px}.finance-trend-bars{height:125px;gap:3px}.finance-trend-month>small{font-size:6px}.finance-trend-card .ref-section-head h2{font-size:21px}}
