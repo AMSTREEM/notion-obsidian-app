@@ -1,5 +1,5 @@
 /* Life & Work dashboard — a connected overview for the specialist registers */
-.rs-life-overview{display:grid;gap:13px}
+.rs-life-overview{display:grid;gap:13px;--rs-line:var(--line,rgba(128,128,128,.2));--rs-muted:var(--muted,#777);--rs-surface:var(--surface,rgba(128,128,128,.035));--rs-soft:var(--panel,rgba(128,128,128,.07))}
 .rs-life-overview-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding:8px 0 16px;border-bottom:1px solid var(--rs-line)}
 .rs-life-overview-head h3{margin:8px 0 5px;font-size:clamp(25px,3vw,38px);letter-spacing:-.06em}.rs-life-overview-head h3 em{font-style:normal;color:var(--theme-accent)}
 .rs-life-overview-head p{margin:0;color:var(--rs-muted);font-size:11px;max-width:540px}.rs-life-overview-head>div:last-child{display:grid;gap:3px;text-align:right}.rs-life-overview-head>div:last-child b{font-size:30px;letter-spacing:-.06em}.rs-life-overview-head>div:last-child small{font-size:8px;color:var(--rs-muted);letter-spacing:.12em}
