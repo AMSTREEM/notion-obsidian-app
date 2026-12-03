@@ -1,0 +1,153 @@
+/* FORMA reference-led system layer
+   A shared product language inspired by the strongest Second Brain, PARA,
+   student, finance and life-planning references. Data and workflows stay intact. */
+.forma-v3{
+  --forma-radius:12px;
+  --forma-radius-sm:8px;
+  --forma-panel:var(--theme-surface,#fff);
+  --forma-panel-soft:var(--theme-soft,#f5f5f2);
+  --forma-border:var(--theme-line,#e1e3e7);
+  --forma-text:var(--theme-ink,#20242b);
+  --forma-muted:var(--theme-muted,#747b86);
+  --forma-accent:var(--theme-accent,#7b6caa);
+  color:var(--forma-text);
+  background:var(--theme-bg,#f4f5f7);
+  letter-spacing:-.01em;
+}
+.forma-v3 :is(.v3-sidebar,.v3-topbar,.v3-content){color:var(--forma-text)}
+.forma-v3 .v3-sidebar{
+  border-right:1px solid var(--forma-border);
+  background:var(--forma-panel);
+  box-shadow:none;
+}
+.forma-v3 .v3-brand{font-size:19px;letter-spacing:-.055em;font-weight:750}
+.forma-v3 .v3-brand span,.forma-v3 .v3-side-label,.forma-v3 .v3-kicker,
+.forma-v3 .ref-eyebrow,.forma-v3 .ref-section-head>span{
+  letter-spacing:.13em;font-size:9px;font-weight:650;color:var(--forma-muted)
+}
+.forma-v3 .v3-nav{
+  min-height:40px;border-radius:8px;padding:0 11px;
+  font-size:12px;font-weight:550;transition:background .16s ease,color .16s ease;
+}
+.forma-v3 .v3-nav:hover{background:var(--forma-panel-soft);transform:none}
+.forma-v3 .v3-nav.active{
+  background:color-mix(in srgb,var(--forma-accent) 12%,var(--forma-panel));
+  color:var(--forma-text);box-shadow:inset 2px 0 var(--forma-accent);
+}
+.forma-v3 .v3-topbar{
+  min-height:58px;border-bottom:1px solid var(--forma-border);
+  background:color-mix(in srgb,var(--forma-panel) 94%,transparent);
+  backdrop-filter:blur(14px);
+}
+.forma-v3 .v3-content{max-width:1500px;padding-top:30px;padding-bottom:64px}
+.forma-v3 .v3-page-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:24px;
+  margin:0 0 26px;padding:0 0 22px;border-bottom:1px solid var(--forma-border);
+}
+.forma-v3 .v3-page-head h1{
+  max-width:850px;margin:10px 0 8px;font-size:clamp(30px,4vw,48px);
+  line-height:1.04;letter-spacing:-.055em;font-weight:680;
+}
+.forma-v3 .v3-page-head p{max-width:580px;margin:0;color:var(--forma-muted);font-size:13px;line-height:1.65}
+.forma-v3 :is(.v3-panel,.v3-note,.v3-record,.ref-paper,.ref-task-rail,.ref-work-column,
+  .ref-project-card,.ref-home-week,.ref-home-upcoming,.finance-month-card,
+  .finance-category-card,.v3-stats,.v3-focus-panel,.ref-home-command,
+  .ref-area-grid>button,.ref-agenda,.ref-mini-calendar,.ref-life-areas){
+  border:1px solid var(--forma-border);border-radius:var(--forma-radius);
+  background:var(--forma-panel);box-shadow:none;
+}
+.forma-v3 :is(.v3-panel,.ref-paper,.ref-task-rail,.ref-work-column,.ref-project-card){padding:20px}
+.forma-v3 :is(.v3-panel-head,.ref-section-head){padding-bottom:14px;border-bottom:1px solid var(--forma-border)}
+.forma-v3 :is(.v3-panel-head h2,.ref-section-head h2){font-size:17px;font-weight:650;letter-spacing:-.035em}
+.forma-v3 :is(.ref-cover,.ref-planner-banner,.ref-growth-intro,.ref-student-banner,
+  .ref-work-banner,.ref-finance-banner,.ref-insight-banner){
+  border:1px solid var(--forma-border);border-radius:14px;
+  box-shadow:none;background:var(--forma-panel);background-image:none;
+}
+.forma-v3 .ref-cover{min-height:250px;padding:clamp(24px,4vw,44px)}
+.forma-v3 .ref-cover-copy h2{font-size:clamp(36px,5.2vw,64px);line-height:1.02;letter-spacing:-.06em}
+.forma-v3 .ref-cover-copy p{max-width:520px;font-size:13px;line-height:1.7}
+.forma-v3 .ref-cover-art{opacity:.16;filter:saturate(.65)}
+.forma-v3 :is(.v3-primary,.ref-action-button,.v3-top-actions>button){
+  min-height:38px;padding:0 15px;border-radius:8px;
+  border:1px solid var(--forma-accent);background:var(--forma-accent);
+  color:white;font-size:11px;font-weight:650;letter-spacing:.01em;
+  box-shadow:none;transition:filter .16s ease,transform .16s ease;
+}
+.forma-v3 :is(.v3-primary,.ref-action-button,.v3-top-actions>button):hover{
+  filter:brightness(1.08);transform:translateY(-1px);box-shadow:none
+}
+.forma-v3 :is(button,input,textarea,select){font-family:inherit}
+.forma-v3 :is(input,textarea,select,.v3-field input,.v3-field select,.v3-field textarea){
+  border:1px solid var(--forma-border);border-radius:8px;
+  background:var(--forma-panel);color:var(--forma-text);
+  box-shadow:none;outline:none;
+}
+.forma-v3 :is(input,textarea,select):focus-visible{
+  border-color:var(--forma-accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--forma-accent) 16%,transparent)
+}
+.forma-v3 :is(.v3-task,.v3-record,.ref-plain-row,.home-direction-row,.home-project-row){
+  border-color:var(--forma-border)
+}
+.forma-v3 .v3-task{padding:13px 0}
+.forma-v3 .v3-task-main b{font-size:12px;font-weight:600}
+.forma-v3 .v3-task-main small{font-size:10px;color:var(--forma-muted)}
+.forma-v3 .v3-check{border-radius:6px}
+.forma-v3 :is(.ref-area-grid,.ref-home-layout,.ref-home-bottom){gap:14px}
+.forma-v3 .ref-area-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.forma-v3 .ref-area-grid>button{
+  padding:18px;text-align:left;transition:border-color .16s ease,background .16s ease
+}
+.forma-v3 .ref-area-grid>button:hover{transform:none;border-color:var(--forma-accent);box-shadow:none}
+.forma-v3 .ref-area-grid>button>b{font-size:16px;font-weight:650;letter-spacing:-.03em}
+.forma-v3 :is(.ref-agenda-stats,.ref-mini-stats,.ref-insight-stats,.ref-money-stats)>div{
+  border-color:var(--forma-border)
+}
+.forma-v3 :is(.ref-memory-resurfacing,.forma-memory-resurfacing){border-radius:var(--forma-radius)}
+.forma-v3 :is(.ref-home-week-grid>button,.ref-month-days button,.ref-week-columns>button){
+  border-color:var(--forma-border);border-radius:8px;background:var(--forma-panel)
+}
+.forma-v3 :is(.ref-home-week-grid>button:hover,.ref-month-days button:hover,.ref-week-columns>button:hover){
+  border-color:var(--forma-accent);background:var(--forma-panel-soft)
+}
+.forma-v3 :is(.ref-tabs button,.ref-planner-controls button,.filter-row button){
+  border-radius:7px;border-color:var(--forma-border)
+}
+.forma-v3 :is(.ref-tabs button.active,.filter-row .filter-active){
+  background:var(--forma-text);border-color:var(--forma-text);color:var(--theme-bg,#fff)
+}
+.forma-v3 .ref-dark-note{
+  border:1px solid var(--forma-border);border-radius:var(--forma-radius);
+  background:var(--theme-soft,#20242b);box-shadow:none
+}
+.forma-v3 :is(.forma-memory-resurfacing,.forma-finance-budgets){
+  border:1px solid var(--forma-border);border-radius:var(--forma-radius);
+  background:var(--forma-panel);box-shadow:none;color:var(--forma-text)
+}
+.forma-v3 :is(.forma-memory-card,.forma-budget-list article){
+  border:1px solid var(--forma-border);border-radius:9px;background:var(--forma-panel-soft)
+}
+.forma-v3 .forma-memory-card:hover{transform:none;border-color:var(--forma-accent);background:var(--forma-panel)}
+.forma-v3 .v3-footer{border-color:var(--forma-border);color:var(--forma-muted)}
+.forma-v3 :focus-visible{outline:2px solid var(--forma-accent);outline-offset:3px}
+@media(max-width:900px){
+ .forma-v3 .v3-content{padding:22px 18px 52px}
+ .forma-v3 .ref-area-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+ .forma-v3 .v3-content{padding:18px 13px 40px}
+ .forma-v3 .v3-page-head{align-items:flex-start;flex-direction:column;gap:14px;margin-bottom:18px}
+ .forma-v3 .v3-page-head h1{font-size:32px}
+ .forma-v3 .v3-page-head>.v3-primary{width:100%;justify-content:center}
+ .forma-v3 :is(.v3-panel,.ref-paper,.ref-task-rail,.ref-work-column,.ref-project-card){padding:15px}
+ .forma-v3 .ref-area-grid{grid-template-columns:1fr 1fr;gap:9px}
+ .forma-v3 .ref-area-grid>button{padding:13px}
+ .forma-v3 .ref-cover{min-height:220px;padding:20px}
+ .forma-v3 .ref-cover-copy h2{font-size:36px}
+}
+@media(max-width:390px){
+ .forma-v3 .ref-area-grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .forma-v3 *,.forma-v3 *:before,.forma-v3 *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
