@@ -3,6 +3,7 @@ import ReactDOM from 'react-dom/client'
 import CloudApp from './app/CloudApp'
 import './styles.css'
 import './styles/motion.css'
+import './lib/scroll-reveal'
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><CloudApp /></React.StrictMode>,
