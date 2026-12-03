@@ -1693,3 +1693,60 @@ html[data-forma-theme] .forma-project-space-overlay{background:rgba(0,0,0,.68)!i
 html[data-forma-theme] .v3-theme-studio{background:var(--theme-surface)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important}
 html[data-forma-theme] .v3-theme-studio h2{color:var(--theme-ink)!important}
 html[data-forma-theme] :focus-visible{outline-color:var(--theme-accent)!important}
+
+
+/* Home cover — explicit semantic theme mapping.
+   The original editorial cover used an opaque beige pseudo-element and fixed
+   ink/accent colours, which made it immune to the Theme Studio palette. */
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover{
+  background:var(--theme-surface)!important;
+  color:var(--theme-ink)!important;
+  border-color:var(--theme-line)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover::before{
+  background:
+    radial-gradient(ellipse at 82% 28%,color-mix(in srgb,var(--theme-accent) 20%,transparent),transparent 46%),
+    linear-gradient(112deg,
+      color-mix(in srgb,var(--theme-surface) 96%,var(--theme-accent)) 0%,
+      color-mix(in srgb,var(--theme-soft) 88%,var(--theme-surface)) 58%,
+      color-mix(in srgb,var(--theme-bg) 76%,var(--theme-accent)) 100%)!important;
+  opacity:1!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-top,
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-bottom,
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-art>span{
+  color:var(--theme-muted)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy .ref-eyebrow{
+  color:var(--theme-accent)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy h2{
+  color:var(--theme-ink)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy h2 em{
+  color:var(--theme-accent)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy p{
+  color:var(--theme-muted)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy>button{
+  background:var(--theme-accent)!important;
+  color:var(--theme-bg)!important;
+  border-color:var(--theme-accent)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy>button b{
+  color:var(--theme-bg)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-art-sun{
+  background:color-mix(in srgb,var(--theme-accent) 62%,var(--theme-surface))!important;
+  box-shadow:0 0 55px color-mix(in srgb,var(--theme-accent) 28%,transparent)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-art-arch{
+  border-color:color-mix(in srgb,var(--theme-ink) 48%,transparent)!important;
+  background:linear-gradient(90deg,
+    color-mix(in srgb,var(--theme-accent) 12%,transparent),
+    color-mix(in srgb,var(--theme-surface) 28%,transparent))!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover :where(span,p,small,b,strong){
+  text-shadow:none;
+}
