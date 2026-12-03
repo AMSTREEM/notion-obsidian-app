@@ -1,4 +1,5 @@
 import { Command } from 'cmdk'
+import * as Dialog from '@radix-ui/react-dialog'
 
 type Task = { id: string; title: string; area: string; date: string; done: boolean; priority: string }
 type Note = { id: string; title: string; body: string; space: string }
@@ -43,15 +44,12 @@ export default function CommandCentre(props: Props) {
   const run = (action: () => void) => { action(); close() }
 
   return (
-    <Command.Dialog
-      open={props.open}
-      onOpenChange={props.onOpenChange}
-      label="FORMA command centre"
-      className="forma-command-dialog"
-      overlayClassName="forma-command-overlay"
-      shouldFilter
-    >
-      <div className="forma-command-shell">
+    <Dialog.Root open={props.open} onOpenChange={props.onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="forma-command-overlay" />
+        <Dialog.Content className="forma-command-dialog" aria-label="FORMA command centre">
+          <Command shouldFilter className="forma-command-root">
+            <div className="forma-command-shell">
         <div className="forma-command-topline">
           <span className="forma-command-mark">FORMA</span>
           <span>COMMAND CENTRE</span>
@@ -131,7 +129,10 @@ export default function CommandCentre(props: Props) {
           </Command.Group>}
         </Command.List>
         <div className="forma-command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>ESC</kbd> Close</span></div>
-      </div>
-    </Command.Dialog>
+            </div>
+          </Command>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
   )
 }
