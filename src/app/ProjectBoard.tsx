@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import { DndContext, KeyboardSensor, PointerSensor, closestCorners, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
@@ -7,14 +8,14 @@ type Status='Planning'|'Active'|'Paused'|'Done'
 type Project={id:string;title:string;area?:string;context:string;next:string;status:Status;milestones?:{id:string;title:string;done:boolean}[]}
 type Props={projects:Project[];milestoneDrafts:Record<string,string>;onDraftChange:(id:string,value:string)=>void;onAddMilestone:(id:string)=>void;onToggleMilestone:(projectId:string,milestoneId:string)=>void;onStatusChange:(projectId:string,status:Status)=>void;onOpen:(id:string)=>void;onRemove:(id:string)=>void;onMove:(id:string,status:Status)=>void}
 const statuses:Status[]=['Planning','Active','Paused','Done']
-function DropColumn({status,projects,children}:{status:Status;projects:Project[];children:React.ReactNode}){
+function DropColumn({status,projects,children}:{status:Status;projects:Project[];children:ReactNode}){
  const {setNodeRef,isOver}=useDroppable({id:status})
  return <div ref={setNodeRef} className="ref-work-column" data-forma-drop-status={status} data-dnd-over={isOver?'true':'false'}><div className="ref-work-column-head"><span>{String(statuses.indexOf(status)+1).padStart(2,'0')} / {status.toUpperCase()}</span><b>{projects.length}</b></div>{children}{!projects.length&&<p className="ref-empty">Drop a project here, or move one with its status control.</p>}</div>
 }
 function ProjectCard({project,draft,onDraftChange,onAddMilestone,onToggleMilestone,onStatusChange,onOpen,onRemove}:{project:Project;draft:string;onDraftChange:(value:string)=>void;onAddMilestone:()=>void;onToggleMilestone:(id:string)=>void;onStatusChange:(status:Status)=>void;onOpen:()=>void;onRemove:()=>void}){
  const {attributes,listeners,setNodeRef,transform,transition,isDragging}=useDraggable({id:project.id})
  const milestones=project.milestones||[],finished=milestones.filter(m=>m.done).length
- return <article ref={setNodeRef} className="ref-project-card" style={{transform:CSS.Transform.toString(transform),transition,opacity:isDragging?.55:1,zIndex:isDragging?3:1}}>
+ return <article ref={setNodeRef} className="ref-project-card" style={{transform:CSS.Transform.toString(transform),transition,opacity:isDragging ? 0.55 : 1,zIndex:isDragging?3:1}}>
   <div className="ref-project-card-kicker"><span>{project.area||'UNASSIGNED AREA'} / {project.context||'PERSONAL PROJECT'}</span><button type="button" className="ref-project-drag-handle" {...attributes} {...listeners} aria-label={'Drag '+project.title+' to another project stage'} title="Drag to change stage"><GripVertical size={14}/></button></div>
   <h3>{project.title}</h3><button type="button" className="project-open-space" onClick={onOpen}>OPEN PROJECT SPACE ↗</button><p>{project.next||'No next action defined yet.'}</p>
   <div className="project-progress-meta"><span>PROJECT MILESTONES</span><b>{finished}/{milestones.length}</b></div><div className="project-progress-track"><i style={{width:(milestones.length?finished/milestones.length*100:0)+'%'}}/></div>
