@@ -21,6 +21,9 @@ type Props = {
   onCreateTask: () => void
   onCreateNote: () => void
   onCreateResource: () => void
+  onCreateProject: () => void
+  onCreateHighlight: () => void
+  onCreateBookmark: () => void
   onSelectNote: (noteId: string) => void
   onSelectTask: (date:string) => void
   onSelectProject: (projectId:string) => void
@@ -36,7 +39,8 @@ const destinations = [
   ['Second Brain', 'Notes knowledge resources ideas'],
   ['Workroom', 'Projects milestones work'],
   ['Finance', 'Money income expenses budget'],
-  ['Insights & Review', 'Analytics reflection progress']
+  ['Insights & Review', 'Analytics reflection progress'],
+  ['Life & Work', 'Relationships reading content finance travel training templates']
 ] as const
 
 export default function CommandCentre(props: Props) {
@@ -68,6 +72,15 @@ export default function CommandCentre(props: Props) {
             </Command.Item>
             <Command.Item value="save resource link article book" onSelect={() => run(props.onCreateResource)}>
               <span className="forma-command-icon">↗</span><span><b>Save a resource</b><small>Keep a useful reference for later</small></span><kbd>R</kbd>
+            </Command.Item>
+            <Command.Item value="create project new project workroom" onSelect={() => run(props.onCreateProject)}>
+              <span className="forma-command-icon">◇</span><span><b>New project</b><small>Start a project with a clear next step</small></span>
+            </Command.Item>
+            <Command.Item value="capture highlight quote passage" onSelect={() => run(props.onCreateHighlight)}>
+              <span className="forma-command-icon">✳</span><span><b>Save a highlight</b><small>Keep a passage or insight in your inbox</small></span>
+            </Command.Item>
+            <Command.Item value="save bookmark website link" onSelect={() => run(props.onCreateBookmark)}>
+              <span className="forma-command-icon">↗</span><span><b>Save a bookmark</b><small>Keep a page to return to later</small></span>
             </Command.Item>
           </Command.Group>
 
