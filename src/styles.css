@@ -974,3 +974,16 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .finance-trend-month>small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:7px 'DM Mono',monospace;color:#9a9386}
 .finance-trend-note{font:9px/1.5 'DM Sans',sans-serif;color:#969083;margin:12px 0 0}
 @media(max-width:600px){.finance-trend-card{padding:15px}.finance-trend-chart{gap:4px;height:175px}.finance-trend-bars{height:125px;gap:3px}.finance-trend-month>small{font-size:6px}.finance-trend-card .ref-section-head h2{font-size:21px}}
+
+
+/* Home life-area meters — progress is shown by source, never blended into a score */
+.ref-area-grid button{gap:6px}
+.ref-area-meters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:100%;margin:7px 0 1px}
+.ref-area-meters>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.ref-area-meters>div>span{display:flex;justify-content:space-between;gap:3px;font:7px 'DM Mono',monospace;letter-spacing:.04em;color:#898779}
+.ref-area-meters>div>span>i{font-style:normal;color:#66765d}
+.ref-area-meters>div>em{height:4px;display:block;background:#e3dfd5;overflow:hidden;border-radius:5px}
+.ref-area-meters>div>em>i{display:block;height:100%;background:#84947a;border-radius:5px;transition:width .25s ease}
+.ref-area-signals{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
+.ref-area-signals span{font:7px 'DM Sans',sans-serif;color:#898679}
+@media(max-width:760px){.ref-area-meters{gap:6px}.ref-area-meters>div>span{font-size:6px}.ref-area-signals{gap:3px 7px}.ref-area-signals span{font-size:6px}}
