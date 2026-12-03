@@ -429,8 +429,15 @@
 
 /* STRUCTURAL INTERACTIONS — opening, selecting, sorting and filtering feel intentional. */
 @keyframes formaPanelEnter {
-  from {opacity:0;transform:translateY(9px) scale(.992);filter:blur(2px)}
-  to {opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+  from {opacity:0;transform:translateY(9px) scale(.992)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Command centre uses its own panel entrance; cmdk content must never be blurred. */
+.forma-command-dialog [cmdk-root] {
+  animation:none!important;
+  filter:none!important;
+  transform:none!important;
 }
 @keyframes formaPanelExit {
   from {opacity:1;transform:translateY(0) scale(1)}
