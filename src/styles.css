@@ -1291,3 +1291,100 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 }
 
 .brain-graph-link.project{stroke:#b18a5f;stroke-width:1.15;opacity:.95}.brain-graph-link.learning{stroke:#7b8eaa;stroke-width:1;stroke-dasharray:2.2 1.3;opacity:.9}.brain-graph-link.area{stroke:#a4a18e;stroke-width:.7;stroke-dasharray:1 2;opacity:.65}
+
+
+/* FORMA COMMAND CENTRE — explicit portal styling; never inherit page blur or transforms. */
+.forma-command-overlay {
+  position:fixed;
+  inset:0;
+  z-index:1000;
+  background:rgba(19,20,18,.58);
+  -webkit-backdrop-filter:blur(7px);
+  backdrop-filter:blur(7px);
+  animation:formaCommandOverlayIn .18s ease-out both;
+}
+.forma-command-dialog {
+  position:fixed;
+  z-index:1001;
+  top:clamp(24px,11vh,112px);
+  left:50%;
+  width:min(640px,calc(100vw - 32px));
+  max-height:min(76vh,720px);
+  transform:translateX(-50%);
+  overflow:hidden;
+  border:1px solid rgba(196,177,146,.34);
+  border-radius:18px;
+  background:#f7f5ef;
+  color:#34372f;
+  box-shadow:0 32px 100px rgba(0,0,0,.32),0 3px 12px rgba(0,0,0,.12);
+  outline:none;
+  animation:formaCommandEnter .24s cubic-bezier(.16,1,.3,1) both;
+}
+.forma-command-shell {display:flex;flex-direction:column;max-height:min(76vh,720px);min-height:0}
+.forma-command-topline {
+  display:flex;align-items:center;gap:10px;
+  padding:15px 19px 12px;
+  border-bottom:1px solid #e6e1d6;
+  color:#8a8679;font:8px 'DM Mono',monospace;letter-spacing:1.3px;
+}
+.forma-command-mark {color:#a45e40;font-weight:700;letter-spacing:2px}
+.forma-command-topline kbd {margin-left:auto}
+.forma-command-dialog [cmdk-input] {
+  display:block;width:100%;height:62px;padding:0 20px;
+  border:0;border-bottom:1px solid #e6e1d6;border-radius:0;
+  outline:none;background:transparent;color:#34372f;
+  font:16px 'DM Sans',sans-serif;box-shadow:none;
+}
+.forma-command-dialog [cmdk-input]::placeholder {color:#a29d90}
+.forma-command-dialog [cmdk-list] {
+  min-height:0;max-height:min(54vh,510px);overflow:auto;
+  overscroll-behavior:contain;padding:9px 10px 12px;
+}
+.forma-command-dialog [cmdk-empty] {padding:28px 18px;text-align:center;color:#918b7e;font:11px 'DM Sans',sans-serif}
+.forma-command-dialog [cmdk-group-heading] {
+  padding:12px 10px 7px;color:#9a8b76;
+  font:7px 'DM Mono',monospace;letter-spacing:1.15px;text-transform:uppercase;
+}
+.forma-command-dialog [cmdk-item] {
+  display:flex;align-items:center;gap:12px;min-height:54px;
+  padding:8px 11px;border:1px solid transparent;border-radius:10px;
+  color:#42443b;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease;
+}
+.forma-command-dialog [cmdk-item][aria-selected="true"] {
+  background:#ece9df;border-color:#ded8ca;transform:translateX(2px);
+}
+.forma-command-dialog [cmdk-item] > span:nth-child(2) {display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}
+.forma-command-dialog [cmdk-item] b {font:600 11px 'DM Sans',sans-serif;color:#42443b}
+.forma-command-dialog [cmdk-item] small {overflow:hidden;color:#8d897d;font:9px 'DM Sans',sans-serif;text-overflow:ellipsis;white-space:nowrap}
+.forma-command-dialog [cmdk-item] kbd,
+.forma-command-topline kbd,
+.forma-command-footer kbd {
+  display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;
+  border:1px solid #ddd7ca;border-radius:5px;background:#f1eee6;
+  color:#858071;font:8px 'DM Mono',monospace;
+}
+.forma-command-icon,.forma-command-status {
+  display:grid;place-items:center;flex:none;width:29px;height:29px;
+  border:1px solid #e1dbcf;border-radius:8px;background:#f1eee6;
+  color:#a45e40;font:14px Georgia,serif;
+}
+.forma-command-status {border-radius:50%;font:12px 'DM Sans',sans-serif;color:#879477}
+.forma-command-status.is-done {background:#e5e9df;border-color:#d4dccd}
+.forma-command-footer {
+  display:flex;justify-content:space-between;gap:12px;padding:11px 17px;
+  border-top:1px solid #e6e1d6;background:#f1eee6;
+  color:#8e897d;font:8px 'DM Mono',monospace;
+}
+.forma-command-footer>span {display:flex;align-items:center;gap:5px}
+@keyframes formaCommandOverlayIn {from{opacity:0}to{opacity:1}}
+@keyframes formaCommandEnter {from{opacity:0;transform:translate(-50%,8px) scale(.99)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+@media(max-width:600px) {
+  .forma-command-dialog {top:64px;width:calc(100vw - 20px);max-height:calc(100dvh - 88px);border-radius:14px}
+  .forma-command-shell {max-height:calc(100dvh - 88px)}
+  .forma-command-dialog [cmdk-list] {max-height:calc(100dvh - 230px)}
+  .forma-command-dialog [cmdk-input] {height:56px;font-size:14px}
+  .forma-command-footer {gap:7px;padding:10px 11px;font-size:7px}
+}
+@media(prefers-reduced-motion:reduce) {
+  .forma-command-overlay,.forma-command-dialog {animation:none!important}
+}
