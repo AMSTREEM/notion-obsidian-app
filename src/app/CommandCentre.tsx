@@ -1,0 +1,135 @@
+import { Command } from 'cmdk'
+import './command-centre.css'
+
+type Task = { id: string; title: string; area: string; date: string; done: boolean; priority: string }
+type Note = { id: string; title: string; body: string; space: string }
+type Project = { id: string; title: string; context: string; status: string }
+type Resource = { id: string; title: string; kind: string; note: string }
+type Goal = { id: string; title: string; area: string; done: boolean }
+type Study = { id: string; title: string; course: string; status: string }
+
+type Props = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onNavigate: (page: string) => void
+  tasks: Task[]
+  notes: Note[]
+  projects: Project[]
+  resources: Resource[]
+  goals: Goal[]
+  study: Study[]
+  onCreateTask: () => void
+  onCreateNote: () => void
+  onCreateResource: () => void
+  onToggleTask: (task: Task) => void
+  onSelectNote: (noteId: string) => void
+}
+
+const destinations = [
+  ['Home', 'Home dashboard and daily overview'],
+  ['Planner', 'Calendar tasks deadlines schedule'],
+  ['Growth', 'Goals habits challenges skills'],
+  ['Student', 'Courses classes assignments learning'],
+  ['Second Brain', 'Notes knowledge resources ideas'],
+  ['Workroom', 'Projects milestones work'],
+  ['Finance', 'Money income expenses budget'],
+  ['Insights & Review', 'Analytics reflection progress']
+] as const
+
+export default function CommandCentre(props: Props) {
+  const close = () => props.onOpenChange(false)
+  const run = (action: () => void) => { action(); close() }
+
+  return (
+    <Command.Dialog
+      open={props.open}
+      onOpenChange={props.onOpenChange}
+      label="FORMA command centre"
+      className="forma-command-dialog"
+      overlayClassName="forma-command-overlay"
+      shouldFilter
+    >
+      <div className="forma-command-shell">
+        <div className="forma-command-topline">
+          <span className="forma-command-mark">FORMA</span>
+          <span>COMMAND CENTRE</span>
+          <kbd>ESC</kbd>
+        </div>
+        <Command.Input autoFocus placeholder="Search your workspace, jump anywhere, or create…" />
+        <Command.List>
+          <Command.Empty>No matching destinations or records. Try another search.</Command.Empty>
+
+          <Command.Group heading="Create something">
+            <Command.Item value="create task new task planner" onSelect={() => run(props.onCreateTask)}>
+              <span className="forma-command-icon">＋</span><span><b>New task</b><small>Add a commitment to your planner</small></span><kbd>T</kbd>
+            </Command.Item>
+            <Command.Item value="create note idea thought second brain" onSelect={() => run(props.onCreateNote)}>
+              <span className="forma-command-icon">✳</span><span><b>New note</b><small>Capture an idea in your knowledge library</small></span><kbd>N</kbd>
+            </Command.Item>
+            <Command.Item value="save resource link article book" onSelect={() => run(props.onCreateResource)}>
+              <span className="forma-command-icon">↗</span><span><b>Save a resource</b><small>Keep a useful reference for later</small></span><kbd>R</kbd>
+            </Command.Item>
+          </Command.Group>
+
+          <Command.Group heading="Go to">
+            {destinations.map(([page, description]) => (
+              <Command.Item key={page} value={page + ' ' + description} onSelect={() => run(() => props.onNavigate(page))}>
+                <span className="forma-command-icon">↗</span><span><b>{page}</b><small>{description}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+
+          {props.tasks.length > 0 && <Command.Group heading="Tasks">
+            {props.tasks.slice(0, 8).map(task => (
+              <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => { props.onNavigate('Planner'); if (!task.done) props.onToggleTask(task) })}>
+                <span className={'forma-command-status ' + (task.done ? 'is-done' : '')}>{task.done ? '✓' : '○'}</span>
+                <span><b>{task.title}</b><small>{task.area} · {task.date} · {task.done ? 'Completed' : task.priority}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.notes.length > 0 && <Command.Group heading="Notes">
+            {props.notes.slice(0, 8).map(note => (
+              <Command.Item key={note.id} value={'note ' + note.title + ' ' + note.body + ' ' + note.space} onSelect={() => run(() => { props.onSelectNote(note.id); props.onNavigate('Second Brain') })}>
+                <span className="forma-command-icon">✳</span><span><b>{note.title || 'Untitled note'}</b><small>{note.space} · {note.body.slice(0, 72)}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.projects.length > 0 && <Command.Group heading="Projects">
+            {props.projects.slice(0, 6).map(project => (
+              <Command.Item key={project.id} value={'project ' + project.title + ' ' + project.context + ' ' + project.status} onSelect={() => run(() => props.onNavigate('Workroom'))}>
+                <span className="forma-command-icon">◇</span><span><b>{project.title}</b><small>{project.context || 'Personal project'} · {project.status}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.goals.length > 0 && <Command.Group heading="Goals">
+            {props.goals.slice(0, 6).map(goal => (
+              <Command.Item key={goal.id} value={'goal ' + goal.title + ' ' + goal.area} onSelect={() => run(() => props.onNavigate('Growth'))}>
+                <span className="forma-command-icon">◎</span><span><b>{goal.title}</b><small>{goal.area} · {goal.done ? 'Reached' : 'In progress'}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.study.length > 0 && <Command.Group heading="Learning">
+            {props.study.slice(0, 6).map(item => (
+              <Command.Item key={item.id} value={'learning study subject ' + item.title + ' ' + item.course} onSelect={() => run(() => props.onNavigate('Student'))}>
+                <span className="forma-command-icon">⌁</span><span><b>{item.title}</b><small>{item.course || 'Independent learning'} · {item.status}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.resources.length > 0 && <Command.Group heading="Saved resources">
+            {props.resources.slice(0, 6).map(resource => (
+              <Command.Item key={resource.id} value={'resource ' + resource.title + ' ' + resource.kind + ' ' + resource.note} onSelect={() => run(() => props.onNavigate('Second Brain'))}>
+                <span className="forma-command-icon">↗</span><span><b>{resource.title}</b><small>{resource.kind} · Saved reference</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+        </Command.List>
+        <div className="forma-command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>ESC</kbd> Close</span></div>
+      </div>
+    </Command.Dialog>
+  )
+}
