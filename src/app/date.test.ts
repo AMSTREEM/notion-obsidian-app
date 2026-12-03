@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { localDateKey, localMonthKey } from './date'
+import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 
 describe('FORMA local date keys', () => {
   it('uses the calendar date in the browser local timezone', () => {
