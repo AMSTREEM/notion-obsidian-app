@@ -4,3 +4,9 @@ dist
 .env.local
 .DS_Store
 *.log
+
+# Browser and component-workbench artifacts
+test-results/
+playwright-report/
+blob-report/
+storybook-static/
