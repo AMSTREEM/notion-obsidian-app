@@ -18,3 +18,7 @@
 
 .forma-project-area{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.forma-project-area>span{font-size:8px;letter-spacing:.12em;color:var(--theme-muted,#888)}.forma-project-area select{max-width:220px;padding:6px 8px;border:1px solid var(--theme-line,rgba(128,128,128,.2));border-radius:5px;background:var(--theme-surface,transparent);color:var(--theme-ink,inherit);font-size:10px}
 @media(max-width:640px){.forma-project-area{align-items:flex-start;flex-direction:column}.forma-project-area select{max-width:100%;width:100%}}
+
+
+.ref-work-column[data-dnd-over="true"]{border-color:var(--theme-accent);background:var(--theme-bg)}
+.ref-project-card-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px}.ref-project-drag-handle{display:grid;place-items:center;width:25px;height:25px;flex:none;border:1px solid var(--theme-line);border-radius:5px;background:transparent;color:var(--theme-muted);cursor:grab;touch-action:none}.ref-project-drag-handle:active{cursor:grabbing}.ref-project-card-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.ref-project-card-actions select{flex:1;min-width:0}.ref-project-card-actions .ref-remove{margin:0;white-space:nowrap}
