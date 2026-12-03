@@ -1388,3 +1388,73 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 @media(prefers-reduced-motion:reduce) {
   .forma-command-overlay,.forma-command-dialog {animation:none!important}
 }
+
+
+/* Quick Capture — progressive fields with clear labels and a calm responsive layout. */
+.v3-capture-panel {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  align-items:stretch;
+  gap:12px;
+}
+.v3-capture-row {
+  display:grid;
+  grid-template-columns:minmax(150px,.7fr) minmax(0,1.5fr);
+  gap:10px;
+  min-width:0;
+}
+.v3-capture-row:has(>label:nth-child(3)) {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+}
+.v3-capture-panel label {
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+  min-width:0;
+}
+.v3-capture-panel label>span {
+  color:var(--v3-muted,#777);
+  font:9px 'DM Mono',monospace;
+  letter-spacing:.1em;
+}
+.v3-capture-panel input,
+.v3-capture-panel select,
+.v3-capture-panel textarea {
+  width:100%;
+  max-width:none;
+  min-width:0;
+  min-height:42px;
+  border:1px solid var(--v3-line,#deded8);
+  border-radius:8px;
+  background:var(--v3-paper,#fff);
+  color:var(--v3-ink,#30342d);
+  padding:10px 11px;
+  font:12px 'DM Sans',sans-serif;
+}
+.v3-capture-panel textarea {
+  min-height:76px;
+  resize:vertical;
+}
+.v3-capture-panel input:focus-visible,
+.v3-capture-panel select:focus-visible,
+.v3-capture-panel textarea:focus-visible {
+  outline:2px solid var(--v3-accent,#a45c3c);
+  outline-offset:2px;
+}
+.v3-capture-title {min-width:0}
+.v3-capture-detail {width:100%}
+.v3-capture-actions {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.v3-capture-actions .v3-primary {justify-self:auto}
+@media(max-width:700px) {
+  .v3-capture-row,
+  .v3-capture-row:has(>label:nth-child(3)) {
+    grid-template-columns:minmax(0,1fr);
+  }
+  .v3-capture-actions {align-items:stretch}
+  .v3-capture-actions .v3-primary {width:100%}
+}
