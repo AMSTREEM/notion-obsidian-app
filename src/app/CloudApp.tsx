@@ -68,6 +68,7 @@ export default function CloudApp() {
   useEffect(() => {
     if (!supabase) { setAuthReady(true); return }
     let active = true
+    let authEventObserved = false
     const applySession = (nextSession: Session | null) => {
       const nextUserId = nextSession?.user.id ?? null
       if (sessionUserId.current !== nextUserId) {
@@ -83,11 +84,12 @@ export default function CloudApp() {
       setAuthReady(true)
     }
     const { data: listener } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      authEventObserved = true
       // Token refreshes and tab-focus session checks must not unload an already-open workspace.
       applySession(nextSession)
     })
     supabase.auth.getSession().then(({ data, error }) => {
-      if (!active) return
+      if (!active || authEventObserved) return
       if (error) setMessage(error.message)
       applySession(data.session)
     })
@@ -97,7 +99,7 @@ export default function CloudApp() {
   useEffect(() => {
     let cancelled = false
     async function prepareWorkspace(user: User) {
-      if (!supabase) return
+      if (!supabase || cancelled || sessionUserId.current !== user.id) return
       setWorkspaceReady(false)
       const previousUserId = localStorage.getItem('forma.active-user')
       if (previousUserId && previousUserId !== user.id) {
@@ -119,8 +121,10 @@ export default function CloudApp() {
       localStorage.setItem('forma.active-user', user.id)
       const cachedId = localStorage.getItem(workspaceCacheKey(user.id))
       const { data: existing, error: lookupError } = await supabase.from('workspaces').select('id').eq('owner_id', user.id).limit(1).maybeSingle()
+      if (cancelled || sessionUserId.current !== user.id) return
       if (lookupError) {
         if (!navigator.onLine && cachedId) {
+          if (cancelled || sessionUserId.current !== user.id) return
           const cachedVersion = Number(localStorage.getItem(versionKey(cachedId)) || 0)
           cloudVersion.current = cachedVersion || null
           setWorkspaceId(cachedId); setWorkspaceReady(true); setSyncState('offline')
@@ -132,12 +136,15 @@ export default function CloudApp() {
       let id = existing?.id as string | undefined
       if (!id) {
         const { data: created, error } = await supabase.from('workspaces').insert({ owner_id: user.id, name: 'My FORMA' }).select('id').single()
+        if (cancelled || sessionUserId.current !== user.id) return
         if (error) { if (!cancelled) setMessage(error.message); return }
         id = created.id
       }
       let { data: cloudState, error: stateError } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', id).maybeSingle()
+      if (cancelled || sessionUserId.current !== user.id) return
       if (stateError) {
         if (!navigator.onLine && cachedId) {
+          if (cancelled || sessionUserId.current !== user.id) return
           const cachedVersion = Number(localStorage.getItem(versionKey(cachedId)) || 0)
           cloudVersion.current = cachedVersion || null
           setWorkspaceId(cachedId); setWorkspaceReady(true); setSyncState('offline')
@@ -151,10 +158,12 @@ export default function CloudApp() {
         const { data: inserted, error: insertError } = await supabase.from('workspace_state').insert({
           workspace_id: id, owner_id: user.id, payload: initial, version: 1, updated_at: new Date().toISOString()
         }).select('payload,version').single()
+        if (cancelled || sessionUserId.current !== user.id) return
         if (insertError && insertError.code !== '23505') { if (!cancelled) setMessage(insertError.message); return }
         if (inserted) cloudState = inserted
         else {
           const retry = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', id).maybeSingle()
+          if (cancelled || sessionUserId.current !== user.id) return
           if (retry.error || !retry.data) { if (!cancelled) setMessage(retry.error?.message || 'Could not load your cloud workspace.'); return }
           cloudState = retry.data
         }
