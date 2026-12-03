@@ -42,7 +42,6 @@ export default function ReferenceSystems(){
  const [showContactForm,setShowContactForm]=useState(false)
  const [showBookForm,setShowBookForm]=useState(false)
  const [showContentForm,setShowContentForm]=useState(false)
- const [showFinanceForm,setShowFinanceForm]=useState(false)
  const [showTrainingForm,setShowTrainingForm]=useState(false)
  const [query,setQuery]=useState('')
  useEffect(()=>{localStorage.setItem(storageKey,JSON.stringify(data));window.dispatchEvent(new Event('forma:local-change'))},[data])
