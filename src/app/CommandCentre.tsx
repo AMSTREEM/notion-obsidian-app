@@ -1,5 +1,4 @@
 import { Command } from 'cmdk'
-import './command-centre.css'
 
 type Task = { id: string; title: string; area: string; date: string; done: boolean; priority: string }
 type Note = { id: string; title: string; body: string; space: string }
