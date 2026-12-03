@@ -1032,3 +1032,15 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .student-timetable-day article small{font:8px/1.5 'DM Mono',monospace;color:#8a8377}
 @media(max-width:850px){.student-semester-layout{grid-template-columns:1fr}}
 @media(max-width:560px){.student-semester{padding:15px 11px}.student-semester-head h3{font-size:23px}.student-course-register,.student-class-planner{padding:12px 10px}.student-course-form,.student-class-form{grid-template-columns:1fr}.student-course-form input:first-child,.student-class-form select:first-child,.student-course-form button{grid-column:auto}.student-timetable-day{grid-template-columns:30px minmax(0,1fr)}.student-timetable-day>button{grid-column:2;justify-self:end}.student-timetable-day>div{grid-template-columns:1fr}}
+
+
+/* Semester dates and richer assessment records */
+.student-term-form{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px;max-width:760px}
+.student-term-form input{min-width:0;min-height:34px;padding:7px 9px;border:1px solid #d2cabb;background:#f8f6f0;color:#393a32;font:10px 'DM Mono',monospace}
+.student-term-form input:first-child{flex:1 1 180px}
+.student-term-form input:not(:first-child){flex:0 1 145px}
+.ref-deadline-form>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.ref-deadline-form textarea{width:100%;min-height:66px;resize:vertical;padding:10px;border:1px solid #ded8cc;background:#fffefa;color:#38382f;font:11px Arial,sans-serif}
+.ref-deadline-form input,.ref-deadline-form select{min-width:0}
+.student-assessment-details{display:block;margin-top:4px;max-width:440px;line-height:1.5;color:#777367!important;white-space:normal}
+@media(max-width:560px){.student-term-form{display:grid;grid-template-columns:1fr 1fr}.student-term-form input:first-child{grid-column:1/-1}.ref-deadline-form>div{grid-template-columns:1fr}.ref-deadline-form textarea{box-sizing:border-box}}
