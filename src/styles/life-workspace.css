@@ -20,3 +20,15 @@
 @media(max-width:600px){.rs-life-overview-head{align-items:flex-start;flex-direction:column}.rs-life-overview-head>div:last-child{text-align:left}.rs-life-overview-wheel-body{grid-template-columns:1fr}.rs-life-overview-wheel-body svg{max-width:260px;margin:auto}.rs-overview-pipeline span{font-size:6px}.rs-overview-pipeline b{font-size:14px}.rs-life-overview-card{padding:12px}}
 
 .rs-template-count{display:block;margin:14px 0 3px;font-size:30px;letter-spacing:-.06em}
+
+
+.reference-systems{--ink:var(--theme-ink);--panel:var(--theme-soft);--line:var(--theme-line);--accent:var(--theme-accent);--surface:var(--theme-surface);--bg:var(--theme-surface);--muted:var(--theme-muted);color:var(--theme-ink)}
+.reference-systems .rs-tabs button.active{background:var(--theme-soft);border-color:var(--theme-accent);color:var(--theme-ink)}
+.reference-systems .rs-primary{background:var(--theme-soft);border-color:var(--theme-accent);color:var(--theme-ink)}
+.reference-systems .rs-hero{background:var(--theme-surface);border-color:var(--theme-line)}
+.reference-systems .rs-section,.reference-systems .rs-contact-columns>div,.reference-systems .rs-money-columns>section,.reference-systems .rs-training-grid>section{background:var(--theme-surface);border-color:var(--theme-line)}
+.reference-systems .rs-field input,.reference-systems .rs-field select,.reference-systems .rs-field textarea,.reference-systems .rs-inline-form input,.reference-systems .rs-inline-form select,.reference-systems .rs-mini-form input,.reference-systems .rs-mini-form select,.reference-systems .rs-search,.reference-systems .rs-book-grid select,.reference-systems .rs-pipeline select{background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-ink)}
+.reference-systems .rs-book-cover,.reference-systems .rs-pipeline article,.reference-systems .rs-pipeline>div{background:var(--theme-soft);border-color:var(--theme-line)}
+.reference-systems .rs-radar-value,.reference-systems .rs-progress i{fill:var(--theme-accent);stroke:var(--theme-accent);background:var(--theme-accent)}
+.reference-systems .rs-radar-grid,.reference-systems .rs-contact-columns article,.reference-systems .rs-money-columns article,.reference-systems .rs-training-grid article{border-color:var(--theme-line)}
+.reference-systems .rs-contact-columns article button,.reference-systems .rs-money-columns article button,.reference-systems .rs-training-grid article button{color:var(--theme-accent)}
