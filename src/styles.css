@@ -1560,3 +1560,177 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
  .forma-v3 .ref-note-database{grid-template-columns:minmax(0,1fr)}
  .forma-v3 .ref-project-form,.forma-v3 .ref-inline-form,.forma-v3 .ref-goal-form{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Obsidian Luxury — final interaction, hierarchy and mobile ergonomics */
+.forma-v3{--v3-radius:14px;--v3-shadow:0 14px 40px rgba(0,0,0,.16);background:#101114;color:#f2eee5}
+.forma-v3 .v3-main{min-width:0;background:#101114}
+.forma-v3 .v3-sidebar{width:236px;min-width:0;background:linear-gradient(180deg,#17191d 0%,#121417 100%);border-right:1px solid #2b2e34}
+.forma-v3 .v3-brand{font-family:'DM Sans',sans-serif;font-size:25px;font-weight:700;letter-spacing:2.5px}
+.forma-v3 .v3-brand span{font:8px 'DM Mono',monospace;letter-spacing:1.5px;color:#8f8d85}
+.forma-v3 .v3-nav{min-height:43px;padding:0 12px;gap:12px;border-radius:9px;transition:background .2s ease,color .2s ease,transform .2s ease}
+.forma-v3 .v3-nav:hover{background:#24262b;color:#f5f0e7;transform:translateX(2px)}
+.forma-v3 .v3-nav.active{background:linear-gradient(100deg,#302b22,#25231f);border-left:2px solid #c6a875;color:#f8f1e5}
+.forma-v3 .v3-nav.active>span{color:#e0c18d}
+.forma-v3 .v3-topbar{height:62px;background:rgba(16,17,20,.88);border-bottom:1px solid #2b2e34;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.forma-v3 .v3-breadcrumb{color:#e8e2d7;font-size:11px;letter-spacing:.15px}
+.forma-v3 .v3-top-actions button{background:#c6a875;color:#171613;border:1px solid #d5b986;border-radius:9px;box-shadow:0 4px 16px rgba(198,168,117,.12);transition:transform .18s ease,filter .18s ease}
+.forma-v3 .v3-top-actions button:hover,.forma-v3 .v3-primary:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.forma-v3 .v3-content{width:100%;max-width:1600px;padding:30px clamp(18px,3.3vw,52px) 58px}
+.forma-v3 .v3-page-head{border-color:#303238;padding-bottom:20px}
+.forma-v3 .v3-page-head h1{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:-1.8px}
+.forma-v3 .v3-kicker,.forma-v3 .ref-eyebrow{color:var(--v3-accent);font-family:'DM Mono',monospace;letter-spacing:1.5px}
+.forma-v3 .v3-panel,.forma-v3 .v3-note,.forma-v3 .ref-paper,.forma-v3 .ref-area-card,
+.forma-v3 .ref-mini-calendar,.forma-v3 .ref-planner-controls,.forma-v3 .ref-task-rail,
+.forma-v3 .ref-work-column,.forma-v3 .ref-project-card,.forma-v3 .ref-note-database article{
+ background:#191b1f;border:1px solid #303238;border-radius:var(--v3-radius);color:#f2eee5;box-shadow:0 8px 28px rgba(0,0,0,.10)
+}
+.forma-v3 .v3-panel-head h2,.forma-v3 .v3-panel>h2,.forma-v3 .v3-note h3,
+.forma-v3 .ref-paper h2,.forma-v3 .ref-paper h3{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:-.45px;color:#f2eee5}
+.forma-v3 .v3-task,.forma-v3 .v3-record,.forma-v3 .v3-simple-row,.forma-v3 .ref-plain-row,
+.forma-v3 .ref-habit-row,.forma-v3 .ref-goal-row,.forma-v3 .ref-course-row,
+.forma-v3 .ref-deadline-row,.forma-v3 .ref-ledger-row{border-color:#303238}
+.forma-v3 .v3-task:hover,.forma-v3 .v3-record:hover,.forma-v3 .ref-plain-row:hover{background:#202226}
+.forma-v3 .v3-check{width:20px;height:20px;border-radius:7px;background:#141619;border-color:#555860;transition:background .18s ease,border-color .18s ease}
+.forma-v3 .v3-check.checked,.forma-v3 .v3-task.is-done .v3-check{background:#c6a875;border-color:#c6a875}
+.forma-v3 .v3-field input:focus,.forma-v3 .v3-field textarea:focus,.forma-v3 .v3-field select:focus,
+.forma-v3 input:focus-visible,.forma-v3 textarea:focus-visible,.forma-v3 select:focus-visible{outline:2px solid color-mix(in srgb,var(--v3-accent) 55%,transparent);outline-offset:2px;border-color:var(--v3-accent)}
+.forma-v3 button:focus-visible,.forma-v3 a:focus-visible{outline:2px solid #e2c58f;outline-offset:3px}
+.forma-v3 .v3-toolbar{background:#191b1f;border:1px solid #303238;border-radius:11px;padding:10px 12px}
+.forma-v3 .v3-view-switch{background:#202226;border:1px solid #35373d;border-radius:9px;padding:3px}
+.forma-v3 .v3-view-switch button{border:0;border-radius:7px;background:transparent}
+.forma-v3 .v3-view-switch button.active{background:#c6a875;color:#171613}
+.forma-v3 .v3-week-strip button{background:#191b1f;border-color:#303238;border-radius:10px;transition:border-color .18s ease,transform .18s ease}
+.forma-v3 .v3-week-strip button:hover{border-color:#8b7958;transform:translateY(-2px)}
+.forma-v3 .v3-week-strip button.active{background:#302b22;border-color:#c6a875;color:#f2eee5}
+.forma-v3 .v3-finance-summary>div{border-radius:12px}
+.forma-v3 .ref-cover{background:#1c1e22;border:1px solid #37383d;border-radius:18px;color:#f2eee5;min-height:310px;box-shadow:var(--v3-shadow)}
+.forma-v3 .ref-cover:before{background:radial-gradient(ellipse at 78% 34%,rgba(198,168,117,.18),transparent 40%),linear-gradient(110deg,rgba(28,30,34,.98),rgba(28,30,34,.90) 56%,rgba(198,168,117,.10))}
+.forma-v3 .ref-cover-copy h2{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:-2.5px;color:#f2eee5}
+.forma-v3 .ref-cover-copy h2 em{color:#d7bd8d}
+.forma-v3 .ref-cover-copy p{color:#c1bdb3}
+.forma-v3 .ref-cover-copy button{border:0;border-radius:9px;background:#c6a875;color:#171613;font-weight:700}
+.forma-v3 .ref-art-sun{background:#c6a875;opacity:.72;box-shadow:0 0 80px rgba(198,168,117,.18)}
+.forma-v3 .ref-art-arch{border-color:rgba(198,168,117,.45);background:linear-gradient(90deg,rgba(198,168,117,.05),rgba(198,168,117,.16))}
+.forma-v3 .ref-life-areas,.forma-v3 .ref-home-growth,.forma-v3 .ref-home-week,.forma-v3 .ref-home-bottom{background:transparent;color:#f2eee5}
+.forma-v3 .ref-area-grid button{background:#191b1f;border:1px solid #303238;border-radius:12px;transition:transform .2s ease,border-color .2s ease}
+.forma-v3 .ref-area-grid button:hover{transform:translateY(-3px);border-color:var(--v3-accent)}
+.forma-v3 .ref-area-grid button b{color:#f2eee5}
+.forma-v3 .ref-area-grid button>span,.forma-v3 .ref-area-grid button>i{color:var(--v3-accent)}
+.forma-v3 .ref-agenda-stats,.forma-v3 .ref-mini-stats{border-color:#303238}
+.forma-v3 .ref-agenda-stats div,.forma-v3 .ref-mini-stats div{border-color:#303238}
+.forma-v3 .ref-agenda-stats b,.forma-v3 .ref-mini-stats b{color:#f2eee5}
+.forma-v3 .ref-section-head h2,.forma-v3 .ref-paper h2{font-size:19px;letter-spacing:-.5px}
+.forma-v3 .ref-section-head>button,.forma-v3 .ref-inline-add{color:var(--v3-accent)}
+.forma-v3 .ref-dark-note{background:#202b24;border:1px solid #34503e;border-radius:12px;color:#e9f0e9}
+.forma-v3 .ref-mini-calendar{padding:14px}
+.forma-v3 .ref-mini-calendar button{color:#eeeae1}
+.forma-v3 .ref-growth-intro,.forma-v3 .ref-student-banner,.forma-v3 .ref-work-banner,
+.forma-v3 .ref-finance-banner,.forma-v3 .ref-insight-banner,.forma-v3 .ref-planner-banner{
+ background:#1b1d21;border:1px solid #35373d;border-radius:16px;color:#f2eee5;padding:22px
+}
+.forma-v3 .ref-growth-intro h2,.forma-v3 .ref-student-banner h2,.forma-v3 .ref-work-banner h2,
+.forma-v3 .ref-finance-banner h2,.forma-v3 .ref-insight-banner h2,.forma-v3 .ref-planner-banner h2{font-family:'DM Sans',sans-serif;font-weight:600;letter-spacing:-1.8px;color:#f2eee5}
+.forma-v3 .ref-growth-intro h2 em,.forma-v3 .ref-student-banner h2 em,.forma-v3 .ref-work-banner h2 em,
+.forma-v3 .ref-finance-banner h2 em,.forma-v3 .ref-insight-banner h2 em,.forma-v3 .ref-planner-banner h2 em{color:var(--v3-accent)}
+.forma-v3 .ref-growth-intro p,.forma-v3 .ref-student-banner p,.forma-v3 .ref-work-banner p,
+.forma-v3 .ref-finance-banner p,.forma-v3 .ref-insight-banner p,.forma-v3 .ref-planner-banner p{color:#bcb8af}
+.forma-v3 .ref-tabs{background:#222429;border:1px solid #36383e;border-radius:10px;padding:4px}
+.forma-v3 .ref-tabs button{border-radius:7px;color:#c1bdb4}
+.forma-v3 .ref-tabs button.active{background:var(--v3-accent);color:#171613}
+.forma-v3 .ref-month-days button,.forma-v3 .ref-week-columns>button{background:#191b1f;color:#eeeae1;border-color:#303238}
+.forma-v3 .ref-month-days button.selected,.forma-v3 .ref-week-columns>button.today{background:#2a2925;border-color:var(--v3-accent)}
+.forma-v3 .ref-work-column-head,.forma-v3 .ref-ledger-header{border-color:#36383e}
+.forma-v3 .ref-project-card{background:#222429;border-radius:10px}
+.forma-v3 .ref-brain{background:#19171f;border:1px solid #393342;border-radius:16px;color:#f2eee5}
+.forma-v3 .ref-brain-cover{background:radial-gradient(ellipse at 80% 25%,#453a58 0,#292431 38%,#19171f 78%);border:1px solid #4b405c;border-radius:15px}
+.forma-v3 .ref-brain-cover h2 em,.forma-v3 .ref-brain .ref-eyebrow{color:#c0a9e0}
+.forma-v3 .ref-para-grid button{background:#24212b;border:1px solid #45404d;border-radius:10px}
+.forma-v3 .ref-para-grid button>span,.forma-v3 .ref-para-grid button>i,.forma-v3 .ref-para-grid button>strong{color:#c0a9e0}
+.forma-v3 .ref-note-database article{background:#211f27;border-color:#45404d}
+.forma-v3 .ref-insight-banner h2 em{color:#d7bd8d}
+.forma-v3 .v3-footer{border-color:#303238;color:#89877f}
+.forma-v3 ::-webkit-scrollbar{width:8px;height:8px}
+.forma-v3 ::-webkit-scrollbar-thumb{background:#3a3c42;border-radius:10px}
+.forma-v3 ::-webkit-scrollbar-track{background:transparent}
+@media(max-width:700px){
+ .forma-v3{display:block;min-height:100vh;padding:0 0 calc(70px + env(safe-area-inset-bottom));overflow-x:clip}
+ .forma-v3 .v3-main{min-width:0;width:100%}
+ .forma-v3 .v3-sidebar{position:fixed;inset:auto 0 0 0;z-index:100;width:100%;height:auto;min-height:0;padding:7px 8px calc(7px + env(safe-area-inset-bottom));display:block;background:rgba(20,22,25,.96);border:0;border-top:1px solid #3a3c42;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:none;overscroll-behavior-x:contain}
+ .forma-v3 .v3-sidebar::-webkit-scrollbar{display:none}
+ .forma-v3 .v3-brand,.forma-v3 .v3-sidebar-bottom,.forma-v3 .v3-side-label{display:none}
+ .forma-v3 .v3-navigation{display:flex;flex-direction:row;align-items:center;gap:5px;width:max-content;min-width:100%;padding:0 3px}
+ .forma-v3 .v3-nav{height:48px;min-height:48px;min-width:66px;margin:0;padding:5px 8px;display:inline-flex;flex:0 0 auto;flex-direction:column;justify-content:center;align-items:center;gap:4px;border:0;border-radius:9px;background:transparent;color:#a8a69e;font-size:9px;line-height:1;white-space:nowrap;transform:none}
+ .forma-v3 .v3-nav:hover{transform:none}
+ .forma-v3 .v3-nav>span{width:auto;font-size:17px;line-height:18px;color:#c6a875}
+ .forma-v3 .v3-nav.active{background:#302c24;color:#f4ecdc;border:0;box-shadow:inset 0 -2px #c6a875}
+ .forma-v3 .v3-topbar{position:sticky;top:0;height:54px;z-index:40;padding:0 14px;background:rgba(16,17,20,.94)}
+ .forma-v3 .v3-breadcrumb{font-size:10px}
+ .forma-v3 .v3-top-actions{gap:8px}
+ .forma-v3 .v3-sync{font-size:8px}
+ .forma-v3 .v3-top-actions button{min-height:38px;padding:8px 10px;font-size:10px}
+ .forma-v3 .v3-content{padding:18px 13px 32px;min-width:0}
+ .forma-v3 .v3-page-head{gap:9px;margin-bottom:17px;padding-bottom:16px}
+ .forma-v3 .v3-page-head h1{font-size:clamp(30px,8vw,38px);line-height:1.08}
+ .forma-v3 .v3-page-head p{font-size:12px}
+ .forma-v3 .v3-page-head>.v3-primary{width:100%;min-height:43px}
+ .forma-v3 .v3-panel{padding:15px;border-radius:12px}
+ .forma-v3 .v3-panel-head{gap:8px}
+ .forma-v3 .v3-home-grid,.forma-v3 .v3-home-lower,.forma-v3 .v3-two-col{display:grid;grid-template-columns:minmax(0,1fr);gap:11px}
+ .forma-v3 .v3-note-grid{grid-template-columns:minmax(0,1fr);gap:10px}
+ .forma-v3 .v3-finance-summary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .forma-v3 .v3-finance-summary>div{padding:12px;min-width:0}
+ .forma-v3 .v3-finance-summary>div:last-child{grid-column:1/-1}
+ .forma-v3 .v3-finance-summary b{font-size:clamp(17px,5vw,20px);overflow-wrap:anywhere}
+ .forma-v3 .v3-stats{gap:0;padding:10px 5px}
+ .forma-v3 .v3-stats>div{padding:0 8px;min-width:0}
+ .forma-v3 .v3-stats strong{font-size:19px}
+ .forma-v3 .v3-stats span{font-size:9px}
+ .forma-v3 .v3-form-row,.forma-v3 .v3-review-grid{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .v3-capture-panel{flex-wrap:wrap;gap:8px}
+ .forma-v3 .v3-capture-panel input{flex-basis:100%;min-height:43px}
+ .forma-v3 .v3-capture-panel select{flex:1;min-width:0;max-width:none}
+ .forma-v3 .v3-primary,.forma-v3 button{min-height:39px}
+ .forma-v3 .v3-footer{padding:14px;gap:8px}
+ .forma-v3 .ref-cover{min-height:275px;padding:19px 16px;border-radius:14px}
+ .forma-v3 .ref-cover-copy{max-width:82%;padding:10px 0 18px}
+ .forma-v3 .ref-cover-copy h2{font-size:clamp(34px,10vw,48px);letter-spacing:-1.7px}
+ .forma-v3 .ref-cover-art{right:0;width:36%;opacity:.3}
+ .forma-v3 .ref-home-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+ .forma-v3 .ref-side-stack{display:grid;grid-template-rows:auto;gap:10px}
+ .forma-v3 .ref-paper{padding:14px}
+ .forma-v3 .ref-life-areas{padding:17px 0}
+ .forma-v3 .ref-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .forma-v3 .ref-area-grid button{min-width:0;padding:13px 10px}
+ .forma-v3 .ref-agenda-stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .forma-v3 .ref-agenda-stats div{padding-left:8px;min-width:0}
+ .forma-v3 .ref-agenda-stats b{font-size:21px}
+ .forma-v3 .ref-section-head h2{font-size:20px}
+ .forma-v3 .v3-week-strip{gap:4px}
+ .forma-v3 .v3-week-strip button{padding:8px 4px}
+ .forma-v3 .v3-week-strip button b{font-size:17px}
+ .forma-v3 .v3-date-nav{width:100%;flex-wrap:wrap}
+ .forma-v3 .v3-date-nav input{min-width:0;flex:1}
+ .forma-v3 .ref-planner-banner,.forma-v3 .ref-growth-intro,.forma-v3 .ref-student-banner,
+ .forma-v3 .ref-work-banner,.forma-v3 .ref-finance-banner,.forma-v3 .ref-insight-banner{align-items:flex-start;flex-direction:column;gap:12px;padding:16px}
+ .forma-v3 .ref-planner-total,.forma-v3 .ref-growth-number,.forma-v3 .ref-work-count,
+ .forma-v3 .ref-net-number,.forma-v3 .ref-student-summary{border:0;border-top:1px solid #41434a;padding:10px 0 0;width:100%}
+ .forma-v3 .ref-planner-content{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .ref-calendar-wrap{padding:10px 6px;border-right:0}
+ .forma-v3 .ref-month-days button{height:52px;padding:4px}
+ .forma-v3 .ref-week-columns{min-height:230px}
+ .forma-v3 .ref-week-columns>button{padding:5px 2px}
+ .forma-v3 .ref-growth-columns,.forma-v3 .ref-student-grid,.forma-v3 .ref-brain-library{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .ref-work-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .ref-para-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .ref-note-database{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .ref-project-form,.forma-v3 .ref-inline-form,.forma-v3 .ref-goal-form{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:380px){
+ .forma-v3 .v3-content{padding-left:10px;padding-right:10px}
+ .forma-v3 .v3-nav{min-width:59px;padding-left:6px;padding-right:6px;font-size:8px}
+ .forma-v3 .v3-finance-summary b{font-size:16px}
+ .forma-v3 .ref-cover-copy{max-width:86%}
+ .forma-v3 .ref-cover-art{opacity:.22}
+}
+@media(prefers-reduced-motion:reduce){.forma-v3 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
