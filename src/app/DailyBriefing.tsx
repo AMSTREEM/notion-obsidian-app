@@ -10,7 +10,10 @@ export default function DailyBriefing({today,tasks,assignments,projects,classes,
   const weekday = new Date(today+'T12:00:00').toLocaleDateString(undefined,{weekday:'long'})
   const overdue = tasks.filter(t=>!t.done&&t.date<today).sort((a,b)=>a.date.localeCompare(b.date))
   const todayTasks = tasks.filter(t=>!t.done&&t.date===today).sort((a,b)=>(a.priority==='High'?-1:b.priority==='High'?1:0))
-  const nextAssessments = assignments.filter(a=>a.status==='Upcoming'&&a.dueDate>=today&&a.dueDate<=new Date(new Date(today+'T12:00:00').getTime()+7*86400000).toISOString().slice(0,10)).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))
+  const weekLimit = new Date(today+'T12:00:00')
+  weekLimit.setDate(weekLimit.getDate()+7)
+  const weekLimitKey = [weekLimit.getFullYear(),String(weekLimit.getMonth()+1).padStart(2,'0'),String(weekLimit.getDate()).padStart(2,'0')].join('-')
+  const nextAssessments = assignments.filter(a=>a.status==='Upcoming'&&a.dueDate>=today&&a.dueDate<=weekLimitKey).sort((a,b)=>a.dueDate.localeCompare(b.dueDate))
   const nextClass = classes.filter(c=>c.day===weekday).map(c=>({time:c.start,title:c.courseId?courses.find(x=>x.id===c.courseId)?.name||'Class session':'Class session',detail:c.kind+' · '+(c.room||'Room not set'),page:'Student'})).sort((a,b)=>a.time.localeCompare(b.time))[0]
   const nextStudy = studySessions.filter(s=>s.date===today&&!s.done).map(s=>({time:s.start,title:s.topic||'Study session',detail:courses.find(x=>x.id===s.courseId)?.name||'Independent study',page:'Student'})).sort((a,b)=>a.time.localeCompare(b.time))[0]
   const nextBlock = [nextClass,nextStudy].filter(Boolean).sort((a,b)=>a!.time.localeCompare(b!.time))[0]
