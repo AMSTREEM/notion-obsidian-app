@@ -24,3 +24,25 @@
 .ref-project-card-kicker{display:flex;align-items:center;justify-content:space-between;gap:8px}.ref-project-drag-handle{display:grid;place-items:center;width:25px;height:25px;flex:none;border:1px solid var(--theme-line);border-radius:5px;background:transparent;color:var(--theme-muted);cursor:grab;touch-action:none}.ref-project-drag-handle:active{cursor:grabbing}.ref-project-card-actions{display:flex;align-items:center;gap:8px;margin-top:8px}.ref-project-card-actions select{flex:1;min-width:0}.ref-project-card-actions .ref-remove{margin:0;white-space:nowrap}
 
 .forma-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+
+/* Workroom — project database surfaces follow the selected material theme */
+.ref-work-board{gap:10px}
+.ref-work-column{background:var(--theme-surface);border-color:var(--theme-line)}
+.ref-work-column-head{color:var(--theme-muted);border-color:var(--theme-line)}
+.ref-work-column-head b{color:var(--theme-ink)}
+.ref-project-card{background:var(--theme-soft);border-color:var(--theme-line);box-shadow:none}
+.ref-project-card h3{color:var(--theme-ink)}
+.ref-project-card p,.ref-project-card-kicker>span{color:var(--theme-muted)}
+.project-progress-meta{color:var(--theme-muted)}
+.project-progress-track{background:var(--theme-surface)}
+.project-progress-track i{background:var(--theme-accent)}
+.project-milestone-list label{border-color:var(--theme-line);color:var(--theme-ink)}
+.project-milestone-list label span.is-done{color:var(--theme-muted)}
+.project-milestone-add input,.ref-project-card-actions select{border-color:var(--theme-line);background:var(--theme-surface);color:var(--theme-ink)}
+.project-open-space{color:var(--theme-accent)}
+.ref-project-card-actions .ref-remove{color:var(--theme-muted)}
+.ref-work-column[data-dnd-over="true"]{background:var(--theme-soft);border-color:var(--theme-accent)}
+.forma-project-space{background:var(--theme-surface)}
+.forma-project-space-title{border-color:var(--theme-line)}
+.forma-project-space-title h1{color:var(--theme-ink)}
