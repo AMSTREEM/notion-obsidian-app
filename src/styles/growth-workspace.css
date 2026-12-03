@@ -27,4 +27,5 @@
 .ref-growth .ref-habit-row{background:var(--theme-surface)}
 .ref-growth .ref-habit-row:hover{background:var(--theme-soft)}
 .ref-growth .ref-habit-checks button{background:var(--theme-soft);color:var(--theme-ink)}
-.ref-growth .ref-habit-checks button.completed{background:var(--theme-accent);color:var(--theme-surface)}
+.ref-growth .ref-habit-checks button.checked{background:var(--theme-accent);color:var(--theme-surface)}
+.ref-growth .ref-goal-row{border-color:var(--theme-line)}.ref-growth .ref-goal-row>button.checked{background:var(--theme-accent);border-color:var(--theme-accent);color:var(--theme-surface)}.ref-growth .ref-goal-form input,.ref-growth .ref-goal-form select{border-color:var(--theme-line);background:var(--theme-surface);color:var(--theme-ink)}
