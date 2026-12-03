@@ -1231,8 +1231,8 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .insight-momentum-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 14px 12px;background:#f7f5ee;border:1px solid #dcd8cc}
 .insight-momentum-week{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
 .insight-momentum-bar{width:min(100%,48px);height:112px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#e8e5da;border-bottom:1px solid #cbc7ba}
-.insight-momentum-bar>i{position:absolute;bottom:0;left:0;width:100%;background:#849579;opacity:.95}
-.insight-momentum-bar>em{position:absolute;bottom:0;left:0;width:100%;background:#b9a27b;opacity:.9}
+.insight-momentum-bar>i{position:absolute;bottom:0;left:0;width:46%;background:#849579;opacity:.95}
+.insight-momentum-bar>em{position:absolute;bottom:0;left:54%;width:46%;background:#b9a27b;opacity:.9}
 .insight-momentum-week>b{font:17px Georgia,serif;font-weight:400;color:#4e5f46}
 .insight-momentum-week>span{font:7px 'DM Mono',monospace;color:#77796d;letter-spacing:.5px}
 .insight-momentum-week>small{font:7px 'DM Mono',monospace;color:#9b9688}
