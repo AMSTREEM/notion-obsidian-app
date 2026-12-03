@@ -57,3 +57,5 @@
 .sb-topic-strip>span{font-size:8px;font-weight:750;letter-spacing:.1em;color:var(--sb-muted);margin-right:3px}
 .sb-topic-strip button{padding:5px 8px;border:1px solid var(--sb-line);border-radius:999px;background:var(--sb-soft);font-size:8px;color:var(--theme-ink)}
 .sb-topic-strip small{font-size:8px;color:var(--sb-muted)}
+
+.sb-header-actions .primary,.sb-modal .primary,.sb-overview-actions button:first-child{background:var(--sb-soft);border-color:var(--theme-accent);color:var(--theme-ink)}
