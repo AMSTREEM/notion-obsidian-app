@@ -171,7 +171,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const homeOpenCount=todayTasks.filter(t=>!t.done).length+homeTodayAcademic.length+homeTodayClasses.length+homeTodayStudy.length
  const primaryNav=[['Home','⌂'],['Planner','▦'],['Focus Room','◉'],['Second Brain','◫']] as const
  const moreNav=[['Growth','↗'],['Student','▤'],['Workroom','◇'],['Finance','₦'],['Insights & Review','◷']] as const
- const secondaryPages=moreNav.map(([name])=>name)
+ const secondaryPages:string[]=moreNav.map(([name])=>name)
  const showSecondaryNavigation=showMoreNavigation||secondaryPages.includes(page)
  const addResource=(title:string,url:string='',kind:Resource['kind']='Article',note:string='')=>{if(!title.trim())return;setResources(v=>[{id:uid(),title:title.trim(),url:url.trim(),kind,note,saved:today},...v])}
  const addTask=(title:string)=>{if(!title.trim())return;setTasks(v=>[{id:uid(),title:title.trim(),area:draft.area,date:draft.date,priority:draft.priority,repeat:draft.repeat,seriesId:draft.repeat==='None'?undefined:uid(),done:false},...v]);setCapture('');setShowCapture(false)}
