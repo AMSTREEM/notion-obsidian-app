@@ -1,3 +1,5 @@
+import { useState } from 'react'
+
 type Budget={id:string;category:string;monthlyLimit:number}
 type Transaction={id:string;title:string;amount:number;kind:'Income'|'Expense';date:string;category:string}
 type Props={budgets:Budget[];transactions:Transaction[];monthKey:string;formatMoney:(amount:number)=>string;onSave:(category:string,limit:number)=>void;onDelete:(id:string)=>void}
