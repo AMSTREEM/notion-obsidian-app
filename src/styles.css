@@ -2568,3 +2568,14 @@ html[data-forma-theme="slate"] .forma-v3 .ref-cover{background:linear-gradient(1
  .forma-v3 .v3-more-links{flex-direction:row;align-items:center;gap:3px;padding:0 0 0 5px}
  .forma-v3 .v3-nav-secondary{height:40px;padding:0 9px}
 }
+
+
+/* Optional tools stay available without competing with the everyday workflow. */
+.forma-v3 .ref-growth-advanced,.forma-v3 .ref-growth-history{margin:18px 0;border:1px solid var(--v3-line);border-radius:12px;background:var(--theme-surface, #fff);overflow:hidden}
+.forma-v3 .ref-growth-advanced>summary,.forma-v3 .ref-growth-history>summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px;cursor:pointer;list-style:none;font-size:12px;font-weight:700;color:var(--theme-ink, #202638)}
+.forma-v3 .ref-growth-advanced>summary::-webkit-details-marker,.forma-v3 .ref-growth-history>summary::-webkit-details-marker{display:none}
+.forma-v3 .ref-growth-advanced>summary:after,.forma-v3 .ref-growth-history>summary:after{content:'＋';margin-left:auto;color:var(--theme-accent, #8b85dc)}
+.forma-v3 .ref-growth-advanced[open]>summary:after,.forma-v3 .ref-growth-history[open]>summary:after{content:'−'}
+.forma-v3 .ref-growth-advanced>summary span{font-size:11px;font-weight:400;color:var(--v3-muted)}
+.forma-v3 .ref-growth-advanced>.ref-growth-practice-grid{padding:0 14px 14px}
+.forma-v3 .ref-growth-history>.ref-habit-heatmap{margin:0;border:0;border-top:1px solid var(--v3-line);border-radius:0}
