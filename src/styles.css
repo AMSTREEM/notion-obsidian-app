@@ -1055,3 +1055,75 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .planner-class-panel>button small{grid-column:1;font:9px 'DM Mono',monospace;color:#7b8273}
 .planner-class-panel>button i{grid-column:2;grid-row:1/4;align-self:center;font:8px 'DM Mono',monospace;color:#718269}
 @media(max-width:600px){.planner-class-panel{padding:10px}}
+
+/* Study planning — revision blocks, weekly targets and exam preparation */
+.student-study-planning{margin:18px 0 22px;padding:22px;background:#eeece2;border:1px solid #dcd7c9}
+.student-study-plan-head{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;margin-bottom:18px}
+.student-study-plan-head h3{font:400 27px Georgia,serif;color:#3d4037;margin:6px 0}
+.student-study-plan-head p{font:11px/1.6 'DM Sans',sans-serif;color:#7e7b70;margin:0;max-width:480px}
+.student-study-total{display:flex;flex-direction:column;align-items:flex-end;gap:3px;flex:none}
+.student-study-total>b{font:38px Georgia,serif;font-weight:400;color:#62775b}
+.student-study-total>b small{font:18px Georgia,serif}
+.student-study-total>span{font:7px 'DM Mono',monospace;letter-spacing:.8px;color:#858174}
+.student-study-plan-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:12px}
+.student-session-editor,.student-study-targets{min-width:0;padding:16px;background:#f8f6f0;border:1px solid #ddd8cc}
+.student-session-form{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:13px}
+.student-session-form select,.student-session-form input,.student-target-row input,.student-prep-form select,.student-prep-form input{width:100%;min-width:0;min-height:37px;padding:8px 9px;border:1px solid #ded8cc;background:#fffefa;color:#38382f;font:10px 'DM Sans',sans-serif}
+.student-session-form select,.student-session-form>input:nth-child(2){grid-column:1/-1}
+.student-session-form>div{display:flex;gap:6px;min-width:0}
+.student-session-form>div input{flex:1}
+.student-session-form button,.student-prep-form button{grid-column:1/-1;min-height:37px;padding:9px 12px;border:0;background:#3d4638;color:#f8f3e8;font:8px 'DM Mono',monospace;letter-spacing:.6px;cursor:pointer}
+.student-session-form button:disabled,.student-prep-form button:disabled{opacity:.4;cursor:not-allowed}
+.student-session-list{border-top:1px solid #e1dbd0}
+.student-session-list article{display:grid;grid-template-columns:22px minmax(0,1fr) auto;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #e8e2d8}
+.student-session-check{width:20px;height:20px;border:1px solid #b9c3ae;background:transparent;color:#5d7454;cursor:pointer}
+.student-session-list article>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.student-session-list article>div b{font:12px Georgia,serif;color:#41453a;overflow-wrap:anywhere}
+.student-session-list article>div small{font:8px 'DM Mono',monospace;color:#8a877b;overflow-wrap:anywhere}
+.student-session-list article.is-complete>div b{text-decoration:line-through;color:#929184}
+.student-week-progress{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin:12px 0 7px}
+.student-week-progress>div{display:flex;align-items:baseline;gap:8px}
+.student-week-progress b{font:25px Georgia,serif;font-weight:400;color:#596d54}
+.student-week-progress span{font:7px 'DM Mono',monospace;color:#8b877b}
+.student-week-progress strong{font:11px 'DM Mono',monospace;color:#687b60}
+.student-week-track{height:6px;background:#e5e2d8;overflow:hidden}
+.student-week-track i{display:block;height:100%;background:linear-gradient(90deg,#aab79d,#687e60);transition:width .2s}
+.student-target-list{margin-top:9px}
+.student-target-row{display:grid;grid-template-columns:minmax(0,1fr) 58px;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #e8e3d9}
+.student-target-row>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.student-target-row>div b{font:11px 'DM Sans',sans-serif;color:#44483d}
+.student-target-row>div small{font:8px 'DM Mono',monospace;color:#898679}
+.student-target-row>div>i{height:4px;background:#e7e4da;display:block;overflow:hidden;margin-top:2px}
+.student-target-row>div>i>em{height:100%;display:block;background:#829477}
+.student-target-row input{text-align:center;min-height:31px;padding:5px;font:10px 'DM Mono',monospace}
+.student-study-week-chart{height:84px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px;margin-top:14px;align-items:end}
+.student-study-week-chart>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.student-study-week-chart>div>i{height:42px;width:100%;max-width:22px;background:#e5e2d8;display:flex;align-items:flex-end;overflow:hidden}
+.student-study-week-chart>div>i>em{display:block;width:100%;min-height:2px;background:#859678}
+.student-study-week-chart>div>b{font:7px 'DM Mono',monospace;color:#6f7768}
+.student-study-week-chart>div>small{font:7px 'DM Mono',monospace;color:#918c80}
+.student-exam-prep{margin-top:13px;padding:16px;background:#f8f6f0;border:1px solid #ddd8cc}
+.student-prep-form{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr) auto;gap:7px;margin:12px 0}
+.student-prep-form button{grid-column:auto;white-space:nowrap}
+.student-prep-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.student-prep-exam{min-width:0;padding:11px;background:#f0eee6;border:1px solid #e4dfd3}
+.student-prep-exam>div{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;border-bottom:1px solid #ddd8cc}
+.student-prep-exam>div b{font:13px Georgia,serif;color:#42463b}
+.student-prep-exam>div small,.student-prep-empty{font:8px 'DM Mono',monospace;color:#8a877b}
+.student-prep-exam label{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid #e1ddd3;font:10px 'DM Sans',sans-serif;color:#53564c}
+.student-prep-exam label input{accent-color:#718468}
+.student-prep-exam label span{flex:1;min-width:0;overflow-wrap:anywhere}
+.student-prep-exam label.done span{text-decoration:line-through;color:#999689}
+.student-prep-exam label button{border:0;background:none;color:#a45e40;cursor:pointer}
+.student-prep-empty{display:block;padding-top:8px}
+.planner-study-panel{margin:16px 0;padding:13px;background:#f1eee5;border:1px solid #e0d9ca;border-left:3px solid #849477}
+.planner-study-panel .planner-deadline-heading{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:8px 'DM Mono',monospace;letter-spacing:.8px;color:#78836e}
+.planner-study-panel>button{width:100%;display:grid;grid-template-columns:1fr auto;gap:4px;padding:9px 0;text-align:left;background:none;border:0;border-top:1px solid #e2ddd2;cursor:pointer}
+.planner-study-panel>button .planner-deadline-kind{font:8px 'DM Mono',monospace;color:#829477}
+.planner-study-panel>button b{grid-column:1;font:14px Georgia,serif;color:#41463a}
+.planner-study-panel>button small{grid-column:1;font:9px 'DM Mono',monospace;color:#858477}
+.planner-study-panel>button i{grid-column:2;grid-row:1/4;align-self:center;font:8px 'DM Mono',monospace;color:#78836e}
+.ref-week-task-stack i.study-session{background:#eee9dc;border-left:2px solid #9a8864;color:#746346;font-style:normal}
+.ref-week-task-stack i.study-session.done{opacity:.65;text-decoration:line-through}
+@media(max-width:850px){.student-study-plan-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.student-study-planning{padding:15px 11px}.student-study-plan-head h3{font-size:23px}.student-study-plan-head{gap:10px}.student-study-total>b{font-size:30px}.student-session-editor,.student-study-targets,.student-exam-prep{padding:12px 10px}.student-prep-form{grid-template-columns:1fr}.student-prep-form button{grid-column:1}.student-prep-list{grid-template-columns:1fr}.student-session-form{grid-template-columns:1fr}.student-session-form select,.student-session-form>input:nth-child(2){grid-column:auto}}
