@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { DndContext, KeyboardSensor, PointerSensor, closestCorners, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
 import { CSS } from '@dnd-kit/utilities'
 import { GripVertical } from 'lucide-react'
@@ -24,7 +24,8 @@ function ProjectCard({project,draft,onDraftChange,onAddMilestone,onToggleMilesto
  </article>
 }
 export default function ProjectBoard({projects,milestoneDrafts,onDraftChange,onAddMilestone,onToggleMilestone,onStatusChange,onOpen,onRemove,onMove}:Props){
+ const [announcement,setAnnouncement]=useState('')
  const sensors=useSensors(useSensor(PointerSensor,{activationConstraint:{distance:6}}),useSensor(KeyboardSensor))
- const handleDragEnd=(event:DragEndEvent)=>{const id=String(event.active.id),status=String(event.over?.id||'');if(statuses.includes(status as Status))onMove(id,status as Status)}
- return <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={handleDragEnd}><section className="ref-work-board">{statuses.map(status=><DropColumn key={status} status={status} projects={projects.filter(p=>p.status===status)}>{projects.filter(p=>p.status===status).map(p=><ProjectCard key={p.id} project={p} draft={milestoneDrafts[p.id]||''} onDraftChange={value=>onDraftChange(p.id,value)} onAddMilestone={()=>onAddMilestone(p.id)} onToggleMilestone={id=>onToggleMilestone(p.id,id)} onStatusChange={value=>onStatusChange(p.id,value)} onOpen={()=>onOpen(p.id)} onRemove={()=>onRemove(p.id)}/>)}</DropColumn>)}</section></DndContext>
+ const handleDragEnd=(event:DragEndEvent)=>{const id=String(event.active.id),status=String(event.over?.id||'');if(statuses.includes(status as Status)){const project=projects.find(p=>p.id===id);onMove(id,status as Status);setAnnouncement((project?.title||'Project')+' moved to '+status)}}
+ return <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={handleDragEnd}><div className="forma-sr-only" aria-live="polite" aria-atomic="true">{announcement}</div><section className="ref-work-board">{statuses.map(status=><DropColumn key={status} status={status} projects={projects.filter(p=>p.status===status)}>{projects.filter(p=>p.status===status).map(p=><ProjectCard key={p.id} project={p} draft={milestoneDrafts[p.id]||''} onDraftChange={value=>onDraftChange(p.id,value)} onAddMilestone={()=>onAddMilestone(p.id)} onToggleMilestone={id=>onToggleMilestone(p.id,id)} onStatusChange={value=>onStatusChange(p.id,value)} onOpen={()=>onOpen(p.id)} onRemove={()=>onRemove(p.id)}/>)}</DropColumn>)}</section></DndContext>
 }
