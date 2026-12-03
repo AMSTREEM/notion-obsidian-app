@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react'
 import { DndContext, KeyboardSensor, PointerSensor, closestCorners, useDraggable, useDroppable, useSensor, useSensors, type DragEndEvent } from '@dnd-kit/core'
-import { sortableKeyboardCoordinates } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
 import { GripVertical } from 'lucide-react'
 
@@ -25,7 +24,7 @@ function ProjectCard({project,draft,onDraftChange,onAddMilestone,onToggleMilesto
  </article>
 }
 export default function ProjectBoard({projects,milestoneDrafts,onDraftChange,onAddMilestone,onToggleMilestone,onStatusChange,onOpen,onRemove,onMove}:Props){
- const sensors=useSensors(useSensor(PointerSensor,{activationConstraint:{distance:6}}),useSensor(KeyboardSensor,{coordinateGetter:sortableKeyboardCoordinates}))
+ const sensors=useSensors(useSensor(PointerSensor,{activationConstraint:{distance:6}}),useSensor(KeyboardSensor))
  const handleDragEnd=(event:DragEndEvent)=>{const id=String(event.active.id),status=String(event.over?.id||'');if(statuses.includes(status as Status))onMove(id,status as Status)}
  return <DndContext sensors={sensors} collisionDetection={closestCorners} onDragEnd={handleDragEnd}><section className="ref-work-board">{statuses.map(status=><DropColumn key={status} status={status} projects={projects.filter(p=>p.status===status)}>{projects.filter(p=>p.status===status).map(p=><ProjectCard key={p.id} project={p} draft={milestoneDrafts[p.id]||''} onDraftChange={value=>onDraftChange(p.id,value)} onAddMilestone={()=>onAddMilestone(p.id)} onToggleMilestone={id=>onToggleMilestone(p.id,id)} onStatusChange={value=>onStatusChange(p.id,value)} onOpen={()=>onOpen(p.id)} onRemove={()=>onRemove(p.id)}/>)}</DropColumn>)}</section></DndContext>
 }
