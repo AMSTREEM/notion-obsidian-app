@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles } from 'lucide-react'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High' }
@@ -18,6 +19,7 @@ type Props = {
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
 export default function HomeDashboard({today,tasks,goals,habits,notes,projects,areas,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
+ const reduceMotion=useReducedMotion()
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.date.localeCompare(b.date))||(a.priority==='High'?-1:1)).slice(0,7)
  const inbox=notes.filter(n=>n.space==='Inbox'||!n.processed).slice(0,5)
@@ -29,7 +31,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  const todayClasses=classes.filter(c=>c.day===dateText(today,{weekday:'long'})).sort((a,b)=>a.start.localeCompare(b.start))
  const todayStudy=studySessions.filter(s=>s.date===today).sort((a,b)=>a.start.localeCompare(b.start))
  const completion=tasks.filter(t=>t.date===today).length?Math.round(completedToday/tasks.filter(t=>t.date===today).length*100):0
- return <div className="forma-home-desk">
+ return <motion.div className="forma-home-desk" initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.24,ease:"easeOut"}}>
   <header className="fh-welcome"><div><span className="fh-eyebrow">PERSONAL OPERATING SYSTEM / DAILY DESK</span><h1>Good work begins with <em>clarity.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})} <span>·</span> A clear view of what matters now.</p></div><button className="fh-capture" onClick={onCapture}><Plus size={15}/> Quick capture <kbd>⌘ K</kbd></button></header>
   <section className="fh-overview">
    <div className="fh-overview-main"><div className="fh-section-line"><span>THE DAY, AT A GLANCE</span><button onClick={()=>onNavigate('Planner')}>Open planner <ArrowUpRight size={13}/></button></div><div className="fh-overview-title"><div><strong>{openTasks.length.toString().padStart(2,'0')}</strong><span>open priorities this week</span></div><div className="fh-completion"><b>{completion}%</b><span>today complete</span><i><u style={{width:completion+'%'}}/></i></div></div><div className="fh-week-strip">{week.map(d=>{const count=tasks.filter(t=>t.date===d&&!t.done).length;const selected=d===today;return <button key={d} className={selected?'is-today':''} onClick={()=>onNavigate('Planner')}><small>{dateText(d,{weekday:'short'}).toUpperCase()}</small><b>{dateText(d,{day:'2-digit'})}</b><i className={count?'has-work':''}>{count?count+' items':'—'}</i></button>})}</div></div>
@@ -60,5 +62,5 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <section className="fh-panel fh-life-areas"><header><div><span className="fh-eyebrow">06 / LIFE ARCHITECTURE</span><h2>Areas of your life</h2><p>Keep ongoing responsibilities visible beyond today's task list.</p></div><button onClick={()=>onNavigate('Life & Work')}>Life systems <ArrowUpRight size={13}/></button></header><div className="fh-life-area-grid">{areas.map(area=>{const taskCount=tasks.filter(t=>t.area===area&&!t.done).length,goalCount=goals.filter(g=>g.area===area&&!g.done).length,habitCount=habits.filter(h=>h.area===area).length,noteCount=notes.filter(n=>n.area===area).length,projectCount=projects.filter(p=>p.area===area&&p.status!=='Done').length;return <button key={area} onClick={()=>onNavigate('Life & Work')}><b>{area}</b><span>{taskCount} open tasks · {goalCount} goals</span><small>{habitCount} practices · {noteCount} notes · {projectCount} projects</small></button>})}</div></section>
   </div>
   <footer className="fh-footer"><span><Sparkles size={13}/> Quiet consistency. Unreasonable standards.</span><span>{weekCount} open items across the week <button onClick={()=>onNavigate('Planner')}>Plan the week <ArrowUpRight size={12}/></button></span></footer>
- </div>
-}
+ </motion.div>
+}}
