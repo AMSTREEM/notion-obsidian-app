@@ -72,7 +72,8 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const weeklyStudyProgress=weeklyStudyTarget?Math.min(100,Math.round(weeklyStudyMinutes/(weeklyStudyTarget*60)*100)):0
  const courseStudyProgress=courses.map(course=>{const target=courseTargets.find(x=>x.courseId===course.id)?.hours||0;const minutes=completedStudySessions.filter(x=>x.courseId===course.id).reduce((sum,x)=>sum+minutesBetween(x.start,x.end),0);return {course,target,minutes}})
  const upcomingExams=assignments.filter(x=>x.kind==='Exam'&&x.status==='Upcoming').sort((a,b)=>a.dueDate.localeCompare(b.dueDate))
- const studentStudyByDay=studentWeek.map(date=>({date,minutes:studySessions.filter(x=>x.done&&x.date===date).reduce((sum,x)=>sum+minutesBetween(x.start,x.end),0)}))
+ const studyWeekDays=Array.from({length:7},(_,i)=>dateShift(studyWeekStart,i))
+ const studentStudyByDay=studyWeekDays.map(date=>({date,minutes:studySessions.filter(x=>x.done&&x.date===date).reduce((sum,x)=>sum+minutesBetween(x.start,x.end),0)}))
  const maxStudyDay=Math.max(1,...studentStudyByDay.map(x=>x.minutes))
  const studentDeadlineLoad=studentWeek.map(date=>({date,count:assignments.filter(x=>x.status==='Upcoming'&&x.dueDate===date).length}))
  const studentPeakLoad=Math.max(1,...studentDeadlineLoad.map(x=>x.count))
