@@ -42,7 +42,9 @@ function scan(root: ParentNode = document) {
   if (!workspace) return
   workspace.classList.add('forma-scroll-reveal-enabled')
 
-  const candidates = [...root.querySelectorAll(revealSelector)]\n  if (root instanceof Element && root.matches(revealSelector)) candidates.unshift(root)\n  candidates.forEach((element) => {
+  const candidates = Array.from(root.querySelectorAll(revealSelector))
+  if (root instanceof Element && root.matches(revealSelector)) candidates.unshift(root)
+  candidates.forEach((element) => {
     if (observed.has(element)) return
     observed.add(element)
     element.classList.add('forma-scroll-reveal')
