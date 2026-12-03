@@ -1244,3 +1244,48 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .insight-momentum-foot i{width:7px;height:7px;display:inline-block;background:#849579}
 .insight-momentum-foot i.momentum-study-key{background:#b9a27b}
 @media(max-width:600px){.insight-momentum-panel{padding:15px 11px}.insight-momentum-head{gap:8px}.insight-momentum-head h2{font-size:23px}.insight-momentum-total{gap:5px;padding-left:8px}.insight-momentum-total>b{font-size:29px}.insight-momentum-total>span{font-size:6px}.insight-momentum-stats{gap:5px}.insight-momentum-stats>div{padding:8px 6px;flex-direction:column;gap:4px}.insight-momentum-stats b{font-size:20px}.insight-momentum-stats span{font-size:6px;line-height:1.4}.insight-momentum-chart{gap:7px;padding:12px 6px}.insight-momentum-bar{height:88px;width:min(100%,38px)}.insight-momentum-foot{gap:7px;flex-direction:column}}
+
+
+/* Integration QA: predictable navigation, touch targets and narrow-screen containment */
+.forma-v3,.forma-v3 .v3-main,.forma-v3 .v3-content{min-width:0}
+.forma-v3{overflow-x:clip}
+.v3-navigation{display:flex;flex-direction:column;gap:5px;min-width:0}
+.v3-navigation .v3-side-label{margin-top:2px}
+.forma-v3 button:focus-visible,.forma-v3 input:focus-visible,.forma-v3 select:focus-visible,.forma-v3 textarea:focus-visible{outline:2px solid #c58a65;outline-offset:2px}
+.forma-v3 input,.forma-v3 select,.forma-v3 textarea{max-width:100%}
+.forma-v3 .v3-panel,.forma-v3 .v3-home-grid>*,.forma-v3 .v3-two-col>*{min-width:0}
+@media(min-width:701px) and (max-width:1000px){
+ .forma-v3{grid-template-columns:205px minmax(0,1fr)}
+ .v3-sidebar{padding:22px 10px}
+ .v3-nav{padding-left:9px;padding-right:8px;font-size:11px;gap:9px}
+ .v3-content{padding-left:22px;padding-right:22px}
+}
+@media(max-width:700px){
+ .forma-v3{overflow-x:clip}
+ .v3-sidebar{height:auto;min-height:54px;padding:8px 12px calc(7px + env(safe-area-inset-top));overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ .v3-sidebar::-webkit-scrollbar{display:none}
+ .v3-navigation{display:inline-flex;vertical-align:middle;flex-direction:row;align-items:center;gap:3px;min-width:max-content}
+ .v3-navigation .v3-side-label{display:none}
+ .v3-brand{min-height:38px;align-items:center}
+ .v3-nav{min-height:40px;white-space:nowrap;touch-action:pan-x}
+ .v3-nav.active{border-left:0;border-bottom:2px solid #d69a70}
+ .v3-topbar{top:54px;min-width:0;gap:8px}
+ .v3-breadcrumb{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .v3-top-actions{flex:none}
+ .v3-sync{white-space:nowrap}
+ .v3-top-actions button{min-height:36px;white-space:nowrap}
+ .v3-content{min-width:0;padding-left:12px;padding-right:12px}
+ .v3-page-head>.v3-primary{max-width:100%;white-space:normal}
+ .v3-form-row,.v3-stack-form,.v3-review-grid,.v3-note-grid,.v3-two-col{min-width:0}
+ .v3-capture-panel{min-width:0}
+ .v3-capture-panel input{min-width:0}
+ .v3-record{min-width:0;flex-wrap:wrap}
+ .v3-record>div{overflow-wrap:anywhere}
+ .v3-record select{max-width:100%}
+ .v3-week-strip{min-width:0}
+ .v3-week-strip button{overflow:hidden}
+ .v3-conflict{padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){
+ .forma-v3 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+}
