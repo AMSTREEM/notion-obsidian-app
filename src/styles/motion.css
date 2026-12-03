@@ -1,0 +1,207 @@
+/* FORMA Motion Layer — original editorial identity, elevated through motion.
+   CSS-only enhancement: no data, state, storage, auth, or layout rewrites. */
+
+@keyframes formaPageEnter {
+  from { opacity: 0; transform: translate3d(0, 16px, 0); filter: blur(3px); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+}
+@keyframes formaSoftRise {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+@keyframes formaLineReveal {
+  from { transform: scaleX(.25); opacity: .35; }
+  to { transform: scaleX(1); opacity: 1; }
+}
+@keyframes formaRingReveal {
+  from { opacity: .35; transform: scale(.88) rotate(-18deg); }
+  to { opacity: 1; transform: scale(1) rotate(0); }
+}
+@keyframes formaAmbientDrift {
+  0%, 100% { transform: translate3d(0,0,0); }
+  50% { transform: translate3d(0,-7px,0); }
+}
+
+.forma-v3 .v3-content > .v3-page-head {
+  animation: formaPageEnter .62s cubic-bezier(.2,.75,.25,1) both;
+}
+.forma-v3 .v3-content > div:not(.v3-capture-panel) {
+  animation: formaPageEnter .7s cubic-bezier(.2,.75,.25,1) .04s both;
+}
+.forma-v3 .v3-content > div > section,
+.forma-v3 .v3-content > div > .ref-home-meta,
+.forma-v3 .v3-content > div > .ref-home-bottom {
+  animation: formaSoftRise .58s cubic-bezier(.2,.75,.25,1) both;
+}
+.forma-v3 .v3-content > div > section:nth-of-type(2) { animation-delay: .07s; }
+.forma-v3 .v3-content > div > section:nth-of-type(3) { animation-delay: .13s; }
+.forma-v3 .v3-content > div > section:nth-of-type(4) { animation-delay: .19s; }
+.forma-v3 .v3-content > div > section:nth-of-type(5) { animation-delay: .25s; }
+
+.forma-v3 .ref-cover-art { animation: formaAmbientDrift 8s ease-in-out 1s infinite; }
+.forma-v3 .ref-art-sun { animation: formaRingReveal 1.15s cubic-bezier(.16,1,.3,1) .25s both; }
+.forma-v3 .ref-today-ring { animation: formaRingReveal .9s cubic-bezier(.16,1,.3,1) .18s both; }
+.forma-v3 .ref-area-meters em > i,
+.forma-v3 .progress-line span,
+.forma-v3 .ref-progress-track > i,
+.forma-v3 .project-progress-track > i,
+.forma-v3 .workroom-pulse-track > i,
+.forma-v3 .home-habit-summary > i > em {
+  transform-origin: left center;
+  transition: width .85s cubic-bezier(.2,.75,.25,1), transform .5s ease;
+}
+.forma-v3 .ref-today-signals > button,
+.forma-v3 .home-command-grid > section,
+.forma-v3 .ref-paper,
+.forma-v3 .ref-project-card,
+.forma-v3 .ref-area-grid > button,
+.forma-v3 .ref-home-week-grid > button,
+.forma-v3 .brain-note-card,
+.forma-v3 .ref-related-grid > button {
+  transition:
+    transform .28s cubic-bezier(.2,.75,.25,1),
+    box-shadow .28s ease,
+    border-color .28s ease,
+    background-color .28s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 .ref-today-signals > button:hover,
+  .forma-v3 .home-command-grid > section:hover,
+  .forma-v3 .ref-paper:hover,
+  .forma-v3 .ref-project-card:hover,
+  .forma-v3 .brain-note-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 34px rgba(54,48,35,.09);
+    border-color: #bdb4a2;
+  }
+  .forma-v3 .ref-area-grid > button:hover,
+  .forma-v3 .ref-home-week-grid > button:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 13px 26px rgba(54,48,35,.09);
+  }
+  .forma-v3 .ref-area-grid > button:hover > i,
+  .forma-v3 .ref-quick-links button:hover i {
+    transform: translate(3px,-3px);
+  }
+  .forma-v3 .ref-quick-links button i,
+  .forma-v3 .ref-area-grid > button > i {
+    transition: transform .25s ease;
+  }
+}
+.forma-v3 button,
+.forma-v3 a {
+  -webkit-tap-highlight-color: transparent;
+}
+.forma-v3 button {
+  transition:
+    color .2s ease,
+    background-color .2s ease,
+    border-color .2s ease,
+    box-shadow .2s ease,
+    transform .2s cubic-bezier(.2,.75,.25,1);
+}
+.forma-v3 button:active {
+  transform: scale(.975);
+}
+.forma-v3 .v3-nav {
+  transition: color .22s ease, background-color .22s ease, transform .22s ease;
+}
+.forma-v3 .v3-nav > span {
+  display: inline-block;
+  transition: transform .25s cubic-bezier(.2,.75,.25,1);
+}
+.forma-v3 .v3-nav:hover > span,
+.forma-v3 .v3-nav.active > span {
+  transform: translateY(-2px) scale(1.06);
+}
+.forma-v3 .v3-nav.active {
+  position: relative;
+}
+.forma-v3 .v3-nav.active::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--v3-accent, #b45b3e);
+  transform-origin: left;
+  animation: formaLineReveal .35s ease both;
+}
+.forma-v3 .v3-primary,
+.forma-v3 .ref-action-button,
+.forma-v3 .ref-cover-copy button {
+  position: relative;
+  overflow: hidden;
+  transition: transform .24s cubic-bezier(.2,.75,.25,1), box-shadow .24s ease, background-color .24s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 .v3-primary:hover,
+  .forma-v3 .ref-action-button:hover,
+  .forma-v3 .ref-cover-copy button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(100,72,49,.16);
+  }
+}
+.forma-v3 input,
+.forma-v3 select,
+.forma-v3 textarea {
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+.forma-v3 input:focus,
+.forma-v3 select:focus,
+.forma-v3 textarea:focus {
+  box-shadow: 0 0 0 3px rgba(180,91,62,.09);
+}
+.forma-v3 .ref-week-calendar button,
+.forma-v3 .ref-month-days button,
+.forma-v3 .growth-week-day,
+.forma-v3 .insight-momentum-week {
+  transition: background-color .22s ease, transform .22s ease, box-shadow .22s ease;
+}
+.forma-v3 .ref-month-dots em,
+.forma-v3 .insight-heat-cell,
+.forma-v3 .growth-week-bar > i,
+.forma-v3 .insight-momentum-bar > i,
+.forma-v3 .insight-momentum-bar > em {
+  transition: transform .35s cubic-bezier(.2,.75,.25,1), opacity .25s ease;
+}
+.forma-v3 .ref-progress-track,
+.forma-v3 .project-progress-track,
+.forma-v3 .workroom-pulse-track,
+.forma-v3 .home-habit-summary > i,
+.forma-v3 .insight-stat-line {
+  overflow: hidden;
+}
+.forma-v3 .v3-capture-panel {
+  transform-origin: top center;
+  animation: formaSoftRise .32s cubic-bezier(.2,.75,.25,1) both;
+}
+.forma-v3 .v3-conflict {
+  animation: formaSoftRise .35s ease both;
+}
+.forma-v3 :focus-visible {
+  outline-color: #b45b3e;
+  outline-offset: 3px;
+}
+@media (max-width: 700px) {
+  .forma-v3 .v3-content > div > section {
+    animation-duration: .45s;
+  }
+  .forma-v3 .ref-cover-art {
+    animation-duration: 11s;
+  }
+  .forma-v3 button:active {
+    transform: scale(.985);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forma-v3 *,
+  .forma-v3 *::before,
+  .forma-v3 *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
