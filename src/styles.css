@@ -1213,3 +1213,34 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .home-schedule-row time small{font:7px 'DM Mono',monospace;color:#aaa394}
 .home-schedule-row.study{border-left:2px solid #b39b70;padding-left:8px}
 @media(max-width:650px){.home-command{padding:16px 11px}.home-command-heading{align-items:flex-start}.home-command-heading h2{font-size:25px}.home-command-count{gap:6px;padding-left:9px}.home-command-count b{font-size:29px}.home-command-count span{font-size:6px}.home-command-grid{grid-template-columns:1fr}.home-command-focus{grid-row:auto}.home-command-grid>section{padding:13px 11px}.home-command-grid h3{font-size:19px}}
+
+
+/* Four-week momentum — dated activity, not a fabricated productivity score */
+.insight-momentum-panel{margin:0 0 16px;padding:clamp(18px,3vw,26px);background:#e8e6dc;border:1px solid #d7d4c8;color:#3c4036}
+.insight-momentum-head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.insight-momentum-head h2{margin:7px 0 6px;font:400 clamp(24px,3vw,31px) Georgia,serif;color:#383c33}
+.insight-momentum-head p{max-width:570px;margin:0;color:#7e7d71;font:10px/1.7 'DM Sans',sans-serif}
+.insight-momentum-total{display:flex;align-items:center;gap:9px;padding-left:15px;border-left:1px solid #ccc8bb;flex:none}
+.insight-momentum-total>b{font:38px Georgia,serif;font-weight:400;color:#a45e40}
+.insight-momentum-total>span{font:7px/1.5 'DM Mono',monospace;letter-spacing:.5px;color:#858174}
+.insight-momentum-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:18px 0 12px}
+.insight-momentum-stats>div{display:flex;align-items:baseline;gap:8px;padding:10px 12px;background:#f7f5ee;border:1px solid #dcd8cc}
+.insight-momentum-stats b{font:23px Georgia,serif;font-weight:400;color:#596b50}
+.insight-momentum-stats b small{font:12px Georgia,serif;color:#999587}
+.insight-momentum-stats span{font:7px 'DM Mono',monospace;letter-spacing:.4px;color:#898679}
+.insight-momentum-chart{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:16px 14px 12px;background:#f7f5ee;border:1px solid #dcd8cc}
+.insight-momentum-week{display:flex;flex-direction:column;align-items:center;gap:5px;min-width:0}
+.insight-momentum-bar{width:min(100%,48px);height:112px;display:flex;align-items:flex-end;position:relative;overflow:hidden;background:#e8e5da;border-bottom:1px solid #cbc7ba}
+.insight-momentum-bar>i{position:absolute;bottom:0;left:0;width:100%;background:#849579;opacity:.95}
+.insight-momentum-bar>em{position:absolute;bottom:0;left:0;width:100%;background:#b9a27b;opacity:.9}
+.insight-momentum-week>b{font:17px Georgia,serif;font-weight:400;color:#4e5f46}
+.insight-momentum-week>span{font:7px 'DM Mono',monospace;color:#77796d;letter-spacing:.5px}
+.insight-momentum-week>small{font:7px 'DM Mono',monospace;color:#9b9688}
+.insight-momentum-key{display:flex;align-items:center;gap:4px;color:#8d897d;font:6px 'DM Mono',monospace}
+.insight-momentum-key i{width:5px;height:5px;background:#849579;display:inline-block}
+.insight-momentum-key i:nth-of-type(2){background:#b9a27b;margin-left:3px}
+.insight-momentum-foot{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;color:#898578;font:7px 'DM Mono',monospace}
+.insight-momentum-foot span{display:flex;align-items:center;gap:6px}
+.insight-momentum-foot i{width:7px;height:7px;display:inline-block;background:#849579}
+.insight-momentum-foot i.momentum-study-key{background:#b9a27b}
+@media(max-width:600px){.insight-momentum-panel{padding:15px 11px}.insight-momentum-head{gap:8px}.insight-momentum-head h2{font-size:23px}.insight-momentum-total{gap:5px;padding-left:8px}.insight-momentum-total>b{font-size:29px}.insight-momentum-total>span{font-size:6px}.insight-momentum-stats{gap:5px}.insight-momentum-stats>div{padding:8px 6px;flex-direction:column;gap:4px}.insight-momentum-stats b{font-size:20px}.insight-momentum-stats span{font-size:6px;line-height:1.4}.insight-momentum-chart{gap:7px;padding:12px 6px}.insight-momentum-bar{height:88px;width:min(100%,38px)}.insight-momentum-foot{gap:7px;flex-direction:column}}
