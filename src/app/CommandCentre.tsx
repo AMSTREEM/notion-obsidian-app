@@ -26,6 +26,7 @@ type Props = {
 const destinations = [
   ['Home', 'Home dashboard and daily overview'],
   ['Planner', 'Calendar tasks deadlines schedule'],
+  ['Focus Room', 'Deep work timer focus session'],
   ['Growth', 'Goals habits challenges skills'],
   ['Student', 'Courses classes assignments learning'],
   ['Second Brain', 'Notes knowledge resources ideas'],
