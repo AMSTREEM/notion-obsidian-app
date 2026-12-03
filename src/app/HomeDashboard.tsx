@@ -63,4 +63,4 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
   </div>
   <footer className="fh-footer"><span><Sparkles size={13}/> Quiet consistency. Unreasonable standards.</span><span>{weekCount} open items across the week <button onClick={()=>onNavigate('Planner')}>Plan the week <ArrowUpRight size={12}/></button></span></footer>
  </motion.div>
-}}
+}
