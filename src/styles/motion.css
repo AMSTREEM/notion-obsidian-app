@@ -30,7 +30,7 @@
 /* Atmosphere behind the workspace, without changing its layout or palette. */
 .forma-v3 .v3-main {position:relative;isolation:isolate}
 .forma-v3 .v3-main:before {content:"";position:fixed;z-index:-1;pointer-events:none;inset:0 0 0 250px;background:radial-gradient(ellipse at 84% 5%,rgba(174,143,104,.10),transparent 34%),radial-gradient(ellipse at 12% 76%,rgba(112,130,105,.07),transparent 38%);opacity:.9}
-.forma-v3 .v3-sidebar {position:relative;isolation:isolate}
+.forma-v3 .v3-sidebar {position:sticky;top:0;align-self:start;height:100vh;max-height:100vh;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(213,161,124,.28) transparent;isolation:isolate;z-index:30}
 .forma-v3 .v3-sidebar:after {content:"";position:absolute;z-index:-1;pointer-events:none;width:240px;height:240px;left:-150px;bottom:5%;border-radius:50%;background:radial-gradient(circle,rgba(174,143,104,.14),transparent 68%);animation:formaGlow 10s ease-in-out infinite}
 .forma-v3 .v3-brand {transition:letter-spacing .4s ease,color .3s ease}
 .forma-v3 .v3-brand:hover {letter-spacing:.07em}
@@ -189,4 +189,132 @@
   .forma-v3 .home-command-grid>section:hover,
   .forma-v3 .finance-month-card:hover,
   .forma-v3 .finance-category-card:hover {transform:none;box-shadow:none}
+}
+
+
+/* GLOBAL CONSISTENCY PASS — shared rules for every FORMA workspace and page. */
+/* Desktop navigation is anchored to the viewport; it never travels with document scroll. */
+@media (min-width:701px) {
+  .forma-v3 {grid-template-columns:205px minmax(0,1fr);align-items:start}
+  .forma-v3 .v3-sidebar {
+    position:sticky;
+    inset-block-start:0;
+    align-self:start;
+    width:205px;
+    height:100vh;
+    height:100dvh;
+    max-height:100vh;
+    max-height:100dvh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .forma-v3 .v3-sidebar::-webkit-scrollbar {width:5px}
+  .forma-v3 .v3-sidebar::-webkit-scrollbar-thumb {background:rgba(213,161,124,.25);border-radius:99px}
+}
+@media (max-width:700px) {
+  .forma-v3 .v3-sidebar {
+    position:sticky;
+    inset-block-start:0;
+    z-index:40;
+    width:100%;
+    height:auto;
+    min-height:54px;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+  }
+  .forma-v3 .v3-main {min-width:0}
+}
+
+/* Predictable typography, readable line lengths, and consistent text wrapping. */
+.forma-v3 {
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-kerning:normal;
+  --forma-motion-ease:cubic-bezier(.16,1,.3,1);
+}
+.forma-v3 :is(h1,h2,h3,h4,h5,h6,p,small,strong,b,span,a,label,li,button,figcaption,time) {
+  overflow-wrap:anywhere;
+}
+.forma-v3 :is(p,.v3-description,.v3-empty,.v3-muted) {
+  text-wrap:pretty;
+}
+.forma-v3 :is(h1,h2,h3,h4) {
+  text-wrap:balance;
+}
+.forma-v3 .v3-content > * {min-width:0}
+.forma-v3 :is(.v3-panel,.v3-record,.v3-note,.v3-card,.v3-empty,.v3-capture-panel) {min-width:0}
+.forma-v3 :is(.v3-panel p,.v3-record p,.v3-note p,.v3-empty p) {
+  line-height:1.65;
+}
+.forma-v3 :is(.v3-kicker,.v3-side-label,.v3-field>span,.v3-panel-label) {
+  line-height:1.45;
+}
+
+/* Controls share one tactile language without flattening module-specific colour. */
+.forma-v3 :is(button,a,[role="button"],input,select,textarea) {
+  -webkit-tap-highlight-color:transparent;
+}
+.forma-v3 :is(input,select,textarea) {
+  min-width:0;
+  max-width:100%;
+}
+.forma-v3 :is(button,a,[role="button"]) {touch-action:manipulation}
+.forma-v3 :is(button,a,[role="button"]):disabled {
+  cursor:not-allowed;
+  opacity:.55;
+  transform:none;
+  box-shadow:none;
+}
+.forma-v3 :is(input,select,textarea):disabled {
+  cursor:not-allowed;
+  opacity:.65;
+}
+.forma-v3 :is(button,a):focus-visible,
+.forma-v3 :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--v3-accent,#a45c3c);
+  outline-offset:3px;
+}
+.forma-v3 :is(input,select,textarea)::placeholder {color:var(--v3-muted,#817d72);opacity:.78}
+.forma-v3 :is(.v3-primary,.v3-top-actions>button) {min-height:40px}
+.forma-v3 .v3-task-main,.forma-v3 .v3-record>div,.forma-v3 .v3-note {overflow-wrap:anywhere}
+.forma-v3 :is(.v3-task,.v3-record,.v3-panel-head,.v3-toolbar,.v3-page-head) {min-width:0}
+.forma-v3 .v3-topbar {min-width:0}
+.forma-v3 .v3-breadcrumb {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forma-v3 .v3-top-actions {display:flex;align-items:center;gap:10px;min-width:0}
+.forma-v3 .v3-sync {white-space:nowrap}
+
+/* Shared motion cadence across every module; reduced-motion users keep stable states. */
+.forma-v3 :is(.v3-panel,.v3-record,.v3-note,.v3-toolbar,.v3-week-strip,.v3-form-row) {
+  transition:border-color .28s ease,background-color .28s ease,box-shadow .32s ease;
+}
+.forma-v3 :is(.v3-panel-head>button,.v3-text-link,.v3-quiet) {
+  transition:color .22s ease,opacity .22s ease,transform .25s var(--forma-motion-ease);
+}
+.forma-v3 :is(.v3-panel-head>button,.v3-text-link,.v3-quiet):hover {opacity:.82}
+.forma-v3 :is(.v3-empty,.v3-empty-state,.student-prep-empty,.home-command-empty) {text-wrap:pretty}
+.forma-v3 ::selection {background:rgba(190,145,105,.28);color:inherit}
+
+@media (max-width:1000px) {
+  .forma-v3 .v3-content {padding-inline:clamp(14px,2.5vw,24px)}
+  .forma-v3 :is(.v3-home-grid,.v3-home-lower,.v3-two-col,.v3-review-grid) {min-width:0}
+}
+@media (max-width:700px) {
+  .forma-v3 .v3-content {padding-inline:12px}
+  .forma-v3 .v3-topbar {padding-inline:12px}
+  .forma-v3 .v3-top-actions {gap:7px}
+  .forma-v3 .v3-page-head {gap:12px}
+  .forma-v3 :is(.v3-panel,.v3-note,.v3-record) {max-width:100%}
+  .forma-v3 :is(.v3-form-row,.v3-stack-form,.v3-capture-panel) {grid-template-columns:minmax(0,1fr)}
+  .forma-v3 :is(.v3-task,.v3-record) {overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce) {
+  .forma-v3 *, .forma-v3 *::before, .forma-v3 *::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
 }
