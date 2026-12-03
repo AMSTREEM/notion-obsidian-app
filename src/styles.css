@@ -2059,14 +2059,15 @@ html[data-forma-theme="slate"] .forma-v3 .ref-cover{border-top:2px solid #0084c8
  --forma-nav-active:linear-gradient(90deg,rgba(0,180,240,.19),rgba(0,180,240,.025));--forma-corner:5px;
 }
 :root[data-forma-theme="dark-knight"]{
- --theme-bg:#020304;--theme-surface:#090c10;--theme-ink:#edf1f6;--theme-muted:#8994a3;
- --theme-line:#202832;--theme-accent:#c5ced9;--theme-soft:#111720;--theme-sidebar:#030405;
- --theme-sidebar-ink:#edf1f6;--theme-accent-2:#718196;--theme-accent-3:#e4e9ef;
- --theme-input:#06080b;--theme-shadow:0 28px 80px rgba(0,0,0,.72);
- --cover-a:#080b10;--cover-b:#171e28;--cover-c:#020304;--cover-glow:rgba(194,207,224,.22);--cover-edge:#394654;
- --forma-panel-fill:linear-gradient(145deg,#10151b 0%,#0a0d12 62%,#080a0e 100%);
- --forma-panel-edge:#242d38;--forma-panel-shadow:0 22px 60px rgba(0,0,0,.58),inset 0 1px rgba(221,231,242,.055);
- --forma-nav-active:linear-gradient(100deg,#252d38,#11161d);--forma-corner:11px;
+ /* Dark Knight: neutral, near-absolute black with restrained silver. */
+ --theme-bg:#000000;--theme-surface:#080808;--theme-ink:#f2f2f2;--theme-muted:#a1a1a1;
+ --theme-line:#242424;--theme-accent:#c7c7c7;--theme-soft:#101010;--theme-sidebar:#000000;
+ --theme-sidebar-ink:#f2f2f2;--theme-accent-2:#888888;--theme-accent-3:#e6e6e6;
+ --theme-input:#050505;--theme-shadow:0 28px 80px rgba(0,0,0,.78);
+ --cover-a:#050505;--cover-b:#0c0c0c;--cover-c:#000000;--cover-glow:rgba(220,220,220,.10);--cover-edge:#303030;
+ --forma-panel-fill:linear-gradient(145deg,#0b0b0b 0%,#080808 62%,#050505 100%);
+ --forma-panel-edge:#242424;--forma-panel-shadow:0 20px 54px rgba(0,0,0,.68),inset 0 1px rgba(255,255,255,.035);
+ --forma-nav-active:linear-gradient(100deg,#202020,#101010);--forma-corner:8px;
 }
 :root[data-forma-theme="porcelain"]{
  --forma-panel-fill:linear-gradient(145deg,#fff 0%,#fbfbfb 100%);
@@ -2579,3 +2580,43 @@ html[data-forma-theme="slate"] .forma-v3 .ref-cover{background:linear-gradient(1
 .forma-v3 .ref-growth-advanced>summary span{font-size:11px;font-weight:400;color:var(--v3-muted)}
 .forma-v3 .ref-growth-advanced>.ref-growth-practice-grid{padding:0 14px 14px}
 .forma-v3 .ref-growth-history>.ref-habit-heatmap{margin:0;border:0;border-top:1px solid var(--v3-line);border-radius:0}
+
+
+/* Dark Knight neutral-black correction: remove the blue cast from shared and legacy surfaces. */
+html[data-forma-theme="dark-knight"]{
+ color-scheme:dark;
+ background:#000!important;
+ --theme-bg:#000!important;--theme-surface:#080808!important;--theme-soft:#101010!important;
+ --theme-line:#242424!important;--theme-muted:#a1a1a1!important;--theme-ink:#f2f2f2!important;
+ --theme-input:#050505!important;--theme-accent:#c7c7c7!important;
+}
+html[data-forma-theme="dark-knight"] body,
+html[data-forma-theme="dark-knight"] .forma-v3,
+html[data-forma-theme="dark-knight"] .v3-main,
+html[data-forma-theme="dark-knight"] .v3-content,
+html[data-forma-theme="dark-knight"] .v3-sidebar,
+html[data-forma-theme="dark-knight"] .v3-topbar{
+ background:#000!important;color:#f2f2f2!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-panel,.v3-note,.v3-record,.ref-paper,.ref-task-rail,.ref-work-column,.ref-project-card,.ref-home-week,.ref-home-upcoming,.finance-month-card,.finance-category-card,.v3-theme-studio,.v3-stats,.v3-focus-panel,.ref-cover,.ref-cover:before,.ref-home-command,.ref-area-grid>button){
+ background:#080808!important;background-image:none!important;
+ border-color:#242424!important;box-shadow:none!important;color:#f2f2f2!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(input,select,textarea,.v3-field input,.v3-field select,.v3-field textarea){
+ background:#050505!important;color:#f2f2f2!important;border-color:#292929!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-view-switch,.v3-week-strip button.active,.v3-check.checked,.v3-task.is-done .v3-check){
+ background:#1b1b1b!important;color:#f2f2f2!important;border-color:#383838!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav,.v3-breadcrumb,.v3-page-head h1,.v3-page-head p,.v3-panel h2,.v3-task-main b,.v3-record b,.ref-section-head,.ref-eyebrow,.ref-cover-copy h2,.ref-cover-copy p){
+ color:inherit;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav>span,.v3-kicker,.v3-side-label,.v3-stats span,.v3-task-main small,.v3-record small,.ref-paper p,.ref-paper small){
+ color:#a1a1a1!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-primary,.v3-top-actions>button:hover,.ref-action-button){
+ background:#c7c7c7!important;color:#050505!important;border-color:#c7c7c7!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-actions>button:hover){
+ box-shadow:none!important;
+}
