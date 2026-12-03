@@ -8,6 +8,22 @@ type Resource = { id: string; title: string; kind: string; note: string }
 type Goal = { id: string; title: string; area: string; done: boolean }
 type Study = { id: string; title: string; course: string; status: string }
 
+type PersonalRecord={id:string;title:string;detail:string;type:string}
+function readPersonalRecords():PersonalRecord[]{
+ try{
+  const d=JSON.parse(localStorage.getItem('forma.v3.reference-systems')||'{}')
+  const t=JSON.parse(localStorage.getItem('forma.v3.travel-cycles')||'{}')
+  const rows:PersonalRecord[]=[]
+  for(const [type,key] of [['Contact','contacts'],['Journal','journal'],['Book','books'],['Content','content'],['Account','accounts'],['Subscription','subscriptions'],['Debt','debts'],['Investment','investments'],['Workout','workouts'],['Routine','routines'],['Vision','visions']] as const){
+   for(const item of (Array.isArray(d[key])?d[key]:[]))rows.push({id:type+'-'+item.id,title:item.name||item.title||item.provider||item.exercise||'Untitled',detail:item.relationship||item.category||item.status||item.type||item.area||item.date||'',type})
+  }
+  for(const item of (Array.isArray(t.trips)?t.trips:[]))rows.push({id:'Trip-'+item.id,title:item.title||'Untitled trip',detail:item.destination||'Travel plan',type:'Trip'})
+  for(const item of (Array.isArray(t.cycles)?t.cycles:[]))rows.push({id:'12-week-'+item.id,title:item.title||'12-week plan',detail:item.outcome||'Execution cycle',type:'12-week plan'})
+  for(const item of (Array.isArray(t.countdowns)?t.countdowns:[]))rows.push({id:'Countdown-'+item.id,title:item.title||'Countdown',detail:item.date||'Important date',type:'Countdown'})
+  return rows.filter(x=>x.title)
+ }catch{return []}
+}
+
 type Props = {
   open: boolean
   onOpenChange: (open: boolean) => void
@@ -45,6 +61,7 @@ const destinations = [
 
 export default function CommandCentre(props: Props) {
   const close = () => props.onOpenChange(false)
+  const personalRecords=readPersonalRecords()
   const run = (action: () => void) => { action(); close() }
 
   return (
@@ -129,6 +146,14 @@ export default function CommandCentre(props: Props) {
             {props.study.map(item => (
               <Command.Item key={item.id} value={'learning study subject ' + item.title + ' ' + item.course} onSelect={() => run(() => props.onNavigate('Student'))}>
                 <span className="forma-command-icon">⌁</span><span><b>{item.title}</b><small>{item.course || 'Independent learning'} · {item.status}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {personalRecords.length > 0 && <Command.Group heading="Life & Work records">
+            {personalRecords.map(record => (
+              <Command.Item key={record.id} value={record.type+' '+record.title+' '+record.detail} onSelect={() => run(() => props.onNavigate('Life & Work'))}>
+                <span className="forma-command-icon">◇</span><span><b>{record.title}</b><small>{record.type} · {record.detail}</small></span>
               </Command.Item>
             ))}
           </Command.Group>}
