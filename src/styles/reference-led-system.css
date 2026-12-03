@@ -238,7 +238,7 @@
 .forma-v3 .ref-brain-overview h2{font-family:inherit;font-size:23px;font-weight:650;line-height:1.12;letter-spacing:-.04em}
 .forma-v3 .ref-brain-overview h2 em{color:var(--forma-accent);font-style:normal}
 .forma-v3 .ref-brain-total{border-color:var(--forma-border)}
-.forma-v3 .ref-brain-total b{font:650 34px/1 inherit}
+.forma-v3 .ref-brain-total b{font-family:inherit;font-size:34px;font-weight:650;line-height:1}
 .forma-v3 .ref-student :is(.student-semester,.student-study-desk,.student-study-planning,
 .student-exam-prep,.student-deadline-board,.student-study-planning>section){
   border:1px solid var(--forma-border);border-radius:var(--forma-radius);
