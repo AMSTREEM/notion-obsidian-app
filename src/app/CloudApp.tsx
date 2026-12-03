@@ -112,7 +112,8 @@ export default function CloudApp() {
           workspaceId: previousWorkspaceId,
           payload: previousPayload
         }))
-        if (previousWorkspaceId) localStorage.removeItem(pendingKey(previousWorkspaceId))
+        // Keep the previous workspace's pending marker: its account backup and
+        // queued-sync state must remain recoverable if the user signs back in.
         for (const key of STORAGE_KEYS) localStorage.removeItem(key)
       }
       localStorage.setItem('forma.active-user', user.id)
@@ -190,6 +191,9 @@ export default function CloudApp() {
     if (!navigator.onLine) { setSyncState('offline'); return }
     if (syncInFlight.current) { syncRequested.current = true; return }
     syncInFlight.current = true
+    const syncUserId = session.user.id
+    const syncWorkspaceId = workspaceId
+    const isCurrentSync = () => sessionUserId.current === syncUserId && workspaceId === syncWorkspaceId
     try {
       do {
         syncRequested.current = false
@@ -204,6 +208,7 @@ export default function CloudApp() {
           .eq('version', expectedVersion)
           .select('version')
           .maybeSingle()
+        if (!isCurrentSync()) break
         if (error) {
           setSyncState(navigator.onLine ? 'error' : 'offline')
           setMessage(error.message)
@@ -211,6 +216,7 @@ export default function CloudApp() {
         }
         if (!data) {
           const latest = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', workspaceId).maybeSingle()
+          if (!isCurrentSync()) break
           if (latest.error || !latest.data) {
             setSyncState('error'); setMessage(latest.error?.message || 'Could not retrieve the latest cloud version.'); break
           }
@@ -230,6 +236,7 @@ export default function CloudApp() {
           const mergeWrite = await supabase.from('workspace_state')
             .update({ payload: merged.value, version: remoteVersion + 1, updated_at: new Date().toISOString() })
             .eq('workspace_id', workspaceId).eq('version', remoteVersion).select('version').maybeSingle()
+          if (!isCurrentSync()) break
           if (mergeWrite.error) { setSyncState('error'); setMessage(mergeWrite.error.message); break }
           if (!mergeWrite.data) {
             conflictRef.current = true; setHasConflict(true); setSyncState('conflict')
