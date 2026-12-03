@@ -987,3 +987,8 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .ref-area-signals{display:flex;flex-wrap:wrap;gap:4px 10px;margin-top:2px}
 .ref-area-signals span{font:7px 'DM Sans',sans-serif;color:#898679}
 @media(max-width:760px){.ref-area-meters{gap:6px}.ref-area-meters>div>span{font-size:6px}.ref-area-signals{gap:3px 7px}.ref-area-signals span{font-size:6px}}
+
+
+/* Academic commitments are distinct from ordinary tasks in the home week */
+.ref-home-week-grid>button>i>em.academic{background:#c27a52;outline:1px solid #c27a52;outline-offset:1px}
+.ref-home-week-grid>button.is-today>i>em.academic{background:#f0bd91;outline-color:#f0bd91}
