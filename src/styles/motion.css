@@ -544,3 +544,15 @@
 @media (prefers-reduced-motion:reduce) {
   .forma-v3 :is(.ref-week-columns>button,.ref-month-days>button,.ref-home-week-grid>button)[data-drag-over="true"] {transform:none}
 }
+
+/* Project board stage changes: tactile cards and clearly lit destination columns. */
+.forma-v3 .ref-work-column {
+  transition:background-color .28s ease,box-shadow .28s ease,border-color .28s ease;
+  border-radius:10px;
+}
+.forma-v3 .ref-work-column[data-drag-over="true"] {
+  background:color-mix(in srgb,var(--v3-accent,#9a805f) 8%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--v3-accent,#9a805f) 45%,transparent);
+}
+.forma-v3 .ref-project-card h3[draggable="true"] {cursor:grab;user-select:none;-webkit-user-drag:element}
+.forma-v3 .ref-project-card h3[draggable="true"]:active {cursor:grabbing}
