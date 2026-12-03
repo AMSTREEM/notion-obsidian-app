@@ -51,3 +51,9 @@
 .sb-daily-progress b{font-size:20px;letter-spacing:-.04em}.sb-daily-progress small{font-size:8px;color:var(--sb-muted)}
 .sb-daily-progress i{display:block;height:4px;border-radius:8px;background:var(--sb-soft);overflow:hidden}.sb-daily-progress u{display:block;height:100%;border-radius:8px;background:var(--theme-accent);text-decoration:none}
 @media(max-width:700px){.sb-daily-progress{grid-template-columns:1fr 1fr}.sb-daily-progress>div:first-child{grid-column:1/-1}}
+
+
+.sb-topic-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:10px;padding-top:9px;border-top:1px solid var(--sb-line)}
+.sb-topic-strip>span{font-size:8px;font-weight:750;letter-spacing:.1em;color:var(--sb-muted);margin-right:3px}
+.sb-topic-strip button{padding:5px 8px;border:1px solid var(--sb-line);border-radius:999px;background:var(--sb-soft);font-size:8px;color:var(--theme-ink)}
+.sb-topic-strip small{font-size:8px;color:var(--sb-muted)}
