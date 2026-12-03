@@ -305,3 +305,58 @@
  .forma-v3 .ref-finance .ref-ledger-header{display:none}
  .forma-v3 .ref-finance .ref-ledger-row{grid-template-columns:1fr auto;gap:5px;padding:12px}
 }
+
+/* Second Brain: quieter knowledge-work surfaces with clear PARA hierarchy. */
+.forma-v3 .ref-brain-cover{
+  min-height:230px;padding:clamp(22px,3vw,34px);
+  border:1px solid var(--forma-border);border-radius:14px;
+  background:linear-gradient(115deg,var(--forma-panel) 0%,var(--forma-panel-soft) 100%);
+  color:var(--forma-text)
+}
+.forma-v3 .ref-brain-cover h2{font-family:inherit;font-weight:680;letter-spacing:-.06em;line-height:1.02}
+.forma-v3 .ref-brain-cover h2 em{color:var(--forma-accent);font-style:normal}
+.forma-v3 .ref-brain-cover p{color:var(--forma-muted);font-size:12px;line-height:1.65}
+.forma-v3 .ref-brain-art{opacity:.34;filter:grayscale(.45)}
+.forma-v3 .brain-pulse,.forma-v3 .ref-brain-capture-visual,
+.forma-v3 .ref-brain-map,.forma-v3 .ref-brain-collections,
+.forma-v3 .brain-retrieval-strip{
+  border:1px solid var(--forma-border);border-radius:var(--forma-radius);
+  background:var(--forma-panel);box-shadow:none
+}
+.forma-v3 .brain-pulse{padding:19px}
+.forma-v3 .brain-pulse-head h2{font-family:inherit;font-weight:650;font-size:18px;letter-spacing:-.035em;color:var(--forma-text)}
+.forma-v3 .brain-pulse-grid{gap:18px}
+.forma-v3 .brain-pulse-donut{filter:saturate(.68)}
+.forma-v3 .brain-pulse-legend>div{border-color:var(--forma-border)}
+.forma-v3 .brain-pulse-bars>div>div{background:var(--forma-panel-soft)}
+.forma-v3 .brain-section-label>b{font-family:inherit;font-size:18px;font-weight:650;letter-spacing:-.035em;color:var(--forma-text)}
+.forma-v3 .brain-section-label>small{color:var(--forma-muted)}
+.forma-v3 .brain-capture-art{background:var(--forma-panel-soft);border:1px solid var(--forma-border);border-radius:8px}
+.forma-v3 .capture-paper{border:1px solid var(--forma-border);box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.forma-v3 .brain-map-canvas{background:var(--forma-panel-soft);border:1px solid var(--forma-border);border-radius:9px}
+.forma-v3 .brain-map-hub{background:var(--forma-text);color:var(--theme-bg)}
+.forma-v3 .brain-map-node-cloud .brain-map-note{
+  border:1px solid var(--forma-border);border-radius:7px;
+  background:var(--forma-panel);box-shadow:none
+}
+.forma-v3 .brain-map-node-cloud .brain-map-note.active{border-color:var(--forma-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--forma-accent) 14%,transparent)}
+.forma-v3 .brain-map-caption,.forma-v3 .brain-retrieval-head p{color:var(--forma-muted)}
+.forma-v3 .brain-retrieval-head h2{font-family:inherit;font-size:20px;font-weight:650;letter-spacing:-.04em}
+.forma-v3 .brain-retrieval-list>button{border-color:var(--forma-border)}
+.forma-v3 .brain-note-card{border:1px solid var(--forma-border);border-radius:10px;box-shadow:none}
+.forma-v3 .brain-note-card.is-selected{border-color:var(--forma-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--forma-accent) 13%,transparent)}
+.forma-v3 .brain-note-art{background:var(--forma-panel-soft);border-color:var(--forma-border)}
+.forma-v3 .brain-note-copy h3{font-family:inherit;font-weight:650;letter-spacing:-.03em}
+.forma-v3 .brain-library-toolbar{border-color:var(--forma-border)}
+.forma-v3 .brain-library-toolbar>div button{border-radius:7px}
+.forma-v3 .brain-library-toolbar>div button.active{background:var(--forma-text);color:var(--theme-bg);border-color:var(--forma-text)}
+@media(max-width:700px){
+ .forma-v3 .ref-brain-cover{min-height:0;align-items:flex-start;flex-direction:column}
+ .forma-v3 .ref-brain-art{align-self:center;transform:scale(.82);transform-origin:center}
+ .forma-v3 .brain-pulse-grid{grid-template-columns:1fr 1fr}
+ .forma-v3 .brain-pulse-donut{width:112px;height:112px}
+ .forma-v3 .ref-brain-visual-grid{grid-template-columns:1fr}
+ .forma-v3 .brain-map-canvas{height:280px}
+ .forma-v3 .brain-library-toolbar{align-items:stretch;flex-direction:column}
+ .forma-v3 .brain-library-toolbar>div{display:flex;overflow-x:auto}
+}
