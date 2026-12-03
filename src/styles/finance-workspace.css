@@ -16,3 +16,16 @@
 .ref-finance .finance-category-layout{grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr)}
 @media(max-width:1000px){.ref-finance{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-finance>.ref-finance-banner,.ref-finance>.ref-money-stats,.ref-finance>.finance-overview-grid,.ref-finance>.ref-paper{grid-column:1/-1}.ref-finance>.forma-finance-budgets,.ref-finance>.finance-income-card{grid-column:span 1}.ref-finance>.finance-trend-card{grid-column:1/-1}.ref-finance .finance-overview-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media(max-width:700px){.ref-finance{display:flex;flex-direction:column;gap:10px}.ref-finance>*{width:100%;min-width:0}.ref-finance>.ref-money-stats{display:grid;grid-template-columns:1fr 1fr}.ref-finance .finance-overview-grid{grid-template-columns:1fr}.ref-finance .finance-category-layout{grid-template-columns:1fr}.ref-finance .ref-ledger-form{grid-template-columns:1fr 1fr}.ref-finance .ref-finance-banner{align-items:flex-start;flex-direction:column}.ref-finance .finance-trend-chart{min-height:140px}}
+
+
+.ref-finance .ref-money-stats>div{background:var(--theme-surface);border-color:var(--theme-line);color:var(--theme-ink)}
+.ref-finance .ref-money-stats>div:first-child,.ref-finance .ref-money-stats>div:nth-child(2){background:var(--theme-soft)}
+.ref-finance .ref-money-stats span{color:var(--theme-muted)}
+.ref-finance .ref-money-stats b{color:var(--theme-ink);font-family:inherit}
+.ref-finance .ref-finance-banner h2 em{color:var(--theme-accent)}
+.ref-finance .ref-net-number{background:var(--theme-soft);border-color:var(--theme-line)}
+.ref-finance .ref-net-number span{color:var(--theme-muted)}
+.ref-finance .finance-trend-income,.ref-finance .trend-income{background:var(--theme-accent)}
+.ref-finance .finance-trend-expense,.ref-finance .trend-expense{background:var(--theme-muted)}
+.ref-finance .ref-ledger-table,.ref-finance .ref-ledger-header,.ref-finance .ref-ledger-row{border-color:var(--theme-line)}
+.ref-finance .ref-ledger-header span,.ref-finance .ref-ledger-row span{color:var(--theme-muted)}
