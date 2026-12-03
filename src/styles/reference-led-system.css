@@ -163,12 +163,12 @@
 }
 .forma-v3 .home-command-heading{align-items:center;margin-bottom:18px}
 .forma-v3 .home-command-heading h2{
-  margin:7px 0;font:650 clamp(21px,2.4vw,29px)/1.12 inherit;
+  margin:7px 0;font-family:inherit;font-size:clamp(21px,2.4vw,29px);font-weight:650;line-height:1.12;
   letter-spacing:-.045em;color:var(--forma-text)
 }
 .forma-v3 .home-command-heading p{color:var(--forma-muted);font-size:12px}
 .forma-v3 .home-command-count{border-color:var(--forma-border)}
-.forma-v3 .home-command-count b{font:650 34px/1 inherit;color:var(--forma-text);letter-spacing:-.05em}
+.forma-v3 .home-command-count b{font-family:inherit;font-size:34px;font-weight:650;line-height:1;color:var(--forma-text);letter-spacing:-.05em}
 .forma-v3 .home-command-grid{grid-template-columns:1.15fr 1fr;gap:10px}
 .forma-v3 .home-command-grid>section{
   padding:17px;border:1px solid var(--forma-border);border-radius:9px;
@@ -193,16 +193,16 @@
   padding:19px 21px;border:1px solid var(--forma-border);
   border-radius:var(--forma-radius);background:var(--forma-panel)
 }
-.forma-v3 .ref-home-growth-head h2{font:650 21px/1.15 inherit;letter-spacing:-.04em;color:var(--forma-text)}
+.forma-v3 .ref-home-growth-head h2{font-family:inherit;font-size:21px;font-weight:650;line-height:1.15;letter-spacing:-.04em;color:var(--forma-text)}
 .forma-v3 .ref-home-growth-grid>article{border-color:var(--forma-border)}
-.forma-v3 .ref-home-growth-grid>article>b{font:650 29px/1 inherit;color:var(--forma-text)}
+.forma-v3 .ref-home-growth-grid>article>b{font-family:inherit;font-size:29px;font-weight:650;line-height:1;color:var(--forma-text)}
 .forma-v3 .ref-home-layout{gap:12px;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr)}
 .forma-v3 .ref-paper{min-width:0}
-.forma-v3 .ref-section-head h2{font:650 18px/1.15 inherit;letter-spacing:-.035em;color:var(--forma-text)}
+.forma-v3 .ref-section-head h2{font-family:inherit;font-size:18px;font-weight:650;line-height:1.15;letter-spacing:-.035em;color:var(--forma-text)}
 .forma-v3 .ref-section-head>button{color:var(--forma-accent)}
 .forma-v3 .ref-agenda-stats{border-color:var(--forma-border)}
 .forma-v3 .ref-agenda-stats>div{border-color:var(--forma-border)}
-.forma-v3 .ref-agenda-stats b{font:650 25px/1 inherit;letter-spacing:-.04em}
+.forma-v3 .ref-agenda-stats b{font-family:inherit;font-size:25px;font-weight:650;line-height:1;letter-spacing:-.04em}
 .forma-v3 .ref-cover{
   min-height:270px;border-radius:14px;background:var(--forma-panel);
   color:var(--forma-text);border-color:var(--forma-border)
@@ -235,7 +235,7 @@
   background:var(--forma-panel-soft);transition:border-color .18s ease,background .18s ease
 }
 .forma-v3 .ref-brain-visual .ref-para-grid button:hover{border-color:var(--forma-accent);transform:none}
-.forma-v3 .ref-brain-overview h2{font:650 23px/1.12 inherit;letter-spacing:-.04em}
+.forma-v3 .ref-brain-overview h2{font-family:inherit;font-size:23px;font-weight:650;line-height:1.12;letter-spacing:-.04em}
 .forma-v3 .ref-brain-overview h2 em{color:var(--forma-accent);font-style:normal}
 .forma-v3 .ref-brain-total{border-color:var(--forma-border)}
 .forma-v3 .ref-brain-total b{font:650 34px/1 inherit}
