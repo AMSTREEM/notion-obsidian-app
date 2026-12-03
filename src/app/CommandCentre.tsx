@@ -79,7 +79,7 @@ export default function CommandCentre(props: Props) {
           </Command.Group>
 
           {props.tasks.length > 0 && <Command.Group heading="Tasks">
-            {props.tasks.slice(0, 8).map(task => (
+            {props.tasks.map(task => (
               <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => props.onNavigate('Planner'))}>
                 <span className={'forma-command-status ' + (task.done ? 'is-done' : '')}>{task.done ? '✓' : '○'}</span>
                 <span><b>{task.title}</b><small>{task.area} · {task.date} · {task.done ? 'Completed' : task.priority}</small></span>
@@ -88,7 +88,7 @@ export default function CommandCentre(props: Props) {
           </Command.Group>}
 
           {props.notes.length > 0 && <Command.Group heading="Notes">
-            {props.notes.slice(0, 8).map(note => (
+            {props.notes.map(note => (
               <Command.Item key={note.id} value={'note ' + note.title + ' ' + note.body + ' ' + note.space} onSelect={() => run(() => { props.onSelectNote(note.id); props.onNavigate('Second Brain') })}>
                 <span className="forma-command-icon">✳</span><span><b>{note.title || 'Untitled note'}</b><small>{note.space} · {note.body.slice(0, 72)}</small></span>
               </Command.Item>
@@ -96,7 +96,7 @@ export default function CommandCentre(props: Props) {
           </Command.Group>}
 
           {props.projects.length > 0 && <Command.Group heading="Projects">
-            {props.projects.slice(0, 6).map(project => (
+            {props.projects.map(project => (
               <Command.Item key={project.id} value={'project ' + project.title + ' ' + project.context + ' ' + project.status} onSelect={() => run(() => props.onNavigate('Workroom'))}>
                 <span className="forma-command-icon">◇</span><span><b>{project.title}</b><small>{project.context || 'Personal project'} · {project.status}</small></span>
               </Command.Item>
@@ -104,7 +104,7 @@ export default function CommandCentre(props: Props) {
           </Command.Group>}
 
           {props.goals.length > 0 && <Command.Group heading="Goals">
-            {props.goals.slice(0, 6).map(goal => (
+            {props.goals.map(goal => (
               <Command.Item key={goal.id} value={'goal ' + goal.title + ' ' + goal.area} onSelect={() => run(() => props.onNavigate('Growth'))}>
                 <span className="forma-command-icon">◎</span><span><b>{goal.title}</b><small>{goal.area} · {goal.done ? 'Reached' : 'In progress'}</small></span>
               </Command.Item>
@@ -112,7 +112,7 @@ export default function CommandCentre(props: Props) {
           </Command.Group>}
 
           {props.study.length > 0 && <Command.Group heading="Learning">
-            {props.study.slice(0, 6).map(item => (
+            {props.study.map(item => (
               <Command.Item key={item.id} value={'learning study subject ' + item.title + ' ' + item.course} onSelect={() => run(() => props.onNavigate('Student'))}>
                 <span className="forma-command-icon">⌁</span><span><b>{item.title}</b><small>{item.course || 'Independent learning'} · {item.status}</small></span>
               </Command.Item>
@@ -120,7 +120,7 @@ export default function CommandCentre(props: Props) {
           </Command.Group>}
 
           {props.resources.length > 0 && <Command.Group heading="Saved resources">
-            {props.resources.slice(0, 6).map(resource => (
+            {props.resources.map(resource => (
               <Command.Item key={resource.id} value={'resource ' + resource.title + ' ' + resource.kind + ' ' + resource.note} onSelect={() => run(() => props.onNavigate('Second Brain'))}>
                 <span className="forma-command-icon">↗</span><span><b>{resource.title}</b><small>{resource.kind} · Saved reference</small></span>
               </Command.Item>
