@@ -2026,3 +2026,401 @@ html[data-forma-theme="slate"] .forma-v3 .ref-cover{border-top:2px solid #0084c8
  html[data-forma-theme] .forma-v3 .v3-primary,
  html[data-forma-theme] .forma-v3 .ref-action-button{transition:none!important}
 }
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   FORMA DESIGN SYSTEM 2.0 — theme-specific art direction.
+   Every preset changes material, geometry, depth, navigation and interaction.
+   Dark Knight is the flagship: black glass, graphite and precision silver.
+   ───────────────────────────────────────────────────────────────────────── */
+:root[data-forma-theme="onyx"]{
+ --forma-panel-fill:linear-gradient(145deg,#171817,#101110 72%);
+ --forma-panel-edge:#30312d;--forma-panel-shadow:0 16px 42px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.035);
+ --forma-nav-active:linear-gradient(100deg,#302b22,#1c1b18);--forma-corner:12px;
+}
+:root[data-forma-theme="burgundy"]{
+ --forma-panel-fill:radial-gradient(ellipse at 100% 0%,rgba(174,67,102,.13),transparent 54%),linear-gradient(145deg,#2a111c,#1b0b12 78%);
+ --forma-panel-edge:#512536;--forma-panel-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px rgba(238,150,179,.06);
+ --forma-nav-active:linear-gradient(100deg,#512236,#2b111d);--forma-corner:16px;
+}
+:root[data-forma-theme="amethyst"]{
+ --forma-panel-fill:radial-gradient(ellipse at 100% 0%,rgba(161,125,224,.16),transparent 52%),linear-gradient(145deg,#211a35,#151124 78%);
+ --forma-panel-edge:#413356;--forma-panel-shadow:0 18px 48px rgba(0,0,0,.34),inset 0 1px rgba(210,190,255,.065);
+ --forma-nav-active:linear-gradient(100deg,#3b2d59,#211a35);--forma-corner:19px;
+}
+:root[data-forma-theme="black-burgundy"]{
+ --forma-panel-fill:linear-gradient(145deg,#171014,#0a080a 80%);
+ --forma-panel-edge:#38212b;--forma-panel-shadow:0 18px 46px rgba(0,0,0,.46),inset 2px 0 #74233f;
+ --forma-nav-active:linear-gradient(90deg,rgba(137,29,62,.24),transparent);--forma-corner:7px;
+}
+:root[data-forma-theme="black-cyan"]{
+ --forma-panel-fill:linear-gradient(145deg,rgba(13,39,52,.98),rgba(5,13,19,.99) 72%);
+ --forma-panel-edge:#1d4658;--forma-panel-shadow:0 18px 46px rgba(0,0,0,.48),inset 0 1px rgba(68,202,238,.09);
+ --forma-nav-active:linear-gradient(90deg,rgba(0,180,240,.19),rgba(0,180,240,.025));--forma-corner:5px;
+}
+:root[data-forma-theme="dark-knight"]{
+ --theme-bg:#020304;--theme-surface:#090c10;--theme-ink:#edf1f6;--theme-muted:#8994a3;
+ --theme-line:#202832;--theme-accent:#c5ced9;--theme-soft:#111720;--theme-sidebar:#030405;
+ --theme-sidebar-ink:#edf1f6;--theme-accent-2:#718196;--theme-accent-3:#e4e9ef;
+ --theme-input:#06080b;--theme-shadow:0 28px 80px rgba(0,0,0,.72);
+ --cover-a:#080b10;--cover-b:#171e28;--cover-c:#020304;--cover-glow:rgba(194,207,224,.22);--cover-edge:#394654;
+ --forma-panel-fill:linear-gradient(145deg,#10151b 0%,#0a0d12 62%,#080a0e 100%);
+ --forma-panel-edge:#242d38;--forma-panel-shadow:0 22px 60px rgba(0,0,0,.58),inset 0 1px rgba(221,231,242,.055);
+ --forma-nav-active:linear-gradient(100deg,#252d38,#11161d);--forma-corner:11px;
+}
+:root[data-forma-theme="porcelain"]{
+ --forma-panel-fill:linear-gradient(145deg,#fff 0%,#fbfbfb 100%);
+ --forma-panel-edge:#e3e5e8;--forma-panel-shadow:0 5px 18px rgba(22,28,35,.035);
+ --forma-nav-active:#e9eaec;--forma-corner:8px;
+}
+:root[data-forma-theme="sandstone"]{
+ --forma-panel-fill:linear-gradient(145deg,#fffdf8 0%,#f7f1e7 100%);
+ --forma-panel-edge:#e2d7c7;--forma-panel-shadow:0 9px 26px rgba(83,60,36,.07);
+ --forma-nav-active:linear-gradient(100deg,#e9dfd0,#f8f2e8);--forma-corner:6px;
+}
+:root[data-forma-theme="slate"]{
+ --forma-panel-fill:linear-gradient(145deg,#fff 0%,#f1f6f9 100%);
+ --forma-panel-edge:#d8e3ea;--forma-panel-shadow:0 9px 28px rgba(25,54,74,.07);
+ --forma-nav-active:linear-gradient(100deg,#dceaf2,#f5f9fb);--forma-corner:13px;
+}
+
+/* Real workspace surfaces — shared layout, individual material systems. */
+html[data-forma-theme] .forma-v3 .v3-panel,
+html[data-forma-theme] .forma-v3 .v3-note,
+html[data-forma-theme] .forma-v3 .v3-record,
+html[data-forma-theme] .forma-v3 .ref-paper,
+html[data-forma-theme] .forma-v3 .ref-task-rail,
+html[data-forma-theme] .forma-v3 .ref-work-column,
+html[data-forma-theme] .forma-v3 .ref-project-card,
+html[data-forma-theme] .forma-v3 .ref-home-week,
+html[data-forma-theme] .forma-v3 .ref-home-upcoming,
+html[data-forma-theme] .forma-v3 .finance-month-card,
+html[data-forma-theme] .forma-v3 .finance-category-card,
+html[data-forma-theme] .forma-v3 .finance-trend-card,
+html[data-forma-theme] .forma-v3 .student-study-queue,
+html[data-forma-theme] .forma-v3 .student-deadline-week,
+html[data-forma-theme] .forma-v3 .student-study-planning,
+html[data-forma-theme] .forma-v3 .student-workload-intelligence,
+html[data-forma-theme] .forma-v3 .insight-momentum-panel,
+html[data-forma-theme] .forma-v3 .insight-heatmap{
+ background:var(--forma-panel-fill,var(--theme-surface))!important;
+ border-color:var(--forma-panel-edge,var(--theme-line))!important;
+ border-radius:var(--forma-corner,14px)!important;
+ box-shadow:var(--forma-panel-shadow,var(--theme-shadow))!important;
+ color:var(--theme-ink)!important;
+}
+html[data-forma-theme] .forma-v3 .v3-sidebar{
+ background:linear-gradient(180deg,var(--theme-sidebar),color-mix(in srgb,var(--theme-sidebar) 88%,var(--theme-accent)))!important;
+ border-color:var(--theme-line)!important;
+}
+html[data-forma-theme] .forma-v3 .v3-nav{
+ border-radius:calc(var(--forma-corner,12px) - 3px)!important;
+ transition:background .28s ease,color .24s ease,transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease;
+}
+html[data-forma-theme] .forma-v3 .v3-nav.active{
+ background:var(--forma-nav-active,var(--theme-soft))!important;
+ color:var(--theme-ink)!important;
+ box-shadow:inset 2px 0 var(--theme-accent),inset 0 0 0 1px color-mix(in srgb,var(--theme-accent) 16%,transparent);
+}
+html[data-forma-theme] .forma-v3 .v3-topbar{
+ background:color-mix(in srgb,var(--theme-bg) 88%,transparent)!important;
+ border-color:var(--theme-line)!important;
+ backdrop-filter:blur(22px) saturate(145%);
+ -webkit-backdrop-filter:blur(22px) saturate(145%);
+}
+html[data-forma-theme] .forma-v3 .v3-page-head{border-color:var(--theme-line)}
+html[data-forma-theme] .forma-v3 .v3-page-head h1,
+html[data-forma-theme] .forma-v3 .v3-panel-head h2,
+html[data-forma-theme] .forma-v3 .v3-panel>h2{color:var(--theme-ink)}
+html[data-forma-theme] .forma-v3 .v3-task,
+html[data-forma-theme] .forma-v3 .v3-record,
+html[data-forma-theme] .forma-v3 .v3-simple-row,
+html[data-forma-theme] .forma-v3 .ref-plain-row,
+html[data-forma-theme] .forma-v3 .ref-habit-row,
+html[data-forma-theme] .forma-v3 .ref-goal-row,
+html[data-forma-theme] .forma-v3 .ref-course-row,
+html[data-forma-theme] .forma-v3 .ref-deadline-row{border-color:var(--theme-line)!important}
+html[data-forma-theme] .forma-v3 .v3-toolbar,
+html[data-forma-theme] .forma-v3 .v3-view-switch,
+html[data-forma-theme] .forma-v3 .ref-planner-controls,
+html[data-forma-theme] .forma-v3 .ref-tabs{
+ background:var(--theme-soft)!important;border-color:var(--theme-line)!important;
+}
+html[data-forma-theme] .forma-v3 .v3-week-strip button,
+html[data-forma-theme] .forma-v3 .ref-month-days button,
+html[data-forma-theme] .forma-v3 .ref-week-columns>button{
+ background:var(--theme-surface)!important;border-color:var(--theme-line)!important;color:var(--theme-ink)!important;
+}
+html[data-forma-theme] .forma-v3 .v3-week-strip button.active,
+html[data-forma-theme] .forma-v3 .v3-view-switch button.active,
+html[data-forma-theme] .forma-v3 .ref-tabs button.active,
+html[data-forma-theme] .forma-v3 .ref-month-days button.selected{
+ background:var(--theme-accent)!important;color:var(--theme-bg)!important;border-color:var(--theme-accent)!important;
+}
+html[data-forma-theme] .forma-v3 .v3-primary,
+html[data-forma-theme] .forma-v3 .ref-action-button,
+html[data-forma-theme] .forma-v3 .v3-top-actions>button,
+html[data-forma-theme] .forma-v3 .ref-cover-copy>button{
+ background:linear-gradient(135deg,var(--theme-accent),color-mix(in srgb,var(--theme-accent) 72%,var(--theme-accent-2)))!important;
+ color:var(--theme-bg)!important;border:1px solid var(--theme-accent)!important;
+ border-radius:calc(var(--forma-corner,12px) - 2px)!important;
+ box-shadow:0 7px 22px color-mix(in srgb,var(--theme-accent) 15%,transparent);
+}
+html[data-forma-theme] .forma-v3 input,
+html[data-forma-theme] .forma-v3 select,
+html[data-forma-theme] .forma-v3 textarea{
+ background:var(--theme-input)!important;color:var(--theme-ink)!important;border-color:var(--theme-line)!important;
+ border-radius:calc(var(--forma-corner,12px) - 3px)!important;
+}
+html[data-forma-theme] .forma-v3 input:focus,
+html[data-forma-theme] .forma-v3 select:focus,
+html[data-forma-theme] .forma-v3 textarea:focus{
+ border-color:var(--theme-accent)!important;
+ box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 19%,transparent)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-cover,
+html[data-forma-theme] .forma-v3 .ref-planner-banner,
+html[data-forma-theme] .forma-v3 .ref-growth-intro,
+html[data-forma-theme] .forma-v3 .ref-student-banner,
+html[data-forma-theme] .forma-v3 .ref-work-banner,
+html[data-forma-theme] .forma-v3 .ref-finance-banner,
+html[data-forma-theme] .forma-v3 .ref-insight-banner{
+ background:var(--theme-soft)!important;border-color:var(--theme-line)!important;
+ border-radius:var(--forma-corner,14px)!important;color:var(--theme-ink)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-cover-copy h2,
+html[data-forma-theme] .forma-v3 .ref-planner-banner h2,
+html[data-forma-theme] .forma-v3 .ref-growth-intro h2,
+html[data-forma-theme] .forma-v3 .ref-student-banner h2,
+html[data-forma-theme] .forma-v3 .ref-work-banner h2,
+html[data-forma-theme] .forma-v3 .ref-finance-banner h2,
+html[data-forma-theme] .forma-v3 .ref-insight-banner h2{color:var(--theme-ink)!important}
+html[data-forma-theme] .forma-v3 .ref-cover-copy h2 em,
+html[data-forma-theme] .forma-v3 .ref-planner-banner h2 em,
+html[data-forma-theme] .forma-v3 .ref-growth-intro h2 em,
+html[data-forma-theme] .forma-v3 .ref-student-banner h2 em,
+html[data-forma-theme] .forma-v3 .ref-work-banner h2 em,
+html[data-forma-theme] .forma-v3 .ref-finance-banner h2 em,
+html[data-forma-theme] .forma-v3 .ref-insight-banner h2 em{color:var(--theme-accent)!important}
+html[data-forma-theme] .forma-v3 .ref-area-grid button,
+html[data-forma-theme] .forma-v3 .ref-para-grid button,
+html[data-forma-theme] .forma-v3 .brain-related-grid button,
+html[data-forma-theme] .forma-v3 .ref-insight-stats>div,
+html[data-forma-theme] .forma-v3 .ref-money-stats>div{
+ background:var(--theme-soft)!important;border-color:var(--theme-line)!important;color:var(--theme-ink)!important;
+ border-radius:calc(var(--forma-corner,12px) - 3px)!important;
+}
+
+/* ONYX — quiet graphite, warm mineral metal, editorial precision. */
+html[data-forma-theme="onyx"] .forma-v3 .v3-panel-head h2,
+html[data-forma-theme="onyx"] .forma-v3 .ref-section-head h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+html[data-forma-theme="onyx"] .forma-v3 .ref-cover{background:linear-gradient(125deg,#262722,#171916 66%,#0d0f0d)!important}
+html[data-forma-theme="onyx"] .forma-v3 .v3-nav.active{box-shadow:inset 2px 0 #b9a17d,inset 0 0 0 1px rgba(185,161,125,.13)}
+/* BURGUNDY VELVET — wine-coloured lacquer, rose-gold edges, soft depth. */
+html[data-forma-theme="burgundy"] .forma-v3 .ref-cover,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-planner-banner,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-growth-intro,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-student-banner,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-work-banner,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-finance-banner,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-insight-banner{
+ background:radial-gradient(ellipse at 88% 8%,rgba(214,115,150,.2),transparent 42%),linear-gradient(125deg,#3b1627,#210d17 72%)!important;
+ border-color:#633044!important;color:#f8edf1!important;
+}
+html[data-forma-theme="burgundy"] .forma-v3 .ref-cover-copy h2,
+html[data-forma-theme="burgundy"] .forma-v3 .ref-cover-copy p{color:#f8edf1!important}
+html[data-forma-theme="burgundy"] .forma-v3 .v3-panel{backdrop-filter:blur(8px)}
+/* AMETHYST — luminous violet glass and layered orbital light. */
+html[data-forma-theme="amethyst"] .forma-v3 .v3-panel,
+html[data-forma-theme="amethyst"] .forma-v3 .ref-paper,
+html[data-forma-theme="amethyst"] .forma-v3 .ref-area-grid button{
+ background:radial-gradient(ellipse at 100% 0%,rgba(171,139,235,.12),transparent 45%),linear-gradient(145deg,#211a35,#151124 78%)!important;
+ border-color:#493b65!important;
+}
+html[data-forma-theme="amethyst"] .forma-v3 .ref-cover:before{background:radial-gradient(ellipse at 78% 25%,rgba(181,151,247,.27),transparent 42%),linear-gradient(115deg,#302448,#171126 70%)!important}
+html[data-forma-theme="amethyst"] .forma-v3 .v3-nav.active{box-shadow:inset 2px 0 #b99af4,0 0 24px rgba(160,126,226,.12)}
+/* BLACK & BURGUNDY — severe black planes, crimson rules, sharp geometry. */
+html[data-forma-theme="black-burgundy"] .forma-v3 .v3-panel,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-paper,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-area-grid button{border-left:2px solid #70233e!important}
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-cover,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-planner-banner,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-growth-intro,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-student-banner,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-work-banner,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-finance-banner,
+html[data-forma-theme="black-burgundy"] .forma-v3 .ref-insight-banner{
+ background:linear-gradient(110deg,#1a0e13,#090709 78%)!important;border-color:#432331!important;
+}
+/* BLACK & CYAN — technical instrument panel, grid texture and cyan signal. */
+html[data-forma-theme="black-cyan"] .forma-v3 .v3-content{
+ background-image:linear-gradient(rgba(0,180,240,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(0,180,240,.022) 1px,transparent 1px);
+ background-size:34px 34px;background-position:center top;
+}
+html[data-forma-theme="black-cyan"] .forma-v3 .v3-panel,
+html[data-forma-theme="black-cyan"] .forma-v3 .ref-paper,
+html[data-forma-theme="black-cyan"] .forma-v3 .ref-area-grid button{border-radius:4px!important}
+html[data-forma-theme="black-cyan"] .forma-v3 .v3-panel-head h2,
+html[data-forma-theme="black-cyan"] .forma-v3 .ref-eyebrow,
+html[data-forma-theme="black-cyan"] .forma-v3 .v3-kicker{font-family:'DM Mono',monospace;letter-spacing:1px}
+html[data-forma-theme="black-cyan"] .forma-v3 .ref-cover{background:linear-gradient(115deg,#0d2634,#07131c 72%)!important;border:1px solid #236078!important}
+/* DARK KNIGHT — flagship. Absolute black, forged gunmetal, precision silver. */
+html[data-forma-theme="dark-knight"] body{background:#020304!important}
+html[data-forma-theme="dark-knight"] .forma-v3{
+ background:radial-gradient(ellipse at 76% -8%,rgba(109,129,153,.12),transparent 38%),linear-gradient(180deg,#05070a 0%,#020304 58%,#05070a 100%)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-sidebar{
+ background:linear-gradient(180deg,#07090c 0%,#030405 54%,#090d12 100%)!important;
+ border-right:1px solid #222b35!important;box-shadow:10px 0 40px rgba(0,0,0,.24);
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-brand{letter-spacing:3px;color:#f1f4f8}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-brand span{color:#778392;letter-spacing:1.8px}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-nav{color:#8995a4}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-nav>span{color:#78899d}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-nav.active{
+ background:linear-gradient(100deg,#202a36,#0d1219)!important;color:#f4f7fb!important;
+ border:1px solid #2d3947;box-shadow:inset 2px 0 #d0d8e2,0 6px 24px rgba(0,0,0,.25)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-topbar{
+ background:rgba(3,5,8,.86)!important;border-color:#202832!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-breadcrumb{color:#d9e0e9;letter-spacing:.3px}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-page-head h1{
+ color:#f0f3f7;letter-spacing:-1.9px;text-shadow:0 8px 38px rgba(180,197,218,.08);
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-kicker,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-eyebrow{color:#aebdce!important;letter-spacing:1.8px}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-panel,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-note,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-record,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-paper,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-project-card,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-work-column,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-area-grid button{
+ background:linear-gradient(145deg,#111720 0%,#0a0e13 70%,#080b0f 100%)!important;
+ border-color:#26313e!important;box-shadow:0 18px 48px rgba(0,0,0,.38),inset 0 1px rgba(224,233,244,.045)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-panel-head h2,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-panel>h2,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-section-head h2{color:#e8edf4!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-panel p,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-paper p,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-paper small{color:#929eae}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-planner-banner,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-growth-intro,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-student-banner,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-work-banner,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-finance-banner,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-insight-banner{
+ background:radial-gradient(ellipse at 80% 18%,rgba(179,197,219,.16),transparent 42%),linear-gradient(118deg,#131b25 0%,#080c12 62%,#030507 100%)!important;
+ border:1px solid #354354!important;box-shadow:0 26px 70px rgba(0,0,0,.52),inset 0 1px rgba(231,239,248,.08)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover{min-height:340px}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover:before{
+ background:radial-gradient(ellipse at 80% 20%,rgba(194,209,229,.2),transparent 40%),repeating-linear-gradient(135deg,transparent 0 9px,rgba(219,229,242,.018) 10px 11px),linear-gradient(110deg,#17212d,#090d13 68%,#030405)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover-copy h2,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover-copy p{color:#edf2f8!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover-copy h2 em{color:#c3cedb!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-art-sun{
+ background:linear-gradient(145deg,#f1f4f8,#7f91a7)!important;opacity:.72;
+ box-shadow:0 0 80px rgba(175,194,218,.26)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-art-arch{
+ border-color:rgba(180,197,218,.42)!important;
+ background:linear-gradient(90deg,rgba(180,197,218,.025),rgba(180,197,218,.14))!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-primary,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-top-actions>button,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-action-button,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover-copy>button{
+ background:linear-gradient(135deg,#e0e6ed,#aab7c7)!important;color:#090d12!important;
+ border:1px solid #d2dce7!important;box-shadow:0 8px 26px rgba(164,184,208,.15),inset 0 1px rgba(255,255,255,.8)!important;
+}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-toolbar,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-view-switch,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-planner-controls,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-tabs{background:#0b1016!important;border-color:#283340!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-week-strip button,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-month-days button,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-week-columns>button{background:#0b1016!important;border-color:#26313e!important;color:#d7e0ea!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-week-strip button.active,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-view-switch button.active,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-tabs button.active{background:#c5ced9!important;color:#080b0f!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-check,
+html[data-forma-theme="dark-knight"] .forma-v3 .home-focus-check{background:#080c11;border-color:#596879}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-check.checked,
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-task.is-done .v3-check{background:#c5ced9;border-color:#c5ced9;color:#05070a}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-home-week-grid>button.is-today{background:#c5ced9!important;color:#05070a!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-home-week-grid>button.is-today *{color:#05070a!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-insight-stats>div,
+html[data-forma-theme="dark-knight"] .forma-v3 .ref-money-stats>div{background:#0d131a!important;border-color:#26313e!important}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-footer{border-color:#202832;color:#778494}
+html[data-forma-theme="dark-knight"] .forma-v3 ::-webkit-scrollbar-thumb{background:#3b4858}
+html[data-forma-theme="dark-knight"] .forma-v3 .v3-sidebar{scrollbar-color:#3b4858 transparent}
+/* PORCELAIN — bright Swiss editorial grid, clean edges, near-zero ornament. */
+html[data-forma-theme="porcelain"] .forma-v3 .v3-panel,
+html[data-forma-theme="porcelain"] .forma-v3 .ref-paper,
+html[data-forma-theme="porcelain"] .forma-v3 .ref-area-grid button{box-shadow:none!important;border-radius:5px!important}
+html[data-forma-theme="porcelain"] .forma-v3 .v3-page-head h1{font-weight:700;letter-spacing:-2.4px}
+html[data-forma-theme="porcelain"] .forma-v3 .ref-cover{background:linear-gradient(125deg,#fff,#eceeef)!important;border:1px solid #d8dce0!important}
+html[data-forma-theme="porcelain"] .forma-v3 .ref-cover:before{background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(28,36,44,.035))!important}
+/* SANDSTONE — tactile paper, editorial serif, warm mineral layers. */
+html[data-forma-theme="sandstone"] .forma-v3 .v3-page-head h1,
+html[data-forma-theme="sandstone"] .forma-v3 .v3-panel-head h2,
+html[data-forma-theme="sandstone"] .forma-v3 .ref-section-head h2{font-family:'Playfair Display',Georgia,serif;font-weight:500}
+html[data-forma-theme="sandstone"] .forma-v3 .v3-panel,
+html[data-forma-theme="sandstone"] .forma-v3 .ref-paper{background:linear-gradient(145deg,#fffdf8,#f5eee3)!important;border-color:#e0d3c0!important}
+html[data-forma-theme="sandstone"] .forma-v3 .ref-cover{background:linear-gradient(125deg,#fffaf0,#e8d9c5 75%,#d7c2a8)!important}
+/* SLATE — calm technical clarity, cool paper and structured blue accents. */
+html[data-forma-theme="slate"] .forma-v3 .v3-panel,
+html[data-forma-theme="slate"] .forma-v3 .ref-paper,
+html[data-forma-theme="slate"] .forma-v3 .ref-area-grid button{background:linear-gradient(145deg,#fff,#edf4f8)!important;border-color:#d5e2ea!important}
+html[data-forma-theme="slate"] .forma-v3 .v3-page-head h1{letter-spacing:-1.8px;font-weight:650}
+html[data-forma-theme="slate"] .forma-v3 .ref-cover{background:linear-gradient(125deg,#fff,#e0edf4 70%,#cbdde8)!important}
+
+/* Bring back the richer tactile response without ignoring reduced-motion settings. */
+@media(prefers-reduced-motion:no-preference){
+ html[data-forma-theme] .forma-v3 .v3-panel,
+ html[data-forma-theme] .forma-v3 .v3-note,
+ html[data-forma-theme] .forma-v3 .v3-record,
+ html[data-forma-theme] .forma-v3 .ref-paper,
+ html[data-forma-theme] .forma-v3 .ref-project-card,
+ html[data-forma-theme] .forma-v3 .ref-area-grid button,
+ html[data-forma-theme] .forma-v3 .finance-month-card,
+ html[data-forma-theme] .forma-v3 .finance-category-card{
+  transition:transform .36s cubic-bezier(.2,.8,.2,1),box-shadow .36s ease,border-color .3s ease,background .3s ease;
+ }
+ html[data-forma-theme] .forma-v3 .v3-panel:hover,
+ html[data-forma-theme] .forma-v3 .v3-note:hover,
+ html[data-forma-theme] .forma-v3 .v3-record:hover,
+ html[data-forma-theme] .forma-v3 .ref-paper:hover,
+ html[data-forma-theme] .forma-v3 .ref-project-card:hover,
+ html[data-forma-theme] .forma-v3 .ref-area-grid button:hover,
+ html[data-forma-theme] .forma-v3 .finance-month-card:hover,
+ html[data-forma-theme] .forma-v3 .finance-category-card:hover{
+  transform:translateY(-3px);border-color:var(--theme-accent)!important;
+  box-shadow:0 22px 54px color-mix(in srgb,var(--theme-bg) 38%,transparent),0 0 0 1px color-mix(in srgb,var(--theme-accent) 12%,transparent)!important;
+ }
+ html[data-forma-theme] .forma-v3 .v3-nav:hover{transform:translateX(3px)}
+ html[data-forma-theme] .forma-v3 .v3-primary:hover,
+ html[data-forma-theme] .forma-v3 .ref-action-button:hover,
+ html[data-forma-theme] .forma-v3 .v3-top-actions>button:hover{transform:translateY(-2px);filter:brightness(1.08)}
+ html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover:after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:linear-gradient(105deg,transparent 25%,rgba(220,231,244,.12) 48%,transparent 70%);
+  background-size:220% 100%;animation:formaShimmer 8s ease-in-out infinite;
+ }
+ html[data-forma-theme="dark-knight"] .forma-v3 .ref-cover{box-shadow:0 28px 76px rgba(0,0,0,.6),inset 0 1px rgba(238,244,252,.1)!important}
+}
+@media(max-width:700px){
+ html[data-forma-theme="dark-knight"] .forma-v3 .v3-sidebar{
+  background:rgba(3,5,8,.96)!important;border-top:1px solid #2a3542!important;
+  box-shadow:0 -12px 36px rgba(0,0,0,.35);
+ }
+ html[data-forma-theme="dark-knight"] .forma-v3 .v3-nav.active{
+  background:linear-gradient(180deg,#202a36,#111820)!important;
+  box-shadow:inset 0 -2px #d0d8e2!important;
+ }
+}
