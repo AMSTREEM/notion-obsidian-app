@@ -1,18 +1,18 @@
 /* Finance Manager — reference-led cash-flow dashboard */
-.ref-finance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;align-items:start}
+.ref-finance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;align-items:start}
 .ref-finance>.ref-finance-banner,.ref-finance>.ref-money-stats,.ref-finance>.finance-overview-grid,.ref-finance>.ref-paper{grid-column:1/-1;min-width:0}
-.ref-finance>.forma-finance-budgets,.ref-finance>.finance-trend-card{grid-column:span 1;min-width:0}
+.ref-finance>.forma-finance-budgets,.ref-finance>.finance-trend-card,.ref-finance>.finance-income-card{grid-column:span 1;min-width:0}
 .ref-finance>.ref-finance-banner{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:20px 0 17px;border-bottom:1px solid var(--theme-line)}
 .ref-finance>.ref-money-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0}
 .ref-finance .finance-overview-grid{display:grid;grid-template-columns:minmax(220px,.8fr) minmax(0,1.2fr);gap:12px}
-.ref-finance .finance-month-card,.ref-finance .finance-category-card,.ref-finance .finance-trend-card,.ref-finance>.ref-paper,.ref-finance>.forma-finance-budgets{min-width:0;border:1px solid var(--theme-line);border-radius:10px;background:var(--theme-surface);padding:16px}
+.ref-finance .finance-month-card,.ref-finance .finance-category-card,.ref-finance .finance-trend-card,.ref-finance>.finance-income-card,.ref-finance>.ref-paper,.ref-finance>.forma-finance-budgets{min-width:0;border:1px solid var(--theme-line);border-radius:10px;background:var(--theme-surface);padding:16px}
 .ref-finance .finance-month-card{display:flex;flex-direction:column;justify-content:space-between}
-.ref-finance .finance-category-card{display:grid;gap:10px}
+.ref-finance .finance-category-card,.ref-finance>.finance-income-card{display:grid;gap:10px}
 .ref-finance .finance-trend-card{height:100%}
 .ref-finance .finance-trend-chart{min-height:170px}
 .ref-finance .ref-ledger-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(100px,.7fr) minmax(100px,.7fr) auto;gap:8px}
 .ref-finance .ref-ledger-form input,.ref-finance .ref-ledger-form select{min-width:0}
 .ref-finance .ref-ledger-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px 80px 110px 24px;gap:10px;align-items:center}
 .ref-finance .finance-category-layout{grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr)}
-@media(max-width:1000px){.ref-finance{grid-template-columns:1fr}.ref-finance>.ref-finance-banner,.ref-finance>.ref-money-stats,.ref-finance>.finance-overview-grid,.ref-finance>.ref-paper,.ref-finance>.forma-finance-budgets,.ref-finance>.finance-trend-card{grid-column:1}.ref-finance .finance-overview-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
+@media(max-width:1000px){.ref-finance{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-finance>.ref-finance-banner,.ref-finance>.ref-money-stats,.ref-finance>.finance-overview-grid,.ref-finance>.ref-paper,.ref-finance>.forma-finance-budgets,.ref-finance>.finance-income-card{grid-column:span 1}.ref-finance>.finance-trend-card{grid-column:1/-1}.ref-finance .finance-overview-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media(max-width:700px){.ref-finance{display:flex;flex-direction:column;gap:10px}.ref-finance>*{width:100%;min-width:0}.ref-finance>.ref-money-stats{display:grid;grid-template-columns:1fr 1fr}.ref-finance .finance-overview-grid{grid-template-columns:1fr}.ref-finance .finance-category-layout{grid-template-columns:1fr}.ref-finance .ref-ledger-form{grid-template-columns:1fr 1fr}.ref-finance .ref-finance-banner{align-items:flex-start;flex-direction:column}.ref-finance .finance-trend-chart{min-height:140px}}
