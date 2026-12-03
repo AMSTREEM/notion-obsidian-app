@@ -1127,3 +1127,41 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .ref-week-task-stack i.study-session.done{opacity:.65;text-decoration:line-through}
 @media(max-width:850px){.student-study-plan-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.student-study-planning{padding:15px 11px}.student-study-plan-head h3{font-size:23px}.student-study-plan-head{gap:10px}.student-study-total>b{font-size:30px}.student-session-editor,.student-study-targets,.student-exam-prep{padding:12px 10px}.student-prep-form{grid-template-columns:1fr}.student-prep-form button{grid-column:1}.student-prep-list{grid-template-columns:1fr}.student-session-form{grid-template-columns:1fr}.student-session-form select,.student-session-form>input:nth-child(2){grid-column:auto}}
+
+/* Student workload intelligence — seven-day capacity map */
+.student-workload-intelligence{margin:18px 0 24px;padding:22px;background:#e8e7dc;border:1px solid #d7d5c8}
+.student-workload-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.student-workload-head h3{margin:6px 0;font:400 27px Georgia,serif;color:#3e4438}
+.student-workload-head p{max-width:540px;margin:0;color:#7d7c70;font:11px/1.65 'DM Sans',sans-serif}
+.student-workload-total{display:flex;flex-direction:column;align-items:flex-end;flex:none}
+.student-workload-total>b{font:38px Georgia,serif;font-weight:400;color:#687c60}
+.student-workload-total>b small{font-size:17px}
+.student-workload-total>span{margin-top:3px;color:#898679;font:7px 'DM Mono',monospace;letter-spacing:.7px}
+.student-workload-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:17px 0 18px}
+.student-workload-stats>div{display:flex;align-items:baseline;gap:9px;padding:10px 12px;background:#f5f3eb;border:1px solid #dcd9cd}
+.student-workload-stats b{font:23px Georgia,serif;font-weight:400;color:#515b49}
+.student-workload-stats span{font:7px 'DM Mono',monospace;letter-spacing:.4px;color:#898779}
+.student-workload-chart{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;padding:14px 12px 10px;background:#f5f3eb;border:1px solid #dcd9cd}
+.student-workload-day{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.student-workload-day-top{height:18px;width:100%;display:flex;justify-content:center;gap:4px}
+.student-workload-day-top b{font:9px 'DM Mono',monospace;color:#59634f}
+.student-workload-day-top span{font:9px 'DM Mono',monospace;color:#a15c42}
+.student-workload-track{height:82px;width:min(100%,34px);display:flex;align-items:flex-end;justify-content:center;background:#e8e6dc;border-bottom:1px solid #c9c8ba}
+.student-workload-track i{display:block;width:100%;min-height:2px;background:#839477;transition:height .2s}
+.student-workload-day.heavy .student-workload-track i{background:#b18a55}
+.student-workload-day.conflict .student-workload-track i{background:#b45e49}
+.student-workload-day small{font:8px 'DM Mono',monospace;color:#77796d}
+.student-workload-day-meta{display:flex;flex-direction:column;gap:2px;text-align:center;color:#969183;font:6px 'DM Mono',monospace}
+.student-workload-detail{display:grid;grid-template-columns:160px minmax(0,1fr);gap:15px;margin-top:12px}
+.student-workload-legend{display:flex;flex-direction:column;gap:8px;padding:11px;background:#f5f3eb;border:1px solid #dcd9cd}
+.student-workload-legend span{display:flex;align-items:center;gap:7px;color:#79796d;font:8px 'DM Mono',monospace}
+.student-workload-legend i{width:8px;height:8px;display:inline-block;background:#839477}
+.student-workload-legend i.study-key{background:#a18b68}
+.student-workload-legend i.due-key{background:#b45e49}
+.student-workload-notes{padding:12px 14px;background:#f5f3eb;border:1px solid #dcd9cd}
+.student-workload-notes p{margin:0;color:#77766b;font:10px/1.65 'DM Sans',sans-serif}
+.student-workload-notes p+p{margin-top:8px;padding-top:8px;border-top:1px solid #e4e1d6}
+.student-workload-notes p b{color:#59644f;font:8px 'DM Mono',monospace;letter-spacing:.5px}
+.student-workload-notes .workload-alert b{color:#a85f48}
+.student-workload-notes small{display:block;margin-top:8px;color:#969183;font:8px 'DM Mono',monospace}
+@media(max-width:700px){.student-workload-intelligence{padding:15px 11px}.student-workload-head h3{font-size:23px}.student-workload-total>b{font-size:30px}.student-workload-stats{gap:5px}.student-workload-stats>div{padding:8px 6px;gap:5px;flex-direction:column}.student-workload-stats b{font-size:20px}.student-workload-stats span{font-size:6px;line-height:1.4}.student-workload-chart{gap:5px;padding:11px 6px 8px}.student-workload-track{height:66px;width:min(100%,27px)}.student-workload-detail{grid-template-columns:1fr}.student-workload-legend{flex-direction:row;flex-wrap:wrap}.student-workload-legend span{font-size:7px}}
