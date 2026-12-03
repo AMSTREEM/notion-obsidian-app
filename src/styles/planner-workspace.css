@@ -1,6 +1,6 @@
 /* Planner — theme-adaptive calendar and commitment rail */
 .ref-planner-banner{background:var(--theme-surface);border-color:var(--theme-line)}
-.ref-planner-banner:after{border-color:var(--theme-line);box-shadow:0 0 0 22px color-mix(in srgb,var(--theme-line) 24%,transparent),0 0 0 46px color-mix(in srgb,var(--theme-line) 14%,transparent)}
+.ref-planner-banner:after{display:none}
 .ref-planner-banner h2 em{color:var(--theme-accent)}
 .ref-planner-total{border-color:var(--theme-line);background:var(--theme-soft)}
 .ref-planner-total b{color:var(--theme-ink)}
