@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { BookOpen, CalendarDays, Check, Heart, Layers, NotebookPen, Plus, Users, Wallet } from 'lucide-react'
+import TravelAndCycles from './TravelAndCycles'
 
 type Contact = { id:string; name:string; relationship:string; email:string; birthday:string; followUp:string; notes:string; lastContact:string }
 type JournalEntry = { id:string; date:string; category:string; title:string; body:string; kind:'Journal'|'Weekly review'|'Monthly review'|'Quarterly review'|'Yearly review' }
@@ -64,7 +65,7 @@ export default function ReferenceSystems(){
  const addRoutine=(e:React.FormEvent)=>{e.preventDefault();if(!routine.title.trim())return;patch('routines',[{id:uid(),title:routine.title.trim(),area:routine.area,days:routine.days,completed:[],active:true},...data.routines]);setRoutine({title:'',area:areas[0],days:['Monday','Tuesday','Wednesday','Thursday','Friday']})}
  const toggleRoutine=(id:string)=>patch('routines',data.routines.map(r=>r.id===id?{...r,completed:r.completed.includes(today())?r.completed.filter(d=>d!==today()):[...r.completed,today()]}:r))
  const remove=<K extends keyof Data>(key:K,id:string)=>setData(current=>({...current,[key]:(current[key] as Array<{id:string}>).filter(x=>x.id!==id) as Data[K]}))
- const tabs=[['Life wheel',Heart],['Journal & reviews',NotebookPen],['Relationships',Users],['Reading room',BookOpen],['Creator studio',Layers],['Money systems',Wallet],['Training & routines',CalendarDays]] as const
+ const tabs=[['Life wheel',Heart],['Journal & reviews',NotebookPen],['Relationships',Users],['Reading room',BookOpen],['Creator studio',Layers],['Money systems',Wallet],['Training & routines',CalendarDays],['Journeys & cycles',CalendarDays]] as const
  return <div className="reference-systems">
   <header className="rs-hero"><div><span className="rs-eyebrow">FORMA / PERSONAL SYSTEMS</span><h2>Everything important,<br/><em>kept in context.</em></h2><p>Life assessment, reflection, relationships, reading, publishing, money systems and physical practice.</p></div><div className="rs-summary"><b>{data.contacts.length+data.books.length+data.content.length+data.workouts.length}</b><span>PERSONAL RECORDS</span><small>Across connected life systems</small></div></header>
   <nav className="rs-tabs" aria-label="Personal systems">{tabs.map(([name,Icon])=><button type="button" key={name} className={tab===name?'active':''} onClick={()=>setTab(name)}><Icon size={15}/>{name}</button>)}</nav>
