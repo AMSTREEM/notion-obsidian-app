@@ -463,6 +463,14 @@
   from {opacity:0}
   to {opacity:1}
 }
+/* Radix portals render outside the app root; target their semantic roles as well as primitive markers. */
+[role="dialog"][data-state="open"],
+[role="menu"][data-state="open"],
+[role="listbox"][data-state="open"],
+[data-radix-popper-content-wrapper] > [data-state="open"] {
+  transform-origin:var(--radix-popper-transform-origin,center);
+  animation:formaPanelEnter .28s cubic-bezier(.16,1,.3,1) both;
+}
 [cmdk-item] {
   transition:background-color .2s ease,color .2s ease,transform .2s var(--forma-motion-ease);
 }
