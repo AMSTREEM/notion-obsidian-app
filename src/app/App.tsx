@@ -55,6 +55,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
   }
  },[])
  useEffect(()=>{
+  window.scrollTo({top:0,behavior:'smooth'})
   if(window.matchMedia('(max-width: 700px)').matches){
    document.querySelector<HTMLElement>('.v3-nav.active')?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})
   }
