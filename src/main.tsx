@@ -1,7 +1,7 @@
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import CloudApp from './app/CloudApp'
-import './styles.css'
+import './styles.css'import './styles/focus-room.css'
 import './styles/motion.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
