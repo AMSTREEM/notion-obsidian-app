@@ -558,8 +558,10 @@
 .forma-v3 .ref-project-card h3[draggable="true"]:active {cursor:grabbing}
 
 /* Touch users can long-press a task or project title, then release over a destination. */
-.forma-v3 [data-forma-task-drag],
+ .forma-v3 [data-forma-task-drag] {touch-action:none}
 .forma-v3 [data-forma-project-drag] {touch-action:pan-y}
+.forma-v3 .ref-week-task-stack i[data-forma-task-drag]::before {content:'⠿';display:inline-block;margin-right:6px;opacity:.5;font-style:normal}
+.forma-v3 .ref-project-card h3[data-forma-project-drag]::before {content:'⠿';display:inline-block;margin-right:8px;opacity:.45;font-size:.72em}
 .forma-has-touch-drag {user-select:none!important}
 .forma-v3 .forma-touch-dragging {
   opacity:.48;
