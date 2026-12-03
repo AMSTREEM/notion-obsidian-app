@@ -110,3 +110,83 @@
 @media(prefers-reduced-motion:reduce) {
  .forma-v3 *, .forma-v3 *:before, .forma-v3 *:after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
 }
+
+
+/* ROUTE-AWARE MOTION — changing the page-* root class restarts the scene. */
+.forma-v3.page-home .v3-content,
+.forma-v3.page-planner .v3-content,
+.forma-v3.page-growth .v3-content,
+.forma-v3.page-student .v3-content,
+.forma-v3.page-second-brain .v3-content,
+.forma-v3.page-workroom .v3-content,
+.forma-v3.page-finance .v3-content,
+.forma-v3.page-insights-review .v3-content {animation:formaCurtainIn .68s cubic-bezier(.16,1,.3,1) both}
+
+/* Editorial depth: nested surfaces feel layered rather than like a grid of cards. */
+.forma-v3 .v3-content {perspective:1400px}
+.forma-v3 .ref-paper,
+.forma-v3 .home-command-grid>section,
+.forma-v3 .finance-month-card,
+.forma-v3 .finance-category-card,
+.forma-v3 .ref-project-card {
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 .ref-paper:hover,
+  .forma-v3 .home-command-grid>section:hover,
+  .forma-v3 .finance-month-card:hover,
+  .forma-v3 .finance-category-card:hover {
+    transform:translateY(-5px) rotateX(.35deg);
+  }
+  .forma-v3 .ref-project-card:hover {
+    transform:translateY(-6px) scale(1.012);
+  }
+  .forma-v3 .v3-nav.active {
+    box-shadow:inset 0 0 0 1px rgba(166,139,103,.14),0 6px 20px rgba(40,35,25,.035);
+  }
+}
+
+/* Focus and selection states are designed as part of the interface, not browser leftovers. */
+.forma-v3 ::selection {background:rgba(166,139,103,.22);color:inherit}
+.forma-v3 button:focus-visible,
+.forma-v3 a:focus-visible,
+.forma-v3 [role="button"]:focus-visible {
+  outline:1px solid var(--v3-accent,#a68b67);
+  box-shadow:0 0 0 5px rgba(166,139,103,.13);
+  border-radius:8px;
+}
+.forma-v3 .v3-content :is(input,textarea,select):focus {
+  transform:translateY(-1px);
+}
+.forma-v3 .v3-content :is(.ref-paper,.ref-project-card,.finance-month-card,.finance-category-card) {
+  transition:
+    transform .48s cubic-bezier(.16,1,.3,1),
+    box-shadow .48s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    background-color .35s ease;
+}
+
+/* Ambient accents react to the user's pointer without adding new UI chrome. */
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 .v3-main:after {
+    content:"";
+    position:fixed;
+    z-index:-1;
+    pointer-events:none;
+    inset:0 0 0 250px;
+    opacity:0;
+    background:radial-gradient(520px circle at var(--forma-pointer-x,50%) var(--forma-pointer-y,40%),rgba(177,145,104,.055),transparent 68%);
+    transition:opacity .35s ease;
+  }
+  .forma-v3 .v3-main:has(.v3-content:hover):after {opacity:1}
+}
+
+/* Avoid motion stacking on compact screens and keep the interface calm when requested. */
+@media(max-width:760px) {
+  .forma-v3 .v3-content {perspective:none}
+  .forma-v3 .ref-paper:hover,
+  .forma-v3 .home-command-grid>section:hover,
+  .forma-v3 .finance-month-card:hover,
+  .forma-v3 .finance-category-card:hover {transform:none;box-shadow:none}
+}
