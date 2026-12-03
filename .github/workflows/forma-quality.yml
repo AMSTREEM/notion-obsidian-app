@@ -3,9 +3,9 @@ name: FORMA quality checks
 on:
   workflow_dispatch:
   push:
-    branches: [forma-rebuild]
+    branches: [forma-rebuild, forma-motion-layer]
   pull_request:
-    branches: [main]
+    branches: [main, forma-rebuild]
 
 permissions:
   contents: read
