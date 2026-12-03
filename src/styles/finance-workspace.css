@@ -10,9 +10,9 @@
 .ref-finance .finance-category-card{display:grid;gap:10px}
 .ref-finance .finance-trend-card{height:100%}
 .ref-finance .finance-trend-chart{min-height:170px}
-.ref-finance .ref-ledger-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(100px,.7fr) auto;gap:8px}
+.ref-finance .ref-ledger-form{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(100px,.7fr) minmax(100px,.7fr) minmax(100px,.7fr) auto;gap:8px}
 .ref-finance .ref-ledger-form input,.ref-finance .ref-ledger-form select{min-width:0}
-.ref-finance .ref-ledger-row{display:grid;grid-template-columns:minmax(0,1fr) 100px 100px 80px auto;gap:10px;align-items:center}
+.ref-finance .ref-ledger-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 90px 80px 110px 24px;gap:10px;align-items:center}
 .ref-finance .finance-category-layout{grid-template-columns:minmax(110px,.8fr) minmax(0,1.2fr)}
 @media(max-width:1000px){.ref-finance{grid-template-columns:1fr}.ref-finance>.ref-finance-banner,.ref-finance>.ref-money-stats,.ref-finance>.finance-overview-grid,.ref-finance>.ref-paper,.ref-finance>.forma-finance-budgets,.ref-finance>.finance-trend-card{grid-column:1}.ref-finance .finance-overview-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 @media(max-width:700px){.ref-finance{display:flex;flex-direction:column;gap:10px}.ref-finance>*{width:100%;min-width:0}.ref-finance>.ref-money-stats{display:grid;grid-template-columns:1fr 1fr}.ref-finance .finance-overview-grid{grid-template-columns:1fr}.ref-finance .finance-category-layout{grid-template-columns:1fr}.ref-finance .ref-ledger-form{grid-template-columns:1fr 1fr}.ref-finance .ref-finance-banner{align-items:flex-start;flex-direction:column}.ref-finance .finance-trend-chart{min-height:140px}}
