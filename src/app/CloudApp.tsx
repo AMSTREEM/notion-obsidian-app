@@ -11,7 +11,7 @@ const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabase
 const STORAGE_KEYS = [
   'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.v2.entries','forma.v2.notes','forma.v2.review','forma.v2.learning','forma.v2.projects',
   'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
-  'forma.v3.tasks','forma.v3.goals','forma.v3.habits','forma.v3.notes','forma.v3.resources','forma.v3.study','forma.v3.assignments','forma.v3.projects','forma.v3.money','forma.v3.review',
+  'forma.v3.tasks','forma.v3.goals','forma.v3.habits','forma.v3.notes','forma.v3.resources','forma.v3.study','forma.v3.courses','forma.v3.classes','forma.v3.study-sessions','forma.v3.course-targets','forma.v3.exam-prep','forma.v3.semester','forma.v3.assignments','forma.v3.projects','forma.v3.money','forma.v3.review',
   'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills',
   'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources',
   'forma.appearance.preset','forma.appearance.dark','forma.calendar.layout','forma.walkthrough.completed'
