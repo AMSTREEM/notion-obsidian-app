@@ -21,7 +21,7 @@ type Props = {
   onCreateNote: () => void
   onCreateResource: () => void
   onSelectNote: (noteId: string) => void
-  onSelectTask: (taskId:string,date:string) => void
+  onSelectTask: (date:string) => void
   onSelectProject: (projectId:string) => void
   onSelectResource: (title:string) => void
 }
@@ -83,7 +83,7 @@ export default function CommandCentre(props: Props) {
 
           {props.tasks.length > 0 && <Command.Group heading="Tasks">
             {props.tasks.map(task => (
-              <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => props.onSelectTask(task.id,task.date))}>
+              <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => props.onSelectTask(task.date))}>
                 <span className={'forma-command-status ' + (task.done ? 'is-done' : '')}>{task.done ? '✓' : '○'}</span>
                 <span><b>{task.title}</b><small>{task.area} · {task.date} · {task.done ? 'Completed' : task.priority}</small></span>
               </Command.Item>
