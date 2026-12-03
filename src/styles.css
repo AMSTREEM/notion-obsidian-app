@@ -2554,3 +2554,17 @@ html[data-forma-theme="slate"] .forma-v3 .ref-cover{background:linear-gradient(1
  html[data-forma-theme] .forma-v3 .ref-cover-copy{max-width:86%}
  html[data-forma-theme] .forma-v3 .ref-cover-art{opacity:.22}
 }
+
+
+/* Clearer navigation: keep the four everyday destinations visible and group specialist areas. */
+.forma-v3 .v3-nav-more{margin-top:10px;border-top:1px solid var(--v3-line);border-radius:0;padding-top:10px;justify-content:flex-start}
+.forma-v3 .v3-nav-more small{margin-left:auto;color:var(--v3-muted);font-size:12px}
+.forma-v3 .v3-more-links{display:flex;flex-direction:column;gap:3px;padding-left:10px}
+.forma-v3 .v3-nav-secondary{height:39px;font-size:12px;color:var(--v3-muted)}
+.forma-v3 .v3-nav-secondary>span{font-size:14px}
+@media(max-width:700px){
+ .forma-v3 .v3-nav-more{margin:0 0 0 4px;padding:0 10px;border-top:0;border-left:1px solid var(--v3-line);border-radius:8px}
+ .forma-v3 .v3-nav-more small{margin-left:2px}
+ .forma-v3 .v3-more-links{flex-direction:row;align-items:center;gap:3px;padding:0 0 0 5px}
+ .forma-v3 .v3-nav-secondary{height:40px;padding:0 9px}
+}
