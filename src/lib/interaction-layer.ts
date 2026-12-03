@@ -96,17 +96,16 @@ function resetTouchDrag() {
 function installTouchDrag() {
   document.addEventListener('pointerdown', (event) => {
     if (event.pointerType !== 'touch' || !(event.target instanceof Element)) return
-    const item = event.target.closest<HTMLElement>('[data-forma-task-drag],[data-forma-project-drag]')
+    const item = event.target.closest<HTMLElement>('[data-forma-task-drag]')
     if (!item) return
     const taskId = item.dataset.formaTaskDrag
-    const projectId = item.dataset.formaProjectDrag
-    if (!taskId && !projectId) return
+    if (!taskId) return
 
     resetTouchDrag()
     const drag: TouchDrag = {
       item,
-      kind: taskId ? 'task' : 'project',
-      id: taskId || projectId || '',
+      kind: 'task',
+      id: taskId,
       startX: event.clientX,
       startY: event.clientY,
       timer: 0,
@@ -129,8 +128,14 @@ function installTouchDrag() {
       return
     }
     event.preventDefault()
-    const hovered = document.elementFromPoint(event.clientX, event.clientY)
-      ?.closest<HTMLElement>('[data-forma-drop-date],[data-forma-drop-status]') || undefined
+    const point = document.elementFromPoint(event.clientX, event.clientY)
+    const hovered = point?.closest<HTMLElement>('[data-forma-drop-date]') || undefined
+    const rail = point?.closest<HTMLElement>('.forma-scroll-rail')
+    if (rail) {
+      const bounds = rail.getBoundingClientRect()
+      if (event.clientX - bounds.left < 42) rail.scrollBy({ left: -14, behavior: 'auto' })
+      else if (bounds.right - event.clientX < 42) rail.scrollBy({ left: 14, behavior: 'auto' })
+    }
     if (hovered !== drag.target) {
       drag.target?.classList.remove('forma-drop-preview')
       drag.target = hovered
@@ -144,14 +149,9 @@ function installTouchDrag() {
     if (drag.active) {
       const target = document.elementFromPoint(event.clientX, event.clientY)
         ?.closest<HTMLElement>('[data-forma-drop-date],[data-forma-drop-status]')
-      if (drag.kind === 'task' && target?.dataset.formaDropDate) {
+      if (target?.dataset.formaDropDate) {
         window.dispatchEvent(new CustomEvent('forma:drop-task', {
           detail: { taskId: drag.id, date: target.dataset.formaDropDate },
-        }))
-      }
-      if (drag.kind === 'project' && target?.dataset.formaDropStatus) {
-        window.dispatchEvent(new CustomEvent('forma:drop-project', {
-          detail: { projectId: drag.id, status: target.dataset.formaDropStatus },
         }))
       }
     }
