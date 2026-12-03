@@ -1,17 +1,13 @@
 import { useState } from 'react'
+import { calculateBudgetRows, type BudgetRecord, type TransactionRecord } from '../lib/finance-budget'
 
-type Budget={id:string;category:string;monthlyLimit:number}
-type Transaction={id:string;title:string;amount:number;kind:'Income'|'Expense';date:string;category:string}
-type Props={budgets:Budget[];transactions:Transaction[];monthKey:string;formatMoney:(amount:number)=>string;onSave:(category:string,limit:number)=>void;onDelete:(id:string)=>void}
+type Props={budgets:BudgetRecord[];transactions:TransactionRecord[];monthKey:string;formatMoney:(amount:number)=>string;onSave:(category:string,limit:number)=>void;onDelete:(id:string)=>void}
 
 export default function FinanceBudgets({budgets,transactions,monthKey,formatMoney,onSave,onDelete}:Props){
   const [category,setCategory]=useState('General')
   const [limit,setLimit]=useState('')
   const submit=(event:React.FormEvent)=>{event.preventDefault();const amount=Number(limit);if(category.trim()&&Number.isFinite(amount)&&amount>0){onSave(category.trim(),amount);setLimit('')}}
-  const rows=budgets.map(budget=>{
-    const spent=transactions.filter(t=>t.kind==='Expense'&&t.date.startsWith(monthKey)&&(t.category.trim()||'General').toLowerCase()===budget.category.toLowerCase()).reduce((sum,t)=>sum+t.amount,0)
-    return {...budget,spent,remaining:budget.monthlyLimit-spent,progress:Math.min(100,Math.round(spent/budget.monthlyLimit*100))}
-  })
+  const rows=calculateBudgetRows(budgets,transactions,monthKey)
   const totalLimit=rows.reduce((sum,row)=>sum+row.monthlyLimit,0)
   const totalSpent=rows.reduce((sum,row)=>sum+row.spent,0)
   return <section className="forma-finance-budgets">
