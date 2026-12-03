@@ -301,12 +301,15 @@ export default function CloudApp() {
 
   const reloadCloudVersion = useCallback(async () => {
     if (!supabase || !workspaceId || !session?.user) return
-    const { data, error } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', workspaceId).maybeSingle()
+    const requestedUserId = session.user.id
+    const requestedWorkspaceId = workspaceId
+    const { data, error } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', requestedWorkspaceId).maybeSingle()
+    if (sessionUserId.current !== requestedUserId) return
     if (error || !data) { setMessage(error?.message || 'Could not retrieve the latest cloud version.'); return }
     const localBackup = {
       format: 'forma-conflict-backup',
       exportedAt: new Date().toISOString(),
-      workspaceId,
+      workspaceId: requestedWorkspaceId,
       reason: 'Automatic safety copy created before loading the latest cloud version',
       payload: readLocal()
     }
