@@ -5,5 +5,5 @@ export function formatFocusTime(totalSeconds:number):string{
 export function elapsedFocusMinutes(plannedMinutes:number,remainingSeconds:number):number{
   const planned=Math.max(0,Math.floor(Number.isFinite(plannedMinutes)?plannedMinutes:0))
   const remaining=Math.max(0,Math.floor(Number.isFinite(remainingSeconds)?remainingSeconds:0))
-  return Math.max(0,Math.min(planned,Math.round((planned*60-Math.min(planned*60,remaining))/60)))
+  return Math.max(0,Math.min(planned,Math.floor((planned*60-Math.min(planned*60,remaining))/60)))
 }
