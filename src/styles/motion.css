@@ -448,25 +448,25 @@
   from {opacity:1;transform:translateY(0) scale(1)}
   to {opacity:0;transform:translateY(5px) scale(.995)}
 }
-.forma-v3 [data-radix-dialog-content],
-.forma-v3 [data-radix-popover-content],
-.forma-v3 [data-radix-dropdown-menu-content],
-.forma-v3 [data-radix-select-content],
-.forma-v3 [cmdk-root] {
+[data-radix-dialog-content],
+[data-radix-popover-content],
+[data-radix-dropdown-menu-content],
+[data-radix-select-content],
+[cmdk-root] {
   transform-origin:var(--radix-popper-transform-origin,center);
   animation:formaPanelEnter .28s cubic-bezier(.16,1,.3,1) both;
 }
-.forma-v3 [data-radix-dialog-overlay] {
+[data-radix-dialog-overlay] {
   animation:formaOverlayIn .24s ease both;
 }
 @keyframes formaOverlayIn {
   from {opacity:0}
   to {opacity:1}
 }
-.forma-v3 [cmdk-item] {
+[cmdk-item] {
   transition:background-color .2s ease,color .2s ease,transform .2s var(--forma-motion-ease);
 }
-.forma-v3 [cmdk-item][aria-selected="true"] {
+[cmdk-item][aria-selected="true"] {
   transform:translateX(3px);
 }
 .forma-v3 :is(button,[role="tab"],[role="option"])[aria-pressed="true"],
@@ -501,19 +501,19 @@
   box-shadow:0 18px 40px rgba(35,34,28,.13);
   z-index:5;
 }
-.forma-v3 [data-sonner-toast] {
+[data-sonner-toast] {
   animation:formaPanelEnter .32s cubic-bezier(.16,1,.3,1) both;
 }
 .forma-v3 :is(.v3-task,.v3-record,.v3-note,.v3-list > *) + * {
   transition:margin .25s ease,transform .25s ease;
 }
 @media (prefers-reduced-motion:reduce) {
-  .forma-v3 [data-radix-dialog-content],
-  .forma-v3 [data-radix-popover-content],
-  .forma-v3 [data-radix-dropdown-menu-content],
-  .forma-v3 [data-radix-select-content],
-  .forma-v3 [cmdk-root],
-  .forma-v3 [data-sonner-toast],
+  [data-radix-dialog-content],
+  [data-radix-popover-content],
+  [data-radix-dropdown-menu-content],
+  [data-radix-select-content],
+  [cmdk-root],
+  [data-sonner-toast],
   .forma-v3 input[type="checkbox"]:checked,
   .forma-v3 input[type="radio"]:checked {
     animation:none!important;
