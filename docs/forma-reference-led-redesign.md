@@ -123,3 +123,25 @@ A workspace is not complete because a component exists. Each gate must be eviden
 - No schema migration, data reset, auth rewrite or production deploy.
 - No destructive removal of existing workflows simply to make the UI look cleaner.
 - No forced pixel-match claims for low-resolution reference screenshots; target feature, hierarchy, density, alignment and interaction fidelity.
+
+## Implementation checkpoint — staging
+
+The following changes are now on `forma-motion-layer` and have passed the Render production build for the preview service (44 unit tests, TypeScript project build and Vite production build):
+
+- **Home / Daily desk:** replaced the prior stacked Home page with a dedicated responsive command dashboard using actual tasks, habits, goals, notes, projects, classes, study sessions and assignments.
+- **Second Brain:** added an Overview destination and CODE workflow strip; dashboard panels for incoming captures, this week's tasks, projects in motion, recorded monthly income/expenses, PARA life areas and recently updated notes; saved views are connected to the existing workspace snapshot state; deep links from memory/other spaces can select a note.
+- **Student:** applied a contextual main/rail layout while preserving the existing semester, course, timetable, study-plan, exam-prep, workload and assignment records and controls.
+- **Finance:** applied a more structured dashboard grid for the monthly cash-flow and category view, budgets, six-month trend and transaction ledger; existing transaction and budget state remains the source of truth.
+- **Life & Work:** added a Life Dashboard overview that links to the existing Wheel of Life, journal/reviews, CRM, reading room, creator pipeline, money systems, and training/routines registers.
+- **Planner:** existing Day, Week, Month, Board and All views, date navigation, drag-to-reschedule, classes, study sessions and deadline rail were retained after inspection.
+- **Workroom:** existing Planning / Active / Paused / Done board, milestone checklists, project progress and project detail spaces were retained after inspection.
+- **Specialist registers:** existing CRM, reading/highlights, content pipeline, finance obligations, routines, travel itineraries, 12-week cycles and countdowns remain available through Life & Work.
+
+### Remaining gates — not signed off yet
+
+- Visual/browser screenshot comparison at desktop, tablet and mobile widths has not yet been completed in an interactive browser session.
+- Audit each page's exact reference-level information density, field/property completeness, empty states and interaction coverage; do not infer 100% from the component inventory.
+- Verify mobile shell and all theme combinations, including Dark Knight, Onyx, Burgundy, Amethyst, Black & Cyan, Porcelain, Sandstone and Slate.
+- Add Playwright workflow coverage and axe checks for the rebuilt workspaces, then run the browser suite.
+- Review current dependency audit findings; do not run breaking `npm audit fix --force`.
+- Toolkit adoption remains deferred until the feature and visual sign-off gates are complete. Existing installed packages should be reused; Penpot is a design tool rather than a runtime dependency.
