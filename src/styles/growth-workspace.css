@@ -1,0 +1,30 @@
+/* Growth — habit matrix and weekly rhythm adapt to every material theme */
+.ref-growth{--v3-accent:var(--theme-accent)}
+.ref-growth-intro{background:var(--theme-surface);border-color:var(--theme-line)}
+.ref-growth-intro h2 em{color:var(--theme-accent)}
+.ref-growth-number{border-color:var(--theme-line)}
+.ref-heatmap-labels span{color:var(--theme-muted)}
+.ref-heatmap-grid>div{border-color:var(--theme-line);background:var(--theme-soft)}
+.ref-heatmap-grid .heat-1{background:color-mix(in srgb,var(--theme-accent) 18%,var(--theme-surface));border-color:var(--theme-line)}
+.ref-heatmap-grid .heat-2{background:color-mix(in srgb,var(--theme-accent) 42%,var(--theme-surface));border-color:var(--theme-line)}
+.ref-heatmap-grid .heat-3{background:var(--theme-accent);border-color:var(--theme-accent)}
+.ref-heatmap-grid .heat-3 small{color:var(--theme-surface)}
+.growth-week-panel{background:var(--theme-surface);border:1px solid var(--theme-line)}
+.growth-week-total{border-color:var(--theme-line)}
+.growth-week-total b{color:var(--theme-accent)}
+.growth-week-total span,.growth-week-day>span,.growth-week-day>small,.growth-week-foot{color:var(--theme-muted)}
+.growth-week-chart{border-color:var(--theme-line)}
+.growth-week-bar{background:var(--theme-soft);border-color:var(--theme-line)}
+.growth-week-bar i{background:var(--theme-accent)}
+.growth-week-day>b{color:var(--theme-ink)}
+.growth-week-day.is-today>span{color:var(--theme-accent)}
+.growth-week-day.is-today .growth-week-bar{outline-color:var(--theme-accent)}
+.growth-habit-form select{border-color:var(--theme-line);background:var(--theme-surface);color:var(--theme-ink)}
+.growth-habit-target span{color:var(--theme-muted)}
+.growth-habit-meter{background:var(--theme-soft)}
+.growth-habit-meter i{background:var(--theme-accent)}
+.ref-growth .ref-habit-row,.ref-growth .ref-habit-checks button{border-color:var(--theme-line)}
+.ref-growth .ref-habit-row{background:var(--theme-surface)}
+.ref-growth .ref-habit-row:hover{background:var(--theme-soft)}
+.ref-growth .ref-habit-checks button{background:var(--theme-soft);color:var(--theme-ink)}
+.ref-growth .ref-habit-checks button.completed{background:var(--theme-accent);color:var(--theme-surface)}
