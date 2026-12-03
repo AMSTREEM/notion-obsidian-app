@@ -3,9 +3,9 @@ name: FORMA quality checks
 on:
   workflow_dispatch:
   push:
-    branches: [forma-rebuild, forma-obsidian-design]
+    branches: [forma-rebuild, forma-obsidian-design, forma-obsidian-atelier]
   pull_request:
-    branches: [main]
+    branches: [main, forma-rebuild]
 
 permissions:
   contents: read
