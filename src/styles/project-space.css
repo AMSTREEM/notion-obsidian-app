@@ -14,3 +14,7 @@
 @media(prefers-reduced-motion:reduce){.forma-project-space-overlay,.forma-project-space{animation:none}}
 
 .project-open-space{display:inline-flex;align-items:center;gap:5px;margin:2px 0 9px;padding:6px 9px;border:1px solid rgba(111,124,98,.3);border-radius:20px;background:rgba(237,239,230,.7);color:#68745d;font-size:7px;letter-spacing:.1em;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}.project-open-space:hover{transform:translateY(-1px);border-color:#87957a;background:#e7ebdf}
+
+
+.forma-project-area{display:inline-flex;align-items:center;gap:8px;margin-top:10px}.forma-project-area>span{font-size:8px;letter-spacing:.12em;color:var(--theme-muted,#888)}.forma-project-area select{max-width:220px;padding:6px 8px;border:1px solid var(--theme-line,rgba(128,128,128,.2));border-radius:5px;background:var(--theme-surface,transparent);color:var(--theme-ink,inherit);font-size:10px}
+@media(max-width:640px){.forma-project-area{align-items:flex-start;flex-direction:column}.forma-project-area select{max-width:100%;width:100%}}
