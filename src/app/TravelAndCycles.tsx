@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { CalendarDays, Plus } from 'lucide-react'
+import { Plus } from 'lucide-react'
 
 type Trip={id:string;title:string;destination:string;start:string;end:string;stay:string;budget:number;itinerary:string;memories:string}
 type Cycle={id:string;title:string;outcome:string;start:string;weeklyActions:string;completedWeeks:number}
