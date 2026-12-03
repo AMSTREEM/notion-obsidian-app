@@ -12,3 +12,4 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 import './styles/command-centre.css'
 import './styles/daily-briefing.css'
+import './styles/memory-resurfacing.css'
