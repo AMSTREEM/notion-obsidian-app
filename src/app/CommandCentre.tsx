@@ -21,6 +21,9 @@ type Props = {
   onCreateNote: () => void
   onCreateResource: () => void
   onSelectNote: (noteId: string) => void
+  onSelectTask: (taskId:string,date:string) => void
+  onSelectProject: (projectId:string) => void
+  onSelectResource: (title:string) => void
 }
 
 const destinations = [
@@ -80,7 +83,7 @@ export default function CommandCentre(props: Props) {
 
           {props.tasks.length > 0 && <Command.Group heading="Tasks">
             {props.tasks.map(task => (
-              <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => props.onNavigate('Planner'))}>
+              <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => props.onSelectTask(task.id,task.date))}>
                 <span className={'forma-command-status ' + (task.done ? 'is-done' : '')}>{task.done ? '✓' : '○'}</span>
                 <span><b>{task.title}</b><small>{task.area} · {task.date} · {task.done ? 'Completed' : task.priority}</small></span>
               </Command.Item>
@@ -97,7 +100,7 @@ export default function CommandCentre(props: Props) {
 
           {props.projects.length > 0 && <Command.Group heading="Projects">
             {props.projects.map(project => (
-              <Command.Item key={project.id} value={'project ' + project.title + ' ' + project.context + ' ' + project.status} onSelect={() => run(() => props.onNavigate('Workroom'))}>
+              <Command.Item key={project.id} value={'project ' + project.title + ' ' + project.context + ' ' + project.status} onSelect={() => run(() => props.onSelectProject(project.id))}>
                 <span className="forma-command-icon">◇</span><span><b>{project.title}</b><small>{project.context || 'Personal project'} · {project.status}</small></span>
               </Command.Item>
             ))}
@@ -121,7 +124,7 @@ export default function CommandCentre(props: Props) {
 
           {props.resources.length > 0 && <Command.Group heading="Saved resources">
             {props.resources.map(resource => (
-              <Command.Item key={resource.id} value={'resource ' + resource.title + ' ' + resource.kind + ' ' + resource.note} onSelect={() => run(() => props.onNavigate('Second Brain'))}>
+              <Command.Item key={resource.id} value={'resource ' + resource.title + ' ' + resource.kind + ' ' + resource.note} onSelect={() => run(() => props.onSelectResource(resource.title))}>
                 <span className="forma-command-icon">↗</span><span><b>{resource.title}</b><small>{resource.kind} · Saved reference</small></span>
               </Command.Item>
             ))}
