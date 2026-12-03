@@ -42,12 +42,12 @@ function scan(root: ParentNode = document) {
   if (!workspace) return
   workspace.classList.add('forma-scroll-reveal-enabled')
 
-  root.querySelectorAll(revealSelector).forEach((element) => {
+  const candidates = [...root.querySelectorAll(revealSelector)]\n  if (root instanceof Element && root.matches(revealSelector)) candidates.unshift(root)\n  candidates.forEach((element) => {
     if (observed.has(element)) return
     observed.add(element)
     element.classList.add('forma-scroll-reveal')
     element.setAttribute('data-forma-reveal', 'pending')
-    element.setAttribute('style', `${element.getAttribute('style') ?? ''};--forma-reveal-order:${revealOrder(element)}`)
+    ;(element as HTMLElement).style.setProperty('--forma-reveal-order', String(revealOrder(element)))
     if (!observer) {
       element.classList.add('is-in-view')
       element.setAttribute('data-forma-reveal', 'shown')
