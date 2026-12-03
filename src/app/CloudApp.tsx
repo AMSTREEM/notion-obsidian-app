@@ -9,8 +9,10 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
 const STORAGE_KEYS = [
-  'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes',
+  'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.v2.entries','forma.v2.notes','forma.v2.review','forma.v2.learning','forma.v2.projects',
   'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
+  'forma.v3.tasks','forma.v3.goals','forma.v3.habits','forma.v3.notes','forma.v3.resources','forma.v3.study','forma.v3.assignments','forma.v3.projects','forma.v3.money','forma.v3.review',
+  'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills',
   'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources',
   'forma.appearance.preset','forma.appearance.dark','forma.calendar.layout','forma.walkthrough.completed'
 ] as const
@@ -18,6 +20,7 @@ const STORAGE_KEYS = [
 // browser copies once when upgrading an older cloud snapshot that has no matching key.
 const LEGACY_LOCAL_KEYS = [
   'forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables',
+  'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills',
   'forma.work.content','forma.knowledge.sources','forma.appearance.preset','forma.appearance.dark',
   'forma.calendar.layout','forma.walkthrough.completed'
 ] as const
