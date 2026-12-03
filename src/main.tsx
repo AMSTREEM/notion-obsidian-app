@@ -11,6 +11,7 @@ import './styles/project-space.css'
 import './styles/motion.css'
 import './styles/reference-led-system.css'
 import './styles/reference-systems.css'
+import './styles/travel-cycles.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
