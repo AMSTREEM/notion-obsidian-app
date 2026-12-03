@@ -992,3 +992,43 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 /* Academic commitments are distinct from ordinary tasks in the home week */
 .ref-home-week-grid>button>i>em.academic{background:#c27a52;outline:1px solid #c27a52;outline-offset:1px}
 .ref-home-week-grid>button.is-today>i>em.academic{background:#f0bd91;outline-color:#f0bd91}
+
+
+/* Student semester command centre */
+.student-semester{margin:18px 0;background:#e9e4d8;border:1px solid #d8d0c2;padding:24px}
+.student-semester-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.student-semester-head h3{font:400 28px Georgia,serif;margin:7px 0 5px;color:#35352e}
+.student-semester-head p{font:12px/1.6 Georgia,serif;color:#777367;margin:0}
+.student-semester-count{display:flex;align-items:center;gap:10px;padding:5px 0 5px 18px;border-left:1px solid #cfc6b7}
+.student-semester-count b{font:38px Georgia,serif;color:#a45e40}
+.student-semester-count small{font:8px/1.5 'DM Mono',monospace;letter-spacing:.8px;color:#817b6e}
+.student-semester-layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px}
+.student-course-register,.student-class-planner{background:#f8f6f0;border:1px solid #dcd5c9;padding:17px;min-width:0}
+.student-mini-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:13px}
+.student-mini-heading>b{font:8px 'DM Mono',monospace;letter-spacing:1px;color:#716d62}
+.student-mini-heading>span{font:9px 'DM Mono',monospace;color:#9a9183}
+.student-course-form,.student-class-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:15px}
+.student-course-form input,.student-class-form input,.student-class-form select{width:100%;min-width:0;min-height:38px;border:1px solid #ded8cc;background:#fffefa;padding:9px 10px;font:11px Arial,sans-serif;color:#38382f;border-radius:0}
+.student-course-form input:first-child,.student-class-form select:first-child{grid-column:1/-1}
+.student-course-form button,.student-class-form button{min-height:38px;border:0;background:#34372f;color:#f8f3e8;font:8px 'DM Mono',monospace;letter-spacing:.6px;padding:9px 12px;cursor:pointer}
+.student-course-form button{grid-column:1/-1}
+.student-class-form>div{display:flex;gap:6px;min-width:0}
+.student-class-form>div input{flex:1}
+.student-class-form button:disabled{opacity:.4;cursor:not-allowed}
+.student-course-list{border-top:1px solid #e1dbd0}
+.student-course-list article{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e7e1d7;min-width:0}
+.student-course-list article>i{width:7px;height:34px;flex:none;background:#a45e40}
+.student-course-list article>div{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.student-course-list article b{font:14px Georgia,serif;color:#34352e;overflow-wrap:anywhere}
+.student-course-list article small{font:9px 'DM Mono',monospace;color:#8d877a;overflow-wrap:anywhere}
+.student-course-list article>button,.student-timetable-day>button{border:0;background:none;color:#a45e40;font:9px 'DM Mono',monospace;cursor:pointer}
+.student-course-empty{font:12px/1.6 Georgia,serif;color:#8b867a;margin:12px 0}
+.student-timetable{border-top:1px solid #e1dbd0}
+.student-timetable-day{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:9px;align-items:start;padding:10px 0;border-bottom:1px solid #e7e1d7}
+.student-timetable-day>span{font:8px 'DM Mono',monospace;color:#a45e40;padding-top:3px}
+.student-timetable-day>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.student-timetable-day article{border-left:2px solid #a45e40;background:#f0ece3;padding:7px 9px;min-width:0;display:flex;flex-direction:column;gap:4px}
+.student-timetable-day article b{font:12px Georgia,serif;color:#393a32;overflow-wrap:anywhere}
+.student-timetable-day article small{font:8px/1.5 'DM Mono',monospace;color:#8a8377}
+@media(max-width:850px){.student-semester-layout{grid-template-columns:1fr}}
+@media(max-width:560px){.student-semester{padding:15px 11px}.student-semester-head h3{font-size:23px}.student-course-register,.student-class-planner{padding:12px 10px}.student-course-form,.student-class-form{grid-template-columns:1fr}.student-course-form input:first-child,.student-class-form select:first-child,.student-course-form button{grid-column:auto}.student-timetable-day{grid-template-columns:30px minmax(0,1fr)}.student-timetable-day>button{grid-column:2;justify-self:end}.student-timetable-day>div{grid-template-columns:1fr}}
