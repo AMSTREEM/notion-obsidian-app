@@ -137,6 +137,13 @@ The following changes are now on `forma-motion-layer` and have passed the Render
 - **Workroom:** existing Planning / Active / Paused / Done board, milestone checklists, project progress and project detail spaces were retained after inspection.
 - **Specialist registers:** existing CRM, reading/highlights, content pipeline, finance obligations, routines, travel itineraries, 12-week cycles and countdowns remain available through Life & Work.
 
+
+- **Life-area relationships:** projects now have an explicit Area property; the Workroom creation form and Project Space can set it, note-to-project conversion preserves it, and Home / Second Brain area summaries use the relation rather than guessing from free text.
+- **Workroom interaction:** replaced the project board's mouse-only drag handlers with dnd-kit pointer and keyboard sensors, explicit stage drop zones, a status-select fallback and screen-reader move announcements.
+- **Finance:** added a separate income-source donut/category breakdown alongside the expense breakdown; the dashboard now gives income, expenses, budget and six-month trend their own visual spaces.
+- **Life & Work overview:** includes journey/cycle and template navigation in addition to the life wheel, CRM, reading, creator, money and training panels.
+- **Home motion:** uses a restrained Motion entrance and respects the reduced-motion preference.
+
 ### Remaining gates — not signed off yet
 
 - Visual/browser screenshot comparison at desktop, tablet and mobile widths has not yet been completed in an interactive browser session.
