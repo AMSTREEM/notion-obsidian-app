@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, CalendarDays, Check, CirclePlus, Heart, Layers, NotebookPen, Plus, Users, Wallet } from 'lucide-react'
+import { BookOpen, CalendarDays, Check, Heart, Layers, NotebookPen, Plus, Users, Wallet } from 'lucide-react'
 
 type Contact = { id:string; name:string; relationship:string; email:string; birthday:string; followUp:string; notes:string; lastContact:string }
 type JournalEntry = { id:string; date:string; category:string; title:string; body:string; kind:'Journal'|'Weekly review'|'Monthly review'|'Quarterly review'|'Yearly review' }
