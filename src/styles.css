@@ -1462,3 +1462,101 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
  .forma-v3 .ref-cover-copy{max-width:84%}
 }
 @media(prefers-reduced-motion:reduce){.forma-v3 *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+
+/* Dark-material pass for the detailed life-area workspaces */
+.forma-v3 .ref-planner-banner,.forma-v3 .ref-growth-intro,.forma-v3 .ref-student-banner,
+.forma-v3 .ref-student-banner,.forma-v3 .ref-work-banner,.forma-v3 .ref-finance-banner{
+ background:#1c1e22;border:1px solid #36383e;color:#f2eee5
+}
+.forma-v3 .ref-planner-banner h2,.forma-v3 .ref-growth-intro h2,.forma-v3 .ref-student-banner h2,
+.forma-v3 .ref-work-banner h2,.forma-v3 .ref-finance-banner h2{color:#f2eee5}
+.forma-v3 .ref-planner-banner p,.forma-v3 .ref-growth-intro p,.forma-v3 .ref-student-banner p,
+.forma-v3 .ref-work-banner p,.forma-v3 .ref-finance-banner p{color:#aaa69d}
+.forma-v3 .ref-planner-total,.forma-v3 .ref-growth-number,.forma-v3 .ref-work-count,
+.forma-v3 .ref-net-number,.forma-v3 .ref-student-summary{border-color:#41434a}
+.forma-v3 .ref-planner-total b,.forma-v3 .ref-growth-number b,.forma-v3 .ref-work-count b,
+.forma-v3 .ref-net-number b,.forma-v3 .ref-student-summary b{color:#f2eee5}
+.forma-v3 .ref-planner-total span,.forma-v3 .ref-growth-number span,.forma-v3 .ref-work-count span,
+.forma-v3 .ref-net-number span,.forma-v3 .ref-student-summary span{color:#aaa69d}
+.forma-v3 .ref-planner-controls,.forma-v3 .ref-calendar-wrap,.forma-v3 .ref-weekdays,
+.forma-v3 .ref-month-days button,.forma-v3 .ref-week-columns>button{border-color:#35373d}
+.forma-v3 .ref-planner-controls{background:#191b1f}
+.forma-v3 .ref-tabs{background:#25272c}
+.forma-v3 .ref-tabs button{color:#b6b2a9}
+.forma-v3 .ref-tabs button.active{background:#c6a875;color:#171613}
+.forma-v3 .ref-date-controls button,.forma-v3 .ref-month-days button span,
+.forma-v3 .ref-week-columns>button span{color:var(--v3-accent)}
+.forma-v3 .ref-date-controls b,.forma-v3 .ref-month-days button b{color:#eeeae1}
+.forma-v3 .ref-month-days button.selected,.forma-v3 .ref-week-columns>button.today{background:#292b30}
+.forma-v3 .ref-week-columns>button i{background:#292b30;color:#e6e1d7}
+.forma-v3 .ref-task-rail{background:#191b1f;color:#f2eee5}
+.forma-v3 .ref-task-form,.forma-v3 .ref-task-form-row{border-color:#35373d}
+.forma-v3 .ref-action-button{background:var(--v3-accent);color:#171613;border-radius:7px}
+.forma-v3 .ref-area-grid button{background:#1b1d21;border-color:#34363b;color:#f2eee5}
+.forma-v3 .ref-area-grid button b{color:#f2eee5}
+.forma-v3 .ref-area-grid button>span,.forma-v3 .ref-area-grid button i{color:var(--v3-accent)}
+.forma-v3 .ref-area-grid button small{color:#aaa69d}
+.forma-v3 .ref-plain-row,.forma-v3 .ref-quick-links>button,.forma-v3 .ref-habit-row,
+.forma-v3 .ref-goal-row,.forma-v3 .ref-course-row,.forma-v3 .ref-deadline-row{border-color:#35373d;color:#eeeae1}
+.forma-v3 .ref-plain-row small,.forma-v3 .ref-habit-row small,.forma-v3 .ref-goal-row small,
+.forma-v3 .ref-course-row small,.forma-v3 .ref-deadline-row small{color:#aaa69d}
+.forma-v3 .ref-quick-links>button{color:#eeeae1}
+.forma-v3 .ref-growth{background:transparent;color:#f2eee5}
+.forma-v3 .ref-heatmap-grid>div{background:#22252a;border-color:#383b40}
+.forma-v3 .ref-heatmap-grid .heat-1{background:#263b31;border-color:#314b3d}
+.forma-v3 .ref-heatmap-grid .heat-2{background:#38684e;border-color:#38684e}
+.forma-v3 .ref-heatmap-grid .heat-3{background:#4e9872;border-color:#4e9872}
+.forma-v3 .ref-heatmap-grid small,.forma-v3 .ref-heatmap-labels span,
+.forma-v3 .ref-heatmap-legend{color:#aaa69d}
+.forma-v3 .ref-student-grid,.forma-v3 .ref-growth-columns,.forma-v3 .ref-brain-library,
+.forma-v3 .ref-work-board,.forma-v3 .ref-finance-grid{color:#f2eee5}
+.forma-v3 .ref-student-form,.forma-v3 .ref-deadline-form,.forma-v3 .ref-inline-form,
+.forma-v3 .ref-goal-form,.forma-v3 .ref-brain-form,.forma-v3 .ref-project-form,
+.forma-v3 .ref-ledger-form{color:#f2eee5}
+.forma-v3 .ref-student-form input,.forma-v3 .ref-deadline-form input,.forma-v3 .ref-deadline-form select,
+.forma-v3 .ref-brain-form input,.forma-v3 .ref-brain-form select,.forma-v3 .ref-brain-form textarea,
+.forma-v3 .ref-project-form input,.forma-v3 .ref-ledger-form input,.forma-v3 .ref-ledger-form select,
+.forma-v3 .ref-task-form input,.forma-v3 .ref-task-form select,.forma-v3 .ref-inline-form input,
+.forma-v3 .ref-inline-form select,.forma-v3 .ref-goal-form input{background:#141619;border-color:#3b3d43;color:#f2eee5}
+.forma-v3 .ref-student-form button,.forma-v3 .ref-deadline-form .ref-action-button,
+.forma-v3 .ref-inline-form button{background:var(--v3-accent);color:#171613}
+.forma-v3 .ref-course-row select{background:#141619;border-color:#3b3d43;color:#f2eee5}
+.forma-v3 .ref-date-chip{background:#202a32;color:#a8bdd5}
+.forma-v3 .ref-brain{background:#19171f;border:1px solid #393342;color:#f2eee5}
+.forma-v3 .ref-brain-cover{background:radial-gradient(ellipse at 80% 30%,#433954 0,#292431 34%,#1b1a20 72%);border-color:#474052}
+.forma-v3 .ref-brain-cover h2 em,.forma-v3 .ref-brain .ref-eyebrow{color:#c0a9e0}
+.forma-v3 .ref-para-grid{border-color:#45404d}
+.forma-v3 .ref-para-grid button{background:#24212b;border-color:#45404d}
+.forma-v3 .ref-para-grid button>span,.forma-v3 .ref-para-grid button>i,
+.forma-v3 .ref-para-grid button>strong{color:#c0a9e0}
+.forma-v3 .ref-brain .ref-paper,.forma-v3 .ref-note-database article{background:#211f27;border-color:#45404d;color:#f2eee5}
+.forma-v3 .ref-note-database article>span,.forma-v3 .ref-note-database article>button{color:#c0a9e0}
+.forma-v3 .ref-work-board .ref-work-column{background:#1c1e22;border-color:#36383e}
+.forma-v3 .ref-work-column-head{border-color:#36383e}
+.forma-v3 .ref-work-column-head b,.forma-v3 .ref-project-card h3{color:#f2eee5}
+.forma-v3 .ref-project-card{background:#24262b;border-color:#3b3d43}
+.forma-v3 .ref-project-card p{color:#aaa69d}
+.forma-v3 .ref-project-card>span{color:#d0a878}
+.forma-v3 .ref-project-card select{background:#141619;border-color:#3b3d43;color:#f2eee5}
+.forma-v3 .ref-net-number{color:#f2eee5}
+.forma-v3 .ref-insight-banner{background:#1d1c22;border-color:#3a3742;color:#f2eee5}
+.forma-v3 .ref-insight-banner h2{color:#f2eee5}
+.forma-v3 .ref-insight-banner h2 em{color:#c0a9e0}
+.forma-v3 .ref-insight-banner p{color:#aaa69d}
+@media(max-width:700px){
+ .forma-v3 .ref-planner-banner,.forma-v3 .ref-growth-intro,.forma-v3 .ref-student-banner,
+ .forma-v3 .ref-work-banner,.forma-v3 .ref-finance-banner{align-items:flex-start;flex-direction:column;gap:12px;padding:17px}
+ .forma-v3 .ref-planner-total,.forma-v3 .ref-growth-number,.forma-v3 .ref-work-count,
+ .forma-v3 .ref-net-number,.forma-v3 .ref-student-summary{border-left:0;border-top:1px solid #41434a;padding:10px 0 0;width:100%}
+ .forma-v3 .ref-planner-content{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .ref-calendar-wrap{padding:12px 8px;border-right:0}
+ .forma-v3 .ref-month-days button{height:58px;padding:5px}
+ .forma-v3 .ref-week-columns{min-height:260px}
+ .forma-v3 .ref-week-columns>button{padding:6px 3px}
+ .forma-v3 .ref-growth-columns,.forma-v3 .ref-student-grid,.forma-v3 .ref-brain-library{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .ref-work-board{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .ref-para-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .ref-note-database{grid-template-columns:minmax(0,1fr)}
+ .forma-v3 .ref-project-form,.forma-v3 .ref-inline-form,.forma-v3 .ref-goal-form{grid-template-columns:minmax(0,1fr)}
+}
