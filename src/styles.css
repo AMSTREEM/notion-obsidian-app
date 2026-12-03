@@ -1750,3 +1750,64 @@ html[data-forma-theme] .forma-v3 .ref-home .ref-art-arch{
 html[data-forma-theme] .forma-v3 .ref-home .ref-cover :where(span,p,small,b,strong){
   text-shadow:none;
 }
+
+
+/* FORMA Home hero — individually art-directed tonal palettes.
+   Each cover stays within its selected theme, using layered shades rather
+   than a flat fill or a generic one-size-fits-all gradient. */
+:root[data-forma-theme="onyx"]{--cover-a:#292826;--cover-b:#35332f;--cover-c:#171716;--cover-glow:rgba(190,184,171,.18);--cover-edge:#5a554d}
+:root[data-forma-theme="burgundy"]{--cover-a:#32101e;--cover-b:#501b30;--cover-c:#190810;--cover-glow:rgba(220,105,145,.2);--cover-edge:#78344d}
+:root[data-forma-theme="amethyst"]{--cover-a:#211735;--cover-b:#382750;--cover-c:#100d20;--cover-glow:rgba(177,139,239,.24);--cover-edge:#594477}
+:root[data-forma-theme="black-burgundy"]{--cover-a:#1b1015;--cover-b:#321522;--cover-c:#090708;--cover-glow:rgba(203,43,85,.22);--cover-edge:#5b2a3b}
+:root[data-forma-theme="black-cyan"]{--cover-a:#0d1d27;--cover-b:#153344;--cover-c:#05090d;--cover-glow:rgba(0,180,240,.22);--cover-edge:#28566b}
+:root[data-forma-theme="dark-knight"]{--cover-a:#11151b;--cover-b:#202833;--cover-c:#030405;--cover-glow:rgba(161,180,204,.2);--cover-edge:#394554}
+:root[data-forma-theme="porcelain"]{--cover-a:#ffffff;--cover-b:#f0f1f2;--cover-c:#e2e4e6;--cover-glow:rgba(95,105,118,.12);--cover-edge:#c9cdd1}
+:root[data-forma-theme="sandstone"]{--cover-a:#fffdf8;--cover-b:#eee5d7;--cover-c:#d9c9b3;--cover-glow:rgba(174,111,69,.17);--cover-edge:#c9b69c}
+:root[data-forma-theme="slate"]{--cover-a:#ffffff;--cover-b:#e8f0f5;--cover-c:#cbdce7;--cover-glow:rgba(0,132,200,.17);--cover-edge:#b5cbd9}
+
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover{
+  isolation:isolate;
+  background:linear-gradient(118deg,var(--cover-a) 0%,var(--cover-b) 56%,var(--cover-c) 100%)!important;
+  border-color:var(--cover-edge)!important;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--theme-ink) 9%,transparent),0 18px 44px color-mix(in srgb,var(--theme-bg) 30%,transparent);
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover::before{
+  z-index:0;
+  background:
+    radial-gradient(ellipse at 78% 24%,var(--cover-glow) 0%,transparent 43%),
+    radial-gradient(ellipse at 96% 100%,color-mix(in srgb,var(--theme-accent-2) 19%,transparent),transparent 47%),
+    repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--theme-ink) 2.2%,transparent) 8px 9px),
+    linear-gradient(112deg,var(--cover-a) 0%,var(--cover-b) 58%,var(--cover-c) 100%)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-top,
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-bottom,
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-art>span{
+  color:var(--theme-muted)!important;
+}
+html[data-forma-theme="porcelain"] .forma-v3 .ref-home .ref-cover-top,
+html[data-forma-theme="sandstone"] .forma-v3 .ref-home .ref-cover-top,
+html[data-forma-theme="slate"] .forma-v3 .ref-home .ref-cover-top,
+html[data-forma-theme="porcelain"] .forma-v3 .ref-home .ref-cover-bottom,
+html[data-forma-theme="sandstone"] .forma-v3 .ref-home .ref-cover-bottom,
+html[data-forma-theme="slate"] .forma-v3 .ref-home .ref-cover-bottom,
+html[data-forma-theme="porcelain"] .forma-v3 .ref-home .ref-cover-art>span,
+html[data-forma-theme="sandstone"] .forma-v3 .ref-home .ref-cover-art>span,
+html[data-forma-theme="slate"] .forma-v3 .ref-home .ref-cover-art>span{
+  color:var(--theme-muted)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy h2{color:var(--theme-ink)!important}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy h2 em,
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy .ref-eyebrow{color:var(--theme-accent)!important}
+html[data-forma-theme] .forma-v3 .ref-home .ref-cover-copy p{color:var(--theme-muted)!important}
+html[data-forma-theme] .forma-v3 .ref-home .ref-art-sun{
+  background:linear-gradient(145deg,color-mix(in srgb,var(--theme-accent) 84%,white),var(--theme-accent-2))!important;
+  opacity:.78;
+  box-shadow:0 0 64px var(--cover-glow)!important;
+}
+html[data-forma-theme] .forma-v3 .ref-home .ref-art-arch{
+  border-color:color-mix(in srgb,var(--theme-ink) 35%,transparent)!important;
+  background:linear-gradient(100deg,color-mix(in srgb,var(--theme-accent) 9%,transparent),color-mix(in srgb,var(--theme-ink) 5%,transparent))!important;
+}
+html[data-forma-theme="porcelain"] .forma-v3 .ref-home .ref-cover-copy h2,
+html[data-forma-theme="sandstone"] .forma-v3 .ref-home .ref-cover-copy h2,
+html[data-forma-theme="slate"] .forma-v3 .ref-home .ref-cover-copy h2{color:var(--theme-ink)!important}
