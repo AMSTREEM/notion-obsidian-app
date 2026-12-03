@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { elapsedFocusMinutes, formatFocusTime } from '../lib/focus-timer'
 
 export type FocusSession = {
   id:string
@@ -12,7 +13,6 @@ export type FocusSession = {
 type Props={active:boolean;onClose:()=>void;sessions:FocusSession[];onSaveSession:(session:FocusSession)=>void}
 
 const presets=[25,45,60,90]
-const formatTime=(seconds:number)=>String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
 
 export default function FocusRoom({active,onClose,sessions,onSaveSession}:Props){
   const [duration,setDuration]=useState(45)
@@ -46,8 +46,8 @@ export default function FocusRoom({active,onClose,sessions,onSaveSession}:Props)
   const reset=()=>{setRunning(false);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false)}
   const finish=()=>{
     if(!startedAt)return
-    const elapsed=Math.max(0,duration*60-remaining)
-    if(elapsed>=60)onSaveSession({id:crypto.randomUUID(),startedAt,completedAt:new Date().toISOString(),plannedMinutes:duration,actualMinutes:Math.max(1,Math.round(elapsed/60)),completed:remaining===0,intention:intention.trim()})
+    const actualMinutes=elapsedFocusMinutes(duration,remaining)
+    if(actualMinutes>=1)onSaveSession({id:crypto.randomUUID(),startedAt,completedAt:new Date().toISOString(),plannedMinutes:duration,actualMinutes,completed:remaining===0,intention:intention.trim()})
     setRunning(false);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false)
   }
   const chooseDuration=(minutes:number)=>{if(running||startedAt)return;setDuration(minutes);setRemaining(minutes*60);setCompletedPulse(false)}
@@ -63,7 +63,7 @@ export default function FocusRoom({active,onClose,sessions,onSaveSession}:Props)
       <h1>{completedPulse?'You made space.':running?'Stay with the work.':startedAt?'Take your time.':'Enter the quiet.'}</h1>
       <p className="forma-focus-subtitle">{completedPulse?'Your focus session has been recorded.':'One intention. One session. No need to rush.'}</p>
       <label className="forma-focus-intention"><span>WHAT DESERVES YOUR ATTENTION?</span><input autoFocus value={intention} onChange={event=>setIntention(event.target.value)} placeholder="Name the work you want to give your attention to…" maxLength={100}/></label>
-      <div className={'forma-focus-clock '+(running?'is-running':'')}><div className="forma-focus-clock-ring" style={{'--focus-progress':progress+'%'} as React.CSSProperties}><div className="forma-focus-clock-inner"><span>{formatTime(remaining)}</span><small>{running?'FOCUSING':startedAt?'PAUSED':'MINUTES OF QUIET'}</small></div></div></div>
+      <div className={'forma-focus-clock '+(running?'is-running':'')}><div className="forma-focus-clock-ring" style={{'--focus-progress':progress+'%'} as React.CSSProperties}><div className="forma-focus-clock-inner"><span>{formatFocusTime(remaining)}</span><small>{running?'FOCUSING':startedAt?'PAUSED':'MINUTES OF QUIET'}</small></div></div></div>
       <div className="forma-focus-presets" aria-label="Choose session length">{presets.map(minutes=><button key={minutes} type="button" disabled={Boolean(startedAt)} className={duration===minutes?'active':''} onClick={()=>chooseDuration(minutes)}>{minutes}<small>MIN</small></button>)}</div>
       <div className="forma-focus-controls">{!running?<button type="button" className="forma-focus-primary" onClick={start}>{startedAt?'RESUME SESSION':'BEGIN FOCUS'} <span>↗</span></button>:<button type="button" className="forma-focus-primary" onClick={()=>setRunning(false)}>PAUSE SESSION <span>Ⅱ</span></button>}{startedAt&&<button type="button" className="forma-focus-secondary" onClick={finish}>FINISH EARLY</button>}{(running||startedAt)&&<button type="button" className="forma-focus-secondary" onClick={reset}>RESET</button>}</div>
       <div className="forma-focus-footnote">NO STREAKS. NO PRESSURE. JUST THE WORK IN FRONT OF YOU.</div>
