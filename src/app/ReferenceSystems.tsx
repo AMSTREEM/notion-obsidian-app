@@ -13,13 +13,14 @@ type Debt = { id:string; name:string; balance:number; dueDate:string; notes:stri
 type Investment = { id:string; name:string; type:string; amount:number; date:string; notes:string }
 type Workout = { id:string; date:string; exercise:string; sets:number; reps:number; load:number; notes:string }
 type Routine = { id:string; title:string; area:string; days:string[]; completed:string[]; active:boolean }
-type Data = { contacts:Contact[]; journal:JournalEntry[]; lifeScores:Record<string,number>; books:Book[]; content:ContentItem[]; accounts:Account[]; accountEntries:AccountEntry[]; subscriptions:Subscription[]; debts:Debt[]; investments:Investment[]; workouts:Workout[]; routines:Routine[] }
+type Vision = {id:string;title:string;area:string;description:string;imageUrl:string;targetDate:string}
+type Data = { contacts:Contact[]; journal:JournalEntry[]; lifeScores:Record<string,number>; books:Book[]; content:ContentItem[]; accounts:Account[]; accountEntries:AccountEntry[]; subscriptions:Subscription[]; debts:Debt[]; investments:Investment[]; workouts:Workout[]; routines:Routine[]; visions:Vision[] }
 type Props={projects:Array<{id:string;title:string}>}
 const storageKey='forma.v3.reference-systems'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const uid=()=>crypto.randomUUID()
 const areas=['Mind & Knowledge','Education & Enterprise','Health & Energy','Wealth','Relationships','Inner Life & Direction']
-const empty:Data={contacts:[],journal:[],lifeScores:{},books:[],content:[],accounts:[],accountEntries:[],subscriptions:[],debts:[],investments:[],workouts:[],routines:[]}
+const empty:Data={contacts:[],journal:[],lifeScores:{},books:[],content:[],accounts:[],accountEntries:[],subscriptions:[],debts:[],investments:[],workouts:[],routines:[],visions:[]}
 function read():Data{try{const raw=localStorage.getItem(storageKey);return raw?{...empty,...JSON.parse(raw)}:empty}catch{return empty}}
 const money=(n:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n)
 const dateLabel=(value:string)=>value?new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'No date'
