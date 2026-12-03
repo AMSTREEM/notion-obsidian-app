@@ -25,4 +25,16 @@ describe('moveTaskToDate', () => {
     const tasks = [{ id: 'one', title: 'Read', date: '2026-12-03' }]
     expect(moveTaskToDate(tasks, 'one', '2026-12-03')[0]).toBe(tasks[0])
   })
+
+  it('moves a project between workflow stages without changing its other fields', async () => {
+    const { moveProjectToStatus } = await import('./planner-dnd')
+    const projects = [
+      { id: 'atlas', title: 'Atlas', status: 'Planning' as const, next: 'Define scope' },
+      { id: 'forma', title: 'Forma', status: 'Active' as const, next: 'Polish UI' },
+    ]
+    expect(moveProjectToStatus(projects, 'atlas', 'Active')).toEqual([
+      { ...projects[0], status: 'Active' },
+      projects[1],
+    ])
+  })
 })
