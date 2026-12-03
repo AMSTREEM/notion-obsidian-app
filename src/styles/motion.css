@@ -437,3 +437,85 @@
   .forma-v3 .forma-control-ripple {display:none}
   .forma-v3 .forma-scroll-rail {scroll-behavior:auto;scroll-snap-type:none}
 }
+
+
+/* STRUCTURAL INTERACTIONS — opening, selecting, sorting and filtering feel intentional. */
+@keyframes formaPanelEnter {
+  from {opacity:0;transform:translateY(9px) scale(.992);filter:blur(2px)}
+  to {opacity:1;transform:translateY(0) scale(1);filter:blur(0)}
+}
+@keyframes formaPanelExit {
+  from {opacity:1;transform:translateY(0) scale(1)}
+  to {opacity:0;transform:translateY(5px) scale(.995)}
+}
+.forma-v3 [data-radix-dialog-content],
+.forma-v3 [data-radix-popover-content],
+.forma-v3 [data-radix-dropdown-menu-content],
+.forma-v3 [data-radix-select-content],
+.forma-v3 [cmdk-root] {
+  transform-origin:var(--radix-popper-transform-origin,center);
+  animation:formaPanelEnter .28s cubic-bezier(.16,1,.3,1) both;
+}
+.forma-v3 [data-radix-dialog-overlay] {
+  animation:formaOverlayIn .24s ease both;
+}
+@keyframes formaOverlayIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+.forma-v3 [cmdk-item] {
+  transition:background-color .2s ease,color .2s ease,transform .2s var(--forma-motion-ease);
+}
+.forma-v3 [cmdk-item][aria-selected="true"] {
+  transform:translateX(3px);
+}
+.forma-v3 :is(button,[role="tab"],[role="option"])[aria-pressed="true"],
+.forma-v3 :is(button,[role="tab"],[role="option"])[aria-selected="true"] {
+  box-shadow:inset 0 0 0 1px rgba(166,139,103,.18);
+}
+.forma-v3 :is(button,[aria-expanded="true"]) {
+  transition:background-color .24s ease,color .24s ease,transform .24s var(--forma-motion-ease);
+}
+.forma-v3 input[type="checkbox"],
+.forma-v3 input[type="radio"] {
+  accent-color:var(--v3-accent,#a45c3c);
+  transition:accent-color .2s ease,transform .2s var(--forma-motion-ease);
+}
+.forma-v3 input[type="checkbox"]:checked,
+.forma-v3 input[type="radio"]:checked {
+  animation:formaCheckPop .24s cubic-bezier(.16,1,.3,1);
+}
+@keyframes formaCheckPop {
+  0% {transform:scale(.82)}
+  65% {transform:scale(1.14)}
+  100% {transform:scale(1)}
+}
+.forma-v3 :is(.v3-task,.v3-record,.v3-note,[draggable="true"]) {
+  transition:transform .28s var(--forma-motion-ease),box-shadow .28s ease,background-color .25s ease,border-color .25s ease;
+}
+.forma-v3 [draggable="true"] {cursor:grab}
+.forma-v3 [draggable="true"]:active {cursor:grabbing}
+.forma-v3 [aria-grabbed="true"],
+.forma-v3 .is-dragging {
+  transform:scale(1.018) rotate(.35deg);
+  box-shadow:0 18px 40px rgba(35,34,28,.13);
+  z-index:5;
+}
+.forma-v3 [data-sonner-toast] {
+  animation:formaPanelEnter .32s cubic-bezier(.16,1,.3,1) both;
+}
+.forma-v3 :is(.v3-task,.v3-record,.v3-note,.v3-list > *) + * {
+  transition:margin .25s ease,transform .25s ease;
+}
+@media (prefers-reduced-motion:reduce) {
+  .forma-v3 [data-radix-dialog-content],
+  .forma-v3 [data-radix-popover-content],
+  .forma-v3 [data-radix-dropdown-menu-content],
+  .forma-v3 [data-radix-select-content],
+  .forma-v3 [cmdk-root],
+  .forma-v3 [data-sonner-toast],
+  .forma-v3 input[type="checkbox"]:checked,
+  .forma-v3 input[type="radio"]:checked {
+    animation:none!important;
+  }
+}
