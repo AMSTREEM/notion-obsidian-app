@@ -11,7 +11,7 @@ export function localMonthKey(date: Date = new Date()): string {
 
 export function studyDurationMinutes(start: string, end: string): number {
   const parse = (value: string) => {
-    if (!/^([01]\d|2[0-3]):[0-5]\\d$/.test(value)) return null
+    if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(value)) return null
     const [hours, minutes] = value.split(':').map(Number)
     return hours * 60 + minutes
   }
