@@ -20,7 +20,7 @@ export function selectResurfacedMemories(today:string,notes:MemoryNote[],project
     if(project){reasons.push('Supports '+project.title);score+=5}
     if(learning){reasons.push('Connected to '+learning.title);score+=4}
     if(note.area&&activeAreas.has(note.area)){reasons.push('Relevant to '+note.area);score+=3}
-    if(ageDays>=14&&!reasons.length){reasons.push('An older idea worth revisiting');score+=1}
+    if(ageDays>=14&&!reasons.length&&!note.projectId&&!note.studyId&&!note.area){reasons.push('An older idea worth revisiting');score+=1}
     return {note,ageDays,reasons,score}
   }).filter(item=>item.ageDays>=7&&item.reasons.length>0)
     .sort((a,b)=>b.score-a.score||b.ageDays-a.ageDays)
