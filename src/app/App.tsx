@@ -84,9 +84,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const dateShift=(value:string,amount:number,unit:'day'|'month'='day')=>{const d=new Date(value+'T12:00:00');if(unit==='month'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+amount);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+amount);return localDateKey(d)}
  const weekStart=(value:string)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return localDateKey(d)}
  const completed=tasks.filter(t=>t.done).length, todayTasks=tasks.filter(t=>t.date===today), dueTasks=tasks.filter(t=>!t.done&&t.date<=today), income=transactions.filter(t=>t.kind==='Income').reduce((s,t)=>s+t.amount,0),expenses=transactions.filter(t=>t.kind==='Expense').reduce((s,t)=>s+t.amount,0)
- const todayDone=todayTasks.filter(t=>t.done).length,todayProgress=todayTasks.length?Math.round(todayDone/todayTasks.length*100):0
- const overdueTasks=tasks.filter(t=>!t.done&&t.date<today),priorityTasks=tasks.filter(t=>!t.done&&t.date<=today&&t.priority==='High').length
- const practicesToday=habits.filter(h=>h.days.includes(today)).length,activeProjects=projects.filter(p=>p.status==='Active').length
+ const activeProjects=projects.filter(p=>p.status==='Active').length
  const insightDays=Array.from({length:28},(_,i)=>dateShift(today,i-27))
  const habitActivity=insightDays.map(date=>({date,count:habits.filter(h=>h.days.includes(date)).length+challenges.filter(c=>c.completedDays.includes(date)).length}))
  const activeHabitDays=habitActivity.filter(d=>d.count>0).length
@@ -149,7 +147,6 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const homeWeekDays=Array.from({length:7},(_,i)=>dateShift(weekStart(today),i))
  const homeUpcoming=tasks.filter(t=>!t.done&&t.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6)
  const homeUpcomingAssignments=assignments.filter(a=>a.status==='Upcoming'&&a.dueDate>=today).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,4)
- const homeDueToday=assignments.filter(a=>a.status==='Upcoming'&&a.dueDate===today).length
  const homeFocusTasks=todayTasks.filter(t=>!t.done).sort((x,y)=>(x.priority==='High'?-1:y.priority==='High'?1:0)).slice(0,4)
  const homeTodayClasses=classes.filter(x=>x.day===new Date(today+'T12:00:00').toLocaleDateString(undefined,{weekday:'long'})).sort((x,y)=>x.start.localeCompare(y.start))
  const homeTodayStudy=studySessions.filter(x=>x.date===today&&!x.done).sort((x,y)=>x.start.localeCompare(y.start))
