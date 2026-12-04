@@ -4,10 +4,10 @@ This is an implementation reference for the 93-image rebuild, not a substitute f
 
 ## Inspiration sources and how FORMA uses them
 
-- **MotionSites** — study complete page composition and app UI prompts as a system: layout grid, typography, surface treatment, interaction details, timing, and responsive behavior. FORMA should borrow the discipline of a coherent composition, not copy a landing-page hero into every workspace.
-- **Kinetics by Colorion** — use spring-driven feedback for controls, panels, selection, and drag targets. Motion should respond to interruption and state changes rather than replaying long fixed animations. Prefer the existing Motion library and CSS tokens; do not add a second animation runtime for individual snippets.
-- **Land-book** — compare whole-page hierarchy, density, typography, section sequencing, and responsive page composition. Use complete product pages as references, not isolated decorative cards.
-- **60fps.design** — inspect real interaction recordings frame by frame for micro-interaction timing, gesture feedback, transitions, and state changes. Every gesture needs an accessible click/tap or keyboard alternative.
+- **[MotionSites](https://motionsites.ai/)** — study complete page composition and app UI prompts as a system: layout grid, typography, surface treatment, interaction details, timing, and responsive behavior. FORMA should borrow the discipline of a coherent composition, not copy a landing-page hero into every workspace.
+- **[Kinetics by Colorion](https://kinetics.colorion.co/)** — use spring-driven feedback for controls, panels, selection, and drag targets. Motion should respond to interruption and state changes rather than replaying long fixed animations. Prefer the existing Motion library and CSS tokens; do not add a second animation runtime for individual snippets.
+- **[Land-book](https://land-book.com/)** — compare whole-page hierarchy, density, typography, section sequencing, and responsive page composition. Use complete product pages as references, not isolated decorative cards.
+- **[60fps.design](https://60fps.design/)** — inspect real interaction recordings frame by frame for micro-interaction timing, gesture feedback, transitions, and state changes. Every gesture needs an accessible click/tap or keyboard alternative.
 
 ## FORMA motion principles
 
