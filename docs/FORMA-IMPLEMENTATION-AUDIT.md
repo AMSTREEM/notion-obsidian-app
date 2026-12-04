@@ -167,3 +167,7 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 
 ### Finance-to-Money-Systems navigation
 - The Finance workspace now links directly to the Accounts & Obligations section inside Life & Work, and the Creator shortcut opens Creator Studio directly. The normal Life & Work sidebar entry still opens its overview. This improves discovery without merging or rewriting the two existing finance stores; the data ownership split remains explicitly preserved until a safe, record-by-record migration can be proven.
+
+### Travel, countdown and 12-week cycle corrections
+- 12-week plans now track individual completed weeks rather than treating progress as a single sequential counter. Existing records with only `completedWeeks` remain compatible by interpreting that number as the first N weeks completed. A pure helper and four unit cases cover individual toggles, unchecking, legacy conversion and invalid week values.
+- Trip date ranges now prevent an end date before the start date, expired countdowns are labelled as passed rather than showing zero time remaining, and destructive removal of trips, cycles and countdowns asks for confirmation.
