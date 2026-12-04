@@ -6,7 +6,7 @@ import SecondBrainWorkspace from './SecondBrainWorkspace'
 const base:ComponentProps<typeof SecondBrainWorkspace>={
  savedViews:[],viewName:'',onViewNameChange:()=>{},onSaveView:()=>{},onDeleteView:()=>{},
  notes:[{id:'n1',title:'Research note A',body:'Primary source',space:'Inbox',updated:'2026-12-04',area:'Learning',topic:'Research',relatedNoteIds:['n2'],processed:false},{id:'n2',title:'Research note B',body:'Connected source',space:'Resources',updated:'2026-12-03',area:'Learning',topic:'Research',processed:true}],
- resources:[],projects:[],tasks:[],goals:[],habits:[],transactions:[],areas:['Learning'],today:'2026-12-04',
+ resources:[],projects:[],study:[],tasks:[],goals:[],habits:[],transactions:[],areas:['Learning'],today:'2026-12-04',
  onCreateNote:()=>{},onUpdateNote:()=>{},onDeleteNote:()=>{},onCreateTask:()=>{},onCreateProject:()=>{},onConnect:()=>{},onCreateResource:()=>{},onArchiveResource:()=>{},onUpdateProject:()=>{},onOpenProject:()=>{}
 }
 describe('SecondBrainWorkspace reference overview',()=>{
