@@ -4,8 +4,16 @@ const openStory=async(page:any,id:string,theme='dark-knight')=>{
  await page.goto('/iframe.html?id='+id+'&viewMode=story&globals=theme:'+theme)
 }
 const noHorizontalOverflow=async(page:any)=>{
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth)
- expect(overflow).toBe(false)
+ const diagnostics=await page.evaluate(()=>{
+  const viewport=window.innerWidth
+  const offenders=Array.from(document.querySelectorAll('body *')).map((element:any)=>{
+   const rect=element.getBoundingClientRect()
+   const style=getComputedStyle(element)
+   return {tag:element.tagName,cls:typeof element.className==='string'?element.className:'',right:Math.round(rect.right),left:Math.round(rect.left),width:Math.round(rect.width),overflowX:style.overflowX}
+  }).filter((item:any)=>item.right>viewport+1||item.left< -1).sort((a:any,b:any)=>b.right-a.right).slice(0,12)
+  return {viewport,documentWidth:document.documentElement.scrollWidth,offenders}
+ })
+ expect(diagnostics.documentWidth>diagnostics.viewport,JSON.stringify(diagnostics,null,2)).toBe(false)
 }
 const expectWorkspaceWidth=async(page:any,minimum:number)=>{
  const width=await page.locator('.forma-v3').evaluate((element:any)=>element.getBoundingClientRect().width)
