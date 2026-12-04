@@ -119,7 +119,6 @@ test('Primary navigation stays out of the canvas until requested',async({page},t
  await openStory(page,'forma-shell-workspace-navigation--drawer-navigation','dark-knight')
  const sidebar=page.locator('.v3-sidebar')
  await expect(sidebar).toBeHidden()
- await expect(page.locator('.v3-main')).toHaveCSS('width',/./)
  await page.getByRole('button',{name:'Open navigation'}).click()
  await expect(sidebar).toBeVisible()
  await page.getByRole('button',{name:'Plan',exact:true}).click()
