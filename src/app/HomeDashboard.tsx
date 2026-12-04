@@ -18,7 +18,7 @@ type Props = {
 }
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
-export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
+export default function HomeDashboard({today,tasks,goals,habits,notes,projects,areas,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
  const reduceMotion=useReducedMotion()
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.priority==='High'?-1:b.priority==='High'?1:0)||a.date.localeCompare(b.date)).slice(0,7)
@@ -35,7 +35,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  const completion=tasks.filter(t=>t.date===today).length?Math.round(tasks.filter(t=>t.date===today&&t.done).length/tasks.filter(t=>t.date===today).length*100):0
  return <motion.div className="forma-home-desk" initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.24,ease:"easeOut"}}>
   <header className="fh-welcome">
-   <div><span className="fh-eyebrow">FORMA / DAILY BRIEFING</span><h1>Make room for <em>what matters.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Your work, commitments and ideas in one clear view.</p></div>
+   <div><span className="fh-eyebrow">FORMA / DAILY BRIEFING</span><h1>Make room for <em>what matters.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Your work, commitments and ideas in one clear view across {areas.length} life areas.</p></div>
    <button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button>
   </header>
   <section className="fh-signal-line" aria-label="Daily status">
