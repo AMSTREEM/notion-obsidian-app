@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { elapsedFocusMinutes, formatFocusTime } from './focus-timer'
+import { elapsedFocusMinutes, formatFocusTime, remainingFocusSeconds } from './focus-timer'
 
 describe('focus timer helpers',()=>{
   it('formats time with two-digit minutes and seconds',()=>{
@@ -19,5 +19,17 @@ describe('focus timer helpers',()=>{
   it('never reports more than the planned duration',()=>{
     expect(elapsedFocusMinutes(25,-300)).toBe(25)
     expect(elapsedFocusMinutes(25,99999)).toBe(0)
+  })
+})
+
+describe('persistent focus timer recovery',()=>{
+  it('recalculates a running timer from its saved deadline after reload',()=>{
+    expect(remainingFocusSeconds(120,true,5000,2000)).toBe(3)
+  })
+  it('clamps expired running sessions to zero',()=>{
+    expect(remainingFocusSeconds(120,true,1000,2000)).toBe(0)
+  })
+  it('keeps paused time independent of wall-clock elapsed time',()=>{
+    expect(remainingFocusSeconds(75,false,1000,9000)).toBe(75)
   })
 })
