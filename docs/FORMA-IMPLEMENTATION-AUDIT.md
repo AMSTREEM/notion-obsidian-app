@@ -157,3 +157,7 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 
 ### Second Brain archive navigation correction
 - Active `All notes` no longer mixes archived notes into the working library; Archive remains the dedicated place for archived notes and resources. Sidebar counts now include both archived/active resource records as appropriate, and the Archive empty state checks both notes and resources before appearing.
+
+### Wheel of Life assessment history
+- The Life wheel previously updated only the current six-area score map despite promising a review history. It now has an explicit Save assessment action, stores dated immutable snapshots in the existing `forma.v3.reference-systems` record, avoids identical same-day duplicates, and displays the six most recent assessments with their recorded-area count and average.
+- Existing users migrate safely through the existing `...empty` read merge; `lifeScoreHistory` defaults to an empty array. Three Vitest cases cover snapshot creation, same-day deduplication and invalid/empty values.
