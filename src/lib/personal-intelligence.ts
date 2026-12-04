@@ -8,6 +8,8 @@ export type IntelligenceCourse = { id:string; name:string; code:string }
 export type IntelligenceStudy = { id:string; title:string; course:string; next:string; status:string }
 export type IntelligenceNote = { id:string; title:string; body:string; space:string; updated:string; projectId?:string; studyId?:string; area?:string; processed?:boolean }
 export type IntelligenceSkill = { id:string; title:string; stage:string; next:string }
+export type IntelligenceTransaction = { id:string; title:string; amount:number; kind:'Income'|'Expense'; date:string; category:string }
+export type IntelligenceBudget = { id:string; category:string; monthlyLimit:number }
 export type PersonalIntelligenceInput = {
  today:string
  tasks:IntelligenceTask[]
@@ -20,6 +22,8 @@ export type PersonalIntelligenceInput = {
  study?:IntelligenceStudy[]
  notes?:IntelligenceNote[]
  skills?:IntelligenceSkill[]
+ transactions?:IntelligenceTransaction[]
+ budgets?:IntelligenceBudget[]
 }
 export type PersonalInsight = {
  id:string
@@ -46,7 +50,7 @@ const monday=(key:string)=>{
 
 export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalInsight[]{
  const {today,tasks,assignments,projects,goals,habits,studySessions}=input
- const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[]
+ const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[],transactions=input.transactions||[],budgets=input.budgets||[]
  const insights:PersonalInsight[]=[]
  const overdue=tasks.filter(task=>!task.done&&task.date<today).sort((a,b)=>a.date.localeCompare(b.date))
  if(overdue.length){
@@ -102,6 +106,15 @@ export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalI
  if(projectKnowledge.length){
   const first=projectKnowledge[0],note=first.linkedNotes.sort((a,b)=>b.updated.localeCompare(a.updated))[0]
   insights.push({id:'knowledge-to-action',kind:'direction',title:'Saved knowledge is not connected to an open action',message:'“'+first.project.title+'” has useful notes but no unfinished task linked to it. Turn one saved idea into a practical next step.',evidence:'Project: '+first.project.title+'. Note: '+(note.title||'Untitled note')+'. Linked notes: '+first.linkedNotes.length+'. Open linked tasks: 0.',action:'Create task from note',destination:'Workroom',priority:72,noteId:note.id,taskDraft:{title:'Review: '+(note.title||first.project.title),projectId:first.project.id,area:note.area||first.project.area||'Mind & Knowledge'}})
+ }
+ const monthTransactions=transactions.filter(transaction=>transaction.date.startsWith(today.slice(0,7))&&transaction.kind==='Expense')
+ const budgetPressure=budgets.map(budget=>{
+  const spent=monthTransactions.filter(transaction=>transaction.category.toLowerCase()===budget.category.toLowerCase()).reduce((sum,transaction)=>sum+transaction.amount,0)
+  return {budget,spent,ratio:budget.monthlyLimit>0?spent/budget.monthlyLimit:0}
+ }).filter(item=>item.ratio>=0.8).sort((a,b)=>b.ratio-a.ratio)
+ if(budgetPressure.length){
+  const first=budgetPressure[0],percent=Math.round(first.ratio*100)
+  insights.push({id:'budget-pressure',kind:'attention',title:budgetPressure.length===1?first.budget.category+' is nearing its monthly limit':budgetPressure.length+' spending categories are nearing their monthly limits',message:first.ratio>=1?'Recorded spending has passed the limit you set for this category. Review the entries and decide what adjustment makes sense.':'Recorded spending has reached '+percent+'% of the limit you set. Check the remaining commitments before adding more.',evidence:budgetPressure.map(item=>item.budget.category+' · '+Math.round(item.ratio*100)+'% used ('+item.spent+' / '+item.budget.monthlyLimit+')').join(' / '),action:'Review spending',destination:'Finance',priority:first.ratio>=1?88:68})
  }
  const stalledSkills=skills.filter(skill=>skill.stage!=='Exploring'&&skill.stage!=='Applying'&&!skill.next.trim())
  if(stalledSkills.length){
