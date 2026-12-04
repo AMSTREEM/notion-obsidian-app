@@ -2631,3 +2631,14 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 .student-timetable-day .student-class-remove{width:20px;height:20px;border:1px solid var(--theme-line);border-radius:4px;background:transparent;color:var(--theme-muted);font-size:13px;line-height:1;cursor:pointer}
 .student-timetable-day .student-class-remove:hover{border-color:var(--theme-accent);color:var(--theme-accent)}
 @media(max-width:560px){.student-timetable-day{grid-template-columns:30px minmax(0,1fr)}.student-timetable-day>div{grid-template-columns:1fr}}
+
+
+/* Assessment marks: compact grade capture that stays attached to its canonical assessment. */
+.student-mark-entry,.student-mark-inline{display:flex;align-items:center;gap:7px;min-width:0}
+.student-mark-entry{grid-column:1/-1}
+.student-mark-entry input,.student-mark-inline input{width:100%;min-width:0;max-width:150px}
+.student-mark-inline{margin-top:7px}
+.student-mark-inline input{max-width:76px;min-height:27px;padding:4px 6px;font:10px 'DM Mono',monospace}
+.student-mark-inline>span{color:var(--theme-muted);font-size:11px}
+.student-mark-inline>b{font:10px 'DM Mono',monospace;color:var(--theme-accent);white-space:nowrap}
+@media(max-width:560px){.student-mark-entry{flex-direction:column;align-items:stretch}.student-mark-entry input{max-width:none}}
