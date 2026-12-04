@@ -131,7 +131,11 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const financeLargestCategory=financeCategories[0]
  const studentStages=(['To learn','Learning','Practising','Completed'] as const).map(stage=>({stage,count:study.filter(s=>s.status===stage).length}))
  const studentUpcoming=assignments.filter(a=>a.status==='Upcoming').sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,4)
- const studentCompleted=assignments.filter(a=>a.status==='Completed').length\n const gradedAssessments=assignments.filter(a=>typeof a.marksEarned==='number'&&typeof a.marksPossible==='number'&&a.marksPossible>0)\n const gradeEarned=gradedAssessments.reduce((sum,a)=>sum+(a.marksEarned||0),0)\n const gradePossible=gradedAssessments.reduce((sum,a)=>sum+(a.marksPossible||0),0)\n const gradeAverage=gradePossible?Math.round(gradeEarned/gradePossible*100):null
+ const studentCompleted=assignments.filter(a=>a.status==='Completed').length
+ const gradedAssessments=assignments.filter(a=>typeof a.marksEarned==='number'&&typeof a.marksPossible==='number'&&a.marksPossible>0)
+ const gradeEarned=gradedAssessments.reduce((sum,a)=>sum+(a.marksEarned||0),0)
+ const gradePossible=gradedAssessments.reduce((sum,a)=>sum+(a.marksPossible||0),0)
+ const gradeAverage=gradePossible?Math.round(gradeEarned/gradePossible*100):null
  const studentCompletion=assignments.length?Math.round(studentCompleted/assignments.length*100):0
  const studentStudyQueue=study.filter(x=>x.status!=='Completed'&&x.next.trim()).slice(0,4)
  const studentWeek=Array.from({length:7},(_,i)=>dateShift(today,i))
