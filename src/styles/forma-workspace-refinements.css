@@ -1054,3 +1054,167 @@
   .forma-v3 .reference-systems .rs-book-grid,
   .forma-v3 .reference-systems .rs-account-grid { grid-template-columns:minmax(0,1fr); }
 }
+
+
+/* Workspace composition pass — real page structures, not decorative card overrides.
+   Every workspace gets a distinct working grid with Today-level hierarchy. */
+.forma-v3 .ref-planner {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:22px;
+  align-items:start;
+}
+.forma-v3 .ref-planner-banner { margin:0; }
+.forma-v3 .ref-planner-board {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  min-width:0;
+  overflow:hidden;
+}
+.forma-v3 .ref-planner-content {
+  display:grid;
+  grid-template-columns:minmax(0,1.85fr) minmax(260px,.75fr);
+  gap:0;
+  align-items:stretch;
+}
+.forma-v3 .ref-calendar-wrap { min-width:0; padding:20px; border-right:1px solid var(--theme-line); }
+.forma-v3 .ref-task-rail { min-width:0; padding:20px; }
+.forma-v3 .ref-planner-controls { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:14px 20px; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-planner .ref-task-form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:9px; }
+.forma-v3 .ref-planner .ref-task-form-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.forma-v3 .ref-planner .planner-class-panel,
+.forma-v3 .ref-planner .planner-study-panel,
+.forma-v3 .ref-planner .planner-deadline-panel { min-width:0; padding:17px 0; border-top:1px solid var(--theme-line); }
+
+/* Growth is a practice workspace: weekly signal first, then the habit register,
+   with optional behaviour/challenge tools deliberately secondary. */
+.forma-v3 .ref-growth { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px 22px; align-items:start; }
+.forma-v3 .ref-growth>.ref-growth-intro,
+.forma-v3 .ref-growth>.growth-week-panel,
+.forma-v3 .ref-growth>.ref-growth-advanced,
+.forma-v3 .ref-growth>.ref-growth-history { grid-column:1/-1; min-width:0; }
+.forma-v3 .ref-growth-intro { margin:0; }
+.forma-v3 .ref-growth .growth-week-panel { padding:20px 0 16px; }
+.forma-v3 .ref-growth .growth-week-chart { min-height:190px; }
+.forma-v3 .ref-growth-advanced,
+.forma-v3 .ref-growth-history { min-width:0; border-top:1px solid var(--theme-line); }
+.forma-v3 .ref-growth-advanced>summary,
+.forma-v3 .ref-growth-history>summary { padding:15px 0; color:var(--theme-ink); font-size:13px; font-weight:650; cursor:pointer; }
+.forma-v3 .ref-growth-practice-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(300px,.85fr); gap:26px; }
+.forma-v3 .ref-growth-tools { display:grid; gap:20px; min-width:0; }
+.forma-v3 .ref-growth .ref-behaviour-panel,
+.forma-v3 .ref-growth-tools>.ref-paper { min-width:0; }
+.forma-v3 .ref-growth-columns { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(280px,.8fr); gap:28px; align-items:start; }
+.forma-v3 .ref-growth-columns>.ref-paper,
+.forma-v3 .ref-growth-columns>.ref-growth-goals,
+.forma-v3 .ref-growth-columns>.ref-goals-column { min-width:0; }
+.forma-v3 .ref-growth .ref-habit-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:12px; padding:13px 0; }
+.forma-v3 .ref-growth .ref-habit-checks { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:4px; }
+.forma-v3 .ref-growth .ref-habit-checks button { min-width:0; }
+
+/* Student is an academic cockpit: term and course setup, study queue, then
+   planning and evidence. The original data relationships remain unchanged. */
+.forma-v3 .ref-student { gap:24px 22px; }
+.forma-v3 .ref-student>.ref-student-banner { margin:0; }
+.forma-v3 .ref-student>.student-semester { grid-column:span 7; }
+.forma-v3 .ref-student>.student-study-desk { grid-column:span 5; align-content:start; }
+.forma-v3 .ref-student>.student-study-planning { grid-column:span 7; }
+.forma-v3 .ref-student>.student-workload-intelligence { grid-column:span 5; }
+.forma-v3 .ref-student>.student-overview { grid-column:1/-1; }
+.forma-v3 .ref-student>.ref-student-grid { grid-column:1/-1; }
+.forma-v3 .ref-student .student-semester,
+.forma-v3 .ref-student .student-study-desk,
+.forma-v3 .ref-student .student-study-planning,
+.forma-v3 .ref-student .student-workload-intelligence { padding:20px 0; }
+.forma-v3 .ref-student .student-semester-layout { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:24px; }
+.forma-v3 .ref-student .student-course-form,
+.forma-v3 .ref-student .student-class-form { align-content:start; }
+.forma-v3 .ref-student .student-study-plan-grid { align-items:start; }
+.forma-v3 .ref-student .student-overview,
+.forma-v3 .ref-student .ref-student-grid { gap:24px; }
+
+/* Workroom: momentum is a compact signal rail; the board remains the main
+   working surface and project creation is a distinct final action. */
+.forma-v3 .ref-workroom { display:grid; grid-template-columns:minmax(0,1fr); gap:22px; }
+.forma-v3 .ref-workroom>.ref-work-banner { margin:0; }
+.forma-v3 .ref-workroom .workroom-pulse { display:grid; grid-template-columns:minmax(180px,.7fr) minmax(0,1.3fr); gap:12px 26px; align-items:center; padding:16px 0; border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-workroom .workroom-pulse-head { grid-row:span 2; }
+.forma-v3 .ref-workroom .workroom-pulse-stats { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0; }
+.forma-v3 .ref-workroom .workroom-pulse-stats>div { padding:5px 12px; border-left:1px solid var(--theme-line); }
+.forma-v3 .ref-workroom .ref-new-project { padding:20px 0; }
+
+/* Finance uses a proper cash-flow hierarchy: monthly position and category
+   analysis first, then supporting systems, trend and the transaction register. */
+.forma-v3 .ref-finance { grid-template-columns:repeat(12,minmax(0,1fr)); gap:24px 22px; }
+.forma-v3 .ref-finance>.ref-finance-banner,
+.forma-v3 .ref-finance>.ref-money-stats,
+.forma-v3 .ref-finance>.finance-overview-grid,
+.forma-v3 .ref-finance>.ref-paper { grid-column:1/-1; }
+.forma-v3 .ref-finance>.forma-finance-budgets,
+.forma-v3 .ref-finance>.finance-income-card,
+.forma-v3 .ref-finance>.finance-trend-card { grid-column:span 4; }
+.forma-v3 .ref-finance>.finance-overview-grid { grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr); gap:22px; }
+.forma-v3 .ref-finance>.ref-money-stats { padding:12px 0; border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-finance .finance-month-card,
+.forma-v3 .ref-finance .finance-category-card,
+.forma-v3 .ref-finance .finance-income-card,
+.forma-v3 .ref-finance .finance-trend-card,
+.forma-v3 .ref-finance>.forma-finance-budgets { padding:18px 0; }
+.forma-v3 .ref-finance .ref-ledger-form { grid-template-columns:minmax(180px,1.5fr) minmax(110px,.8fr) minmax(100px,.7fr) minmax(100px,.7fr) minmax(150px,1fr) auto; }
+.forma-v3 .ref-finance .ref-ledger-row { grid-template-columns:minmax(0,1fr) minmax(80px,.7fr) minmax(90px,.7fr) minmax(75px,.6fr) minmax(110px,.8fr) 24px; }
+
+/* Review is an analysis studio: summary, then paired evidence views, then
+   the cross-domain visual report. */
+.forma-v3 .ref-insights { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:22px; align-items:start; }
+.forma-v3 .ref-insights>.ref-insight-banner,
+.forma-v3 .ref-insights>.forma-personal-intelligence,
+.forma-v3 .ref-insights>.ref-insight-stats,
+.forma-v3 .ref-insights>.insight-visual-grid,
+.forma-v3 .ref-insights>.v3-footer { grid-column:1/-1; min-width:0; }
+.forma-v3 .ref-insights>.ref-insight-banner { margin:0; }
+.forma-v3 .ref-insights>.ref-paper.insight-heatmap { grid-column:span 7; }
+.forma-v3 .ref-insights>.insight-momentum-panel { grid-column:span 5; }
+.forma-v3 .ref-insights .insight-visual-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px; }
+.forma-v3 .ref-insights .ref-paper,
+.forma-v3 .ref-insights .insight-momentum-panel { min-width:0; padding:18px 0; }
+.forma-v3 .ref-insights .insight-heatmap-grid { grid-template-columns:repeat(14,minmax(0,1fr)); }
+.forma-v3 .ref-insights .insight-momentum-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
+
+/* Laptop and tablet: collapse deliberately, without creating squeezed rails. */
+@media(max-width:1100px) {
+  .forma-v3 .ref-planner-content { grid-template-columns:minmax(0,1.35fr) minmax(240px,.8fr); }
+  .forma-v3 .ref-student>.student-semester,
+  .forma-v3 .ref-student>.student-study-planning { grid-column:span 6; }
+  .forma-v3 .ref-student>.student-study-desk,
+  .forma-v3 .ref-student>.student-workload-intelligence { grid-column:span 6; }
+  .forma-v3 .ref-finance>.forma-finance-budgets,
+  .forma-v3 .ref-finance>.finance-income-card { grid-column:span 6; }
+  .forma-v3 .ref-finance>.finance-trend-card { grid-column:1/-1; }
+  .forma-v3 .ref-finance .ref-ledger-form { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+@media(max-width:760px) {
+  .forma-v3 .ref-planner { gap:16px; }
+  .forma-v3 .ref-planner-content { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-calendar-wrap { border-right:0; border-bottom:1px solid var(--theme-line); padding:14px 0; }
+  .forma-v3 .ref-task-rail { padding:16px 0; }
+  .forma-v3 .ref-planner-controls { align-items:stretch; flex-direction:column; padding:12px 0; }
+  .forma-v3 .ref-growth { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .forma-v3 .ref-growth>* { grid-column:1/-1!important; }
+  .forma-v3 .ref-growth-practice-grid,
+  .forma-v3 .ref-growth-columns { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .forma-v3 .ref-student { display:flex; flex-direction:column; gap:16px; }
+  .forma-v3 .ref-student>* { width:100%; }
+  .forma-v3 .ref-student .student-semester-layout { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-workroom .workroom-pulse { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-workroom .workroom-pulse-head { grid-row:auto; }
+  .forma-v3 .ref-workroom .workroom-pulse-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-finance { display:flex; flex-direction:column; gap:16px; }
+  .forma-v3 .ref-finance>* { width:100%; }
+  .forma-v3 .ref-finance>.ref-money-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-finance>.finance-overview-grid { display:grid; grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-finance .ref-ledger-form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-insights { grid-template-columns:minmax(0,1fr); gap:16px; }
+  .forma-v3 .ref-insights>* { grid-column:1/-1!important; }
+  .forma-v3 .ref-insights .insight-visual-grid { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-insights .insight-heatmap-grid { grid-template-columns:repeat(7,minmax(0,1fr)); }
+}
