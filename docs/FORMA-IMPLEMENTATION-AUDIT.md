@@ -148,3 +148,9 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 
 ### CI handoff checkpoint
 - All current preview changes are committed. Earlier queued quality-check runs were cancelled before any job started while the branch was receiving rapid sequential commits. A fresh run must be allowed to complete without further commits; no test pass is claimed for the current branch head until that happens.
+
+### Destructive-action safety pass
+- Second Brain note deletion now asks for confirmation and explains that backlinks will be removed.
+- Workroom project removal now asks for confirmation and explains that linked notes are retained but disconnected.
+- Student assessment removal now explains that its linked planner task and exam-preparation items will also be removed. The legacy StudentOS course deletion confirms the number of linked academic records before cascading removal.
+- These are explicit confirmations, not undo. Existing task deletion already has an undo affordance.
