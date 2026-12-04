@@ -141,3 +141,7 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 - A deeper source review found the prior transfer-removal follow-up still missed one direction: deleting the destination account could leave its source-side transfer debit behind. The cleanup is now extracted into `src/lib/account-transfer.ts`; it collects the selected account's ledger row IDs and their transfer references, then removes both linked sides. The account-removal confirmation reports the full removal count.
 - Three Vitest cases cover deleting the source, deleting the destination, and preserving unrelated accounts/entries. This corrects the earlier audit note's overstatement; the previous inline predicate was not fully symmetric.
 - Commit sequence on `forma-motion-layer`: `af73ca4be5c960fd1781daf1bf2ca27dcb8eebae`, `0b72b0267f4f8a84483b5d88ba7e360b87b28923`, `c0e4389fe3f6575a9df605d60309b8cbb5d2318d`, `1ad7c4bd90247b2306706a49646eb4732504ecca`. These tests still require a current-head CI run.
+
+### Quick Capture record identity correction
+- Quick Capture now persists `Highlight` as a distinct optional note kind rather than silently converting it into an indistinguishable generic note. Second Brain shows the distinction in list previews, detail headers and archive labels. Existing notes remain compatible because the field is optional.
+- Quick-captured projects now retain the selected life area and start with an explicit next-action prompt. The change remains on `forma-motion-layer`; current-head CI is still pending.
