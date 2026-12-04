@@ -24,6 +24,18 @@ describe('review cycle',()=>{
   expect(reviewPeriodRange('Month','2026-12-04')).toEqual({start:'2026-12-01',end:'2026-12-31'})
   expect(reviewPeriodRange('Quarter','2026-12-04')).toEqual({start:'2026-10-01',end:'2026-12-31'})
  })
+ it('keeps month and quarter boundaries on the local calendar in UTC+ time zones',()=>{
+  const previousTimezone=process.env.TZ
+  try {
+   process.env.TZ='Pacific/Auckland'
+   expect(reviewPeriodRange('Month','2026-12-04')).toEqual({start:'2026-12-01',end:'2026-12-31'})
+   expect(reviewPeriodRange('Quarter','2026-12-04')).toEqual({start:'2026-10-01',end:'2026-12-31'})
+   expect(reviewPeriodRange('Month','2024-02-15')).toEqual({start:'2024-02-01',end:'2024-02-29'})
+  } finally {
+   if(previousTimezone===undefined) delete process.env.TZ
+   else process.env.TZ=previousTimezone
+  }
+ })
  it('explains when the period has no dated activity',()=>{
   const empty=buildReviewSnapshot({...base,tasks:[],habits:[],studySessions:[],assignments:[],transactions:[]})
   expect(empty.observations[0]).toContain('not enough dated activity')
