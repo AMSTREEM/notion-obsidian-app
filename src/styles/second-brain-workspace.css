@@ -81,3 +81,8 @@
 /* Backlinks make the knowledge graph navigable in both directions. */
 .sb-backlinks{margin-top:12px;padding-top:12px;border-top:1px solid var(--sb-line)}
 .sb-no-backlinks{font-size:9px;color:var(--sb-muted);padding:3px 0}
+
+
+.sb-form-grid label:last-child{grid-column:span 1}
+.sb-form-grid select{min-width:0;width:100%}
+@media(max-width:560px){.sb-form-grid label:last-child{grid-column:1/-1}}
