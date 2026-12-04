@@ -164,3 +164,6 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 
 ### Money Systems visibility
 - The Money Systems workspace now calculates a clearly labelled recorded net position from manual account balances plus recorded investment cost minus listed debts. The UI explicitly warns that investment amounts are recorded cost, not live market valuations, and values are manual rather than bank-connected.
+
+### Finance-to-Money-Systems navigation
+- The Finance workspace now links directly to the Accounts & Obligations section inside Life & Work, and the Creator shortcut opens Creator Studio directly. The normal Life & Work sidebar entry still opens its overview. This improves discovery without merging or rewriting the two existing finance stores; the data ownership split remains explicitly preserved until a safe, record-by-record migration can be proven.
