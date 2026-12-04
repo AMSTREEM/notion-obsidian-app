@@ -2,9 +2,10 @@ import {useState} from 'react'
 import {Check,ClipboardList,History,Plus,Save} from 'lucide-react'
 import type {ReviewPeriod,ReviewSnapshot} from '../lib/review-cycle'
 export type ReviewRecord={id:string;period:ReviewPeriod;start:string;end:string;savedAt:string;wins:string;lessons:string;next:string;snapshot:ReviewSnapshot}
-type Props={snapshot:ReviewSnapshot;period:ReviewPeriod;onPeriodChange:(period:ReviewPeriod)=>void;records:ReviewRecord[];legacy:{wins:string;lessons:string;next:string};onSave:(record:ReviewRecord)=>void;onCreateTask:(title:string)=>void}
+type Props={snapshot:ReviewSnapshot;period:ReviewPeriod;onPeriodChange:(period:ReviewPeriod)=>void;records:ReviewRecord[];legacy:{wins:string;lessons:string;next:string};onSave:(record:ReviewRecord)=>void;onCreateTask:(title:string)=>void;onCreateNote:(title:string,body:string)=>void}
 const dateLabel=(value:string)=>new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})
-export default function ReviewStudio({snapshot,period,onPeriodChange,records,legacy,onSave,onCreateTask}:Props){
+const money=(value:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(value)
+export default function ReviewStudio({snapshot,period,onPeriodChange,records,legacy,onSave,onCreateTask,onCreateNote}:Props){
  const [wins,setWins]=useState(legacy.wins),[lessons,setLessons]=useState(legacy.lessons),[next,setNext]=useState(legacy.next)
  const [savedId,setSavedId]=useState('')
  const save=()=>{
@@ -24,7 +25,7 @@ export default function ReviewStudio({snapshot,period,onPeriodChange,records,leg
     <div><span>ASSESSMENTS</span><b>{snapshot.assessmentsCompleted}<small> / {snapshot.assessmentsDue}</small></b><small>Marked complete</small></div>
    </div>
    <div className="review-evidence"><div className="review-evidence-title"><span>WHAT THE RECORDS SAY</span><span>{snapshot.observations.length.toString().padStart(2,'0')} SIGNALS</span></div>{snapshot.observations.map((item,index)=><p key={index}><i>{String(index+1).padStart(2,'0')}</i>{item}</p>)}</div>
-   <div className="review-context-line"><span>{snapshot.activeProjects} active projects · {snapshot.completedProjects} completed</span><span>{snapshot.goalsReached} goals reached · {snapshot.goalsInProgress} still in progress</span><span>Cash flow {snapshot.netFlow<0?'−':'+'}{Math.abs(snapshot.netFlow).toLocaleString()}</span></div>
+   <div className="review-context-line"><span>{snapshot.activeProjects} active projects · {snapshot.completedProjects} completed</span><span>{snapshot.goalsReached} goals reached · {snapshot.goalsInProgress} still in progress</span><span>Net flow {money(snapshot.netFlow)}</span></div>
   </section>
   <section className="review-reflection">
    <div className="review-reflection-title"><div><span className="ref-eyebrow">YOUR PRIVATE INTERPRETATION</span><h2>Turn activity into direction.</h2><p>Skip anything that does not feel useful. There is no perfect review.</p></div><span className="review-autosave-note">DRAFT IN THIS SESSION</span></div>
@@ -33,7 +34,7 @@ export default function ReviewStudio({snapshot,period,onPeriodChange,records,leg
     <label><span><i>02</i> What did this period teach you?</span><textarea value={lessons} onChange={event=>setLessons(event.target.value)} placeholder="A pattern you noticed. Something you would approach differently…"/></label>
     <label><span><i>03</i> What is the next meaningful move?</span><textarea value={next} onChange={event=>setNext(event.target.value)} placeholder="One commitment worth carrying into the next period…"/></label>
    </div>
-   <div className="review-save-row"><button type="button" className="ref-action-button" onClick={save} disabled={!wins.trim()&&!lessons.trim()&&!next.trim()}><Save size={15}/> SAVE THIS REVIEW</button>{savedId&&<span><Check size={14}/> Review saved</span>}{next.trim()&&<button type="button" className="review-carry-forward" onClick={()=>onCreateTask(next.trim())}><Plus size={14}/> Carry next move into Planner</button>}</div>
+   <div className="review-save-row"><button type="button" className="ref-action-button" onClick={save} disabled={!wins.trim()&&!lessons.trim()&&!next.trim()}><Save size={15}/> SAVE THIS REVIEW</button>{savedId&&<span><Check size={14}/> Review saved</span>}{next.trim()&&<button type="button" className="review-carry-forward" onClick={()=>onCreateTask(next.trim())}><Plus size={14}/> Carry next move into Planner</button>}{lessons.trim()&&<button type="button" className="review-carry-forward" onClick={()=>onCreateNote('Review lesson · '+dateLabel(snapshot.end),lessons.trim())}><Plus size={14}/> Keep lesson in Second Brain</button>}</div>
   </section>
   <section className="review-history">
    <div className="review-reflection-title"><div><span className="ref-eyebrow">YOUR PERSONAL RECORD</span><h2>Past reflections.</h2></div><span>{records.length.toString().padStart(2,'0')} SAVED</span></div>
