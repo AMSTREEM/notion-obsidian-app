@@ -7,10 +7,14 @@ const noHorizontalOverflow=async(page:any)=>{
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>window.innerWidth)
  expect(overflow).toBe(false)
 }
-test('Home dashboard desktop and mobile layouts',async({page},testInfo)=>{
- await openStory(page,'forma-workspaces-home-dashboard--daily-desk')
- await page.locator('.forma-home-desk').waitFor()
- await page.screenshot({path:testInfo.outputPath('home-dark-desktop.png'),fullPage:true})
+test('Home dashboard renders across all nine material themes',async({page},testInfo)=>{
+ const themes=['dark-knight','onyx','burgundy','amethyst','black-burgundy','black-cyan','porcelain','sandstone','slate']
+ for(const theme of themes){
+  await openStory(page,'forma-workspaces-home-dashboard--daily-desk',theme)
+  await page.locator('.forma-home-desk').waitFor()
+  await noHorizontalOverflow(page)
+  await page.screenshot({path:testInfo.outputPath('home-'+theme+'-desktop.png'),fullPage:true})
+ }
  await page.setViewportSize({width:390,height:844})
  await openStory(page,'forma-workspaces-home-dashboard--daily-desk','sandstone')
  await page.locator('.forma-home-desk').waitFor()
