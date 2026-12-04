@@ -1,13 +1,16 @@
-export type ArchivableNote = { space:string; archivedFromSpace?:string }
+const todayKey=()=>new Date().toISOString().slice(0,10)
+
+export type ArchivableNote = { space:string; archivedFromSpace?:string; archivedAt?:string }
 
 /** Move a note between PARA spaces while retaining its origin when archived. */
-export function moveNoteToSpace<T extends ArchivableNote>(note:T,nextSpace:string):T {
+export function moveNoteToSpace<T extends ArchivableNote>(note:T,nextSpace:string,archivedAt=todayKey()):T {
   return {
     ...note,
     space:nextSpace,
     archivedFromSpace:nextSpace==='Archive'
       ? (note.space==='Archive'?note.archivedFromSpace:note.space)
-      : undefined
+      : undefined,
+    archivedAt:nextSpace==='Archive'?(note.space==='Archive'?note.archivedAt:archivedAt):undefined
   } as T
 }
 
@@ -17,6 +20,7 @@ export function restoreArchivedNote<T extends ArchivableNote>(note:T):T {
   return {
     ...note,
     space:previous&&previous!=='Archive'?previous:'Inbox',
-    archivedFromSpace:undefined
+    archivedFromSpace:undefined,
+    archivedAt:undefined
   } as T
 }
