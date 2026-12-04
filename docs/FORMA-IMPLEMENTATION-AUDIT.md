@@ -171,3 +171,6 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 ### Travel, countdown and 12-week cycle corrections
 - 12-week plans now track individual completed weeks rather than treating progress as a single sequential counter. Existing records with only `completedWeeks` remain compatible by interpreting that number as the first N weeks completed. A pure helper and four unit cases cover individual toggles, unchecking, legacy conversion and invalid week values.
 - Trip date ranges now prevent an end date before the start date, expired countdowns are labelled as passed rather than showing zero time remaining, and destructive removal of trips, cycles and countdowns asks for confirmation.
+
+### Reading Room spaced-repetition workflow
+- Books now support a review loop: Again schedules the next review for one day, Good starts at two days and then expands by 1.8×, and Easy starts at four days and expands by 2.5×. Intervals cap at 180 days. The next due date and last-reviewed date are stored on each book; legacy records remain compatible through optional fields. Four Vitest cases cover interval selection and calendar-day calculation.
