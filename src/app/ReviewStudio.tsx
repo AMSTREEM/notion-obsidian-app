@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {ArrowUpRight,Check,ClipboardList,History,Plus,Save} from 'lucide-react'
+import {Check,ClipboardList,History,Plus,Save} from 'lucide-react'
 import type {ReviewPeriod,ReviewSnapshot} from '../lib/review-cycle'
 export type ReviewRecord={id:string;period:ReviewPeriod;start:string;end:string;savedAt:string;wins:string;lessons:string;next:string;snapshot:ReviewSnapshot}
 type Props={snapshot:ReviewSnapshot;period:ReviewPeriod;onPeriodChange:(period:ReviewPeriod)=>void;records:ReviewRecord[];legacy:{wins:string;lessons:string;next:string};onSave:(record:ReviewRecord)=>void;onCreateTask:(title:string)=>void}
