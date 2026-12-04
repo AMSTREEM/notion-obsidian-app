@@ -71,14 +71,14 @@ export default function FocusRoom({active,onClose,sessions,onSaveSession}:Props)
     setCompletedPulse(false)
     setRunning(true)
   }
-  const reset=()=>{setRunning(false);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false)}
+  const reset=()=>{setRunning(false);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false);window.dispatchEvent(new Event('forma:local-change'))}
   const finish=()=>{
     if(!startedAt)return
     const actualMinutes=elapsedFocusMinutes(duration,remaining)
     if(actualMinutes>=1)onSaveSession({id:crypto.randomUUID(),startedAt,completedAt:new Date().toISOString(),plannedMinutes:duration,actualMinutes,completed:remaining===0,intention:intention.trim()})
-    setRunning(false);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false)
+    setRunning(false);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false);window.dispatchEvent(new Event('forma:local-change'))
   }
-  const chooseDuration=(minutes:number)=>{if(running||startedAt)return;setDuration(minutes);setRemaining(minutes*60);setCompletedPulse(false)}
+  const chooseDuration=(minutes:number)=>{if(running||startedAt)return;setDuration(minutes);setRemaining(minutes*60);setCompletedPulse(false);window.dispatchEvent(new Event('forma:local-change'))}
   const totalMinutes=sessions.reduce((sum,session)=>sum+session.actualMinutes,0)
   const progress=duration>0?Math.min(100,Math.max(0,(duration*60-remaining)/(duration*60)*100)):0
 
