@@ -116,6 +116,10 @@ export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalI
   const first=budgetPressure[0],percent=Math.round(first.ratio*100)
   insights.push({id:'budget-pressure',kind:'attention',title:budgetPressure.length===1?first.budget.category+' is nearing its monthly limit':budgetPressure.length+' spending categories are nearing their monthly limits',message:first.ratio>=1?'Recorded spending has passed the limit you set for this category. Review the entries and decide what adjustment makes sense.':'Recorded spending has reached '+percent+'% of the limit you set. Check the remaining commitments before adding more.',evidence:budgetPressure.map(item=>item.budget.category+' · '+Math.round(item.ratio*100)+'% used ('+item.spent+' / '+item.budget.monthlyLimit+')').join(' / '),action:'Review spending',destination:'Finance',priority:first.ratio>=1?88:68})
  }
+ const studyWithoutNext=study.filter(item=>item.status!=='Completed'&&!item.next.trim())
+ if(studyWithoutNext.length){
+  insights.push({id:'study-next-step',kind:'learning',title:studyWithoutNext.length+' learning thread'+(studyWithoutNext.length===1?'':'s')+' without a next step',message:'Choose the next concept, exercise or question for one of these active learning threads. A clear next step makes it easier to return to the material.',evidence:studyWithoutNext.map(item=>item.title+' · '+item.course+' · '+item.status).join(' / '),action:'Continue learning',destination:'Student',priority:50})
+ }
  const stalledSkills=skills.filter(skill=>skill.stage!=='Exploring'&&skill.stage!=='Applying'&&!skill.next.trim())
  if(stalledSkills.length){
   insights.push({id:'skill-next-step',kind:'learning',title:stalledSkills.length+' developing skill'+(stalledSkills.length===1?'':'s')+' without a next practice',message:'A skill becomes easier to develop when the next practice is concrete. Define one small application or exercise.',evidence:stalledSkills.map(skill=>skill.title+' · '+skill.stage).join(' / '),action:'Review skills',destination:'Life & Work',priority:42})
