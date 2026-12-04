@@ -316,3 +316,285 @@
   }
   .forma-v3 .sb-workspace .sb-sidebar>button b { display:none; }
 }
+
+
+/* Shared editorial language for Plan, Life, Learn, Money and Review.
+   Each workspace keeps its own information architecture; only the surface grammar is shared. */
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-finance-banner,.ref-insight-banner) {
+  display:flex; align-items:center; justify-content:space-between; gap:28px;
+  min-height:190px; margin:0 0 22px; padding:27px clamp(20px,3vw,36px);
+  border:0; border-left:3px solid var(--theme-accent); border-bottom:1px solid var(--theme-line);
+  border-radius:0; background:color-mix(in srgb,var(--theme-accent) 6%,var(--theme-bg));
+  background-image:none; box-shadow:none;
+}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-finance-banner,.ref-insight-banner) h2 {
+  margin:11px 0 9px; color:var(--theme-ink); font-size:clamp(36px,4.1vw,54px);
+  line-height:.99; letter-spacing:-.065em; font-weight:650;
+}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-finance-banner,.ref-insight-banner) h2 em {
+  color:var(--theme-accent)!important;
+}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-finance-banner,.ref-insight-banner) p {
+  max-width:510px; margin:0; color:var(--theme-muted); font-size:13px; line-height:1.65;
+}
+.forma-v3 :is(.ref-planner-total,.ref-growth-number,.ref-net-number,.ref-student-summary,.insight-banner-mark) {
+  flex:none; border:0; border-left:1px solid var(--theme-line); border-radius:0;
+  padding:9px 0 9px 22px; background:transparent; box-shadow:none;
+}
+.forma-v3 :is(.ref-planner-total,.ref-growth-number,.ref-net-number) b {
+  color:var(--theme-ink); font:600 clamp(43px,5vw,62px)/1 var(--fi-font-mono,monospace);
+  letter-spacing:-.08em;
+}
+.forma-v3 :is(.ref-planner-total,.ref-growth-number,.ref-net-number) span,
+.forma-v3 .ref-student-summary span,
+.forma-v3 .insight-banner-mark small {
+  color:var(--theme-muted); font:9px/1.5 var(--fi-font-mono,monospace); letter-spacing:.08em;
+}
+
+/* Plan — a calendar and execution rail, not a single oversized card. */
+.forma-v3 .ref-planner { gap:24px; }
+.forma-v3 .ref-planner .ref-planner-board {
+  padding:0; border:0; border-top:1px solid var(--theme-line);
+  border-bottom:1px solid var(--theme-line); border-radius:0;
+  background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-planner .ref-planner-controls {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:12px 18px; padding:13px 0; border-bottom:1px solid var(--theme-line);
+  background:transparent;
+}
+.forma-v3 .ref-planner .ref-tabs {
+  display:flex; flex-wrap:wrap; gap:2px; padding:2px;
+  border:1px solid var(--theme-line); border-radius:2px; background:transparent;
+}
+.forma-v3 .ref-planner .ref-tabs button {
+  min-width:58px; min-height:33px; padding:6px 10px; border-radius:1px;
+  color:var(--theme-muted); font-size:11px; font-weight:600;
+}
+.forma-v3 .ref-planner .ref-tabs button.active {
+  background:var(--theme-accent); color:var(--theme-bg);
+}
+.forma-v3 .ref-planner .ref-date-controls { flex-wrap:wrap; gap:7px; }
+.forma-v3 .ref-planner .ref-date-controls button {
+  min-height:33px; padding:6px 9px; border:0; border-bottom:1px solid var(--theme-line);
+  background:transparent; color:var(--theme-accent); font-size:11px;
+}
+.forma-v3 .ref-planner .ref-date-controls b { color:var(--theme-ink); font-size:13px; font-weight:650; }
+.forma-v3 .ref-planner .ref-planner-content {
+  display:grid; grid-template-columns:minmax(0,1.55fr) minmax(270px,.8fr); gap:0;
+}
+.forma-v3 .ref-planner .ref-calendar-wrap { min-width:0; padding:18px 22px 20px 0; border-right:1px solid var(--theme-line); }
+.forma-v3 .ref-planner .ref-task-rail { min-width:0; padding:18px 0 20px 22px; border:0; border-radius:0; background:transparent; }
+.forma-v3 .ref-planner :is(.ref-day-focus,.planner-class-panel,.planner-deadline-panel,.planner-study-panel) {
+  padding:15px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-planner .ref-section-head h2 { font-size:20px; letter-spacing:-.045em; }
+.forma-v3 .ref-planner .ref-month-days button { border-color:var(--theme-line); }
+.forma-v3 .ref-planner .ref-month-days button.selected { background:color-mix(in srgb,var(--theme-accent) 9%,transparent); }
+.forma-v3 .ref-planner .ref-month-days button.today b { color:var(--theme-accent); }
+.forma-v3 .ref-planner .ref-weekdays span,
+.forma-v3 .ref-planner .ref-month-days button span { font-size:10px; }
+.forma-v3 .ref-planner .ref-week-task-stack { padding:10px 0; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-planner .ref-task-form { padding:14px 0; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-planner .ref-task-form input,
+.forma-v3 .ref-planner .ref-task-form select,
+.forma-v3 .ref-planner .ref-task-form textarea {
+  border:0; border-bottom:1px solid var(--theme-line); border-radius:0;
+  background:transparent; color:var(--theme-ink); font-size:12px;
+}
+
+/* Life — weekly practice is the lead, advanced tools remain intentionally secondary. */
+.forma-v3 .ref-growth .growth-week-panel {
+  margin:0; padding:19px 0 18px; border:0; border-top:1px solid var(--theme-line);
+  border-bottom:1px solid var(--theme-line); border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-growth .growth-week-panel .ref-section-head { align-items:flex-end; gap:18px; }
+.forma-v3 .ref-growth .growth-week-panel .ref-section-head h2 { font-size:23px; letter-spacing:-.05em; }
+.forma-v3 .ref-growth .growth-week-total { border-left:1px solid var(--theme-line); }
+.forma-v3 .ref-growth .growth-week-total b { color:var(--theme-accent); font:600 38px var(--fi-font-mono,monospace); }
+.forma-v3 .ref-growth .growth-week-chart { border-color:var(--theme-line); }
+.forma-v3 .ref-growth .growth-week-bar { border:0; border-bottom:1px solid var(--theme-line); background:color-mix(in srgb,var(--theme-accent) 6%,transparent); }
+.forma-v3 .ref-growth .growth-week-bar i { background:var(--theme-accent); }
+.forma-v3 .ref-growth .growth-week-foot { color:var(--theme-muted); font-size:10px; }
+.forma-v3 .ref-growth .ref-growth-advanced { margin-top:2px; padding:15px 0; border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-growth .ref-growth-advanced>summary { color:var(--theme-ink); font-size:13px; font-weight:700; }
+.forma-v3 .ref-growth .ref-growth-advanced>summary span { color:var(--theme-muted); font-size:11px; }
+.forma-v3 .ref-growth .ref-growth-practice-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:28px; padding-top:20px; }
+.forma-v3 .ref-growth .ref-paper {
+  min-width:0; padding:18px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-growth .ref-section-head h2 { font-size:19px; letter-spacing:-.045em; }
+.forma-v3 .ref-growth :is(.ref-behaviour-form,.ref-challenge-form,.ref-skill-form) input,
+.forma-v3 .ref-growth :is(.ref-behaviour-form,.ref-challenge-form,.ref-skill-form) select,
+.forma-v3 .ref-growth :is(.ref-behaviour-form,.ref-challenge-form,.ref-skill-form) textarea {
+  border:0; border-bottom:1px solid var(--theme-line); border-radius:0;
+  background:transparent; color:var(--theme-ink); font-size:12px;
+}
+.forma-v3 .ref-growth .ref-pattern-row,
+.forma-v3 .ref-growth .ref-challenge-row,
+.forma-v3 .ref-growth .ref-skill-row { padding:12px 0; border-top:1px solid var(--theme-line); }
+.forma-v3 .ref-growth .ref-habit-row,
+.forma-v3 .ref-growth .ref-goal-row { border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-growth .ref-heatmap-grid { gap:5px; }
+.forma-v3 .ref-growth .ref-heatmap-grid>div { border-color:var(--theme-line); }
+
+/* Learn — semester setup and registers read as one academic workspace. */
+.forma-v3 .ref-student .student-semester {
+  margin:0 0 22px; padding:21px 0; border:0; border-top:1px solid var(--theme-line);
+  border-bottom:1px solid var(--theme-line); border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-student .student-semester-head { padding:0 0 18px; margin:0 0 18px; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-student .student-semester-head h3 { color:var(--theme-ink); font-size:25px; letter-spacing:-.05em; }
+.forma-v3 .ref-student .student-semester-head p { color:var(--theme-muted); font:12px/1.6 var(--fi-font-body,inherit); }
+.forma-v3 .ref-student .student-semester-count { border-left:1px solid var(--theme-line); }
+.forma-v3 .ref-student .student-semester-count b { color:var(--theme-accent); font:600 34px var(--fi-font-mono,monospace); }
+.forma-v3 .ref-student .student-semester-layout { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0; }
+.forma-v3 .ref-student :is(.student-course-register,.student-class-planner) {
+  min-width:0; padding:0 20px 0 0; border:0; border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-student .student-class-planner { padding:0 0 0 20px; border-left:1px solid var(--theme-line); }
+.forma-v3 .ref-student .student-mini-heading { padding-bottom:12px; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-student .student-mini-heading>b { color:var(--theme-muted); font:10px var(--fi-font-mono,monospace); letter-spacing:.08em; }
+.forma-v3 .ref-student :is(.student-course-form,.student-class-form,.student-term-form,.student-session-form,.student-prep-form) input,
+.forma-v3 .ref-student :is(.student-course-form,.student-class-form,.student-term-form,.student-session-form,.student-prep-form) select,
+.forma-v3 .ref-student :is(.student-course-form,.student-class-form,.student-term-form,.student-session-form,.student-prep-form) textarea {
+  min-height:37px; border:0; border-bottom:1px solid var(--theme-line); border-radius:0;
+  background:transparent; color:var(--theme-ink); font-size:12px;
+}
+.forma-v3 .ref-student .student-course-list article,
+.forma-v3 .ref-student .student-timetable-day,
+.forma-v3 .ref-student .student-queue-row,
+.forma-v3 .ref-student .student-target-row { border-top:1px solid var(--theme-line); }
+.forma-v3 .ref-student :is(.student-study-desk,.student-study-planning,.student-study-targets,.student-workload-intelligence,.student-exam-prep,.student-overview,.student-gradebook) {
+  margin-top:20px; padding:18px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-student .ref-paper {
+  padding:18px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-student .ref-section-head h2 { font-size:19px; letter-spacing:-.045em; }
+
+/* Money — ledger and analytics become open financial registers. */
+.forma-v3 .ref-finance .ref-money-stats {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0;
+  margin:0 0 20px; border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line);
+}
+.forma-v3 .ref-finance .ref-money-stats>div {
+  display:flex; flex-direction:column; gap:6px; padding:13px 16px 13px 0;
+  border:0; border-right:1px solid var(--theme-line); border-radius:0; background:transparent;
+}
+.forma-v3 .ref-finance .ref-money-stats>div+div { padding-left:16px; }
+.forma-v3 .ref-finance .ref-money-stats>div:last-child { border-right:0; }
+.forma-v3 .ref-finance .ref-money-stats span { color:var(--theme-muted); font:9px var(--fi-font-mono,monospace); letter-spacing:.08em; }
+.forma-v3 .ref-finance .ref-money-stats b { color:var(--theme-ink); font-size:23px; font-weight:650; letter-spacing:-.04em; }
+.forma-v3 .ref-finance .finance-overview-grid {
+  display:grid; grid-template-columns:minmax(240px,.8fr) minmax(0,1.2fr);
+  gap:0; margin:0 0 20px; border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line);
+}
+.forma-v3 .ref-finance :is(.finance-month-card,.finance-category-card) {
+  min-width:0; min-height:0; padding:18px 20px; border:0; border-radius:0;
+  background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-finance .finance-category-card { border-left:1px solid var(--theme-line); }
+.forma-v3 .ref-finance .finance-month-flow { margin:18px 0; }
+.forma-v3 .ref-finance .finance-month-flow small,
+.forma-v3 .ref-finance .finance-month-net span { color:var(--theme-muted); font:9px var(--fi-font-mono,monospace); }
+.forma-v3 .ref-finance .finance-month-flow b { color:var(--theme-ink); font-size:21px; font-weight:650; }
+.forma-v3 .ref-finance .finance-month-net { border-color:var(--theme-line); }
+.forma-v3 .ref-finance .finance-month-net strong { color:var(--theme-ink); font-size:18px; font-weight:650; }
+.forma-v3 .ref-finance :is(.finance-income-card,.finance-trend-card,.ref-paper) {
+  margin:0 0 18px; padding:18px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-finance .finance-trend-card { border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-finance .finance-trend-card .ref-section-head h2,
+.forma-v3 .ref-finance .finance-income-card .ref-section-head h2,
+.forma-v3 .ref-finance .finance-category-card .ref-section-head h2 { color:var(--theme-ink); font-size:20px; letter-spacing:-.045em; }
+.forma-v3 .ref-finance .finance-trend-chart { border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-finance .finance-trend-bars i { border-radius:0; }
+.forma-v3 .ref-finance .ref-ledger-form input,
+.forma-v3 .ref-finance .ref-ledger-form select {
+  border:0; border-bottom:1px solid var(--theme-line); border-radius:0;
+  background:transparent; color:var(--theme-ink); font-size:12px;
+}
+.forma-v3 .ref-finance .ref-ledger-table { border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-finance .ref-ledger-header,
+.forma-v3 .ref-finance .ref-ledger-row { border-bottom:1px solid var(--theme-line); }
+
+/* Review — progress is an analysis surface, not four floating stat cards. */
+.forma-v3 .ref-insights .ref-insight-banner {
+  min-height:190px; padding:27px clamp(20px,3vw,36px);
+}
+.forma-v3 .ref-insights .insight-banner-mark { display:grid; gap:4px; justify-items:start; }
+.forma-v3 .ref-insights .insight-banner-mark>span { color:var(--theme-ink); font:600 54px/1 var(--fi-font-mono,monospace); letter-spacing:-.08em; }
+.forma-v3 .ref-insights .insight-banner-mark>i { color:var(--theme-accent); font-size:24px; font-style:normal; }
+.forma-v3 .ref-insights .ref-insight-stats {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0;
+  margin:0 0 20px; border-top:1px solid var(--theme-line); border-bottom:1px solid var(--theme-line);
+}
+.forma-v3 .ref-insights .ref-insight-stats>div {
+  min-width:0; display:flex; flex-direction:column; gap:7px; padding:13px 16px 13px 0;
+  border:0; border-right:1px solid var(--theme-line); border-radius:0; background:transparent;
+}
+.forma-v3 .ref-insights .ref-insight-stats>div+div { padding-left:16px; }
+.forma-v3 .ref-insights .ref-insight-stats>div:last-child { border-right:0; }
+.forma-v3 .ref-insights .ref-insight-stats span { color:var(--theme-muted); font:9px var(--fi-font-mono,monospace); letter-spacing:.07em; }
+.forma-v3 .ref-insights .ref-insight-stats b { color:var(--theme-ink); font:650 25px var(--fi-font-mono,monospace); }
+.forma-v3 .ref-insights .insight-stat-line { height:3px; background:var(--theme-line); }
+.forma-v3 .ref-insights .insight-stat-line>i { background:var(--theme-accent); }
+.forma-v3 .ref-insights .ref-paper {
+  margin:0 0 20px; padding:18px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-insights .insight-momentum-panel,
+.forma-v3 .ref-insights .insight-visual-grid {
+  margin:0 0 20px; padding:18px 0; border:0; border-top:1px solid var(--theme-line);
+  border-radius:0; background:transparent; box-shadow:none;
+}
+.forma-v3 .ref-insights .ref-section-head h2 { color:var(--theme-ink); font-size:20px; letter-spacing:-.045em; }
+.forma-v3 .ref-insights .insight-area-row { border-bottom:1px solid var(--theme-line); }
+.forma-v3 .ref-insights .insight-area-track { background:var(--theme-line); }
+.forma-v3 .ref-insights .insight-area-track i { background:var(--theme-accent); }
+
+@media(max-width:1000px) {
+  .forma-v3 .ref-planner .ref-planner-content { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-planner .ref-calendar-wrap { padding:16px 0; border-right:0; border-bottom:1px solid var(--theme-line); }
+  .forma-v3 .ref-planner .ref-task-rail { padding:16px 0; }
+  .forma-v3 .ref-growth .ref-growth-practice-grid { grid-template-columns:minmax(0,1fr); gap:12px; }
+  .forma-v3 .ref-finance .finance-overview-grid { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-finance .finance-category-card { border-left:0; border-top:1px solid var(--theme-line); }
+}
+@media(max-width:800px) {
+  .forma-v3 .ref-insights .ref-insight-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-insights .ref-insight-stats>div:nth-child(2) { border-right:0; }
+  .forma-v3 .ref-insights .ref-insight-stats>div:nth-child(n+3) { border-top:1px solid var(--theme-line); }
+}
+@media(max-width:700px) {
+  .forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-finance-banner,.ref-insight-banner) {
+    align-items:flex-start; flex-direction:column; gap:18px; min-height:0; padding:21px 17px;
+  }
+  .forma-v3 :is(.ref-planner-total,.ref-growth-number,.ref-net-number,.ref-student-summary,.insight-banner-mark) {
+    width:100%; min-width:0; padding:12px 0 0; border-left:0; border-top:1px solid var(--theme-line);
+  }
+  .forma-v3 .ref-student .student-semester-head { flex-direction:column; }
+  .forma-v3 .ref-student .student-semester-layout { grid-template-columns:minmax(0,1fr); gap:18px; }
+  .forma-v3 .ref-student :is(.student-course-register,.student-class-planner) { padding:0; border:0; }
+  .forma-v3 .ref-student .student-class-planner { padding-top:18px; border-top:1px solid var(--theme-line); }
+  .forma-v3 .ref-finance .ref-money-stats { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-finance .ref-money-stats>div:nth-child(2) { border-right:0; }
+  .forma-v3 .ref-finance .ref-money-stats>div:nth-child(3) { grid-column:1/-1; border-top:1px solid var(--theme-line); border-right:0; padding-left:0; }
+  .forma-v3 .ref-insights .ref-insight-stats>div { padding:11px 9px 11px 0; }
+  .forma-v3 .ref-insights .ref-insight-stats>div+div { padding-left:9px; }
+  .forma-v3 .ref-planner .ref-planner-controls { align-items:flex-start; flex-direction:column; }
+  .forma-v3 .ref-planner .ref-tabs { max-width:100%; overflow-x:auto; }
+  .forma-v3 .ref-planner .ref-date-controls { width:100%; justify-content:space-between; }
+  .forma-v3 .ref-growth .growth-week-panel .ref-section-head { align-items:flex-start; flex-direction:column; }
+  .forma-v3 .ref-growth .growth-week-total { border-left:0; border-top:1px solid var(--theme-line); padding:10px 0 0; }
+  .forma-v3 .ref-growth .growth-week-chart { min-height:125px; gap:6px; }
+  .forma-v3 .ref-growth .growth-week-bar { height:64px; }
+  .forma-v3 .ref-finance .ref-ledger-form { grid-template-columns:1fr 1fr; }
+  .forma-v3 .ref-finance .ref-ledger-form input:first-child { grid-column:1/-1; }
+}
