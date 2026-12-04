@@ -26,7 +26,7 @@ function ProjectCard({project,goalTitle,tasks,onToggleTask,draft,onDraftChange,o
   <div className="ref-project-card-actions"><select aria-label={'Project status for '+project.title} value={project.status} onChange={e=>onStatusChange(e.target.value as Status)}>{statuses.map(x=><option key={x}>{x}</option>)}</select><button type="button" className="ref-remove" onClick={onRemove}>REMOVE ×</button></div>
  </article>
 }
-export default function ProjectBoard({projects,goals,tasks,onToggleTask,milestoneDrafts,onDraftChange,onAddMilestone,onToggleMilestone,onStatusChange,onOpen,onRemove,onMove}:Props){
+export default function ProjectBoard({projects,goals,tasks,onToggleTask,milestoneDrafts,onDraftChange,onAddMilestone,onToggleMilestone,onRemoveMilestone,onStatusChange,onOpen,onRemove,onMove}:Props){
  const [announcement,setAnnouncement]=useState('')
  const sensors=useSensors(useSensor(PointerSensor,{activationConstraint:{distance:6}}),useSensor(KeyboardSensor))
  const handleDragEnd=(event:DragEndEvent)=>{const id=String(event.active.id),status=String(event.over?.id||'');if(statuses.includes(status as Status)){const project=projects.find(p=>p.id===id);onMove(id,status as Status);setAnnouncement((project?.title||'Project')+' moved to '+status)}}
