@@ -1261,7 +1261,7 @@
 }
 .forma-v3 .ref-workroom .ref-project-card { width: 100%; }
 .forma-v3 .ref-workroom .ref-project-form {
-  grid-template-columns: minmax(1.5fr, 2fr) repeat(4, minmax(0, 1fr)) auto;
+  grid-template-columns: minmax(0, 1.7fr) repeat(4, minmax(0, 1fr)) auto;
   gap: 10px;
   align-items: end;
 }
