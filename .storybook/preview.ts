@@ -24,6 +24,7 @@ import '../src/styles/forma-structural.css'
 import '../src/styles/forma-layout-system.css'
 import '../src/styles/today-layout.css'
 import '../src/styles/forma-workspace-refinements.css'
+import '../src/styles/forma-visual-system.css'
 
 
 const preview: Preview = {
