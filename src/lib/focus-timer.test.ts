@@ -32,4 +32,11 @@ describe('persistent focus timer recovery',()=>{
   it('keeps paused time independent of wall-clock elapsed time',()=>{
     expect(remainingFocusSeconds(75,false,1000,9000)).toBe(75)
   })
+  it('falls back to saved remaining time when a stored deadline is invalid',()=>{
+    expect(remainingFocusSeconds(45,true,Number.NaN,0)).toBe(45)
+  })
+  it('clamps malformed paused values to zero',()=>{
+    expect(remainingFocusSeconds(-5,false,null,0)).toBe(0)
+  })
+
 })
