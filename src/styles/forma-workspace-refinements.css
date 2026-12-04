@@ -302,3 +302,17 @@
   margin-top:12px; border:1px dashed var(--theme-line); border-radius:0;
   background:transparent; padding:15px 16px;
 }
+
+
+/* Mobile knowledge navigation: expose the full workspace index without a hidden horizontal rail. */
+@media(max-width:700px) {
+  .forma-v3 .sb-workspace .sb-sidebar {
+    display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:5px;
+    overflow:visible; align-items:stretch;
+  }
+  .forma-v3 .sb-workspace .sb-sidebar>button {
+    min-width:0; width:100%; min-height:36px; justify-content:center;
+    gap:5px; padding:0 3px; font-size:10px; white-space:nowrap;
+  }
+  .forma-v3 .sb-workspace .sb-sidebar>button b { display:none; }
+}
