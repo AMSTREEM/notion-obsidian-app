@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { buildKnowledgeGraph } from '../lib/knowledge-graph'
-import { Archive, BookOpen, Check, ChevronRight, FileText, FolderKanban, Grid2X2, Inbox, Link2, List, Plus, Search, Send, Sparkles, Tag, X } from 'lucide-react'
+import { Archive, BookOpen, Check, ChevronRight, FileText, FolderKanban, Grid2X2, Inbox, Link2, List, Network, Plus, Search, Send, Sparkles, Tag, X } from 'lucide-react'
 
 type Note={id:string;title:string;body:string;space:string;updated:string;area?:string;projectId?:string;studyId?:string;topic?:string;bookId?:string;relatedNoteIds?:string[];processed?:boolean}
 type Resource={id:string;title:string;url:string;kind:'Article'|'Book'|'Video'|'Course'|'Website'|'Bookmark'|'Other';note:string;saved:string;archived?:boolean;archivedAt?:string}
