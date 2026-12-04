@@ -3,7 +3,7 @@ name: FORMA quality checks
 on:
   workflow_dispatch:
   push:
-    branches: [forma-rebuild, forma-motion-layer, forma-structural-redesign]
+    branches: [forma-rebuild, forma-motion-layer, forma-structural-redesign, forma-today-knowledge-sections]
   pull_request:
     branches: [main, forma-rebuild, forma-motion-layer]
 
