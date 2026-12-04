@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { elapsedFocusMinutes, formatFocusTime } from '../lib/focus-timer'
+import { elapsedFocusMinutes, formatFocusTime, remainingFocusSeconds } from '../lib/focus-timer'
 
 export type FocusSession = {
   id:string
@@ -22,7 +22,7 @@ function readFocusTimer():FocusTimerState{
     if(!saved)return fallback
     const duration=presets.includes(Number(saved.duration))?Number(saved.duration):45
     const wasRunning=Boolean(saved.running&&saved.endsAt)
-    const remaining=wasRunning?Math.max(0,Math.ceil((Number(saved.endsAt)-Date.now())/1000)):Math.max(0,Math.min(duration*60,Number(saved.remaining)||0))
+    const remaining=Math.min(duration*60,remainingFocusSeconds(Number(saved.remaining)||0,wasRunning,wasRunning?Number(saved.endsAt):null))
     return {duration,remaining,running:wasRunning&&remaining>0,startedAt:typeof saved.startedAt==='string'?saved.startedAt:null,intention:typeof saved.intention==='string'?saved.intention:'',endsAt:wasRunning?Number(saved.endsAt):null}
   }catch{return fallback}
 }
