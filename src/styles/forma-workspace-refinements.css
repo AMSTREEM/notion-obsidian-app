@@ -734,7 +734,10 @@
   min-height:48px; padding:10px 0; align-items:center;
 }
 .forma-v3 .ref-finance .ref-ledger-row span { min-width:0; overflow-wrap:anywhere; font-size:11px; }
-.forma-v3 .ref-finance .ref-ledger-row span:nth-child(2) { color:var(--theme-ink); font:600 11px var(--fi-font-mono,monospace); }
+.forma-v3 .ref-finance .ref-ledger-row>b { color:var(--theme-ink); font-size:12px; font-weight:600; overflow-wrap:anywhere; }
+.forma-v3 .ref-finance .ref-ledger-row>strong { color:var(--theme-ink); font:600 11px var(--fi-font-mono,monospace); white-space:nowrap; }
+.forma-v3 .ref-finance .ref-ledger-row>strong.income { color:var(--theme-accent); }
+.forma-v3 .ref-finance .ref-ledger-row>strong.expense { color:var(--theme-muted); }
 .forma-v3 .ref-finance .finance-trend-chart { min-width:0; padding:12px 0 0; }
 .forma-v3 .ref-finance .finance-trend-month { min-width:0; }
 .forma-v3 .ref-finance .finance-trend-month>span { color:var(--theme-muted); font-size:10px; }
