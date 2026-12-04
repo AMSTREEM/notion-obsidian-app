@@ -39,7 +39,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
   </header>
   <section className="fh-signal-line" aria-label="Daily status">
    <div><span>OPEN THIS WEEK</span><b>{String(weekCount).padStart(2,'0')}</b></div>
-   <div><span>PRACTICES TODAY</span><b>{todayHabits.length}<i> / {habits.length}</i></b></div>
+   <div><span>PRACTICES COMPLETED</span><b>{todayHabits.length}<i> / {habits.length}</i></b></div>
    <div><span>INBOX TO CLARIFY</span><b>{inbox.length.toString().padStart(2,'0')}</b></div>
    <div><span>ACTIVE PROJECTS</span><b>{activeProjects.length.toString().padStart(2,'0')}</b></div>
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
