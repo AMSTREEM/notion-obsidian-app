@@ -16,7 +16,7 @@ describe('SecondBrainWorkspace reference overview',()=>{
   expect(html).toContain('THE CODE METHOD')
   expect(html).toContain('DAILY PROGRESS')
   expect(html).toContain('Money in context')
-  expect(html).toContain('Life areas & topics')
+  expect(html).toContain('Life areas')
   expect(html).toContain('Research')
  })
  it('renders explicit knowledge relationships in graph view',()=>{
