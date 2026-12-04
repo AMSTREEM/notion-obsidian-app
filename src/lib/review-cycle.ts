@@ -27,13 +27,14 @@ const minutes=(start:string,end:string)=>{
  const value=eh*60+em-(sh*60+sm)
  return value>0&&value<=1440?value:0
 }
+const localDateKey=(date:Date)=>`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`
 export function reviewPeriodRange(period:ReviewPeriod,today:string){
  const date=new Date(today+'T12:00:00')
- if(period==='Week'){date.setDate(date.getDate()-((date.getDay()+6)%7));const start=date.toISOString().slice(0,10);date.setDate(date.getDate()+6);return {start,end:date.toISOString().slice(0,10)}}
- if(period==='Month'){const start=new Date(date.getFullYear(),date.getMonth(),1);const end=new Date(date.getFullYear(),date.getMonth()+1,0);return {start:start.toISOString().slice(0,10),end:end.toISOString().slice(0,10)}}
+ if(period==='Week'){date.setDate(date.getDate()-((date.getDay()+6)%7));const start=localDateKey(date);date.setDate(date.getDate()+6);return {start,end:localDateKey(date)}}
+ if(period==='Month'){const start=new Date(date.getFullYear(),date.getMonth(),1);const end=new Date(date.getFullYear(),date.getMonth()+1,0);return {start:localDateKey(start),end:localDateKey(end)}}
  const quarter=Math.floor(date.getMonth()/3)*3
  const start=new Date(date.getFullYear(),quarter,1),end=new Date(date.getFullYear(),quarter+3,0)
- return {start:start.toISOString().slice(0,10),end:end.toISOString().slice(0,10)}
+ return {start:localDateKey(start),end:localDateKey(end)}
 }
 export function buildReviewSnapshot(input:ReviewSnapshotInput):ReviewSnapshot{
  const inRange=(date:string)=>date>=input.start&&date<=input.end
