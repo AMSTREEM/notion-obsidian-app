@@ -22,6 +22,7 @@ import './styles/insights-workspace.css'
 import './styles/review-studio.css'
 import './styles/travel-cycles.css'
 import './styles/forma-identity.css'
+import './styles/forma-structural.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
