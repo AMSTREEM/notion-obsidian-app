@@ -48,3 +48,29 @@
 .forma-project-space-title h1{color:var(--theme-ink)}
 
 @media(max-width:700px){html[data-forma-theme] .forma-v3 .ref-work-board{grid-template-columns:1fr}}
+
+
+/* Mobile project-board containment: cards and drag transforms must never widen the page. */
+@media(max-width:700px){
+ .forma-v3 .ref-work-board{
+  width:100%;max-width:100%;min-width:0;
+  grid-template-columns:minmax(0,1fr);
+  overflow-x:clip;
+ }
+ .forma-v3 .ref-work-column,
+ .forma-v3 .ref-project-card{
+  width:100%;max-width:100%;min-width:0;
+ }
+ .forma-v3 .ref-project-card-kicker,
+ .forma-v3 .ref-project-card-actions,
+ .forma-v3 .project-milestone-add{
+  min-width:0;max-width:100%;
+ }
+ .forma-v3 .ref-project-card-kicker>span{
+  min-width:0;overflow-wrap:anywhere;
+ }
+ .forma-v3 .project-milestone-add input,
+ .forma-v3 .ref-project-card-actions select{
+  min-width:0;max-width:100%;
+ }
+}
