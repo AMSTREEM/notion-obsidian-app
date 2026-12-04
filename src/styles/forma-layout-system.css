@@ -325,3 +325,57 @@
 @media (prefers-reduced-motion: reduce) {
   .forma-v3 .v3-sidebar,.forma-v3 .v3-sidebar-backdrop { transition: none; }
 }
+
+
+/* Compact mobile command bar: preserve a clear menu hit target and turn
+   secondary actions into icon controls instead of letting labels collide. */
+@media (max-width:700px) {
+  .forma-v3 .v3-topbar {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    min-width:0;
+    padding-inline:12px;
+  }
+  .forma-v3 .v3-topbar-leading {
+    flex:1 1 auto;
+    min-width:0;
+    gap:9px;
+  }
+  .forma-v3 .v3-sidebar-toggle {
+    flex:0 0 36px;
+    width:36px;
+    height:36px;
+    position:relative;
+    z-index:2;
+  }
+  .forma-v3 .v3-breadcrumb {
+    min-width:0;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .forma-v3 .v3-top-actions {
+    flex:0 0 auto;
+    display:flex;
+    align-items:center;
+    gap:4px;
+  }
+  .forma-v3 .v3-top-actions button {
+    flex:0 0 32px;
+    width:32px;
+    min-width:32px;
+    height:32px;
+    min-height:32px;
+    padding:0;
+    gap:0;
+    font-size:0;
+    line-height:0;
+  }
+  .forma-v3 .v3-top-actions button svg {
+    display:block;
+    width:14px;
+    height:14px;
+    flex:none;
+  }
+}
