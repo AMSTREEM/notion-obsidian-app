@@ -369,6 +369,7 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .ref-challenge-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
 .ref-progress-track{height:6px;background:var(--theme-soft, #edf0e9);margin:10px 0;border-radius:8px;overflow:hidden}
 .ref-progress-track i{display:block;height:100%;background:var(--theme-bg, #66856b);border-radius:8px}
+.ref-challenge-actions{display:flex;align-items:center;gap:8px}.ref-challenge-actions .ref-challenge-check:disabled{opacity:.55;cursor:not-allowed}
 .ref-challenge-check{border:0;background:none;padding:4px 0;color:#5d795f;font:9px 'DM Mono',monospace;cursor:pointer}
 .ref-skill-row{display:flex;gap:8px;align-items:center}
 .ref-skill-row select{max-width:120px;min-width:0;border:1px solid #dedfd5;background:var(--theme-surface, #fffdf8);padding:7px;font:9px 'DM Sans',sans-serif;color:var(--theme-ink, #4e594d)}
