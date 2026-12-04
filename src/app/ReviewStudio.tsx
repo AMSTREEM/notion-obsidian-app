@@ -7,7 +7,7 @@ const dateLabel=(value:string)=>new Date(value+'T12:00:00').toLocaleDateString(u
 const money=(value:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(value)
 export default function ReviewStudio({snapshot,period,onPeriodChange,records,legacy,onSave,onCreateTask,onCreateNote}:Props){
  const [wins,setWins]=useState(legacy.wins),[lessons,setLessons]=useState(legacy.lessons),[next,setNext]=useState(legacy.next)
- const [savedId,setSavedId]=useState('')
+ const [savedId,setSavedId]=useState(''),[expandedId,setExpandedId]=useState('')
  const save=()=>{
   if(!wins.trim()&&!lessons.trim()&&!next.trim())return
   const record:ReviewRecord={id:crypto.randomUUID(),period,start:snapshot.start,end:snapshot.end,savedAt:new Date().toISOString(),wins:wins.trim(),lessons:lessons.trim(),next:next.trim(),snapshot}
@@ -37,7 +37,7 @@ export default function ReviewStudio({snapshot,period,onPeriodChange,records,leg
   </section>
   <section className="review-history">
    <div className="review-reflection-title"><div><span className="ref-eyebrow">YOUR PERSONAL RECORD</span><h2>Past reflections.</h2></div><span>{records.length.toString().padStart(2,'0')} SAVED</span></div>
-   {records.length?records.slice(0,8).map(record=><article key={record.id}><div className="review-history-date"><b>{record.period}</b><span>{dateLabel(record.start)} — {dateLabel(record.end)}</span></div><div className="review-history-copy"><p>{record.wins||record.lessons||record.next||'Reflection saved.'}</p><small>{record.snapshot.habitCheckIns} habit check-ins · {Math.floor(record.snapshot.studyMinutes/60)}h study recorded</small></div><History size={16}/></article>):<div className="review-history-empty"><ClipboardList size={20}/><span>Your reviews will build a record of decisions, lessons and progress over time.</span></div>}
+   {records.length?records.slice(0,8).map(record=><article key={record.id}><div className="review-history-date"><b>{record.period}</b><span>{dateLabel(record.start)} — {dateLabel(record.end)}</span></div><div className="review-history-copy"><p>{record.wins||record.lessons||record.next||'Reflection saved.'}</p><small>{record.snapshot.habitCheckIns} habit check-ins · {Math.floor(record.snapshot.studyMinutes/60)}h study recorded</small><button type="button" className="review-history-open" aria-expanded={expandedId===record.id} onClick={()=>setExpandedId(value=>value===record.id?'':record.id)}>{expandedId===record.id?'CLOSE REFLECTION':'READ FULL REFLECTION'}</button>{expandedId===record.id&&<div className="review-history-detail">{record.wins&&<section><b>WHAT MATTERED</b><p>{record.wins}</p></section>}{record.lessons&&<section><b>WHAT I LEARNED</b><p>{record.lessons}</p></section>}{record.next&&<section><b>WHAT CAME NEXT</b><p>{record.next}</p></section>}</div>}</div><History size={16}/></article>):<div className="review-history-empty"><ClipboardList size={20}/><span>Your reviews will build a record of decisions, lessons and progress over time.</span></div>}
   </section>
  </div>
 }
