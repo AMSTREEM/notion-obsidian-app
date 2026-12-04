@@ -81,7 +81,7 @@ The four inspiration sites are reference sources, not packages: Motionsites, Kin
 - [ ] Per-reference current status and evidence mapping.
 - [ ] All feature gaps implemented with canonical records and persistence.
 - [ ] Desktop and mobile visual comparison for all applicable workspaces/themes.
-- [ ] Full unit, typecheck, production build, Storybook and Playwright verification.
+- [ ] Full unit, typecheck, production build, Storybook and Playwright verification (core checks and current visual suite passed in run `47322336150`; workflow cancellation caveat and broader coverage remain).
 - [ ] Accessibility, keyboard, reduced-motion and touch verification.
 - [ ] Staging smoke test.
 - [ ] 100% verified coverage sign-off.
@@ -89,3 +89,16 @@ The four inspiration sites are reference sources, not packages: Motionsites, Kin
 ## Safety boundary
 
 All changes stay on `forma-motion-layer`. Do not modify production branches, deploy production, alter Supabase schema/data/auth, or rewrite persisted record formats as part of this work.
+
+## Latest automated verification evidence
+
+GitHub Actions run `47322336150` (FORMA quality checks, 2026-12-04) reported:
+- TypeScript check: passed.
+- Unit tests: passed.
+- Browser smoke and accessibility tests: passed.
+- Production build: passed.
+- Storybook/component workbench build: passed.
+- Workspace visual Playwright suite: all three tests reported passed, including nine-theme Home coverage and 390px mobile overflow checks for Home, project board and Finance; Second Brain overview and knowledge graph also rendered successfully.
+- Workflow caveat: GitHub marked the visual-test step as cancelled after Playwright printed `3 passed`; artifact upload subsequently completed. Therefore this run is strong test evidence, but the overall workflow is not recorded as an unqualified successful completion.
+
+The mobile project-board/Finance overflow fix is now supported by the latest passing Playwright assertions. Continue broader device and real-workspace checks; this isolated visual suite does not establish full responsive acceptance for every page or theme.
