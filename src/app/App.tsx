@@ -76,7 +76,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  useEffect(()=>{localStorage.setItem('forma.appearance.preset',theme);document.documentElement.dataset.formaTheme=theme;window.dispatchEvent(new Event('forma:local-change'))},[theme])
  useEffect(()=>{document.documentElement.dataset.formaTheme=theme;return()=>{delete document.documentElement.dataset.formaTheme}},[theme])
  useEffect(()=>{if(!themeStudioOpen)return;const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setThemeStudioOpen(false)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[themeStudioOpen])
- useEffect(()=>{if(!sidebarOpen)return;const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setSidebarOpen(false)};window.addEventListener('keydown',closeOnEscape);return()=>window.removeEventListener('keydown',closeOnEscape)},[sidebarOpen])
+ useEffect(()=>{if(!sidebarOpen)return;const closeOnEscape=(event:KeyboardEvent)=>{if(event.key==='Escape')setSidebarOpen(false)};const closeOnOutsidePointer=(event:PointerEvent)=>{const target=event.target;if(!(target instanceof Node))return;const sidebar=document.getElementById('forma-primary-navigation');if(sidebar?.contains(target))return;if(target instanceof Element&&target.closest('.v3-sidebar-toggle'))return;setSidebarOpen(false)};window.addEventListener('keydown',closeOnEscape);document.addEventListener('pointerdown',closeOnOutsidePointer,true);return()=>{window.removeEventListener('keydown',closeOnEscape);document.removeEventListener('pointerdown',closeOnOutsidePointer,true)}},[sidebarOpen])
  useEffect(()=>{
   const onTaskDrop=(event:Event)=>{
    const detail=(event as CustomEvent<{taskId?:string;date?:string}>).detail
