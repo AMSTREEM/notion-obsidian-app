@@ -19,6 +19,24 @@ const expectWorkspaceWidth=async(page:any,minimum:number)=>{
  const width=await page.locator('.forma-v3').evaluate((element:any)=>element.getBoundingClientRect().width)
  expect(width).toBeGreaterThan(minimum)
 }
+const settleWorkspaceForScreenshot=async(page:any)=>{
+ await page.evaluate(async()=>{
+  await document.fonts.ready
+  const maxY=document.documentElement.scrollHeight
+  const step=Math.max(320,window.innerHeight*.7)
+  for(let y=0;y<maxY;y+=step){
+   window.scrollTo(0,y)
+   await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
+  }
+  window.scrollTo(0,0)
+  await new Promise(resolve=>setTimeout(resolve,850))
+  const finiteAnimations=document.getAnimations().filter(animation=>{
+   const timing=animation.effect?.getComputedTiming()
+   return Boolean(timing)&&timing!.iterations!==Infinity
+  })
+  await Promise.all(finiteAnimations.map(animation=>animation.finished.catch(()=>undefined)))
+ })
+}
 test('Home dashboard renders across all nine material themes',async({page},testInfo)=>{
  const themes=['dark-knight','onyx','burgundy','amethyst','black-burgundy','black-cyan','porcelain','sandstone','slate']
  for(const theme of themes){
@@ -26,37 +44,45 @@ test('Home dashboard renders across all nine material themes',async({page},testI
   await page.locator('.forma-home-desk').waitFor()
   await expectWorkspaceWidth(page,1200)
   await noHorizontalOverflow(page)
-  await page.screenshot({path:testInfo.outputPath('home-'+theme+'-desktop.png'),fullPage:true})
+  await settleWorkspaceForScreenshot(page)
+  await settleWorkspaceForScreenshot(page)
+ await page.screenshot({path:testInfo.outputPath('home-'+theme+'-desktop.png'),fullPage:true})
  }
  await page.setViewportSize({width:390,height:844})
  await openStory(page,'forma-workspaces-home-dashboard--daily-desk','sandstone')
  await page.locator('.forma-home-desk').waitFor()
  await expectWorkspaceWidth(page,350)
  await noHorizontalOverflow(page)
+ await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('home-sandstone-mobile.png'),fullPage:true})
 })
 test('Second Brain overview and knowledge graph render',async({page},testInfo)=>{
  await openStory(page,'forma-workspaces-second-brain--overview')
  await page.locator('.sb-overview').waitFor()
  await expectWorkspaceWidth(page,1200)
+ await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('second-brain-overview.png'),fullPage:true})
  await openStory(page,'forma-workspaces-second-brain--knowledge-graph','amethyst')
  await page.locator('.sb-graph-canvas').waitFor()
  await expectWorkspaceWidth(page,1200)
+ await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('second-brain-graph.png'),fullPage:true})
 })
 test('Project board and finance chart stay usable on mobile',async({page},testInfo)=>{
  await openStory(page,'forma-workspaces-project-board--four-stages')
  await page.locator('.ref-work-board').waitFor()
  await expectWorkspaceWidth(page,1200)
+ await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('project-board-desktop.png'),fullPage:true})
  await page.setViewportSize({width:390,height:844})
  await expectWorkspaceWidth(page,350)
  await noHorizontalOverflow(page)
+ await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('project-board-mobile.png'),fullPage:true})
  await openStory(page,'forma-components-finance-donut--expense-breakdown','slate')
  await page.locator('.finance-donut').waitFor()
  await expectWorkspaceWidth(page,350)
  await noHorizontalOverflow(page)
+ await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('finance-donut-mobile.png'),fullPage:true})
 })
