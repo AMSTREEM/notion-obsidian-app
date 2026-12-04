@@ -19,6 +19,10 @@ import '../src/styles/planner-workspace.css'
 import '../src/styles/growth-workspace.css'
 import '../src/styles/insights-workspace.css'
 import '../src/styles/travel-cycles.css'
+import '../src/styles/forma-identity.css'
+import '../src/styles/forma-structural.css'
+import '../src/styles/forma-layout-system.css'
+import '../src/styles/today-layout.css'
 
 
 const preview: Preview = {
