@@ -20,6 +20,7 @@ import './styles/planner-workspace.css'
 import './styles/growth-workspace.css'
 import './styles/insights-workspace.css'
 import './styles/travel-cycles.css'
+import './styles/forma-identity.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
