@@ -47,16 +47,16 @@ type Props = {
 }
 
 const destinations = [
-  ['Home', 'Home dashboard and daily overview'],
-  ['Planner', 'Calendar tasks deadlines schedule'],
-  ['Focus Room', 'Deep work timer focus session'],
-  ['Growth', 'Goals habits challenges skills'],
-  ['Student', 'Courses classes assignments learning'],
-  ['Second Brain', 'Notes knowledge resources ideas'],
-  ['Workroom', 'Projects milestones work'],
-  ['Finance', 'Money income expenses budget'],
-  ['Insights & Review', 'Analytics reflection progress'],
-  ['Life & Work', 'Relationships reading content finance travel training templates']
+  ['Home', 'Daily briefing priorities and personal overview'],
+  ['Student', 'Courses classes assignments exams and study'],
+  ['Second Brain', 'Notes knowledge resources ideas and connections'],
+  ['Life & Work', 'Habits goals routines relationships and personal systems'],
+  ['Finance', 'Accounts income expenses budgets and obligations'],
+  ['Insights & Review', 'Progress reviews patterns and reflection'],
+  ['Planner', 'Calendar tasks deadlines and schedule'],
+  ['Focus Room', 'Deep work timer and focus sessions'],
+  ['Growth', 'Goals habits challenges and skills'],
+  ['Workroom', 'Projects milestones and execution']
 ] as const
 
 export default function CommandCentre(props: Props) {
