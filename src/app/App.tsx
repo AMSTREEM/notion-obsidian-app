@@ -4,6 +4,7 @@ import { migrateLegacyFormaData } from './legacyMigration'
 import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 import { moveTaskToDate } from '../lib/planner-dnd'
 import { moveProjectToStatus } from '../lib/planner-dnd'
+import { timetableConflict } from '../lib/timetable-conflicts'
 import CommandCentre from './CommandCentre'
 import FocusRoom, { type FocusSession } from './FocusRoom'
 import FinanceBudgets from './FinanceBudgets'
@@ -195,6 +196,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const intro:Record<string,string>={'Home':'A clear view of what matters today, across the different parts of your life.','Planner':'Bring tasks, deadlines and daily commitments into one workable plan.','Focus Room':'Create a quiet space for deliberate, uninterrupted work.','Growth':'Goals and habits that make progress visible without reducing your life to a score.','Student':'Courses, assignments and the next step in your learning.','Second Brain':'Capture ideas first. Organise them into a useful personal knowledge library.','Workroom':'Projects, initiatives and the next action that moves each one forward.','Finance':'Track money in and out. Start with the records you actually have.','Insights & Review':'Use real activity and honest reflection to understand your direction.','Life & Work':'Relationships, reading, publishing, personal finance and training — in one connected place.'}
  const addTaskForm=(e:React.FormEvent)=>{e.preventDefault();addTask(draft.title);setDraft(v=>({...v,title:''}))}
  const addRecord=(e:React.FormEvent,fn:()=>void)=>{e.preventDefault();fn()}
+ const addClass=(e:React.FormEvent)=>{e.preventDefault();if(!classDraft.courseId)return;const conflict=timetableConflict(classDraft,classes);if(conflict==='invalid-time'){window.alert('Choose a valid class time. The end must be after the start.');return}if(conflict==='overlap'){window.alert('This class overlaps another class in your timetable. Adjust the day or time first.');return}setClasses(v=>[...v,{id:uid(),...classDraft}]);setClassDraft(v=>({...v,room:''}))}
  const pageHeader=<div className="v3-page-head"><div><div className="v3-kicker">FORMA / {page.toUpperCase()}</div><h1>{heading[page]}</h1><p>{intro[page]}</p></div><button type="button" className="v3-primary" onClick={()=>setShowCapture(true)}>＋ Quick capture</button></div>
  const removeTask=(id:string)=>{const task=tasks.find(x=>x.id===id);if(task){setDeletedTask(task);setTasks(v=>v.filter(x=>x.id!==id))}}
  const undoTaskDelete=()=>{if(deletedTask){setTasks(v=>[deletedTask,...v]);setDeletedTask(null)}}
@@ -237,7 +239,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
             <div className="student-course-list">{courses.length?courses.map(course=><article key={course.id}><i style={{background:course.colour}}/><div><b>{course.name}</b><small>{[course.code,course.lecturer,course.credits?course.credits+' units':''].filter(Boolean).join(' · ')||'Course details not added'}</small></div><button type="button" aria-label="Remove course" onClick={()=>{setCourses(v=>v.filter(x=>x.id!==course.id));setClasses(v=>v.filter(x=>x.courseId!==course.id));setStudySessions(v=>v.map(x=>x.courseId===course.id?{...x,courseId:''}:x));setCourseTargets(v=>v.filter(x=>x.courseId!==course.id))}}>×</button></article>):<p className="student-course-empty">Your course register is ready. Add your semester courses to start building the timetable.</p>}</div>
           </div>
           <div className="student-class-planner"><div className="student-mini-heading"><b>02 / WEEKLY CLASS TIMETABLE</b><span>{classes.length} sessions</span></div>
-            <form className="student-class-form" onSubmit={e=>addRecord(e,()=>{if(classDraft.courseId)setClasses(v=>[...v,{id:uid(),...classDraft}]);setClassDraft(v=>({...v,room:''}))})}>
+            <form className="student-class-form" onSubmit={addClass}>
               <select required value={classDraft.courseId} onChange={e=>setClassDraft(v=>({...v,courseId:e.target.value}))}><option value="">Choose course</option>{courses.map(c=><option key={c.id} value={c.id}>{c.code?c.code+' · ':''}{c.name}</option>)}</select>
               <select value={classDraft.day} onChange={e=>setClassDraft(v=>({...v,day:e.target.value}))}>{['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].map(d=><option key={d}>{d}</option>)}</select>
               <div><input required type="time" value={classDraft.start} onChange={e=>setClassDraft(v=>({...v,start:e.target.value}))}/><input required type="time" value={classDraft.end} onChange={e=>setClassDraft(v=>({...v,end:e.target.value}))}/></div>
