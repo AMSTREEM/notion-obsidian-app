@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { elapsedFocusMinutes, formatFocusTime } from '../lib/focus-timer'
 
 export type FocusSession = {
@@ -13,15 +13,43 @@ export type FocusSession = {
 type Props={active:boolean;onClose:()=>void;sessions:FocusSession[];onSaveSession:(session:FocusSession)=>void}
 
 const presets=[25,45,60,90]
+const focusTimerKey='forma.v3.focus-timer'
+type FocusTimerState={duration:number;remaining:number;running:boolean;startedAt:string|null;intention:string;endsAt:number|null}
+function readFocusTimer():FocusTimerState{
+  const fallback:FocusTimerState={duration:45,remaining:45*60,running:false,startedAt:null,intention:'',endsAt:null}
+  try{
+    const saved=JSON.parse(localStorage.getItem(focusTimerKey)||'null') as Partial<FocusTimerState>|null
+    if(!saved)return fallback
+    const duration=presets.includes(Number(saved.duration))?Number(saved.duration):45
+    const wasRunning=Boolean(saved.running&&saved.endsAt)
+    const remaining=wasRunning?Math.max(0,Math.ceil((Number(saved.endsAt)-Date.now())/1000)):Math.max(0,Math.min(duration*60,Number(saved.remaining)||0))
+    return {duration,remaining,running:wasRunning&&remaining>0,startedAt:typeof saved.startedAt==='string'?saved.startedAt:null,intention:typeof saved.intention==='string'?saved.intention:'',endsAt:wasRunning?Number(saved.endsAt):null}
+  }catch{return fallback}
+}
 
 export default function FocusRoom({active,onClose,sessions,onSaveSession}:Props){
-  const [duration,setDuration]=useState(45)
-  const [remaining,setRemaining]=useState(45*60)
-  const [running,setRunning]=useState(false)
-  const [startedAt,setStartedAt]=useState<string|null>(null)
-  const [intention,setIntention]=useState('')
+  const [restored]=useState(readFocusTimer)
+  const [duration,setDuration]=useState(restored.duration)
+  const [remaining,setRemaining]=useState(restored.remaining)
+  const [running,setRunning]=useState(restored.running)
+  const [startedAt,setStartedAt]=useState<string|null>(restored.startedAt)
+  const [intention,setIntention]=useState(restored.intention)
+  const previousRunning=useRef(restored.running)
   const [showHistory,setShowHistory]=useState(false)
   const [completedPulse,setCompletedPulse]=useState(false)
+
+
+  useEffect(()=>{
+    const snapshot:FocusTimerState={duration,remaining,running,startedAt,intention,endsAt:running?Date.now()+remaining*1000:null}
+    try{localStorage.setItem(focusTimerKey,JSON.stringify(snapshot))}catch{/* The in-memory timer remains usable if storage is unavailable. */}
+  },[duration,remaining,running,startedAt,intention])
+
+  useEffect(()=>{
+    if(previousRunning.current!==running){
+      previousRunning.current=running
+      window.dispatchEvent(new Event('forma:local-change'))
+    }
+  },[running])
 
   useEffect(()=>{
     if(!running)return
