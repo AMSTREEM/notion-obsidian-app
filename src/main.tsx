@@ -23,6 +23,7 @@ import './styles/review-studio.css'
 import './styles/travel-cycles.css'
 import './styles/forma-identity.css'
 import './styles/forma-structural.css'
+import './styles/forma-layout-system.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
