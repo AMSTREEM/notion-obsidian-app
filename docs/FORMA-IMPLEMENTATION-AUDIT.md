@@ -106,14 +106,14 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 ### Money Systems integrity correction (preview branch)
 - `ReferenceSystems.tsx` previously accepted a `Transfer out` entry with no destination account. That deducted money from the source account without crediting another account. The handler now rejects missing/self destinations and the destination selector is required.
 - Removing an account previously deleted its linked account entries immediately. The action now confirms the account name and number of linked entries before deleting them, making the data-loss consequence explicit.
-- Change committed on `forma-motion-layer` as `6c7482794b40b089da9fe0a41b5d979b5366a79`; CI run `47322785637` is pending at the time of this audit update. Do not mark this correction verified until that run completes.
+- Change committed on `forma-motion-layer` as `6c7482794b40b089da9fe0a41b5d979b5366a79`; CI run `47322785637` later completed successfully; see the current verification note below. Its exact checked-out commit is not confirmed here.
 
 ### Money Systems integrity follow-up (preview branch)
 - The account-removal action now identifies transfer counterpart rows using the transfer-out row ID and the transfer-in `transferId`, then removes both sides together after an explicit count-bearing confirmation. This prevents a deleted destination account from leaving a one-sided transfer debit in another account's balance.
 - The change is committed as `65f77280d7cb920694a5d066c252d530cdf6fde6` on `forma-motion-layer`.
-- CI run `47322785637` was manually restarted at the previously cancelled Playwright browser-install step. Its typecheck, unit, browser, build and visual checks are still pending; no pass is claimed until the run completes.
+- CI run `47322785637` later completed successfully; see the current verification note below. Its exact checked-out commit is not confirmed here.
 
 ### Current verification and Second Brain archive correction (2026-12-04)
 - Workflow run `47322785637` has now completed successfully. Its recorded steps passed dependency installation and production dependency audit, Playwright browser installation, TypeScript, unit tests, browser smoke/accessibility checks, production build, Storybook build, workspace visual checks and screenshot artifact upload. Visual QA artifact `forma-workspace-visual-qa` is available.
 - The successful run predates the two latest Second Brain archive commits; it must not be treated as verification of those commits. The latest archive changes still require a fresh typecheck, test and visual run.
-- Second Brain notes now retain an optional `archivedFromSpace` when moved into Archive. Restoring a note returns it to its previous PARA space (falling back to Inbox for older archived notes) and clears the origin field. Existing stored notes remain compatible because the field is optional. Changes are committed as `46e989df434f8d5b24993f5451f5af866ea4024f` and `8609c5ada16634d6c47ef2c175936fa2815a91bd` on `forma-motion-layer.
+- Second Brain notes now retain an optional `archivedFromSpace` when moved into Archive. Restoring a note returns it to its previous PARA space (falling back to Inbox for older archived notes) and clears the origin field. Existing stored notes remain compatible because the field is optional. Changes are committed as `46e989df434f8d5b24993f5451f5af866ea4024f` and `8609c5ada16634d6c47ef2c175936fa2815a91bd` on `forma-motion-layer`.
