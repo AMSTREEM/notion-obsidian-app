@@ -68,6 +68,7 @@ test('Second Brain overview and knowledge graph render',async({page},testInfo)=>
  await noHorizontalOverflow(page)
  await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('second-brain-mobile.png'),fullPage:true})
+ await page.setViewportSize({width:1440,height:1000})
  await openStory(page,'forma-workspaces-second-brain--knowledge-graph','amethyst')
  await page.locator('.sb-graph-canvas').waitFor()
  await expectWorkspaceWidth(page,1200)
