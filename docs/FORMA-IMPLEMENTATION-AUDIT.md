@@ -102,3 +102,8 @@ GitHub Actions run `47322336150` (FORMA quality checks, 2026-12-04) reported:
 - Workflow caveat: GitHub marked the visual-test step as cancelled after Playwright printed `3 passed`; artifact upload subsequently completed. Therefore this run is strong test evidence, but the overall workflow is not recorded as an unqualified successful completion.
 
 The mobile project-board/Finance overflow fix is now supported by the latest passing Playwright assertions. Continue broader device and real-workspace checks; this isolated visual suite does not establish full responsive acceptance for every page or theme.
+
+### Money Systems integrity correction (preview branch)
+- `ReferenceSystems.tsx` previously accepted a `Transfer out` entry with no destination account. That deducted money from the source account without crediting another account. The handler now rejects missing/self destinations and the destination selector is required.
+- Removing an account previously deleted its linked account entries immediately. The action now confirms the account name and number of linked entries before deleting them, making the data-loss consequence explicit.
+- Change committed on `forma-motion-layer` as `6c7482794b40b089da9fe0a41b5d979b5366a79`; CI run `47322785637` is pending at the time of this audit update. Do not mark this correction verified until that run completes.
