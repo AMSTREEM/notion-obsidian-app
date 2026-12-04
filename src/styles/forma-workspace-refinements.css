@@ -781,3 +781,276 @@
   .forma-v3 .ref-insights .insight-momentum-stats>div+div { padding-left:7px; }
   .forma-v3 .ref-insights .insight-momentum-stats b { font-size:18px; }
 }
+
+
+/* Shared editorial language from Today — retain each workspace's own information architecture.
+   Strong page title, one quiet status rail, open working sections, precise rules and restrained actions. */
+.forma-v3 .ref-planner,
+.forma-v3 .ref-student,
+.forma-v3 .ref-growth,
+.forma-v3 .ref-finance,
+.forma-v3 .ref-insights,
+.forma-v3 .ref-workroom,
+.forma-v3 .sb-workspace,
+.forma-v3 .reference-systems {
+  color:var(--theme-ink);
+  --workspace-rule:var(--theme-line);
+  --workspace-muted:var(--theme-muted);
+  --workspace-accent:var(--theme-accent);
+}
+.forma-v3 .ref-planner-banner,
+.forma-v3 .ref-student-banner,
+.forma-v3 .ref-growth-intro,
+.forma-v3 .ref-finance-banner,
+.forma-v3 .ref-insight-banner,
+.forma-v3 .ref-workroom .ref-work-banner,
+.forma-v3 .reference-systems .rs-hero {
+  position:relative;
+  min-width:0;
+  display:flex;
+  align-items:flex-end;
+  justify-content:space-between;
+  gap:26px;
+  margin:0 0 20px;
+  padding:25px clamp(18px,2.5vw,34px);
+  border:0;
+  border-left:3px solid var(--theme-accent);
+  border-bottom:1px solid var(--theme-line);
+  border-radius:0;
+  background:color-mix(in srgb,var(--theme-accent) 6%,var(--theme-bg));
+  box-shadow:none;
+}
+.forma-v3 .ref-planner-banner h2,
+.forma-v3 .ref-student-banner h2,
+.forma-v3 .ref-growth-intro h2,
+.forma-v3 .ref-finance-banner h2,
+.forma-v3 .ref-insight-banner h2,
+.forma-v3 .ref-workroom .ref-work-banner h2,
+.forma-v3 .reference-systems .rs-hero h2 {
+  margin:10px 0 8px;
+  color:var(--theme-ink);
+  font-size:clamp(30px,3.8vw,48px);
+  line-height:1.02;
+  letter-spacing:-.065em;
+  font-weight:700;
+}
+.forma-v3 .ref-planner-banner h2 em,
+.forma-v3 .ref-student-banner h2 em,
+.forma-v3 .ref-growth-intro h2 em,
+.forma-v3 .ref-finance-banner h2 em,
+.forma-v3 .ref-insight-banner h2 em,
+.forma-v3 .reference-systems .rs-hero h2 em { color:var(--theme-accent); }
+.forma-v3 .ref-planner-banner p,
+.forma-v3 .ref-student-banner p,
+.forma-v3 .ref-growth-intro p,
+.forma-v3 .ref-finance-banner p,
+.forma-v3 .ref-insight-banner p,
+.forma-v3 .ref-workroom .ref-work-banner p,
+.forma-v3 .reference-systems .rs-hero p {
+  max-width:620px;
+  margin:0;
+  color:var(--theme-muted);
+  font-size:12px;
+  line-height:1.65;
+}
+.forma-v3 .ref-planner-total,
+.forma-v3 .ref-growth-number,
+.forma-v3 .ref-finance .ref-net-number,
+.forma-v3 .ref-insight-banner .insight-banner-mark,
+.forma-v3 .reference-systems .rs-summary {
+  min-width:110px;
+  padding:8px 0 8px 20px;
+  border:0;
+  border-left:1px solid var(--theme-line);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.forma-v3 .ref-planner-total b,
+.forma-v3 .ref-growth-number b,
+.forma-v3 .ref-finance .ref-net-number b,
+.forma-v3 .ref-insight-banner .insight-banner-mark span,
+.forma-v3 .reference-systems .rs-summary b {
+  color:var(--theme-ink);
+  font:600 clamp(34px,4vw,52px)/1 var(--fi-font-mono,monospace);
+  letter-spacing:-.07em;
+}
+.forma-v3 .ref-planner-total span,
+.forma-v3 .ref-growth-number span,
+.forma-v3 .ref-finance .ref-net-number span,
+.forma-v3 .ref-insight-banner .insight-banner-mark small,
+.forma-v3 .reference-systems .rs-summary span {
+  color:var(--theme-muted);
+  font:9px/1.5 var(--fi-font-mono,monospace);
+  letter-spacing:.1em;
+}
+
+/* Remove the nested-card effect without flattening useful data visualisations. */
+.forma-v3 .ref-planner .ref-planner-controls,
+.forma-v3 .ref-planner .ref-calendar-wrap,
+.forma-v3 .ref-planner .ref-task-rail,
+.forma-v3 .ref-student .student-semester,
+.forma-v3 .ref-student .student-study-desk,
+.forma-v3 .ref-student .student-study-planning,
+.forma-v3 .ref-student .student-workload-intelligence,
+.forma-v3 .ref-student .student-overview>section,
+.forma-v3 .ref-student .ref-student-grid>section,
+.forma-v3 .ref-growth .growth-week-panel,
+.forma-v3 .ref-growth .ref-growth-section,
+.forma-v3 .ref-finance .finance-month-card,
+.forma-v3 .ref-finance .finance-category-card,
+.forma-v3 .ref-finance .finance-trend-card,
+.forma-v3 .ref-finance>.finance-income-card,
+.forma-v3 .ref-finance>.ref-paper,
+.forma-v3 .ref-finance>.forma-finance-budgets,
+.forma-v3 .ref-insights .ref-paper,
+.forma-v3 .ref-insights .insight-momentum-panel,
+.forma-v3 .reference-systems .rs-section {
+  min-width:0;
+  border:0;
+  border-top:1px solid var(--theme-line);
+  border-radius:0;
+  background:transparent;
+  box-shadow:none;
+}
+.forma-v3 .ref-planner .ref-planner-controls,
+.forma-v3 .ref-planner .ref-calendar-wrap,
+.forma-v3 .ref-planner .ref-task-rail { padding:16px 0; }
+.forma-v3 .ref-student .student-semester,
+.forma-v3 .ref-student .student-study-planning,
+.forma-v3 .ref-student .student-workload-intelligence,
+.forma-v3 .ref-student .student-overview>section,
+.forma-v3 .ref-student .ref-student-grid>section,
+.forma-v3 .ref-growth .growth-week-panel,
+.forma-v3 .ref-finance .finance-month-card,
+.forma-v3 .ref-finance .finance-category-card,
+.forma-v3 .ref-finance .finance-trend-card,
+.forma-v3 .ref-finance>.finance-income-card,
+.forma-v3 .ref-finance>.ref-paper,
+.forma-v3 .ref-finance>.forma-finance-budgets,
+.forma-v3 .ref-insights .ref-paper,
+.forma-v3 .ref-insights .insight-momentum-panel,
+.forma-v3 .reference-systems .rs-section { padding:18px 0 20px; }
+
+/* Section heads use the same compact editorial hierarchy as Today. */
+.forma-v3 .ref-planner .ref-section-head,
+.forma-v3 .ref-student .ref-section-head,
+.forma-v3 .ref-growth .ref-section-head,
+.forma-v3 .ref-finance .ref-section-head,
+.forma-v3 .ref-insights .ref-section-head,
+.forma-v3 .reference-systems .rs-section-head {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+  min-width:0;
+  padding:0 0 12px;
+  margin:0 0 10px;
+  border-bottom:1px solid var(--theme-line);
+}
+.forma-v3 .ref-planner .ref-section-head h2,
+.forma-v3 .ref-student .ref-section-head h2,
+.forma-v3 .ref-growth .ref-section-head h2,
+.forma-v3 .ref-finance .ref-section-head h2,
+.forma-v3 .ref-insights .ref-section-head h2,
+.forma-v3 .reference-systems .rs-section-head h3 {
+  margin:5px 0 0;
+  color:var(--theme-ink);
+  font-size:clamp(17px,1.7vw,22px);
+  line-height:1.15;
+  font-weight:700;
+  letter-spacing:-.045em;
+}
+.forma-v3 .ref-planner .ref-section-head button,
+.forma-v3 .ref-student .ref-section-head button,
+.forma-v3 .ref-growth .ref-section-head button,
+.forma-v3 .ref-finance .ref-section-head button,
+.forma-v3 .ref-insights .ref-section-head button,
+.forma-v3 .reference-systems .rs-section-head button {
+  flex:none;
+  color:var(--theme-accent);
+  font-size:10px;
+  font-weight:700;
+}
+
+/* Shared registers: crisp rows, fine dividers, readable labels and theme-aware controls. */
+.forma-v3 .ref-planner input,
+.forma-v3 .ref-planner select,
+.forma-v3 .ref-student input,
+.forma-v3 .ref-student select,
+.forma-v3 .ref-growth input,
+.forma-v3 .ref-growth select,
+.forma-v3 .ref-finance input,
+.forma-v3 .ref-finance select,
+.forma-v3 .reference-systems input,
+.forma-v3 .reference-systems select,
+.forma-v3 .reference-systems textarea {
+  color:var(--theme-ink);
+  border-color:var(--theme-line);
+  border-radius:3px;
+}
+.forma-v3 .ref-planner input:focus,
+.forma-v3 .ref-planner select:focus,
+.forma-v3 .ref-student input:focus,
+.forma-v3 .ref-student select:focus,
+.forma-v3 .ref-growth input:focus,
+.forma-v3 .ref-growth select:focus,
+.forma-v3 .ref-finance input:focus,
+.forma-v3 .ref-finance select:focus,
+.forma-v3 .reference-systems input:focus,
+.forma-v3 .reference-systems select:focus,
+.forma-v3 .reference-systems textarea:focus {
+  outline:2px solid color-mix(in srgb,var(--theme-accent) 45%,transparent);
+  outline-offset:1px;
+}
+.forma-v3 .reference-systems .rs-tabs { gap:4px; padding:4px 0 12px; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .reference-systems .rs-tabs button { border-radius:2px; font-size:11px; }
+.forma-v3 .reference-systems .rs-tabs button.active { background:color-mix(in srgb,var(--theme-accent) 8%,transparent); border-color:var(--theme-line); color:var(--theme-accent); }
+.forma-v3 .reference-systems .rs-form { padding:16px 0; border:0; border-top:1px solid var(--theme-line); border-radius:0; }
+.forma-v3 .reference-systems .rs-record-list article,
+.forma-v3 .reference-systems .rs-book-grid article,
+.forma-v3 .reference-systems .rs-account-grid article,
+.forma-v3 .reference-systems .rs-contact-columns>div,
+.forma-v3 .reference-systems .rs-money-columns>section,
+.forma-v3 .reference-systems .rs-training-grid>section {
+  border:0;
+  border-top:1px solid var(--theme-line);
+  border-radius:0;
+  background:transparent;
+}
+.forma-v3 .reference-systems .rs-record-list,
+.forma-v3 .reference-systems .rs-book-grid,
+.forma-v3 .reference-systems .rs-account-grid { gap:0 22px; }
+@media(max-width:700px) {
+  .forma-v3 .ref-planner-banner,
+  .forma-v3 .ref-student-banner,
+  .forma-v3 .ref-growth-intro,
+  .forma-v3 .ref-finance-banner,
+  .forma-v3 .ref-insight-banner,
+  .forma-v3 .ref-workroom .ref-work-banner,
+  .forma-v3 .reference-systems .rs-hero {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:14px;
+    padding:20px 16px;
+  }
+  .forma-v3 .ref-planner-total,
+  .forma-v3 .ref-growth-number,
+  .forma-v3 .ref-finance .ref-net-number,
+  .forma-v3 .ref-insight-banner .insight-banner-mark,
+  .forma-v3 .reference-systems .rs-summary {
+    width:100%;
+    min-width:0;
+    padding:12px 0 0;
+    border:0;
+    border-top:1px solid var(--theme-line);
+  }
+  .forma-v3 .ref-planner-total b,
+  .forma-v3 .ref-growth-number b,
+  .forma-v3 .ref-finance .ref-net-number b,
+  .forma-v3 .ref-insight-banner .insight-banner-mark span,
+  .forma-v3 .reference-systems .rs-summary b { font-size:36px; }
+  .forma-v3 .reference-systems .rs-record-list,
+  .forma-v3 .reference-systems .rs-book-grid,
+  .forma-v3 .reference-systems .rs-account-grid { grid-template-columns:minmax(0,1fr); }
+}
