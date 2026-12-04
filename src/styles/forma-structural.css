@@ -1167,3 +1167,291 @@
   .forma-v3 .v3-sidebar-backdrop,
   .forma-v3 .v3-sidebar-toggle { transition: none !important; }
 }
+
+/* Full-screen grid refinement — align related workspace cards to shared tracks.
+   All changes are presentation-only; content, data, and interactions stay intact. */
+.forma-v3 {
+  --forma-content-max: 1880px;
+  --forma-layout-gap: clamp(16px, 1.35vw, 24px);
+}
+.forma-v3 .v3-content {
+  max-width: none;
+  padding-inline: clamp(20px, 2.4vw, 44px);
+}
+.forma-v3 .v3-content > :is(
+  .forma-home-desk, .ref-planner, .ref-growth, .ref-student, .ref-workroom,
+  .ref-finance, .ref-insights, .reference-systems, .sb-workspace
+) {
+  max-width: var(--forma-content-max);
+}
+
+/* Today — keep the main action and context rail aligned, with even panel rhythm. */
+.forma-v3 .forma-home-desk .fh-command-layout {
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, .9fr);
+  gap: var(--forma-layout-gap);
+}
+.forma-v3 .forma-home-desk :is(.fh-primary-column, .fh-context-column) {
+  gap: var(--forma-layout-gap);
+}
+.forma-v3 .forma-home-desk .fh-panel { height: 100%; }
+
+/* Knowledge — matching card widths and common row baselines. */
+.forma-v3 .sb-workspace .sb-overview-grid {
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .sb-workspace .sb-overview-inbox,
+.forma-v3 .sb-workspace .sb-overview-tasks,
+.forma-v3 .sb-workspace .sb-overview-projects,
+.forma-v3 .sb-workspace .sb-overview-finance { grid-column: span 6; }
+.forma-v3 .sb-workspace .sb-overview-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.forma-v3 .sb-workspace .sb-overview-empty { margin-top: auto; }
+
+/* Planner — three equal kanban lanes; calendar and action rail remain purpose-sized. */
+.forma-v3 .ref-planner-kanban {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+  overflow: visible;
+}
+.forma-v3 .ref-planner-kanban-column { min-width: 0; }
+
+/* Life — matched two-column work areas and consistent card edges. */
+.forma-v3 .ref-growth-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-growth-tools { align-content: start; }
+
+/* Learn — paired study areas and semester panels share equal grid tracks. */
+.forma-v3 .ref-student .student-semester-layout,
+.forma-v3 .ref-student .student-study-plan-grid,
+.forma-v3 .ref-student > .ref-student-grid,
+.forma-v3 .ref-student > .student-study-desk,
+.forma-v3 .ref-student > .student-overview {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-student :is(.student-semester-layout, .student-study-plan-grid, .ref-student-grid) > * {
+  min-width: 0;
+  height: 100%;
+}
+
+/* Projects — four status columns, one for each actual project stage. */
+.forma-v3 .ref-workroom .ref-work-board {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+  overflow: visible;
+}
+.forma-v3 .ref-workroom .ref-work-column {
+  min-width: 0;
+  height: 100%;
+  align-self: stretch;
+}
+.forma-v3 .ref-workroom .ref-project-card { width: 100%; }
+.forma-v3 .ref-workroom .ref-project-form {
+  grid-template-columns: minmax(1.5fr, 2fr) repeat(4, minmax(0, 1fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+/* Money — summary and ledger span the canvas; related analysis sits in equal pairs. */
+.forma-v3 .ref-finance {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-finance > * { min-width: 0; }
+.forma-v3 .ref-finance > :is(.ref-finance-banner, .ref-money-stats, .finance-overview-grid, .ref-paper) {
+  grid-column: 1 / -1;
+}
+.forma-v3 .ref-finance > :is(.finance-income-card, .forma-finance-budgets, .finance-commitments, .finance-trend-card) {
+  grid-column: span 6;
+  width: 100%;
+  height: 100%;
+  align-self: stretch;
+}
+.forma-v3 .ref-finance .finance-overview-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-finance .finance-overview-grid > * { height: 100%; }
+.forma-v3 .ref-finance > .ref-money-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+}
+.forma-v3 .ref-finance .finance-commitment-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+.forma-v3 .ref-finance .finance-commitment-grid > * { min-width: 0; }
+
+/* Insights — live signals and evidence stay full-width; paired visual cards align. */
+.forma-v3 .ref-insights {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: start;
+}
+.forma-v3 .ref-insights > * { min-width: 0; }
+.forma-v3 .ref-insights > :is(.ref-insight-banner, .forma-personal-intelligence, .ref-insight-stats, .insight-heatmap) {
+  grid-column: 1 / -1;
+}
+.forma-v3 .ref-insights .insight-visual-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-insights .insight-visual-grid > * { height: 100%; }
+.forma-v3 .forma-personal-intelligence .fpi-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+}
+.forma-v3 .forma-personal-intelligence .fpi-card { height: 100%; }
+
+/* Review — three reflection prompts and four signals use clean equal tracks. */
+.forma-v3 .review-signal-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+}
+.forma-v3 .review-prompts {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .review-prompts > label { height: 100%; }
+.forma-v3 .review-history article {
+  grid-template-columns: minmax(180px, .8fr) minmax(0, 2fr) 24px;
+  align-items: start;
+  gap: var(--forma-layout-gap);
+}
+
+/* Life & Work — consistent equal grids across overview and specialist registers. */
+.forma-v3 .reference-systems .rs-life-overview-grid,
+.forma-v3 .reference-systems .rs-record-list,
+.forma-v3 .reference-systems .rs-book-grid,
+.forma-v3 .reference-systems .rs-template-grid,
+.forma-v3 .reference-systems .rs-vision-grid,
+.forma-v3 .reference-systems .rs-contact-columns,
+.forma-v3 .reference-systems .rs-money-columns,
+.forma-v3 .reference-systems .rs-training-grid,
+.forma-v3 .reference-systems .rs-area-details {
+  gap: var(--forma-layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .reference-systems .rs-life-overview-grid,
+.forma-v3 .reference-systems .rs-area-details {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.forma-v3 .reference-systems .rs-record-list,
+.forma-v3 .reference-systems .rs-contact-columns,
+.forma-v3 .reference-systems .rs-money-columns,
+.forma-v3 .reference-systems .rs-training-grid,
+.forma-v3 .reference-systems .rs-template-grid,
+.forma-v3 .reference-systems .rs-vision-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.forma-v3 .reference-systems .rs-book-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.forma-v3 .reference-systems .rs-pipeline {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  overflow: visible;
+}
+.forma-v3 .reference-systems :is(.rs-life-overview-card, .rs-record-list > *, .rs-book-grid > *,
+  .rs-template-grid > *, .rs-vision-grid > *, .rs-area-details > *) {
+  min-width: 0;
+  height: 100%;
+}
+
+/* Shared grid discipline: consistent gutters, track sizing, and aligned card edges. */
+.forma-v3 :is(
+  .fh-main-grid, .fh-life-area-grid, .sb-overview-grid, .ref-planner-kanban,
+  .ref-work-board, .ref-student-grid, .finance-overview-grid, .finance-commitment-grid,
+  .insight-visual-grid, .review-signal-grid, .review-prompts, .rs-life-overview-grid,
+  .rs-record-list, .rs-book-grid, .rs-template-grid, .rs-vision-grid, .rs-area-details
+) {
+  column-gap: var(--forma-layout-gap);
+  row-gap: var(--forma-layout-gap);
+}
+.forma-v3 :is(
+  .fh-panel, .sb-overview-card, .ref-paper, .ref-project-card, .ref-work-column,
+  .finance-month-card, .finance-category-card, .finance-income-card,
+  .forma-finance-budgets, .finance-commitments, .finance-trend-card,
+  .insight-heatmap, .insight-momentum-panel, .review-prompts > label,
+  .rs-life-overview-card, .rs-area-details > article
+) {
+  min-width: 0;
+  max-width: 100%;
+  align-self: stretch;
+}
+
+/* Tablet and compact laptop: reduce columns before cards become cramped. */
+@media (max-width: 1280px) {
+  .forma-v3 .ref-workroom .ref-work-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forma-v3 .reference-systems .rs-book-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .forma-v3 .reference-systems .rs-pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .forma-v3 .ref-finance .finance-commitment-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 940px) {
+  .forma-v3 .ref-workroom .ref-work-board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forma-v3 .ref-growth-columns { grid-template-columns: minmax(0, 1fr); }
+  .forma-v3 .ref-student :is(.student-semester-layout, .student-study-plan-grid, .ref-student-grid,
+    .student-study-desk, .student-overview) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forma-v3 .ref-finance > :is(.finance-income-card, .forma-finance-budgets, .finance-commitments, .finance-trend-card) {
+    grid-column: 1 / -1;
+  }
+  .forma-v3 .reference-systems .rs-life-overview-grid,
+  .forma-v3 .reference-systems .rs-area-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forma-v3 .reference-systems .rs-book-grid,
+  .forma-v3 .reference-systems .rs-pipeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forma-v3 .forma-personal-intelligence .fpi-list { grid-template-columns: minmax(0, 1fr); }
+  .forma-v3 .review-prompts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .forma-v3 .v3-content { padding-inline: 14px; }
+  .forma-v3 .ref-workroom .ref-work-board,
+  .forma-v3 .ref-student :is(.student-semester-layout, .student-study-plan-grid, .ref-student-grid,
+    .student-study-desk, .student-overview),
+  .forma-v3 .ref-finance .finance-overview-grid,
+  .forma-v3 .ref-finance .finance-commitment-grid,
+  .forma-v3 .ref-insights .insight-visual-grid,
+  .forma-v3 .review-prompts,
+  .forma-v3 .reference-systems .rs-life-overview-grid,
+  .forma-v3 .reference-systems .rs-record-list,
+  .forma-v3 .reference-systems .rs-book-grid,
+  .forma-v3 .reference-systems .rs-template-grid,
+  .forma-v3 .reference-systems .rs-vision-grid,
+  .forma-v3 .reference-systems .rs-contact-columns,
+  .forma-v3 .reference-systems .rs-money-columns,
+  .forma-v3 .reference-systems .rs-training-grid,
+  .forma-v3 .reference-systems .rs-area-details,
+  .forma-v3 .reference-systems .rs-pipeline {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forma-v3 .ref-finance > :is(.finance-income-card, .forma-finance-budgets, .finance-commitments, .finance-trend-card) {
+    grid-column: 1 / -1;
+  }
+  .forma-v3 .review-signal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .forma-v3 .review-history article { grid-template-columns: minmax(0, 1fr) 20px; }
+  .forma-v3 .review-history-date { grid-column: 1 / -1; }
+}
