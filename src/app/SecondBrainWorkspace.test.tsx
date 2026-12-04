@@ -12,9 +12,9 @@ const base:ComponentProps<typeof SecondBrainWorkspace>={
 describe('SecondBrainWorkspace reference overview',()=>{
  it('renders the CODE dashboard and linked life context',()=>{
   const html=renderToStaticMarkup(createElement(SecondBrainWorkspace,base))
-  expect(html).toContain('Your knowledge')
+  expect(html).toContain('Knowledge')
   expect(html).toContain('THE CODE METHOD')
-  expect(html).toContain('DAILY PROGRESS')
+  expect(html).not.toContain('DAILY PROGRESS')
   expect(html).toContain('Money in context')
   expect(html).toContain('Life areas')
   expect(html).toContain('Research')
