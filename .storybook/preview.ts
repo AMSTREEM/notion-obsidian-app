@@ -41,7 +41,7 @@ const preview: Preview = {
       ] },
     },
   },
-  decorators: [(Story, context) => React.createElement('div', { className: 'forma-v3', 'data-theme': context.globals.theme }, React.createElement(Story))],
+  decorators: [(Story, context) => React.createElement('div', { className: 'forma-v3', 'data-theme': context.globals.theme, style: { width: '100%', minHeight: '100vh', display: 'block', boxSizing: 'border-box' } }, React.createElement(Story))],
 }
 
 export default preview
