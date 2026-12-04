@@ -1,6 +1,8 @@
 export type ChallengeRecord = { startDate:string; duration:number; completedDays:string[] }
 export type ChallengeSummary = { completedDays:string[]; count:number; percent:number; checkedToday:boolean; status:'Upcoming'|'In progress'|'Completed'|'Ended'; canCheckIn:boolean }
 
+const dateKey=(date:Date)=>date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')
+
 const shiftDate=(value:string,days:number)=>{
  const date=new Date(value+'T12:00:00')
  date.setDate(date.getDate()+days)
@@ -12,9 +14,7 @@ export function habitStreak(days:string[],todayKey:string){
  let cursor=new Date(todayKey+'T12:00:00')
  if(!logged.has(todayKey))cursor.setDate(cursor.getDate()-1)
  let count=0
- while(logged.has(shiftDate(
-  cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0')+'-'+String(cursor.getDate()).padStart(2,'0'),0
- ))){
+ while(logged.has(dateKey(cursor))){
   count++
   cursor.setDate(cursor.getDate()-1)
  }
