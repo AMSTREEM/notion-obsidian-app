@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import ProjectBoard from './ProjectBoard'
 
 const props:ComponentProps<typeof ProjectBoard>={
+ tasks:[{id:'t1',title:'Write the project brief',done:true,projectId:'p1'},{id:'t2',title:'Review the prototype',done:false,projectId:'p1'}],onToggleTask:()=>{},
  projects:[{id:'p1',title:'Reference-led redesign',area:'Learning',context:'FORMA',next:'Review layouts',status:'Active',milestones:[{id:'m1',title:'Map references',done:true},{id:'m2',title:'Rebuild workspaces',done:false}]}],
  milestoneDrafts:{p1:''},onDraftChange:()=>{},onAddMilestone:()=>{},onToggleMilestone:()=>{},onRemoveMilestone:()=>{},onStatusChange:()=>{},onOpen:()=>{},onRemove:()=>{},onMove:()=>{}
 }
@@ -15,6 +16,8 @@ describe('ProjectBoard accessible kanban',()=>{
   expect(html).toContain('PAUSED')
   expect(html).toContain('DONE')
   expect(html).toContain('Reference-led redesign')
+  expect(html).toContain('Write the project brief')
+  expect(html).toContain('1/2')
   expect(html).toContain('Remove milestone Map references')
   expect(html).toContain('Remove milestone Rebuild workspaces')
  })
