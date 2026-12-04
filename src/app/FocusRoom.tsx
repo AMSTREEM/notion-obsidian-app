@@ -23,7 +23,7 @@ function readFocusTimer():FocusTimerState{
     const duration=presets.includes(Number(saved.duration))?Number(saved.duration):45
     const wasRunning=Boolean(saved.running&&saved.endsAt)
     const remaining=Math.min(duration*60,remainingFocusSeconds(Number(saved.remaining)||0,wasRunning,wasRunning?Number(saved.endsAt):null))
-    return {duration,remaining,running:wasRunning&&remaining>0,startedAt:typeof saved.startedAt==='string'?saved.startedAt:null,intention:typeof saved.intention==='string'?saved.intention:'',endsAt:wasRunning?Number(saved.endsAt):null}
+    return {duration,remaining,running:wasRunning,startedAt:typeof saved.startedAt==='string'?saved.startedAt:null,intention:typeof saved.intention==='string'?saved.intention:'',endsAt:wasRunning?Number(saved.endsAt):null}
   }catch{return fallback}
 }
 
