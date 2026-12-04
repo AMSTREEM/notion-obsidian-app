@@ -14,7 +14,7 @@ type Props={study:Study[];initialSpace?:string;initialView?:'List'|'Gallery'|'Gr
 const spaces=['Overview','Inbox','Projects','Areas','Resources','Archive','All notes']
 const dateLabel=(value:string)=>value?new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'No date'
 export default function SecondBrainWorkspace({study,initialSpace='Overview',initialView='List',initialQuery='',initialSelectedNoteId='',savedViews,viewName,onViewNameChange,onSaveView,onDeleteView,notes,resources,projects,tasks,goals,habits,transactions,areas,today,onCreateNote,onUpdateNote,onDeleteNote,onCreateTask,onCreateProject,onConnect,onCreateResource,onArchiveResource,onUpdateProject,onOpenProject}:Props){
- const [space,setSpace]=useState(initialSpace),[query,setQuery]=useState(''),[view,setView]=useState<'List'|'Gallery'|'Graph'>(initialView),[selectedId,setSelectedId]=useState<string|null>(null),[selectedSavedViewId,setSelectedSavedViewId]=useState(''),[showNew,setShowNew]=useState(false),[showResource,setShowResource]=useState(false)
+ const [space,setSpace]=useState(initialSpace),[query,setQuery]=useState(initialQuery),[view,setView]=useState<'List'|'Gallery'|'Graph'>(initialView),[selectedId,setSelectedId]=useState<string|null>(null),[selectedSavedViewId,setSelectedSavedViewId]=useState(''),[showNew,setShowNew]=useState(false),[showResource,setShowResource]=useState(false)
  const [draft,setDraft]=useState({title:'',body:'',space:'Inbox',area:'',topic:''}),[resourceDraft,setResourceDraft]=useState({title:'',url:'',kind:'Article' as Resource['kind'],note:''})
  const [connectId,setConnectId]=useState('')
  useEffect(()=>{if(initialQuery)setQuery(initialQuery)},[initialQuery])
