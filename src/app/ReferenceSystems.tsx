@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { BookOpen, CalendarDays, Check, Heart, Layers, NotebookPen, Plus, Users, Wallet, CirclePlus } from 'lucide-react'
+import { BookOpen, CalendarDays, Check, Heart, Layers, NotebookPen, Plus, Wallet } from 'lucide-react'
 import TravelAndCycles from './TravelAndCycles'
 import { linkedAccountEntryIdsForRemoval } from '../lib/account-transfer'
 import { appendLifeScoreSnapshot, type LifeScoreSnapshot } from '../lib/life-score-history'
