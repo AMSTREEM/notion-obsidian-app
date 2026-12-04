@@ -98,6 +98,26 @@ describe('buildPersonalInsights',()=>{
   ]})
   expect(result.find(item=>item.id==='skill-next-step')?.evidence).toBe('Writing · Learning')
  })
+ it('flags spending that reaches or exceeds a saved monthly category limit',()=>{
+  const result=buildPersonalInsights({...base,
+   budgets:[{id:'b',category:'Transport',monthlyLimit:10000}],
+   transactions:[
+    {id:'t1',title:'Bus',amount:6000,kind:'Expense',date:'2026-12-01',category:'Transport'},
+    {id:'t2',title:'Ride',amount:2500,kind:'Expense',date:'2026-12-03',category:'Transport'},
+    {id:'t3',title:'Old entry',amount:5000,kind:'Expense',date:'2026-11-30',category:'Transport'},
+    {id:'t4',title:'Income',amount:50000,kind:'Income',date:'2026-12-03',category:'Transport'}
+   ]
+  })
+  expect(result.find(item=>item.id==='budget-pressure')).toMatchObject({destination:'Finance',priority:88})
+  expect(result.find(item=>item.id==='budget-pressure')?.evidence).toContain('85% used (8500 / 10000)')
+ })
+ it('does not flag budget pressure below the 80 percent threshold',()=>{
+  const result=buildPersonalInsights({...base,
+   budgets:[{id:'b',category:'Food',monthlyLimit:10000}],
+   transactions:[{id:'t',title:'Meal',amount:7000,kind:'Expense',date:'2026-12-03',category:'Food'}]
+  })
+  expect(result.some(item=>item.id==='budget-pressure')).toBe(false)
+ })
  it('returns no invented recommendations when there is no evidence',()=>{
   expect(buildPersonalInsights(base)).toEqual([])
  })
