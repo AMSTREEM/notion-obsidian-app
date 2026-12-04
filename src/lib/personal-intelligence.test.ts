@@ -91,6 +91,14 @@ describe('buildPersonalInsights',()=>{
   })
   expect(result.some(item=>item.id==='knowledge-to-action')).toBe(false)
  })
+ it('surfaces active learning threads that do not have a next step',()=>{
+  const result=buildPersonalInsights({...base,study:[
+   {id:'s1',title:'Linear algebra',course:'MTH1212',next:'',status:'Learning'},
+   {id:'s2',title:'Mechanics',course:'PHY1202',next:'Solve practice set',status:'Practising'},
+   {id:'s3',title:'Completed topic',course:'CSC1302',next:'',status:'Completed'}
+  ]})
+  expect(result.find(item=>item.id==='study-next-step')?.evidence).toBe('Linear algebra · MTH1212 · Learning')
+ })
  it('flags developing skills that have no next practice defined',()=>{
   const result=buildPersonalInsights({...base,skills:[
    {id:'s1',title:'Writing',stage:'Learning',next:''},
