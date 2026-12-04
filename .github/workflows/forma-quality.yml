@@ -41,3 +41,12 @@ jobs:
         run: npm run build
       - name: Build component workbench
         run: npm run build-storybook
+      - name: Browser visual checks for rebuilt workspaces
+        run: npx playwright test --config=playwright.storybook.config.ts
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forma-workspace-visual-qa
+          path: test-results/
+          retention-days: 7
