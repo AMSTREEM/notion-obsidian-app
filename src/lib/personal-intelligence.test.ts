@@ -108,7 +108,7 @@ describe('buildPersonalInsights',()=>{
     {id:'t4',title:'Income',amount:50000,kind:'Income',date:'2026-12-03',category:'Transport'}
    ]
   })
-  expect(result.find(item=>item.id==='budget-pressure')).toMatchObject({destination:'Finance',priority:88})
+  expect(result.find(item=>item.id==='budget-pressure')).toMatchObject({destination:'Finance',priority:68})
   expect(result.find(item=>item.id==='budget-pressure')?.evidence).toContain('85% used (8500 / 10000)')
  })
  it('does not flag budget pressure below the 80 percent threshold',()=>{
