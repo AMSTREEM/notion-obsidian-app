@@ -13,7 +13,6 @@ export default function ReviewStudio({snapshot,period,onPeriodChange,records,leg
   const record:ReviewRecord={id:crypto.randomUUID(),period,start:snapshot.start,end:snapshot.end,savedAt:new Date().toISOString(),wins:wins.trim(),lessons:lessons.trim(),next:next.trim(),snapshot}
   onSave(record);setSavedId(record.id)
  }
- const latest=records.find(record=>record.period===period&&record.start===snapshot.start&&record.end===snapshot.end)
  return <div className="review-studio">
   <section className="review-studio-overview">
    <div className="review-studio-heading"><div><span className="ref-eyebrow">THE REVIEW ROOM / LOOK BACK WITH HONESTY</span><h2>Make meaning<br/><em>from the movement.</em></h2><p>Your records show what happened. Your reflection decides what it means.</p></div><div className="review-period-switch" aria-label="Review period">{(['Week','Month','Quarter'] as ReviewPeriod[]).map(item=><button type="button" key={item} className={period===item?'active':''} onClick={()=>onPeriodChange(item)}>{item}</button>)}</div></div>
