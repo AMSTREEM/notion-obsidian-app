@@ -96,3 +96,68 @@
  .forma-home-desk .fh-signal-line>div { padding:9px 10px; }
  .forma-home-desk .fh-week-strip small,.forma-home-desk .fh-week-strip i { font-size:7px; }
 }
+
+
+/* Final polish: keep the status strip balanced and panel controls aligned. */
+.forma-home-desk .fh-panel > header {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:14px;
+}
+.forma-home-desk .fh-panel > header > button {
+  flex:none;
+  white-space:nowrap;
+  margin-top:2px;
+}
+.forma-home-desk .fh-panel > header h2,
+.forma-home-desk .fh-panel > header p {
+  overflow-wrap:anywhere;
+}
+.forma-home-desk .fh-schedule-row:last-of-type,
+.forma-home-desk .fh-task-row:last-of-type,
+.forma-home-desk .fh-note-row:last-of-type,
+.forma-home-desk .fh-project-row:last-of-type,
+.forma-home-desk .fh-habit-row:last-of-type {
+  border-bottom-color:transparent;
+}
+.forma-home-desk .fh-empty {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  padding-block:14px;
+}
+@media(max-width:1120px) {
+  .forma-home-desk .fh-signal-line {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  .forma-home-desk .fh-signal-line>button {
+    grid-column:1/-1;
+    min-height:44px;
+    justify-content:flex-start;
+    border-top:1px solid var(--fh-line);
+  }
+}
+@media(max-width:760px) {
+  .forma-home-desk .fh-panel > header {
+    gap:8px;
+  }
+  .forma-home-desk .fh-panel > header > button {
+    max-width:42%;
+    white-space:normal;
+    text-align:right;
+    justify-content:flex-end;
+  }
+}
+@media(max-width:520px) {
+  .forma-home-desk .fh-panel > header {
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .forma-home-desk .fh-panel > header > button {
+    max-width:none;
+    align-self:flex-start;
+    text-align:left;
+    justify-content:flex-start;
+  }
+}
