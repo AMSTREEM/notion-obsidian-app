@@ -1,5 +1,6 @@
 import {useEffect,useMemo,useState} from 'react'
 import {summarizeMoneySystems,type MoneySystemSnapshot} from '../lib/finance-commitments'
+import {summarizeMoneySystems,type MoneySystemSnapshot} from '../lib/finance-commitments'
 const STORAGE_KEY='forma.v3.reference-systems'
 const empty:MoneySystemSnapshot={accounts:[],accountEntries:[],subscriptions:[],debts:[],investments:[]}
 function read():MoneySystemSnapshot{try{const raw=localStorage.getItem(STORAGE_KEY);return raw?{...empty,...JSON.parse(raw)}:empty}catch{return empty}}
