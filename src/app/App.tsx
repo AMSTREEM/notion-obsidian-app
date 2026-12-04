@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { House, CalendarDays, Timer, LibraryBig, MoreHorizontal, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus, Layers } from 'lucide-react'
+import { House, CalendarDays, Timer, LibraryBig, MoreHorizontal, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus } from 'lucide-react'
 import { migrateLegacyFormaData } from './legacyMigration'
 import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 import { moveTaskToDate } from '../lib/planner-dnd'
