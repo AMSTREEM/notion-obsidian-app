@@ -27,4 +27,10 @@ describe('SecondBrainWorkspace reference overview',()=>{
   expect(html).toContain('Research note B')
   expect(html).toContain('Direct link')
  })
+ it('finds notes through linked project and course context',()=>{
+  const contextual={...base,initialSpace:'All notes' as const,initialQuery:'CSC 1302',notes:base.notes.map(n=>n.id==='n1'?{...n,projectId:'p1',studyId:'s1'}:n),projects:[{id:'p1',title:'Biology fieldwork',context:'Semester research',next:'Outline',status:'Active' as const}],study:[{id:'s1',title:'Programming',course:'CSC 1302',next:'Review',status:'Learning'}]}
+  const html=renderToStaticMarkup(createElement(SecondBrainWorkspace,contextual))
+  expect(html).toContain('Research note A')
+  expect(html).not.toContain('Research note B')
+ })
 })
