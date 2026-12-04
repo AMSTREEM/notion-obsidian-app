@@ -2638,7 +2638,7 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 .student-mark-entry{grid-column:1/-1}
 .student-mark-entry input,.student-mark-inline input{width:100%;min-width:0;max-width:150px}
 .student-mark-inline{margin-top:7px}
-.student-mark-inline input{max-width:76px;min-height:27px;padding:4px 6px;font:10px 'DM Mono',monospace}
+.student-mark-inline input{max-width:76px;min-height:27px;padding:4px 6px;font:10px 'DM Mono',monospace}.student-mark-inline input:first-child{max-width:58px}
 .student-mark-inline>span{color:var(--theme-muted);font-size:11px}
 .student-mark-inline>b{font:10px 'DM Mono',monospace;color:var(--theme-accent);white-space:nowrap}
 @media(max-width:560px){.student-mark-entry{flex-direction:column;align-items:stretch}.student-mark-entry input{max-width:none}}
