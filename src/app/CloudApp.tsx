@@ -20,7 +20,7 @@ const STORAGE_KEYS = [
 // browser copies once when upgrading an older cloud snapshot that has no matching key.
 const LEGACY_LOCAL_KEYS = [
   'forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables',
-  'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills','forma.v3.focus-sessions','forma.v3.budgets','forma.v3.reference-systems','forma.v3.travel-cycles','forma.v3.brain-views',
+  'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills','forma.v3.focus-sessions','forma.v3.focus-timer','forma.v3.budgets','forma.v3.reference-systems','forma.v3.travel-cycles','forma.v3.brain-views',
   'forma.work.content','forma.knowledge.sources','forma.appearance.preset','forma.appearance.dark',
   'forma.calendar.layout','forma.walkthrough.completed'
 ] as const
