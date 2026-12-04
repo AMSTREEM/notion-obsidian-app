@@ -31,6 +31,8 @@ jobs:
         run: npm ci
       - name: Capture dependency audit report
         run: npm audit --json > npm-audit.json || true
+      - name: Enforce production dependency audit
+        run: npm audit --omit=dev
       - name: Upload dependency audit report
         uses: actions/upload-artifact@v4
         with:
