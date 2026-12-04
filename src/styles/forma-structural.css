@@ -277,3 +277,114 @@
   .sb-workspace .sb-overview-recent { grid-column: 1 / -1; }
   .sb-workspace .sb-content { padding: 12px; }
 }
+
+
+/* Alignment pass — establish one shared content axis and prevent columns
+   from stretching, overflowing, or drifting away from their parent grid. */
+.forma-v3,
+.forma-v3 * { box-sizing: border-box; }
+
+.forma-v3 .v3-main {
+  min-width: 0;
+  width: 100%;
+}
+
+.forma-v3 .v3-content {
+  width: 100%;
+  max-width: 1640px;
+  margin-inline: auto;
+  min-width: 0;
+}
+
+.forma-v3 .v3-content > * {
+  width: 100%;
+  max-width: 1560px;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.forma-v3 :is(section, article, aside, main, header, footer, form, nav) {
+  min-width: 0;
+}
+
+.forma-v3 :is([class*="grid"], [class*="columns"], [class*="layout"], [class*="board"]) > * {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.forma-v3 :is(input, select, textarea, table, img, svg) {
+  max-width: 100%;
+}
+
+.forma-v3 :is(.ref-section-head, .sb-overview-head, .fh-panel > header) {
+  min-width: 0;
+}
+
+.forma-v3 :is(.ref-section-head, .sb-overview-head) > :first-child,
+.forma-v3 :is(.ref-section-head, .sb-overview-head) > :first-child > * {
+  min-width: 0;
+}
+
+.forma-v3 :is(.ref-paper, .ref-task-rail, .sb-content, .fh-panel) {
+  min-width: 0;
+  align-self: start;
+}
+
+/* Keep the primary workspace and its supporting rail on a common top edge. */
+.forma-v3 .ref-planner-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, .85fr);
+  align-items: start;
+  gap: clamp(16px, 2vw, 26px);
+}
+
+.forma-v3 .ref-calendar-wrap,
+.forma-v3 .ref-task-rail {
+  min-width: 0;
+  width: 100%;
+  align-self: start;
+}
+
+.forma-v3 .ref-task-rail {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+}
+
+.forma-v3 .sb-workspace {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.forma-v3 .sb-workspace .sb-layout {
+  align-items: start;
+}
+
+.forma-v3 .sb-workspace .sb-sidebar,
+.forma-v3 .sb-workspace .sb-content,
+.forma-v3 .sb-workspace .sb-detail {
+  min-width: 0;
+  align-self: start;
+}
+
+@media (max-width: 1100px) {
+  .forma-v3 .ref-planner-content {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, .78fr);
+    gap: 16px;
+  }
+}
+
+@media (max-width: 820px) {
+  .forma-v3 .ref-planner-content {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .forma-v3 .ref-task-rail {
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .forma-v3 .v3-content > * {
+    max-width: none;
+  }
+}
