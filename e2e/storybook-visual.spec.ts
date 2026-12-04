@@ -129,7 +129,7 @@ test('Primary navigation stays out of the canvas until requested',async({page},t
  await expect(sidebar).toBeHidden()
  await page.getByRole('button',{name:'Open navigation'}).click()
  await expect(sidebar).toBeVisible()
- await page.locator('.v3-sidebar-backdrop').click({position:{x:380,y:420}})
+ await page.locator('.v3-sidebar-toggle').click()
  await expect(sidebar).toBeHidden()
  await noHorizontalOverflow(page)
 })
