@@ -183,3 +183,4 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 ### Student timetable integrity
 - The Student OS timetable now rejects malformed time values, end times at or before start times, and overlapping classes on the same weekday. Adjacent classes and the same time on different weekdays remain valid. A pure validator and five Vitest cases cover these boundaries. Existing timetable records are read unchanged; the validation applies to new entries.
 - The timetable validator's clock parser accepts only two-digit 24-hour clock values and is covered by malformed-time tests; invalid clock values are rejected before conflict checks.
+- The same conflict guard is wired into the active Student page's timetable form (which uses weekday names), not only the separate StudentOS component. It blocks invalid or overlapping class entries before changing the existing `forma.classes` state; no timetable records are migrated or rewritten.
