@@ -1,0 +1,327 @@
+/* FORMA Layout System — deliberate page compositions, shared alignment, full-width canvas.
+   This is the single final composition layer. It does not alter data or interactions. */
+.forma-v3 {
+  --layout-gutter: clamp(18px, 2.15vw, 38px);
+  --layout-gap: clamp(14px, 1.15vw, 20px);
+  --layout-rule: var(--theme-line);
+  --layout-panel: var(--theme-surface);
+  display: block;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+}
+.forma-v3 .v3-main { width: 100%; min-width: 0; margin: 0; }
+.forma-v3 .v3-content {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: clamp(20px, 2.1vw, 36px) var(--layout-gutter) 64px;
+}
+.forma-v3 .v3-content > * {
+  width: 100%;
+  max-width: 1880px;
+  min-width: 0;
+  margin-inline: auto;
+}
+.forma-v3 :is(section, article, aside, main, header, footer, form, nav, div) { min-width: 0; }
+.forma-v3 :is(input, select, textarea, table, img, svg, canvas) { max-width: 100%; }
+.forma-v3 :is(.ref-paper, .fh-panel, .sb-content, .sb-sidebar, .rs-section) { min-width: 0; }
+
+/* Navigation remains a drawer; the working canvas always owns the viewport. */
+.forma-v3 .v3-sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 90;
+  width: min(272px, calc(100vw - 42px));
+  height: 100dvh;
+  transform: translateX(-105%);
+  visibility: hidden;
+  transition: transform .22s ease, visibility .22s ease;
+  box-shadow: 18px 0 55px rgba(0,0,0,.16);
+}
+.forma-v3.sidebar-open .v3-sidebar {
+  transform: translateX(0);
+  visibility: visible;
+}
+.forma-v3 .v3-sidebar-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: block;
+  border: 0;
+  padding: 0;
+  background: rgba(8,10,12,.38);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity .22s ease, visibility .22s ease;
+}
+.forma-v3.sidebar-open .v3-sidebar-backdrop {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+.forma-v3 .v3-topbar { padding-inline: var(--layout-gutter); }
+.forma-v3 .v3-content > .v3-capture-panel { max-width: 1880px; }
+
+/* TODAY — broad overview, then a strong work column and quieter context rail. */
+.forma-v3 .forma-home-desk {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  gap: clamp(20px, 2vw, 30px);
+}
+.forma-v3 .forma-home-desk .fh-welcome {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  padding: 4px 0 22px;
+  border-bottom: 1px solid var(--layout-rule);
+}
+.forma-v3 .forma-home-desk .fh-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(260px, .85fr);
+  gap: var(--layout-gap);
+  margin: 0;
+}
+.forma-v3 .forma-home-desk .fh-command-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(300px, .85fr);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.forma-v3 .forma-home-desk :is(.fh-primary-column, .fh-context-column) {
+  display: grid;
+  gap: var(--layout-gap);
+  min-width: 0;
+  align-content: start;
+}
+.forma-v3 .forma-home-desk .fh-panel { width: 100%; min-width: 0; }
+.forma-v3 .forma-home-desk .fh-life-area-grid { grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--layout-gap); }
+
+/* KNOWLEDGE — slim internal index, full working surface, optional inspector. */
+.forma-v3 .sb-workspace { width: 100%; max-width: none; display: grid; gap: var(--layout-gap); }
+.forma-v3 .sb-workspace .sb-header { align-items: flex-end; padding: 2px 0 18px; }
+.forma-v3 .sb-workspace .sb-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); gap: var(--layout-gap); margin: 0; }
+.forma-v3 .sb-workspace .sb-layout {
+  display: grid;
+  grid-template-columns: minmax(176px,  .19fr) minmax(0, 1fr);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.forma-v3 .sb-workspace .sb-sidebar { position: sticky; top: 76px; align-self: start; }
+.forma-v3 .sb-workspace .sb-content { min-width: 0; padding: clamp(16px,1.5vw,24px); }
+.forma-v3 .sb-workspace .sb-layout:has(.sb-detail) {
+  grid-template-columns: minmax(164px,.18fr) minmax(0,1fr) minmax(230px,.25fr);
+}
+.forma-v3 .sb-workspace .sb-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .sb-workspace .sb-overview-inbox { grid-column: span 7; }
+.forma-v3 .sb-workspace .sb-overview-tasks { grid-column: span 5; }
+.forma-v3 .sb-workspace :is(.sb-overview-projects,.sb-overview-finance) { grid-column: span 6; }
+.forma-v3 .sb-workspace :is(.sb-overview-areas,.sb-overview-recent) { grid-column: 1 / -1; }
+.forma-v3 .sb-workspace .sb-overview-card { height: 100%; display: flex; flex-direction: column; }
+
+/* PLAN — calendar is the primary work surface; task rail is a real secondary column. */
+.forma-v3 .ref-planner { width: 100%; max-width: none; display: grid; gap: var(--layout-gap); }
+.forma-v3 .ref-planner-banner { margin: 0; }
+.forma-v3 .ref-planner-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(290px, .8fr);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.forma-v3 .ref-planner-content > * { width: 100%; min-width: 0; }
+.forma-v3 .ref-calendar-wrap { overflow: hidden; }
+.forma-v3 .ref-task-rail { display: grid; align-content: start; gap: var(--layout-gap); }
+
+/* LIFE — habit and direction work side-by-side, history gets its own full row. */
+.forma-v3 .ref-growth { width: 100%; max-width: none; display: grid; gap: var(--layout-gap); }
+.forma-v3 .ref-growth-intro { margin: 0; }
+.forma-v3 .ref-growth-columns {
+  display: grid;
+  grid-template-columns: minmax(0,1.35fr) minmax(290px,.85fr);
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.forma-v3 .ref-growth-columns > * { min-width: 0; }
+.forma-v3 .ref-growth-tools { display: grid; gap: var(--layout-gap); align-content: start; }
+.forma-v3 .ref-growth-advanced,.forma-v3 .ref-growth-history { margin: 0; }
+
+/* LEARN — use the component's own hierarchy; align the main learning registers. */
+.forma-v3 .ref-student { width: 100%; max-width: none; gap: var(--layout-gap); }
+.forma-v3 .ref-student > .ref-student-banner { grid-column: 1/-1; }
+.forma-v3 .ref-student > .student-semester { grid-column: span 8; }
+.forma-v3 .ref-student > .student-study-desk { grid-column: span 4; display: grid; grid-template-columns: minmax(0,1fr); gap: var(--layout-gap); }
+.forma-v3 .ref-student > .student-study-planning { grid-column: 1/-1; }
+.forma-v3 .ref-student > .student-workload-intelligence { grid-column: 1/-1; }
+.forma-v3 .ref-student > .student-overview { grid-column: 1/-1; }
+.forma-v3 .ref-student > .student-gradebook { grid-column: 1/-1; }
+.forma-v3 .ref-student > .ref-student-grid { grid-column: 1/-1; display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--layout-gap); }
+.forma-v3 .ref-student :is(.student-semester-layout,.student-study-plan-grid) {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: start;
+}
+
+/* PROJECTS — status board takes the full width; project creation is a compact form row. */
+.forma-v3 .ref-workroom { width: 100%; max-width: none; display: grid; gap: var(--layout-gap); }
+.forma-v3 .ref-workroom .ref-work-banner { margin: 0; }
+.forma-v3 .ref-workroom .workroom-pulse { width: 100%; }
+.forma-v3 .ref-workroom .ref-work-board {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: stretch;
+  overflow: visible;
+}
+.forma-v3 .ref-workroom .ref-work-board > * { min-width: 0; }
+.forma-v3 .ref-workroom .ref-work-column { height: 100%; min-width: 0; }
+.forma-v3 .ref-workroom .ref-new-project { width: 100%; }
+.forma-v3 .ref-workroom .ref-project-form {
+  display: grid;
+  grid-template-columns: minmax(220px,1.6fr) repeat(2,minmax(150px,1fr)) minmax(170px,1fr) minmax(170px,1fr) auto;
+  gap: 10px;
+  align-items: end;
+  max-width: none;
+}
+
+/* MONEY — summary, paired analysis, then ledger. No narrow orphan panels. */
+.forma-v3 .ref-finance {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-finance > * { min-width: 0; }
+.forma-v3 .ref-finance > .ref-finance-banner,
+.forma-v3 .ref-finance > .ref-money-stats,
+.forma-v3 .ref-finance > .ref-paper:last-child { grid-column: 1/-1; }
+.forma-v3 .ref-finance > .finance-overview-grid { grid-column: span 7; min-width: 0; }
+.forma-v3 .ref-finance > .finance-income-card { grid-column: span 5; height: 100%; }
+.forma-v3 .ref-finance > .forma-finance-budgets,
+.forma-v3 .ref-finance > .finance-commitments { grid-column: span 6; height: 100%; }
+.forma-v3 .ref-finance > .finance-trend-card { grid-column: span 6; height: 100%; }
+.forma-v3 .ref-finance .finance-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr);
+  gap: var(--layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-finance > .ref-money-stats { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--layout-gap); }
+.forma-v3 .ref-finance .ref-ledger-form {
+  display: grid;
+  grid-template-columns: minmax(200px,1.5fr) repeat(3,minmax(120px,1fr)) auto;
+  gap: 10px;
+  align-items: end;
+}
+
+/* REVIEW — evidence first, then paired analysis, with reflection as a distinct section. */
+.forma-v3 .ref-insights {
+  width: 100%;
+  max-width: none;
+  display: grid;
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: start;
+}
+.forma-v3 .ref-insights > * { grid-column: 1/-1; min-width: 0; }
+.forma-v3 .ref-insights .insight-visual-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .ref-insights .insight-visual-grid > * { height: 100%; min-width: 0; }
+
+/* LIFE & WORK — respect its tab-specific modules, but use a shared content axis. */
+.forma-v3 .reference-systems { width: 100%; max-width: none; display: grid; gap: var(--layout-gap); }
+.forma-v3 .reference-systems .rs-hero { margin: 0; }
+.forma-v3 .reference-systems .rs-life-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: var(--layout-gap);
+  align-items: stretch;
+}
+.forma-v3 .reference-systems .rs-section { min-width: 0; margin: 0; }
+.forma-v3 .reference-systems :is(.rs-record-list,.rs-contact-columns,.rs-money-columns,.rs-training-grid,.rs-template-grid,.rs-vision-grid) {
+  gap: var(--layout-gap);
+  align-items: start;
+}
+
+/* Shared geometry: same gutter, grid gap and track behavior across all workspaces. */
+.forma-v3 :is(.fh-panel,.sb-overview-card,.ref-paper,.ref-work-column,.finance-month-card,
+  .finance-category-card,.finance-trend-card,.insight-heatmap,.insight-momentum-panel,
+  .rs-life-overview-card) { min-width: 0; max-width: 100%; }
+.forma-v3 :is(.fh-panel,.sb-overview-card,.ref-paper,.finance-month-card,.finance-category-card,
+  .finance-trend-card,.insight-heatmap,.insight-momentum-panel) { align-self: stretch; }
+
+/* Responsive: change composition at real breakpoints, never squeeze desktop columns. */
+@media (max-width: 1240px) {
+  .forma-v3 .ref-workroom .ref-work-board { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-workroom .ref-project-form { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .forma-v3 .ref-student > .student-semester { grid-column: 1/-1; }
+  .forma-v3 .ref-student > .student-study-desk { grid-column: 1/-1; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-v3 .sb-workspace .sb-layout:has(.sb-detail) { grid-template-columns: 180px minmax(0,1fr); }
+  .forma-v3 .sb-workspace .sb-detail { grid-column: 1/-1; }
+}
+@media (max-width: 920px) {
+  .forma-v3 .forma-home-desk .fh-command-layout,
+  .forma-v3 .forma-home-desk .fh-overview,
+  .forma-v3 .ref-planner-content,
+  .forma-v3 .ref-growth-columns { grid-template-columns: minmax(0,1fr); }
+  .forma-v3 .forma-home-desk .fh-context-column { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-v3 .forma-home-desk .fh-context-column .fh-schedule { grid-column: 1/-1; }
+  .forma-v3 .ref-student > .student-study-desk { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-v3 .ref-finance > :is(.finance-overview-grid,.finance-income-card,.forma-finance-budgets,.finance-commitments,.finance-trend-card) { grid-column: 1/-1; }
+  .forma-v3 .ref-finance .finance-overview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-v3 .reference-systems .rs-life-overview-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 700px) {
+  .forma-v3 { --layout-gutter: 14px; --layout-gap: 12px; }
+  .forma-v3 .v3-content { padding: 18px var(--layout-gutter) 42px; }
+  .forma-v3 .forma-home-desk .fh-overview,
+  .forma-v3 .forma-home-desk .fh-command-layout,
+  .forma-v3 .forma-home-desk .fh-context-column,
+  .forma-v3 .ref-growth-columns,
+  .forma-v3 .ref-student > .student-study-desk,
+  .forma-v3 .ref-student > .student-semester,
+  .forma-v3 .ref-student > .student-study-planning,
+  .forma-v3 .ref-student > .student-workload-intelligence,
+  .forma-v3 .ref-student > .student-overview,
+  .forma-v3 .ref-student > .student-gradebook,
+  .forma-v3 .ref-student > .ref-student-grid,
+  .forma-v3 .ref-student :is(.student-semester-layout,.student-study-plan-grid),
+  .forma-v3 .ref-workroom .ref-work-board,
+  .forma-v3 .ref-workroom .ref-project-form,
+  .forma-v3 .ref-finance .finance-overview-grid,
+  .forma-v3 .ref-insights .insight-visual-grid,
+  .forma-v3 .reference-systems .rs-life-overview-grid { grid-template-columns: minmax(0,1fr); }
+  .forma-v3 .ref-finance > * { grid-column: 1/-1 !important; }
+  .forma-v3 .sb-workspace .sb-layout,
+  .forma-v3 .sb-workspace .sb-layout:has(.sb-detail) { grid-template-columns: minmax(0,1fr); }
+  .forma-v3 .sb-workspace .sb-sidebar { position: static; }
+  .forma-v3 .sb-workspace .sb-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .forma-v3 .sb-workspace .sb-overview-grid { grid-template-columns: minmax(0,1fr); }
+  .forma-v3 .sb-workspace .sb-overview-card,
+  .forma-v3 .sb-workspace .sb-overview-inbox,
+  .forma-v3 .sb-workspace .sb-overview-tasks,
+  .forma-v3 .sb-workspace .sb-overview-projects,
+  .forma-v3 .sb-workspace .sb-overview-finance,
+  .forma-v3 .sb-workspace .sb-overview-areas,
+  .forma-v3 .sb-workspace .sb-overview-recent { grid-column: 1/-1; }
+  .forma-v3 .forma-home-desk .fh-context-column .fh-schedule { grid-column: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .forma-v3 .v3-sidebar,.forma-v3 .v3-sidebar-backdrop { transition: none; }
+}
