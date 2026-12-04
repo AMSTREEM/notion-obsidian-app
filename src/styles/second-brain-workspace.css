@@ -70,3 +70,10 @@
 .sb-graph-node:hover,.sb-graph-node:focus-visible{background:var(--sb-soft);outline:2px solid var(--theme-accent);outline-offset:2px}
 .sb-graph-legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 2px 0}.sb-graph-legend span{display:flex;align-items:center;gap:5px;font-size:8px;color:var(--sb-muted)}.sb-graph-legend i{width:8px;height:8px;border-radius:50%;background:var(--sb-muted)}.sb-graph-legend i.explicit,.sb-graph-legend i.project{background:var(--theme-accent)}.sb-graph-legend i.learning{background:var(--sb-muted)}.sb-graph-legend i.area{background:var(--theme-line);border:1px solid var(--sb-muted)}
 @media(max-width:700px){.sb-graph-canvas{height:340px}.sb-graph-node{max-width:92px;padding:6px 7px;font-size:7px}.sb-graph-legend{gap:8px}}
+
+
+.forma-memory-resurfacing{background:var(--sb-surface);border-color:var(--sb-line);color:var(--sb-ink)}
+.forma-memory-header p,.forma-memory-header small,.forma-memory-card-meta,.forma-memory-card-footer{color:var(--sb-muted)}
+.forma-memory-card{background:var(--sb-soft);border-color:var(--sb-line)}
+.forma-memory-card h4{color:var(--sb-ink)}
+.forma-memory-card button{color:var(--theme-accent)}
