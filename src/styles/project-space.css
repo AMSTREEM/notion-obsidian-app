@@ -46,3 +46,5 @@
 .forma-project-space{background:var(--theme-surface)}
 .forma-project-space-title{border-color:var(--theme-line)}
 .forma-project-space-title h1{color:var(--theme-ink)}
+
+@media(max-width:700px){html[data-forma-theme] .forma-v3 .ref-work-board{grid-template-columns:1fr}}
