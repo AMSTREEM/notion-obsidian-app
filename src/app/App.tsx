@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { House, CalendarDays, Timer, LibraryBig, MoreHorizontal, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus, Heart, NotebookPen, Users, BookOpen, Layers, CirclePlus } from 'lucide-react'
+import { House, CalendarDays, Timer, LibraryBig, MoreHorizontal, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus } from 'lucide-react'
 import { migrateLegacyFormaData } from './legacyMigration'
 import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 import { moveTaskToDate } from '../lib/planner-dnd'
@@ -195,7 +195,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  // Eight clear workspaces. These labels intentionally map to the existing page keys
  // so saved navigation state and existing records remain compatible during migration.
  const primaryNav=[['Today','Home',House],['Plan','Planner',CalendarDays],['Life','Growth',Target],['Learn','Student',GraduationCap],['Knowledge','Second Brain',LibraryBig],['Projects','Workroom',FolderKanban],['Money','Finance',Wallet],['Review','Insights & Review',ChartNoAxesCombined]] as const
- const moreNav=[['Personal systems','Life & Work',Target,'Overview'],['Life wheel','Life & Work',Heart,'Life wheel'],['Journal & reviews','Life & Work',NotebookPen,'Journal & reviews'],['Relationships','Life & Work',Users,'Relationships'],['Reading room','Life & Work',BookOpen,'Reading room'],['Creator studio','Life & Work',Layers,'Creator studio'],['Money systems','Life & Work',Wallet,'Money systems'],['Training & routines','Life & Work',CalendarDays,'Training & routines'],['Journeys & cycles','Life & Work',LibraryBig,'Journeys & cycles'],['Templates','Life & Work',CirclePlus,'Templates'],['Focus','Focus Room',Timer,'']] as const
+ const moreNav=[['Focus','Focus Room',Timer,'']] as const
  const secondaryPages:string[]=Array.from(new Set(moreNav.map(([,name])=>name)))
  const showSecondaryNavigation=showMoreNavigation||secondaryPages.includes(page)
  const navigationLabel=(name:string)=>({'Home':'Today','Planner':'Plan','Growth':'Life','Student':'Learn','Second Brain':'Knowledge','Workroom':'Projects','Finance':'Money','Insights & Review':'Review','Focus Room':'Focus','Life & Work':'Life'} as Record<string,string>)[name]||name
