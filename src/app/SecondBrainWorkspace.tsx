@@ -4,7 +4,7 @@ import MemoryResurfacing from './MemoryResurfacing'
 import { moveNoteToSpace, restoreArchivedNote } from '../lib/note-archive'
 import { Archive, BookOpen, Check, ChevronRight, FileText, FolderKanban, Grid2X2, Inbox, Link2, List, Network, Plus, Search, Send, Sparkles, Tag, X } from 'lucide-react'
 
-type Note={id:string;title:string;body:string;space:string;updated:string;area?:string;projectId?:string;studyId?:string;topic?:string;bookId?:string;relatedNoteIds?:string[];processed?:boolean;archivedFromSpace?:string}
+type Note={id:string;title:string;body:string;space:string;updated:string;area?:string;projectId?:string;studyId?:string;topic?:string;bookId?:string;relatedNoteIds?:string[];processed?:boolean;archivedFromSpace?:string;archivedAt?:string}
 type Resource={id:string;title:string;url:string;kind:'Article'|'Book'|'Video'|'Course'|'Website'|'Bookmark'|'Other';note:string;saved:string;archived?:boolean;archivedAt?:string}
 type Project={id:string;title:string;area?:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done';milestones?:{id:string;title:string;done:boolean}[]}
 type Task={id:string;title:string;area:string;date:string;done:boolean;priority:'Low'|'Normal'|'High'}
