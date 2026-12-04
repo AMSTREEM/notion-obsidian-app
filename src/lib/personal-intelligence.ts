@@ -1,9 +1,13 @@
 export type IntelligenceTask = { id:string; title:string; date:string; done:boolean; priority?:'Low'|'Normal'|'High'; goalId?:string; projectId?:string }
-export type IntelligenceAssignment = { id:string; title:string; dueDate:string; status:'Upcoming'|'Completed'; kind?:string }
-export type IntelligenceProject = { id:string; title:string; next:string; status:string; goalId?:string }
+export type IntelligenceAssignment = { id:string; title:string; dueDate:string; status:'Upcoming'|'Completed'; kind?:string; course?:string }
+export type IntelligenceProject = { id:string; title:string; next:string; status:string; goalId?:string; area?:string }
 export type IntelligenceGoal = { id:string; title:string; done:boolean }
 export type IntelligenceHabit = { id:string; title:string; days:string[]; targetPerWeek?:number }
-export type IntelligenceStudySession = { id:string; date:string; topic:string; done:boolean }
+export type IntelligenceStudySession = { id:string; date:string; topic:string; done:boolean; courseId?:string }
+export type IntelligenceCourse = { id:string; name:string; code:string }
+export type IntelligenceStudy = { id:string; title:string; course:string; next:string; status:string }
+export type IntelligenceNote = { id:string; title:string; body:string; space:string; updated:string; projectId?:string; studyId?:string; area?:string; processed?:boolean }
+export type IntelligenceSkill = { id:string; title:string; stage:string; next:string }
 export type PersonalIntelligenceInput = {
  today:string
  tasks:IntelligenceTask[]
@@ -12,6 +16,10 @@ export type PersonalIntelligenceInput = {
  goals:IntelligenceGoal[]
  habits:IntelligenceHabit[]
  studySessions:IntelligenceStudySession[]
+ courses?:IntelligenceCourse[]
+ study?:IntelligenceStudy[]
+ notes?:IntelligenceNote[]
+ skills?:IntelligenceSkill[]
 }
 export type PersonalInsight = {
  id:string
@@ -22,6 +30,8 @@ export type PersonalInsight = {
  action:string
  destination:string
  priority:number
+ noteId?:string
+ taskDraft?:{title:string;projectId:string;area:string}
 }
 
 const shift=(key:string,amount:number)=>{
@@ -36,6 +46,7 @@ const monday=(key:string)=>{
 
 export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalInsight[]{
  const {today,tasks,assignments,projects,goals,habits,studySessions}=input
+ const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[]
  const insights:PersonalInsight[]=[]
  const overdue=tasks.filter(task=>!task.done&&task.date<today).sort((a,b)=>a.date.localeCompare(b.date))
  if(overdue.length){
@@ -74,5 +85,27 @@ export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalI
  if(unfinishedStudy.length){
   insights.push({id:'study-follow-through',kind:'learning',title:unfinishedStudy.length+' planned study block'+(unfinishedStudy.length===1?'':'s')+' still open',message:'These sessions are dated in the past but remain incomplete. Update the plan so your study record reflects what actually happened.',evidence:unfinishedStudy.slice(0,4).map(session=>(session.topic||'Study session')+' · '+session.date).join(' / '),action:'Review study plan',destination:'Student',priority:55})
  }
- return insights.sort((a,b)=>b.priority-a.priority).slice(0,6)
+ const preparationGaps=dueSoon.filter(assessment=>{
+  const course=courses.find(item=>item.name===assessment.course||item.code===assessment.course)
+  if(!course)return false
+  return !studySessions.some(session=>session.courseId===course.id&&!session.done&&session.date>=today&&session.date<=assessment.dueDate)
+ })
+ if(preparationGaps.length){
+  const first=preparationGaps[0]
+  insights.push({id:'assessment-preparation-gap',kind:'learning',title:'An upcoming assessment has no planned study block',message:'“'+first.title+'” is approaching, but no unfinished study session is scheduled before its due date. Add a realistic preparation block if you need one.',evidence:preparationGaps.map(item=>item.title+' · '+item.course+' · due '+item.dueDate).join(' / '),action:'Plan study time',destination:'Student',priority:85})
+ }
+ const projectKnowledge=projects.filter(project=>project.status==='Active').map(project=>{
+  const linkedNotes=notes.filter(note=>note.projectId===project.id&&note.space!=='Archive')
+  const openTasks=tasks.filter(task=>task.projectId===project.id&&!task.done)
+  return {project,linkedNotes,openTasks}
+ }).filter(item=>item.linkedNotes.length>0&&item.openTasks.length===0)
+ if(projectKnowledge.length){
+  const first=projectKnowledge[0],note=first.linkedNotes.sort((a,b)=>b.updated.localeCompare(a.updated))[0]
+  insights.push({id:'knowledge-to-action',kind:'direction',title:'Saved knowledge is not connected to an open action',message:'“'+first.project.title+'” has useful notes but no unfinished task linked to it. Turn one saved idea into a practical next step.',evidence:'Project: '+first.project.title+'. Note: '+(note.title||'Untitled note')+'. Linked notes: '+first.linkedNotes.length+'. Open linked tasks: 0.',action:'Create task from note',destination:'Workroom',priority:72,noteId:note.id,taskDraft:{title:'Review: '+(note.title||first.project.title),projectId:first.project.id,area:note.area||first.project.area||'Mind & Knowledge'}})
+ }
+ const stalledSkills=skills.filter(skill=>skill.stage!=='Exploring'&&skill.stage!=='Applying'&&!skill.next.trim())
+ if(stalledSkills.length){
+  insights.push({id:'skill-next-step',kind:'learning',title:stalledSkills.length+' developing skill'+(stalledSkills.length===1?'':'s')+' without a next practice',message:'A skill becomes easier to develop when the next practice is concrete. Define one small application or exercise.',evidence:stalledSkills.map(skill=>skill.title+' · '+skill.stage).join(' / '),action:'Review skills',destination:'Life & Work',priority:42})
+ }
+ return insights.sort((a,b)=>b.priority-a.priority).slice(0,8)
 }
