@@ -2678,3 +2678,6 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 
 .project-goal-link{margin:5px 0 8px;color:var(--theme-accent);font:8px 'IBM Plex Mono',monospace;letter-spacing:.055em;line-height:1.5;overflow-wrap:anywhere}
 .ref-project-form select{min-width:0}
+
+
+.goal-evidence-progress{display:flex;align-items:center;gap:9px;margin-top:7px;min-width:0}.goal-evidence-progress>i{display:block;flex:0 0 76px;height:3px;background:var(--theme-line)}.goal-evidence-progress>i>i{display:block;height:100%;background:var(--theme-accent)}.goal-evidence-progress>span{color:var(--theme-muted);font:9px 'IBM Plex Mono',monospace;overflow-wrap:anywhere}
