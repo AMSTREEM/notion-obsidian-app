@@ -2813,3 +2813,43 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 @media(prefers-reduced-motion:reduce){
  .forma-v3 .v3-sidebar,.forma-v3 .v3-sidebar-backdrop{transition:none!important}
 }
+
+/* Final shell precedence: the mobile theme dock predates the full-screen
+   drawer. Reassert the drawer geometry at the theme selector's specificity
+   so the navigation and its dismissal layer stay in the same stacking model. */
+@media(max-width:700px){
+ html[data-forma-theme] .forma-v3 .v3-sidebar{
+  position:fixed!important;inset:0 auto 0 0!important;z-index:61!important;
+  width:min(292px,86vw)!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:none!important;
+  padding:26px 17px calc(20px + env(safe-area-inset-bottom))!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  gap:5px!important;white-space:normal!important;
+  overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;
+  border:0!important;border-right:1px solid var(--theme-line)!important;border-top:0!important;
+  box-shadow:18px 0 54px rgba(0,0,0,.2)!important;
+  backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+ }
+ html[data-forma-theme] .forma-v3 .v3-brand{
+  display:block!important;min-height:0!important;align-items:initial!important;
+  padding:3px 12px 30px!important;margin:0!important;
+ }
+ html[data-forma-theme] .forma-v3 .v3-brand span,
+ html[data-forma-theme] .forma-v3 .v3-side-label{display:block!important}
+ html[data-forma-theme] .forma-v3 .v3-sidebar-bottom{display:flex!important;margin-top:auto!important}
+ html[data-forma-theme] .forma-v3 .v3-navigation{
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:100%!important;min-width:0!important;gap:3px!important;padding:0!important;
+ }
+ html[data-forma-theme] .forma-v3 .v3-nav{
+  display:flex!important;flex:0 0 auto!important;flex-direction:row!important;
+  justify-content:flex-start!important;align-items:center!important;
+  min-width:0!important;min-height:42px!important;height:42px!important;
+  margin:0!important;padding:0 12px!important;gap:12px!important;
+  border-radius:4px!important;font-size:12px!important;line-height:1.2!important;
+ }
+ html[data-forma-theme] .forma-v3 .v3-sidebar-backdrop{
+  position:fixed!important;inset:0!important;z-index:60!important;
+  width:100vw!important;height:100vh!important;display:block!important;
+ }
+}
