@@ -74,3 +74,84 @@
   min-width:0;max-width:100%;
  }
 }
+
+
+/* Project detail — every surface inherits the active material, not the original
+   beige prototype palette. Keep the inspector legible in all nine themes. */
+.forma-v3 .forma-project-space {
+  background:var(--theme-bg);
+  color:var(--theme-ink);
+  border-left:1px solid var(--theme-line);
+}
+.forma-v3 .forma-project-space-top,
+.forma-v3 .forma-project-space-footer {
+  border-color:var(--theme-line);
+  color:var(--theme-muted);
+}
+.forma-v3 .forma-project-space-top>div { color:var(--theme-ink); }
+.forma-v3 .forma-project-space-top small,
+.forma-v3 .forma-project-space-kicker,
+.forma-v3 .forma-project-space-title p,
+.forma-v3 .forma-project-space-stats span,
+.forma-v3 .forma-project-panel-head span,
+.forma-v3 .forma-project-milestones label>span,
+.forma-v3 .forma-project-milestones label>i,
+.forma-v3 .forma-project-notes>button span,
+.forma-v3 .forma-project-notes>button small,
+.forma-v3 .forma-project-empty { color:var(--theme-muted); }
+.forma-v3 .forma-project-space-top button,
+.forma-v3 .forma-project-space-title select,
+.forma-v3 .forma-project-area select,
+.forma-v3 .forma-project-add-milestone input,
+.forma-v3 .forma-project-note-form input,
+.forma-v3 .forma-project-note-form textarea {
+  border-color:var(--theme-line);
+  background:var(--theme-surface);
+  color:var(--theme-ink);
+}
+.forma-v3 .forma-project-space-title select option,
+.forma-v3 .forma-project-area select option { background:var(--theme-surface); color:var(--theme-ink); }
+.forma-v3 .forma-project-space-stats>div,
+.forma-v3 .forma-project-panel {
+  border-color:var(--theme-line);
+  background:var(--theme-surface);
+}
+.forma-v3 .forma-project-space-stats b,
+.forma-v3 .forma-project-panel-head h2,
+.forma-v3 .forma-project-panel-head>b,
+.forma-v3 .forma-project-milestones label>b,
+.forma-v3 .forma-project-notes>button b { color:var(--theme-ink); }
+.forma-v3 .forma-project-next {
+  border:1px solid var(--theme-line);
+  background:var(--theme-soft);
+  color:var(--theme-ink);
+}
+.forma-v3 .forma-project-next>div span { color:var(--theme-accent); }
+.forma-v3 .forma-project-next>div p { color:var(--theme-muted); }
+.forma-v3 .forma-project-next input {
+  border-color:var(--theme-line);
+  background:var(--theme-bg);
+  color:var(--theme-ink);
+}
+.forma-v3 .forma-project-next input::placeholder,
+.forma-v3 .forma-project-add-milestone input::placeholder,
+.forma-v3 .forma-project-note-form :is(input,textarea)::placeholder { color:var(--theme-muted); opacity:.8; }
+.forma-v3 .forma-project-next button,
+.forma-v3 .forma-project-note-form button {
+  border-color:var(--theme-accent);
+  background:var(--theme-accent);
+  color:var(--theme-bg);
+}
+.forma-v3 .forma-project-milestones label,
+.forma-v3 .forma-project-notes>button { border-color:var(--theme-line); }
+.forma-v3 .forma-project-milestones input { accent-color:var(--theme-accent); }
+.forma-v3 .forma-project-milestones label.is-done>b { color:var(--theme-muted); }
+.forma-v3 .forma-project-add-milestone button {
+  border-color:var(--theme-accent);
+  background:var(--theme-accent);
+  color:var(--theme-bg);
+}
+.forma-v3 .forma-project-space :is(button,input,textarea,select):focus-visible {
+  outline:2px solid var(--theme-accent);
+  outline-offset:3px;
+}
