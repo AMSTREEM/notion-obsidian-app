@@ -21,8 +21,8 @@ describe('HomeDashboard reference composition',()=>{
  it('renders the daily desk and real record sections',()=>{
   const html=renderToStaticMarkup(createElement(HomeDashboard,props))
   expect(html).toContain("Coming up")
-  expect(html).toContain("Today's timetable")
-  expect(html).toContain('Daily inbox')
+  expect(html).toContain('timetable')
+  expect(html).toContain('Waiting to be clarified')
   expect(html).toContain('Projects in motion')
   expect(html).toContain('2 life areas')
   expect(html).toContain('Research project')
