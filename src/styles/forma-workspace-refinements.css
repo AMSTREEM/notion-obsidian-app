@@ -284,3 +284,21 @@
   .forma-v3 .ref-workroom .workroom-pulse { grid-template-columns:1fr; gap:12px; padding:13px 0 15px; }
   .forma-v3 .ref-workroom .workroom-pulse-stats { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
 }
+
+
+/* Small visual corrections found in the rendered Knowledge screenshot. */
+.forma-v3 .sb-workspace .sb-overview-line>.sb-task-dot {
+  flex:0 0 8px; width:8px; height:8px; min-width:8px; border-radius:50%;
+}
+.forma-v3 .sb-workspace .forma-memory-resurfacing {
+  padding:20px 0; border:0; border-top:1px solid var(--theme-line);
+  border-bottom:1px solid var(--theme-line); border-radius:0;
+  background:transparent; box-shadow:none;
+}
+.forma-v3 .sb-workspace .forma-memory-head { padding:0 0 13px; border-bottom:1px solid var(--theme-line); }
+.forma-v3 .sb-workspace .forma-memory-head h2 { font-size:clamp(23px,2.5vw,30px); letter-spacing:-.05em; }
+.forma-v3 .sb-workspace .forma-memory-head p { color:var(--theme-muted); font-size:12px; }
+.forma-v3 .sb-workspace .forma-memory-empty {
+  margin-top:12px; border:1px dashed var(--theme-line); border-radius:0;
+  background:transparent; padding:15px 16px;
+}
