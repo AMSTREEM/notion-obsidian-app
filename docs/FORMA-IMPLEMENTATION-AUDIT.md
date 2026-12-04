@@ -161,3 +161,6 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 ### Wheel of Life assessment history
 - The Life wheel previously updated only the current six-area score map despite promising a review history. It now has an explicit Save assessment action, stores dated immutable snapshots in the existing `forma.v3.reference-systems` record, avoids identical same-day duplicates, and displays the six most recent assessments with their recorded-area count and average.
 - Existing users migrate safely through the existing `...empty` read merge; `lifeScoreHistory` defaults to an empty array. Three Vitest cases cover snapshot creation, same-day deduplication and invalid/empty values.
+
+### Money Systems visibility
+- The Money Systems workspace now calculates a clearly labelled recorded net position from manual account balances plus recorded investment cost minus listed debts. The UI explicitly warns that investment amounts are recorded cost, not live market valuations, and values are manual rather than bank-connected.
