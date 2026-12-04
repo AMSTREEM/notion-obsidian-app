@@ -1110,11 +1110,11 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 .student-prep-exam>div{display:flex;flex-direction:column;gap:4px;padding-bottom:8px;border-bottom:1px solid #ddd8cc}
 .student-prep-exam>div b{font:13px Georgia,serif;color:var(--theme-ink, #42463b)}
 .student-prep-exam>div small,.student-prep-empty{font:8px 'DM Mono',monospace;color:var(--theme-ink, #8a877b)}
-.student-prep-exam label{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid #e1ddd3;font:10px 'DM Sans',sans-serif;color:var(--theme-ink, #53564c)}
-.student-prep-exam label input{accent-color:#718468}
-.student-prep-exam label span{flex:1;min-width:0;overflow-wrap:anywhere}
-.student-prep-exam label.done span{text-decoration:line-through;color:var(--theme-muted, #999689)}
-.student-prep-exam label button{border:0;background:none;color:#a45e40;cursor:pointer}
+.student-prep-exam .student-prep-item{display:flex;align-items:center;gap:7px;padding:7px 0;border-bottom:1px solid #e1ddd3;font:10px 'DM Sans',sans-serif;color:var(--theme-ink, #53564c)}
+.student-prep-exam .student-prep-item input{accent-color:#718468}
+.student-prep-exam .student-prep-item span{flex:1;min-width:0;overflow-wrap:anywhere}
+.student-prep-exam .student-prep-item.done span{text-decoration:line-through;color:var(--theme-muted, #999689)}
+.student-prep-exam .student-prep-item button{border:0;background:none;color:#a45e40;cursor:pointer}
 .student-prep-empty{display:block;padding-top:8px}
 .planner-study-panel{margin:16px 0;padding:13px;background:var(--theme-soft, #f1eee5);border:1px solid #e0d9ca;border-left:3px solid #849477}
 .planner-study-panel .planner-deadline-heading{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px;font:8px 'DM Mono',monospace;letter-spacing:.8px;color:var(--theme-ink, #78836e)}
@@ -2671,6 +2671,6 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 @media(max-width:640px){.student-gradebook-head{align-items:flex-start;flex-direction:column}.student-gradebook-total{text-align:left}.student-course-performance{grid-template-columns:1fr}.student-gradebook-meta{gap:8px 14px}}
 
 
-.student-prep-exam label .student-prep-plan{margin-left:auto;padding:4px 6px;border:1px solid var(--theme-line)!important;color:var(--theme-muted)!important;font:8px 'DM Mono',monospace;letter-spacing:.04em;white-space:nowrap}
-.student-prep-exam label .student-prep-plan:hover{border-color:var(--theme-accent)!important;color:var(--theme-accent)!important}
-.student-prep-exam label button[aria-label^="Remove"]{flex:0 0 auto;padding:2px 5px;font-size:15px}
+.student-prep-exam .student-prep-item .student-prep-plan{margin-left:auto;padding:4px 6px;border:1px solid var(--theme-line)!important;color:var(--theme-muted)!important;font:8px 'DM Mono',monospace;letter-spacing:.04em;white-space:nowrap}
+.student-prep-exam .student-prep-item .student-prep-plan:hover{border-color:var(--theme-accent)!important;color:var(--theme-accent)!important}
+.student-prep-exam .student-prep-item button[aria-label^="Remove"]{flex:0 0 auto;padding:2px 5px;font-size:15px}
