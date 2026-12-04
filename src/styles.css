@@ -2674,3 +2674,7 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 .student-prep-exam .student-prep-item .student-prep-plan{margin-left:auto;padding:4px 6px;border:1px solid var(--theme-line)!important;color:var(--theme-muted)!important;font:8px 'DM Mono',monospace;letter-spacing:.04em;white-space:nowrap}
 .student-prep-exam .student-prep-item .student-prep-plan:hover{border-color:var(--theme-accent)!important;color:var(--theme-accent)!important}
 .student-prep-exam .student-prep-item button[aria-label^="Remove"]{flex:0 0 auto;padding:2px 5px;font-size:15px}
+
+
+.project-goal-link{margin:5px 0 8px;color:var(--theme-accent);font:8px 'IBM Plex Mono',monospace;letter-spacing:.055em;line-height:1.5;overflow-wrap:anywhere}
+.ref-project-form select{min-width:0}
