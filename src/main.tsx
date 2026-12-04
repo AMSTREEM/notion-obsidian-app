@@ -26,6 +26,7 @@ import './styles/forma-structural.css'
 import './styles/forma-layout-system.css'
 import './styles/today-layout.css'
 import './styles/forma-workspace-refinements.css'
+import './styles/forma-visual-system.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
