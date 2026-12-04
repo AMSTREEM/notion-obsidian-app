@@ -77,3 +77,7 @@
 .forma-memory-card{background:var(--sb-soft);border-color:var(--sb-line)}
 .forma-memory-card h4{color:var(--sb-ink)}
 .forma-memory-card button{color:var(--theme-accent)}
+
+/* Backlinks make the knowledge graph navigable in both directions. */
+.sb-backlinks{margin-top:12px;padding-top:12px;border-top:1px solid var(--sb-line)}
+.sb-no-backlinks{font-size:9px;color:var(--sb-muted);padding:3px 0}
