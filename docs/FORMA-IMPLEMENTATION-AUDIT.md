@@ -154,3 +154,6 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 - Workroom project removal now asks for confirmation and explains that linked notes are retained but disconnected.
 - Student assessment removal now explains that its linked planner task and exam-preparation items will also be removed. The legacy StudentOS course deletion confirms the number of linked academic records before cascading removal.
 - These are explicit confirmations, not undo. Existing task deletion already has an undo affordance.
+
+### Second Brain archive navigation correction
+- Active `All notes` no longer mixes archived notes into the working library; Archive remains the dedicated place for archived notes and resources. Sidebar counts now include both archived/active resource records as appropriate, and the Archive empty state checks both notes and resources before appearing.
