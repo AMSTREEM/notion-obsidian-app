@@ -897,7 +897,7 @@ main{max-width:1400px;margin:0 auto;min-height:calc(100vh - 150px)}
 
 
 /* Growth habit targets: personal weekly cadence and visible follow-through */
-.growth-habit-form{grid-template-columns:minmax(150px,1.5fr) minmax(130px,1fr) minmax(105px,.75fr) auto}
+.growth-habit-form{grid-template-columns:minmax(150px,1.5fr) minmax(130px,1fr) minmax(105px,.75fr) minmax(145px,1fr) auto}
 .growth-habit-form select{min-width:0;width:100%;border:1px solid #ded8cc;background:var(--theme-surface, #fffdf8);padding:10px;font:11px 'DM Sans',sans-serif;color:var(--theme-ink, #292a24)}
 .growth-habit-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:4px}
 .growth-habit-target{display:flex;align-items:center;gap:9px;margin-top:4px;max-width:240px}
