@@ -20,7 +20,7 @@ export default function SecondBrainWorkspace({study,initialSpace='Overview',init
  useEffect(()=>{if(initialQuery)setQuery(initialQuery)},[initialQuery])
  useEffect(()=>{if(initialSelectedNoteId)setSelectedId(initialSelectedNoteId)},[initialSelectedNoteId])
  const todayTasks=tasks.filter(t=>t.date===today),todayDone=todayTasks.filter(t=>t.done).length,todayHabits=habits.filter(h=>h.days.includes(today)).length,dailyProgress=todayTasks.length?Math.round(todayDone/todayTasks.length*100):0
- const activeNotes=notes.filter(n=>space==='Overview'?n.space!=='Archive':space==='All notes'?n.space!=='Archive':space==='Archive'?n.space==='Archive':space==='Resources'?n.space==='Resources':space==='Areas'?n.space==='Areas'||Boolean(n.area):space==='Projects'?n.space==='Projects'||Boolean(n.projectId):n.space==='Inbox')
+ const activeNotes=notes.filter(n=>space==='Overview'?n.space!=='Archive':space==='All notes'?n.space!=='Archive':space==='Archive'?n.space==='Archive':space==='Resources'?n.space==='Resources':space==='Areas'?n.space==='Areas'||Boolean(n.area):space==='Projects'?n.space==='Projects'||Boolean(n.projectId):n.space==='Inbox'&&!n.processed)
  const filtered=activeNotes.filter(n=>(n.title+' '+n.body+' '+(n.topic||'')+' '+(n.area||'')).toLowerCase().includes(query.toLowerCase())).sort((a,b)=>b.updated.localeCompare(a.updated))
  const graph=useMemo(()=>buildKnowledgeGraph(filtered),[filtered])
  const selected=notes.find(n=>n.id===selectedId)||null
