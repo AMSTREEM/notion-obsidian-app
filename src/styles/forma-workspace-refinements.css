@@ -447,7 +447,7 @@
 }
 .forma-v3 .ref-student .student-semester-head { padding:0 0 18px; margin:0 0 18px; border-bottom:1px solid var(--theme-line); }
 .forma-v3 .ref-student .student-semester-head h3 { color:var(--theme-ink); font-size:25px; letter-spacing:-.05em; }
-.forma-v3 .ref-student .student-semester-head p { color:var(--theme-muted); font:12px/1.6 var(--fi-font-body,inherit); }
+.forma-v3 .ref-student .student-semester-head p { color:var(--theme-muted); font-size:12px; line-height:1.6; font-family:inherit; }
 .forma-v3 .ref-student .student-semester-count { border-left:1px solid var(--theme-line); }
 .forma-v3 .ref-student .student-semester-count b { color:var(--theme-accent); font:600 34px var(--fi-font-mono,monospace); }
 .forma-v3 .ref-student .student-semester-layout { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:0; }
@@ -597,4 +597,14 @@
   .forma-v3 .ref-growth .growth-week-bar { height:64px; }
   .forma-v3 .ref-finance .ref-ledger-form { grid-template-columns:1fr 1fr; }
   .forma-v3 .ref-finance .ref-ledger-form input:first-child { grid-column:1/-1; }
+}
+
+
+@media(max-width:700px) {
+  .forma-v3 .ref-student .student-term-form {
+    display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px;
+  }
+  .forma-v3 .ref-student .student-term-form input:first-child { grid-column:1/-1; }
+  .forma-v3 .ref-insights .insight-visual-grid { grid-template-columns:minmax(0,1fr); }
+  .forma-v3 .ref-insights .insight-heatmap-grid { gap:3px; }
 }
