@@ -174,3 +174,8 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 
 ### Reading Room spaced-repetition workflow
 - Books now support a review loop: Again schedules the next review for one day, Good starts at two days and then expands by 1.8×, and Easy starts at four days and expands by 2.5×. Intervals cap at 180 days. The next due date and last-reviewed date are stored on each book; legacy records remain compatible through optional fields. Four Vitest cases cover interval selection and calendar-day calculation.
+
+### Final visual and learning workflow follow-ups
+- Project Board's Open Project Space action now uses theme-aware accent and surface tokens, with clearer text size, hover feedback and keyboard focus styling; this removes the washed-out fixed pale-green button visible in the prior dark-theme mobile screenshot.
+- Reading Room spaced-repetition controls now expose descriptive accessible names for Again, Good and Easy choices.
+- The last fully green quality run `47328815214` checked out SHA `e0c7898c31ccf7eee6bff60890b9ed618ff3cd66`. The Project Board contrast and spaced-repetition work were committed after that run and still need current-head CI verification.
