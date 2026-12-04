@@ -18,10 +18,10 @@ describe('buildPersonalInsights',()=>{
  })
  it('finds upcoming assessments inside the next seven days only',()=>{
   const result=buildPersonalInsights({...base,assignments:[
-   {id:'a',title:'Physics test',dueDate:'2026-12-08',status:'Upcoming'},
-   {id:'b',title:'Past test',dueDate:'2026-12-03',status:'Upcoming'},
-   {id:'c',title:'Later test',dueDate:'2026-12-12',status:'Upcoming'},
-   {id:'d',title:'Done test',dueDate:'2026-12-05',status:'Completed'}
+   {id:'a',title:'Physics test',course:'PHY',dueDate:'2026-12-08',status:'Upcoming'},
+   {id:'b',title:'Past test',course:'PHY',dueDate:'2026-12-03',status:'Upcoming'},
+   {id:'c',title:'Later test',course:'PHY',dueDate:'2026-12-12',status:'Upcoming'},
+   {id:'d',title:'Done test',course:'PHY',dueDate:'2026-12-05',status:'Completed'}
   ]})
   expect(result).toHaveLength(1)
   expect(result[0]).toMatchObject({id:'assessment-window',destination:'Student'})
@@ -57,6 +57,46 @@ describe('buildPersonalInsights',()=>{
    {id:'s3',date:'2026-12-01',topic:'Chemistry',done:true}
   ]})
   expect(result.find(item=>item.id==='study-follow-through')?.evidence).toBe('Calculus · 2026-12-02')
+ })
+ it('identifies upcoming assessments with no scheduled preparation block',()=>{
+  const result=buildPersonalInsights({...base,
+   assignments:[{id:'a',title:'PHY test',course:'PHY1202',dueDate:'2026-12-08',status:'Upcoming'}],
+   courses:[{id:'c',name:'Physics II',code:'PHY1202'}],
+   studySessions:[{id:'s',courseId:'c',date:'2026-12-03',topic:'Waves',done:false}]
+  })
+  expect(result.find(item=>item.id==='assessment-preparation-gap')?.evidence).toContain('PHY test')
+ })
+ it('does not flag assessment preparation when a future study block exists before the due date',()=>{
+  const result=buildPersonalInsights({...base,
+   assignments:[{id:'a',title:'PHY test',course:'PHY1202',dueDate:'2026-12-08',status:'Upcoming'}],
+   courses:[{id:'c',name:'Physics II',code:'PHY1202'}],
+   studySessions:[{id:'s',courseId:'c',date:'2026-12-06',topic:'Waves',done:false}]
+  })
+  expect(result.some(item=>item.id==='assessment-preparation-gap')).toBe(false)
+ })
+ it('connects saved project knowledge to a task that can be created from its note',()=>{
+  const result=buildPersonalInsights({...base,
+   projects:[{id:'p',title:'Build portfolio',next:'Ship page one',status:'Active',area:'Work'}],
+   notes:[{id:'n',title:'Portfolio references',body:'Visual references',space:'Projects',updated:'2026-12-03',projectId:'p',area:'Work'}]
+  })
+  expect(result.find(item=>item.id==='knowledge-to-action')).toMatchObject({
+   noteId:'n',taskDraft:{title:'Review: Portfolio references',projectId:'p',area:'Work'},action:'Create task from note'
+  })
+ })
+ it('does not flag project knowledge when an unfinished linked task already exists',()=>{
+  const result=buildPersonalInsights({...base,
+   projects:[{id:'p',title:'Build portfolio',next:'Ship page one',status:'Active'}],
+   notes:[{id:'n',title:'Portfolio references',body:'',space:'Projects',updated:'2026-12-03',projectId:'p'}],
+   tasks:[{id:'t',title:'Build first page',date:'2026-12-05',done:false,projectId:'p'}]
+  })
+  expect(result.some(item=>item.id==='knowledge-to-action')).toBe(false)
+ })
+ it('flags developing skills that have no next practice defined',()=>{
+  const result=buildPersonalInsights({...base,skills:[
+   {id:'s1',title:'Writing',stage:'Learning',next:''},
+   {id:'s2',title:'Design',stage:'Exploring',next:''}
+  ]})
+  expect(result.find(item=>item.id==='skill-next-step')?.evidence).toBe('Writing · Learning')
  })
  it('returns no invented recommendations when there is no evidence',()=>{
   expect(buildPersonalInsights(base)).toEqual([])
