@@ -2642,3 +2642,8 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 .student-mark-inline>span{color:var(--theme-muted);font-size:11px}
 .student-mark-inline>b{font:10px 'DM Mono',monospace;color:var(--theme-accent);white-space:nowrap}
 @media(max-width:560px){.student-mark-entry{flex-direction:column;align-items:stretch}.student-mark-entry input{max-width:none}}
+
+
+.student-queue-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.student-queue-actions button{white-space:nowrap}
+@media(max-width:560px){.student-queue-actions{justify-content:flex-start;grid-column:2}}
