@@ -45,8 +45,7 @@ test('Home dashboard renders across all nine material themes',async({page},testI
   await expectWorkspaceWidth(page,1200)
   await noHorizontalOverflow(page)
   await settleWorkspaceForScreenshot(page)
-  await settleWorkspaceForScreenshot(page)
- await page.screenshot({path:testInfo.outputPath('home-'+theme+'-desktop.png'),fullPage:true})
+  await page.screenshot({path:testInfo.outputPath('home-'+theme+'-desktop.png'),fullPage:true})
  }
  await page.setViewportSize({width:390,height:844})
  await openStory(page,'forma-workspaces-home-dashboard--daily-desk','sandstone')
