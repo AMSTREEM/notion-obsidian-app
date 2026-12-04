@@ -2669,3 +2669,8 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
 .student-course-performance>article>strong{grid-column:2;grid-row:1/3;font:12px 'IBM Plex Mono',monospace}
 .student-gradebook-note{display:block;margin-top:13px;color:var(--theme-muted);font-size:10px;line-height:1.55}
 @media(max-width:640px){.student-gradebook-head{align-items:flex-start;flex-direction:column}.student-gradebook-total{text-align:left}.student-course-performance{grid-template-columns:1fr}.student-gradebook-meta{gap:8px 14px}}
+
+
+.student-prep-exam label .student-prep-plan{margin-left:auto;padding:4px 6px;border:1px solid var(--theme-line)!important;color:var(--theme-muted)!important;font:8px 'DM Mono',monospace;letter-spacing:.04em;white-space:nowrap}
+.student-prep-exam label .student-prep-plan:hover{border-color:var(--theme-accent)!important;color:var(--theme-accent)!important}
+.student-prep-exam label button[aria-label^="Remove"]{flex:0 0 auto;padding:2px 5px;font-size:15px}
