@@ -2,9 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { linkedAccountEntryIdsForRemoval, type TransferLinkedEntry } from './account-transfer'
 
 const rows:TransferLinkedEntry[]=[
- {id:'source-out-1',accountId:'checking',kind:'Transfer out' as never},
+ {id:'source-out-1',accountId:'checking'},
  {id:'dest-in-1',accountId:'savings',transferId:'source-out-1'},
- {id:'source-out-2',accountId:'checking',kind:'Transfer out' as never},
+ {id:'source-out-2',accountId:'checking'},
  {id:'dest-in-2',accountId:'wallet',transferId:'source-out-2'},
  {id:'food-expense',accountId:'checking'},
  {id:'unrelated-income',accountId:'other'}
