@@ -12,7 +12,7 @@
   grid-template-columns: 236px minmax(0, 1fr);
   background: var(--fs-frame);
   color: var(--fs-ink);
-  font-family: "Manrope", "DM Sans", sans-serif;
+  font-family: 'DM Sans', "DM Sans", sans-serif;
   letter-spacing: -0.018em;
 }
 .forma-v3 .v3-sidebar {
@@ -33,19 +33,19 @@
   align-items: flex-start;
   padding: 5px 12px 28px;
   color: var(--fs-ink);
-  font: 800 23px/1 "Manrope", sans-serif;
+  font: 800 23px/1 'DM Sans', sans-serif;
   letter-spacing: -.09em;
 }
 .forma-v3 .v3-brand span {
   margin-top: 8px;
   color: var(--fs-muted);
-  font: 8px/1.3 "IBM Plex Mono", monospace;
+  font: 8px/1.3 'DM Mono', monospace;
   letter-spacing: .16em;
 }
 .forma-v3 .v3-side-label {
   padding: 0 12px 10px;
   color: var(--fs-muted);
-  font: 500 8px/1.4 "IBM Plex Mono", monospace;
+  font: 500 8px/1.4 'DM Mono', monospace;
   letter-spacing: .14em;
 }
 .forma-v3 .v3-navigation { display: flex; flex-direction: column; gap: 3px; }
@@ -62,7 +62,7 @@
   background: transparent;
   color: var(--fs-muted);
   text-align: left;
-  font: 600 11px/1.2 "Manrope", sans-serif;
+  font: 600 11px/1.2 'DM Sans', sans-serif;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
 }
 .forma-v3 .v3-nav > span { width: 17px; display: grid; place-items: center; color: currentColor; opacity: .8; }
@@ -92,8 +92,8 @@
   border-top: 1px solid var(--fs-rule);
 }
 .forma-v3 .v3-user-dot { width: 30px; height: 30px; border-radius: 3px; background: color-mix(in srgb, var(--fs-accent) 15%, var(--fs-panel)); color: var(--fs-ink); }
-.forma-v3 .v3-user-copy b { color: var(--fs-ink); font: 650 10px "Manrope", sans-serif; }
-.forma-v3 .v3-user-copy small { color: var(--fs-muted); font: 9px "IBM Plex Mono", monospace; }
+.forma-v3 .v3-user-copy b { color: var(--fs-ink); font: 650 10px 'DM Sans', sans-serif; }
+.forma-v3 .v3-user-copy small { color: var(--fs-muted); font: 9px 'DM Mono', monospace; }
 .forma-v3 .v3-main { min-width: 0; }
 .forma-v3 .v3-topbar {
   position: sticky;
@@ -106,7 +106,7 @@
   border-bottom: 1px solid var(--fs-rule);
   backdrop-filter: blur(14px);
 }
-.forma-v3 .v3-breadcrumb { color: var(--fs-muted); font: 500 9px "IBM Plex Mono", monospace; letter-spacing: .04em; }
+.forma-v3 .v3-breadcrumb { color: var(--fs-muted); font: 500 9px 'DM Mono', monospace; letter-spacing: .04em; }
 .forma-v3 .v3-breadcrumb span { margin: 0 8px; color: var(--fs-muted); opacity: .6; }
 .forma-v3 .v3-top-actions { gap: 7px; }
 .forma-v3 .v3-top-actions button {
@@ -120,11 +120,11 @@
   border-radius: 3px;
   background: transparent;
   color: var(--fs-ink);
-  font: 650 10px "Manrope", sans-serif;
+  font: 650 10px 'DM Sans', sans-serif;
 }
 .forma-v3 .v3-top-actions button:hover { border-color: var(--fs-accent); background: color-mix(in srgb, var(--fs-accent) 7%, transparent); }
 .forma-v3 .v3-top-actions button:last-child { border-color: var(--fs-accent); background: var(--fs-accent); color: var(--theme-bg); }
-.forma-v3 .v3-sync { margin-right: 7px; font: 8px "IBM Plex Mono", monospace; letter-spacing: .08em; }
+.forma-v3 .v3-sync { margin-right: 7px; font: 8px 'DM Mono', monospace; letter-spacing: .08em; }
 .forma-v3 .v3-content { width: 100%; max-width: 1640px; padding: 34px clamp(22px, 3vw, 46px) 76px; }
 .forma-v3 .v3-page-head {
   display: flex;
@@ -135,10 +135,10 @@
   padding: 0 0 22px;
   border-bottom: 1px solid var(--fs-rule);
 }
-.forma-v3 .v3-page-head h1 { margin: 8px 0 7px; color: var(--fs-ink); font: 750 clamp(30px, 3.4vw, 48px)/1 "Manrope", sans-serif; letter-spacing: -.075em; }
+.forma-v3 .v3-page-head h1 { margin: 8px 0 7px; color: var(--fs-ink); font: 750 clamp(30px, 3.4vw, 48px)/1 'DM Sans', sans-serif; letter-spacing: -.075em; }
 .forma-v3 .v3-page-head p { max-width: 580px; margin: 0; color: var(--fs-muted); font-size: 12px; line-height: 1.65; }
-.forma-v3 .v3-kicker { color: var(--fs-muted); font: 500 8px "IBM Plex Mono", monospace; letter-spacing: .14em; }
-.forma-v3 .v3-primary { min-height: 34px; padding: 0 13px; border: 1px solid var(--fs-accent); border-radius: 3px; background: var(--fs-accent); color: var(--theme-bg); font: 700 10px "Manrope", sans-serif; }
+.forma-v3 .v3-kicker { color: var(--fs-muted); font: 500 8px 'DM Mono', monospace; letter-spacing: .14em; }
+.forma-v3 .v3-primary { min-height: 34px; padding: 0 13px; border: 1px solid var(--fs-accent); border-radius: 3px; background: var(--fs-accent); color: var(--theme-bg); font: 700 10px 'DM Sans', sans-serif; }
 .forma-v3 .v3-conflict { margin: 0 clamp(22px,3vw,46px) 16px; }
 .forma-v3 :focus-visible { outline: 2px solid var(--fs-accent); outline-offset: 3px; }
 @media (max-width: 1000px) and (min-width: 701px) {
