@@ -145,3 +145,6 @@ The mobile project-board/Finance overflow fix is now supported by the latest pas
 ### Quick Capture record identity correction
 - Quick Capture now persists `Highlight` as a distinct optional note kind rather than silently converting it into an indistinguishable generic note. Second Brain shows the distinction in list previews, detail headers and archive labels. Existing notes remain compatible because the field is optional.
 - Quick-captured projects now retain the selected life area and start with an explicit next-action prompt. The change remains on `forma-motion-layer`; current-head CI is still pending.
+
+### CI handoff checkpoint
+- All current preview changes are committed. Earlier queued quality-check runs were cancelled before any job started while the branch was receiving rapid sequential commits. A fresh run must be allowed to complete without further commits; no test pass is claimed for the current branch head until that happens.
