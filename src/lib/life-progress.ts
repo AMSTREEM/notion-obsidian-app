@@ -28,5 +28,5 @@ export function challengeSummary(challenge:ChallengeRecord,todayKey:string):Chal
  const count=completedDays.length
  const checkedToday=completedDays.includes(todayKey)
  const status:ChallengeSummary['status']=count>=duration?'Completed':todayKey<challenge.startDate?'Upcoming':todayKey>endDate?'Ended':'In progress'
- return {completedDays,count,percent:Math.min(100,Math.round(count/duration*100)),checkedToday,status,canCheckIn:status==='In progress'||checkedToday}
+ return {completedDays,count,percent:Math.min(100,Math.round(count/duration*100)),checkedToday,status,canCheckIn:status==='In progress'}
 }
