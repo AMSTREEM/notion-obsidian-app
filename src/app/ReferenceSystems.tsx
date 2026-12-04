@@ -17,7 +17,7 @@ type Workout = { id:string; date:string; exercise:string; sets:number; reps:numb
 type Routine = { id:string; title:string; area:string; days:string[]; completed:string[]; active:boolean }
 type Vision = {id:string;title:string;area:string;description:string;imageUrl:string;targetDate:string}
 type Data = { contacts:Contact[]; journal:JournalEntry[]; lifeScores:Record<string,number>; lifeScoreHistory:LifeScoreSnapshot[]; books:Book[]; content:ContentItem[]; accounts:Account[]; accountEntries:AccountEntry[]; subscriptions:Subscription[]; debts:Debt[]; investments:Investment[]; workouts:Workout[]; routines:Routine[]; visions:Vision[] }
-type Props={projects:Array<{id:string;title:string;area?:string}>;goals:Array<{id:string;title:string;area:string;done:boolean}>;habits:Array<{id:string;title:string;area:string}>;onCreateNote:(title:string,body:string,bookId:string)=>string}
+type Props={projects:Array<{id:string;title:string;area?:string}>;goals:Array<{id:string;title:string;area:string;done:boolean}>;habits:Array<{id:string;title:string;area:string}>;onCreateNote:(title:string,body:string,bookId:string)=>string;initialTab?:string}
 const storageKey='forma.v3.reference-systems'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const uid=()=>crypto.randomUUID()
@@ -28,9 +28,9 @@ const money=(n:number)=>new Intl.NumberFormat(undefined,{style:'currency',curren
 const dateLabel=(value:string)=>value?new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'No date'
 const field=(label:string,control:React.ReactNode)=><label className="rs-field"><span>{label}</span>{control}</label>
 
-export default function ReferenceSystems({projects,goals,habits,onCreateNote}:Props){
+export default function ReferenceSystems({projects,goals,habits,onCreateNote,initialTab='Overview'}:Props){
  const [data,setData]=useState<Data>(read)
- const [tab,setTab]=useState('Overview')
+ const [tab,setTab]=useState(initialTab)
  const [contact,setContact]=useState({name:'',relationship:'Friend',email:'',birthday:'',followUp:'',lastContact:today(),notes:'',projectId:''})
  const [entry,setEntry]=useState({date:today(),category:'Personal',title:'',body:'',wins:'',lessons:'',nextActions:'',kind:'Journal' as JournalEntry['kind']})
  const [book,setBook]=useState({title:'',author:'',category:'Non-fiction',status:'Want to read' as Book['status'],progress:'0',reviewDate:'',highlights:''})
