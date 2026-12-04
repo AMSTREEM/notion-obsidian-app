@@ -18,6 +18,8 @@ describe('ProjectBoard accessible kanban',()=>{
   expect(html).toContain('Reference-led redesign')
   expect(html).toContain('Write the project brief')
   expect(html).toContain('1/2')
+  expect(html).toContain('LINKED TASKS')
+  expect(html).toContain('Review the prototype')
   expect(html).toContain('Remove milestone Map references')
   expect(html).toContain('Remove milestone Rebuild workspaces')
  })
