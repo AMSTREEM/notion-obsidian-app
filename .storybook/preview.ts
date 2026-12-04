@@ -1,3 +1,4 @@
+import React from 'react'
 import type { Preview } from '@storybook/react'
 import '../src/styles.css'
 import '../src/styles/motion.css'
@@ -22,6 +23,25 @@ import '../src/styles/travel-cycles.css'
 
 const preview: Preview = {
   parameters: { controls: { expanded: true }, layout: 'fullscreen' },
+  globalTypes: {
+    theme: {
+      name: 'FORMA theme',
+      description: 'Switch the material palette used by the workspace stories',
+      defaultValue: 'dark-knight',
+      toolbar: { icon: 'paintbrush', items: [
+        { value: 'dark-knight', title: 'Dark Knight' },
+        { value: 'onyx', title: 'Onyx' },
+        { value: 'burgundy', title: 'Burgundy' },
+        { value: 'amethyst', title: 'Amethyst' },
+        { value: 'black-burgundy', title: 'Black & Burgundy' },
+        { value: 'black-cyan', title: 'Black & Cyan' },
+        { value: 'porcelain', title: 'Porcelain' },
+        { value: 'sandstone', title: 'Sandstone / Alabaster' },
+        { value: 'slate', title: 'Slate / Steel Sky' },
+      ] },
+    },
+  },
+  decorators: [(Story, context) => React.createElement('div', { className: 'forma-v3', 'data-theme': context.globals.theme }, React.createElement(Story))],
 }
 
 export default preview
