@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
-import { House, CalendarDays, Timer, LibraryBig, MoreHorizontal, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus, ArrowUpRight, Layers } from 'lucide-react'
+import { House, CalendarDays, Timer, LibraryBig, MoreHorizontal, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus, Layers } from 'lucide-react'
 import { migrateLegacyFormaData } from './legacyMigration'
 import { localDateKey, localMonthKey, studyDurationMinutes } from './date'
 import { moveTaskToDate } from '../lib/planner-dnd'
 import { moveProjectToStatus } from '../lib/planner-dnd'
 import CommandCentre from './CommandCentre'
-import MemoryResurfacing from './MemoryResurfacing'
 import FocusRoom, { type FocusSession } from './FocusRoom'
 import FinanceBudgets from './FinanceBudgets'
 import FinanceDonut from './FinanceDonut'
@@ -108,7 +107,7 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  useEffect(()=>{for(const [k,v] of [[key.tasks,tasks],[key.goals,goals],[key.habits,habits],[key.notes,notes],[key.resources,resources],[key.study,study],[key.courses,courses],[key.classes,classes],[key.studySessions,studySessions],[key.courseTargets,courseTargets],[key.examPrep,examPrep],[key.semester,semester],[key.assignments,assignments],[key.projects,projects],[key.money,transactions],[key.review,review],[key.badHabits,badHabits],[key.challenges,challenges],[key.skills,skills],[key.focusSessions,focusSessions],[key.budgets,budgets],['forma.v3.brain-views',savedBrainViews]] as [string,unknown][])localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('forma:local-change'))},[tasks,goals,habits,notes,resources,study,courses,classes,studySessions,courseTargets,examPrep,semester,assignments,projects,transactions,review,badHabits,challenges,skills,focusSessions,budgets,savedBrainViews])
  const dateShift=(value:string,amount:number,unit:'day'|'month'='day')=>{const d=new Date(value+'T12:00:00');if(unit==='month'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+amount);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+amount);return localDateKey(d)}
  const weekStart=(value:string)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return localDateKey(d)}
- const completed=tasks.filter(t=>t.done).length, todayTasks=tasks.filter(t=>t.date===today), dueTasks=tasks.filter(t=>!t.done&&t.date<=today), income=transactions.filter(t=>t.kind==='Income').reduce((s,t)=>s+t.amount,0),expenses=transactions.filter(t=>t.kind==='Expense').reduce((s,t)=>s+t.amount,0)
+ const completed=tasks.filter(t=>t.done).length, todayTasks=tasks.filter(t=>t.date===today), income=transactions.filter(t=>t.kind==='Income').reduce((s,t)=>s+t.amount,0),expenses=transactions.filter(t=>t.kind==='Expense').reduce((s,t)=>s+t.amount,0)
  const insightDays=Array.from({length:28},(_,i)=>dateShift(today,i-27))
  const habitActivity=insightDays.map(date=>({date,count:habits.filter(h=>h.days.includes(date)).length+challenges.filter(c=>c.completedDays.includes(date)).length}))
  const activeHabitDays=habitActivity.filter(d=>d.count>0).length
@@ -168,17 +167,6 @@ export default function App({accountEmail,syncState,hasConflict,onReloadCloud,on
  const workloadScheduledHours=studentWorkload.reduce((n,x)=>n+x.hours,0)
  const workloadAssessmentCount=studentWorkload.reduce((n,x)=>n+x.dueCount,0)
 
- const homeWeekDays=Array.from({length:7},(_,i)=>dateShift(weekStart(today),i))
- const homeUpcoming=tasks.filter(t=>!t.done&&t.date>=today).sort((a,b)=>a.date.localeCompare(b.date)).slice(0,6)
- const homeUpcomingAssignments=assignments.filter(a=>a.status==='Upcoming'&&a.dueDate>=today).sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,4)
- const homeFocusTasks=todayTasks.filter(t=>!t.done).sort((x,y)=>(x.priority==='High'?-1:y.priority==='High'?1:0)).slice(0,4)
- const homeTodayClasses=classes.filter(x=>x.day===new Date(today+'T12:00:00').toLocaleDateString(undefined,{weekday:'long'})).sort((x,y)=>x.start.localeCompare(y.start))
- const homeTodayStudy=studySessions.filter(x=>x.date===today&&!x.done).sort((x,y)=>x.start.localeCompare(y.start))
- const homeTodayHabits=habits.map(h=>({...h,checked:h.days.includes(today)}))
- const homeActiveGoals=goals.filter(g=>!g.done).slice(0,3)
- const homeActiveProjects=projects.filter(p=>p.status==='Active').slice(0,3)
- const homeTodayAcademic=assignments.filter(a=>a.status==='Upcoming'&&a.dueDate===today)
- const homeOpenCount=todayTasks.filter(t=>!t.done).length+homeTodayAcademic.length+homeTodayClasses.length+homeTodayStudy.length
  const primaryNav=[['Home',House],['Planner',CalendarDays],['Focus Room',Timer],['Second Brain',LibraryBig]] as const
  const moreNav=[['Growth',Target],['Student',GraduationCap],['Workroom',FolderKanban],['Finance',Wallet],['Insights & Review',ChartNoAxesCombined],['Life & Work',Layers]] as const
  const secondaryPages:string[]=moreNav.map(([name])=>name)
