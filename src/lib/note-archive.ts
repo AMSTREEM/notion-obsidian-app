@@ -8,7 +8,7 @@ export function moveNoteToSpace<T extends ArchivableNote>(note:T,nextSpace:strin
     archivedFromSpace:nextSpace==='Archive'
       ? (note.space==='Archive'?note.archivedFromSpace:note.space)
       : undefined
-  }
+  } as T
 }
 
 /** Restore an archived note to its previous space; older records return to Inbox. */
@@ -18,5 +18,5 @@ export function restoreArchivedNote<T extends ArchivableNote>(note:T):T {
     ...note,
     space:previous&&previous!=='Archive'?previous:'Inbox',
     archivedFromSpace:undefined
-  }
+  } as T
 }
