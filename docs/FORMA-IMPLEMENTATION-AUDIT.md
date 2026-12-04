@@ -1,0 +1,90 @@
+# FORMA implementation audit — baseline checkpoint
+
+Date: 2026-12-04
+Working branch: `forma-motion-layer`
+Scope: source-level audit against `FORMA-93-REFERENCE-REBUILD-PLAN.md` and `reference-feature-coverage.md`.
+
+> This is an evidence log, not a completion claim. A component existing in source is not proof that its full workflow, persistence, responsive behaviour, accessibility, or reference fidelity is verified.
+
+## Reference review checkpoint
+
+The existing 93-reference inventory has been re-read by reference family:
+- 01–10: complete personal operating systems, dashboards, travel, PARA and onboarding.
+- 11–22: CODE/PARA capture, clarification, relations and archive.
+- 23–27: finance ledger, categories, budgets, accounts and trends.
+- 28–32: navigation, countdowns, progress and focus timer.
+- 33–42: creator, life, habit, Wheel of Life, projects and finance.
+- 43–60: CRM, project execution, weekly planning, habits, journal, training, reading and 12-week cycles.
+- 61–65 and 77: student OS, semester, courses, assignments, exams and study workflows.
+- 66–74: mobile finance/tasks, calendar and content pipeline.
+- 75–83: distinct material/theme references.
+- 84–93: Second Brain 6.0, connected knowledge, capture, review, habit matrix and system maintenance.
+
+The reference inventory remains the acceptance baseline. No reference is marked visually matched merely because a related feature exists.
+
+## Confirmed source-level building blocks
+
+| Area | Source evidence | Initial assessment |
+|---|---|---|
+| App shell and persistence orchestration | `src/app/App.tsx` | Existing central app state and workspace composition; large component needs a careful state/contract map before refactoring. |
+| Cloud account and sync boundary | `src/app/CloudApp.tsx` | Existing Supabase auth/cloud workspace boundary; preserve unchanged while redesigning presentation. |
+| Home command desk | `src/app/HomeDashboard.tsx` | Existing dashboard uses live tasks, projects, goals, habits, notes and areas; verify each card/action and responsive composition. |
+| Second Brain | `src/app/SecondBrainWorkspace.tsx` | Existing notes/resources capture and PARA-like spaces; inspect record relationships, archive/backlinks, views and capture-type coverage. |
+| Finance budgets | `src/app/FinanceBudgets.tsx`, `src/app/FinanceDonut.tsx` | Existing transaction-derived budget and chart components; do not mistake these for a complete finance suite. |
+| Student workspace | `src/app/StudentOS.tsx` | Existing course, assessment, notes and study-session workflows; verify calendar/revision/gradebook coverage. |
+| Life and reference systems | `src/app/ReferenceSystems.tsx` | Existing multi-tab life, routines, journal, reading, creator and cycle systems; inspect for duplicate stores and integration with canonical app records. |
+| Project execution | `src/app/ProjectBoard.tsx` and project-space components | Existing board and project detail surface; mobile overflow and keyboard/touch alternatives remain explicit QA gates. |
+
+## Dependency and tool inventory from package.json
+
+Already present in the project:
+- Radix UI primitives via `radix-ui` and individual `@radix-ui/react-*` packages.
+- Tailwind CSS and its Vite plugin.
+- Lucide React icons.
+- Motion.
+- Floating UI.
+- cmdk.
+- Sonner.
+- Embla Carousel React.
+- dnd-kit core, sortable and utilities.
+- Recharts.
+- Storybook.
+- axe-core and axe Playwright integration.
+- Playwright and Playwright Test.
+- shadcn CLI.
+
+Not equivalent to an installed npm dependency:
+- `nextlevelbuilder/ui-ux-pro-max-skill`: agent skill; install/use as a skill after confirming the supported skill installer and repository-local conventions.
+- `penpot/penpot`: a separate design application/platform, not a frontend package. Use as a design reference/workflow only if a local or hosted Penpot instance is intentionally available.
+- `magicuidesign/magicui`: component source library; selectively adopt components that fit the existing stack rather than adding a redundant runtime dependency.
+
+The four inspiration sites are reference sources, not packages: Motionsites, Kinetics, Land-book and 60fps. Their patterns should inform interaction/motion and composition; they do not replace the 93 supplied references.
+
+## Risks and next implementation gates
+
+1. **Canonical data ownership:** `ReferenceSystems.tsx` contains its own data/state boundary. Compare its finance/life/creator records with the main `App.tsx` stores before consolidating anything. No migration or schema change is authorised by this redesign scope.
+2. **Large app shell:** map state setters, storage keys, cloud snapshot fields, callbacks and page navigation before extracting or replacing components.
+3. **Second Brain completeness:** existing note/resource capture is not proof of all capture types, backlinks, knowledge graph, archive metadata, saved views or memory resurfacing.
+4. **Finance completeness:** budgets and a donut are not proof of accounts, transfers, subscriptions, debts, investments, monthly reports or historical trend.
+5. **Student completeness:** course/session/assessment source exists; verify timetable, exam planning, revision queue, gradebook and assignment-to-task relationships.
+6. **Responsive regression:** previous Playwright diagnostics found a 422px document width at a 390px viewport in the Finance Donut Storybook test. The story layout was changed from centered to fullscreen in commit `48c32eb`; this change still requires a fresh successful CI/browser run. Do not treat the fix as verified yet.
+7. **Visual fidelity:** nine material themes and all workspace compositions require screenshot comparison at desktop and mobile. Theme names/tokens alone do not establish reference fidelity.
+8. **Accessibility and motion:** run keyboard, focus, reduced-motion, axe and touch checks on real workspace flows, not only isolated stories.
+
+## Acceptance status
+
+- [x] 93-reference feature families retained in the master plan.
+- [x] Existing dependency inventory checked from `package.json`.
+- [x] Existing source-level workspace building blocks identified.
+- [ ] Full component/state/storage/cloud contract map.
+- [ ] Per-reference current status and evidence mapping.
+- [ ] All feature gaps implemented with canonical records and persistence.
+- [ ] Desktop and mobile visual comparison for all applicable workspaces/themes.
+- [ ] Full unit, typecheck, production build, Storybook and Playwright verification.
+- [ ] Accessibility, keyboard, reduced-motion and touch verification.
+- [ ] Staging smoke test.
+- [ ] 100% verified coverage sign-off.
+
+## Safety boundary
+
+All changes stay on `forma-motion-layer`. Do not modify production branches, deploy production, alter Supabase schema/data/auth, or rewrite persisted record formats as part of this work.
