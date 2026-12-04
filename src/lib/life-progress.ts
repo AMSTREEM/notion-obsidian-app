@@ -1,5 +1,6 @@
 export type ChallengeRecord = { startDate:string; duration:number; completedDays:string[] }
 export type ChallengeSummary = { completedDays:string[]; count:number; percent:number; checkedToday:boolean; status:'Upcoming'|'In progress'|'Completed'|'Ended'; canCheckIn:boolean }
+export type HabitWeekSummary = { count:number; target:number; remaining:number; percent:number; met:boolean }
 
 const dateKey=(date:Date)=>date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0')+'-'+String(date.getDate()).padStart(2,'0')
 
@@ -19,6 +20,13 @@ export function habitStreak(days:string[],todayKey:string){
   cursor.setDate(cursor.getDate()-1)
  }
  return count
+}
+
+export function habitWeekSummary(days:string[],weekDays:string[],targetPerWeek:number):HabitWeekSummary{
+ const week=new Set(weekDays)
+ const count=new Set(days.filter(day=>week.has(day))).size
+ const target=Math.max(1,Math.floor(targetPerWeek)||1)
+ return {count,target,remaining:Math.max(0,target-count),percent:Math.min(100,Math.round(count/target*100)),met:count>=target}
 }
 
 export function challengeSummary(challenge:ChallengeRecord,todayKey:string):ChallengeSummary{
