@@ -18,6 +18,7 @@ describe('SecondBrainWorkspace reference overview',()=>{
   expect(html).toContain('Money in context')
   expect(html).toContain('Life areas')
   expect(html).toContain('Research')
+  expect(html).toContain('Worth bringing back.')
  })
  it('renders explicit knowledge relationships in graph view',()=>{
   const html=renderToStaticMarkup(createElement(SecondBrainWorkspace,{...base,initialSpace:'All notes',initialView:'Graph'}))
