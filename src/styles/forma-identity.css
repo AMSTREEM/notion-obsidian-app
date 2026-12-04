@@ -515,3 +515,58 @@
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Phase 03 — six stable life domains, with specialist tools one level deeper. */
+.forma-v3 .v3-navigation {
+  gap: 4px;
+}
+
+.forma-v3 .v3-side-label {
+  margin-bottom: 5px;
+}
+
+.forma-v3 .v3-nav {
+  min-height: 42px;
+  height: 42px;
+  font-size: 11px;
+}
+
+.forma-v3 .v3-nav-more {
+  margin-top: 13px;
+  border-top: 1px solid var(--fi-rule);
+  padding-top: 12px;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 0;
+  color: var(--fi-muted);
+}
+
+.forma-v3 .v3-nav-more.active {
+  box-shadow: none;
+  background: transparent;
+  color: var(--fi-ink);
+}
+
+.forma-v3 .v3-nav-more small {
+  margin-left: auto;
+  font: 11px var(--fi-font-mono);
+  opacity: .65;
+}
+
+.forma-v3 .v3-more-links {
+  margin-top: 0;
+  padding-top: 4px;
+  padding-bottom: 5px;
+}
+
+.forma-v3 .v3-nav-secondary {
+  min-height: 35px;
+  height: 35px;
+  font-size: 10px;
+}
+
+@media(max-width:700px) {
+  .forma-v3 .v3-nav { min-height: 38px; height: 38px; }
+  .forma-v3 .v3-nav-more { margin-top: 0; padding-top: 0; height: 38px; min-height: 38px; border-top: 0; }
+}
