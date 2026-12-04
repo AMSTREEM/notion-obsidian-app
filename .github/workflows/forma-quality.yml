@@ -5,7 +5,7 @@ on:
   push:
     branches: [forma-rebuild, forma-motion-layer]
   pull_request:
-    branches: [main, forma-rebuild]
+    branches: [main, forma-rebuild, forma-motion-layer]
 
 permissions:
   contents: read
