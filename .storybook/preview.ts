@@ -45,7 +45,7 @@ const preview: Preview = {
       ] },
     },
   },
-  decorators: [(Story, context) => React.createElement('div', { className: 'forma-v3', 'data-theme': context.globals.theme, style: { width: '100vw', maxWidth: '100vw', minWidth: 0, minHeight: '100vh', display: 'block', boxSizing: 'border-box' } }, React.createElement(Story))],
+  decorators: [(Story, context) => React.createElement('div', { className: 'forma-v3', 'data-theme': context.globals.theme, style: { width: '100vw', maxWidth: '100vw', minWidth: 0, minHeight: '100vh', display: 'block', boxSizing: 'border-box' } }, React.createElement('div', { className: 'v3-main' }, React.createElement('main', { className: 'v3-content' }, React.createElement(Story))))],
 }
 
 export default preview
