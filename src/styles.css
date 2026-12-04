@@ -2620,3 +2620,14 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-primary,.v3-top-actions>b
 html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-actions>button:hover){
  box-shadow:none!important;
 }
+
+
+/* Individual timetable edits: remove one class without clearing the whole day. */
+.student-timetable-day{grid-template-columns:36px minmax(0,1fr)}
+.student-timetable-day>div{grid-template-columns:repeat(2,minmax(0,1fr))}
+.student-timetable-day article{display:grid;grid-template-columns:minmax(0,1fr) 20px;align-items:start;gap:6px}
+.student-timetable-day article>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.student-timetable-day article b,.student-timetable-day article small{overflow-wrap:anywhere}
+.student-timetable-day .student-class-remove{width:20px;height:20px;border:1px solid var(--theme-line);border-radius:4px;background:transparent;color:var(--theme-muted);font-size:13px;line-height:1;cursor:pointer}
+.student-timetable-day .student-class-remove:hover{border-color:var(--theme-accent);color:var(--theme-accent)}
+@media(max-width:560px){.student-timetable-day{grid-template-columns:30px minmax(0,1fr)}.student-timetable-day>div{grid-template-columns:1fr}}
