@@ -43,6 +43,21 @@ Available workspace keys include forma.v3.tasks, goals, habits, notes, resources
 study-sessions, course-targets, exam-prep, semester, assignments, projects, money, review, review-records,
 deen, bad-habits, challenges, skills, focus-sessions, budgets, reference-systems and travel-cycles.`;
 
+function validateEvidence(value: unknown, payload: Record<string, unknown>) {
+  if (!Array.isArray(value)) return [];
+  return value.slice(0, 12).flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const entry = item as Record<string, unknown>;
+    if (typeof entry.label !== "string" || typeof entry.value !== "string" ||
+        typeof entry.source !== "string" || !entry.label.trim() || !entry.value.trim()) return [];
+    const sourceKey = entry.source.split(" / ")[0].trim();
+    if (!Object.prototype.hasOwnProperty.call(payload, sourceKey)) return [];
+    const sourceData = JSON.stringify(payload[sourceKey]);
+    if (!sourceData.includes(entry.value)) return [];
+    return [{ label: entry.label.slice(0, 100), value: entry.value.slice(0, 240), source: sourceKey }];
+  });
+}
+
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -202,7 +217,7 @@ Deno.serve(async (request: Request) => {
     const generated = await generate(messages);
     const parsed = parseModelJson(generated.raw);
     const reply = typeof parsed.reply === "string" ? parsed.reply.slice(0, 12000) : "I couldn't form a reliable answer. Please try again.";
-    const evidence = Array.isArray(parsed.evidence) ? parsed.evidence.slice(0, 12) : [];
+    const evidence = validateEvidence(parsed.evidence, state.payload as Record<string, unknown>);
     const actions = validateActions(parsed.actions);
 
     return jsonResponse({
