@@ -5,3 +5,5 @@
 .forma-presence-evidence b{font-size:11px;color:var(--forma-text,#eee2d6);font-weight:600}
 .forma-presence-evidence strong{font-size:11px;color:#e8ad78;text-align:right}
 .forma-presence-evidence small{grid-column:1/-1;color:rgba(230,214,198,.55);font-size:10px;overflow-wrap:anywhere}
+
+.forma-presence-action-summary{margin:7px 0 0;color:rgba(235,219,202,.68);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
