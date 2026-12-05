@@ -417,5 +417,5 @@ export default function CloudApp() {
     </div><div className="cloud-private">PRIVATE BY DEFAULT <i/> BUILT AROUND YOUR LIFE</div>
   </section></div>
   if (!workspaceReady) return <div className="cloud-loading">FORMA <span>{message || 'Preparing your private workspace…'}</span></div>
-  return <App accountEmail={session.user.email ?? ''} syncState={syncState} hasConflict={hasConflict} onReloadCloud={reloadCloudVersion} onDownloadLocalCopy={downloadLocalCopy} onSignOut={() => { void supabase.auth.signOut() }} />
+  return <App accountEmail={session.user.email ?? ''} accessToken={session.access_token} syncState={syncState} hasConflict={hasConflict} onReloadCloud={reloadCloudVersion} onDownloadLocalCopy={downloadLocalCopy} onSignOut={() => { void supabase.auth.signOut() }} />
 }
