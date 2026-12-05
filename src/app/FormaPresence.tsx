@@ -31,7 +31,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    const endpoint=import.meta.env.VITE_SUPABASE_URL
    if(!endpoint)throw new Error('FORMA cloud endpoint is not configured.')
    const response=await fetch(endpoint.replace(/\/$/,'')+'/functions/v1/forma-assistant',{
-    method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+accessToken},
+    method:'POST',headers:{'Content-Type':'application/json',apikey:import.meta.env.VITE_SUPABASE_ANON_KEY,Authorization:'Bearer '+accessToken},
     body:JSON.stringify({message:prompt,history:next.slice(-10)})
    })
    const result=await response.json()
