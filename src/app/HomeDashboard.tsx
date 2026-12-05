@@ -34,7 +34,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  const todayTasks=tasks.filter(t=>t.date===today), completion=todayTasks.length?Math.round(todayTasks.filter(t=>t.done).length/todayTasks.length*100):0
  return <motion.div className="forma-home-desk" initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.24,ease:"easeOut"}}>
   <header className="fh-welcome">
-   <div><span className="fh-eyebrow">FORMA / DAILY BRIEFING</span><h1>Make room for <em>what matters.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Your work and commitments across {areas.length} life areas.</p></div>
+   <div><span className="fh-eyebrow">FORMA / DAILY BRIEFING</span><h1>Make room for <em>what matters.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Your priorities across six pillars.</p></div>
    <button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button>
   </header>
   <section className="fh-signal-line" aria-label="Daily status">
