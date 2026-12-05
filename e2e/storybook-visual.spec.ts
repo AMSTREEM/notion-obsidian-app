@@ -156,6 +156,7 @@ test('Character, Intellect and Wealth use clear workspace-level sections',async(
  await page.getByRole('button',{name:'Agency',exact:true}).click()
  await expect(page.locator('.ref-workroom')).toBeVisible()
  await expect(page.locator('.ref-work-banner')).toBeVisible()
+ await expect(page.locator('.agency-skills')).toBeVisible()
 
  await openNavigation().click()
  await page.getByRole('button',{name:'Intellect',exact:true}).click()
@@ -203,6 +204,7 @@ test('Deen and Physique workspaces render their new ledgers on desktop and mobil
  await page.getByRole('button',{name:'Physique',exact:true}).click()
  await expect(page.locator('.physique-overview')).toBeVisible()
  await expect(page.locator('.physique-records')).toBeVisible()
+ await expect(page.locator('.physique-recovery')).toBeVisible()
  await noHorizontalOverflow(page)
  await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('physique-ledger-desktop.png'),fullPage:true})
