@@ -47,14 +47,16 @@ type Props = {
 }
 
 const destinations = [
-  ['Today', 'Home', 'A live daily briefing across your workspaces'],
-  ['Plan', 'Planner', 'Calendar, agenda, commitments and task execution'],
-  ['Life', 'Growth', 'Life areas, goals, habits, routines and reflection'],
-  ['Learn', 'Student', 'Terms, courses, classes, assignments and study'],
-  ['Knowledge', 'Second Brain', 'Capture, notes, resources and connected ideas'],
-  ['Projects', 'Workroom', 'Project briefs, milestones and linked next actions'],
-  ['Money', 'Finance', 'Accounts, transactions, budgets and commitments'],
-  ['Review', 'Insights & Review', 'Weekly reflection and evidence-led patterns']
+  ['Today', 'Home', 'Your daily briefing across the six pillars'],
+  ['Plan', 'Planner', 'Time, commitments and execution'],
+  ['Deen', 'Deen', 'Salah, Qur’an, Hifz, Muraja’ah and remembrance'],
+  ['Physique', 'Physique', 'Gym training, strength, muscle and recovery'],
+  ['Intellect', 'Student', 'University, deliberate learning and study'],
+  ['Knowledge', 'Second Brain', 'Your private library of notes, ideas and resources'],
+  ['Agency', 'Workroom', 'Skills, portfolio, clients and work in progress'],
+  ['Wealth', 'Finance', 'Income, spending, accounts and financial decisions'],
+  ['Character', 'Growth', 'Habits, self-command, reflection and personal standards'],
+  ['Review', 'Insights & Review', 'Evidence, patterns and honest reflection']
 ] as const
 
 export default function CommandCentre(props: Props) {
