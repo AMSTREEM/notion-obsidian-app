@@ -10,7 +10,7 @@ const props:ComponentProps<typeof HomeDashboard>={
  habits:[{id:'h1',title:'Read',area:'Learning',days:['2026-12-04']}],
  notes:[{id:'n1',title:'Research source',body:'',space:'Inbox',updated:'2026-12-04',area:'Learning',processed:false}],
  projects:[{id:'p1',title:'Research project',area:'Learning',context:'University',next:'Outline',status:'Active'}],
- areas:['Learning','Personal'],
+
  assignments:[{id:'a1',title:'Essay',course:'History',kind:'Assignment',dueDate:'2026-12-06',status:'Upcoming'}],
  courses:[{id:'c1',name:'History',code:'HIS101'}],
  classes:[{id:'cl1',courseId:'c1',day:'Friday',start:'09:00',end:'10:00',room:'A1',kind:'Lecture'}],
