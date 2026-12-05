@@ -23,7 +23,6 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
  const [input,setInput]=useState('')
  const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
  const [pending,setPending]=useState<Action[]>([])
- const [evidence,setEvidence]=useState<Evidence[]>([])
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState('')
  async function send(){
@@ -41,7 +40,6 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    const result=await response.json()
    if(!response.ok)throw new Error(result.error||'FORMA could not respond.')
    const grounded=Array.isArray(result.evidence)?result.evidence.filter((item:unknown)=>item&&typeof item==='object'&&typeof (item as Evidence).label==='string'&&typeof (item as Evidence).value==='string'&&typeof (item as Evidence).source==='string').slice(0,8) as Evidence[]:[]
-   setEvidence(grounded)
    setMessages(v=>[...v,{role:'assistant',content:result.reply||'I could not form a reliable answer.',evidence:grounded}])
    if(Array.isArray(result.actions)&&result.actions.length)setPending(v=>[...v,...result.actions])
   }catch(e){setError(e instanceof Error?e.message:'Something went wrong. Try again.')}
