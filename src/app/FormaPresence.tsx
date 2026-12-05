@@ -1,0 +1,77 @@
+import { useState } from 'react'
+import { Activity, ArrowUpRight, Check, Command, LoaderCircle, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
+import '../styles/forma-presence.css'
+
+type Course = { id:string; name:string; code:string; lecturer:string; credits:string; colour:string }
+type Action = { type:string; title:string; details:Record<string,unknown>; requiresConfirmation:boolean }
+type Message = { role:'user'|'assistant'; content:string }
+type Props = {
+  accessToken:string
+  open:boolean
+  onOpenChange:(open:boolean)=>void
+  courses:Course[]
+  onCreateTask:(draft:{title:string;area:string;date:string;priority:'Low'|'Normal'|'High'})=>void
+  onAddCourse:(draft:{name:string;code:string;lecturer:string;credits:string;colour:string})=>void
+  onAddStudySession:(draft:{courseId:string;date:string;start:string;end:string;topic:string})=>void
+}
+const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function text(value:unknown){return typeof value==='string'?value.trim():''}
+export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession}:Props){
+ const [input,setInput]=useState('')
+ const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
+ const [pending,setPending]=useState<Action[]>([])
+ const [busy,setBusy]=useState(false)
+ const [error,setError]=useState('')
+ async function send(){
+  const prompt=input.trim()
+  if(!prompt||busy)return
+  const next=[...messages,{role:'user' as const,content:prompt}]
+  setMessages(next);setInput('');setError('');setBusy(true)
+  try{
+   const endpoint=import.meta.env.VITE_SUPABASE_URL
+   if(!endpoint)throw new Error('FORMA cloud endpoint is not configured.')
+   const response=await fetch(endpoint.replace(/\/$/,'')+'/functions/v1/forma-assistant',{
+    method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+accessToken},
+    body:JSON.stringify({message:prompt,history:next.slice(-10)})
+   })
+   const result=await response.json()
+   if(!response.ok)throw new Error(result.error||'FORMA could not respond.')
+   setMessages(v=>[...v,{role:'assistant',content:result.reply||'I could not form a reliable answer.'}])
+   if(Array.isArray(result.actions)&&result.actions.length)setPending(v=>[...v,...result.actions])
+  }catch(e){setError(e instanceof Error?e.message:'Something went wrong. Try again.')}
+  finally{setBusy(false)}
+ }
+ function execute(action:Action){
+  const d=action.details||{}
+  if(action.type==='create_task'){
+   const title=text(d.title)||action.title,date=text(d.date)
+   if(!title||!/^\d{4}-\d{2}-\d{2}$/.test(date)){setError('This task needs a clear title and date. Ask me to clarify it first.');return}
+   const area=text(d.area)||'Intellect',priority=text(d.priority)
+   onCreateTask({title,area,date,priority:priority==='High'||priority==='Low'?priority:'Normal'})
+  }else if(action.type==='add_course'){
+   const name=text(d.name)||text(d.title)||action.title
+   if(!name){setError('The course name is missing.');return}
+   onAddCourse({name,code:text(d.code),lecturer:text(d.lecturer),credits:text(d.credits),colour:'#b85c3b'})
+  }else if(action.type==='schedule_study_session'){
+   const courseName=text(d.course)||text(d.courseName),course=courses.find(c=>c.id===text(d.courseId)||c.name.toLowerCase()===courseName.toLowerCase()||c.code.toLowerCase()===courseName.toLowerCase())
+   const date=text(d.date),start=text(d.start),end=text(d.end),topic=text(d.topic)||text(d.title)
+   if(!course||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(end)||end<=start||!topic){setError('The study session needs an existing course, a date, valid start/end times and a topic.');return}
+   onAddStudySession({courseId:course.id,date,start,end,topic})
+  }else{setError('That action is not enabled yet. I can still help you plan it.');return}
+  setPending(v=>v.filter(x=>x!==action));setError('')
+  setMessages(v=>[...v,{role:'assistant',content:'Added to your FORMA workspace. Your normal cloud sync will now save the change.'}])
+ }
+ if(!open)return <button className="forma-presence-launch" onClick={()=>onOpenChange(true)} aria-label="Open FORMA Presence"><Sparkles size={19}/><span>Presence</span><kbd>⌘ J</kbd></button>
+ return <div className="forma-presence-layer">
+  <button className="forma-presence-backdrop" aria-label="Close Presence" onClick={()=>onOpenChange(false)}/>
+  <section className="forma-presence-panel" role="dialog" aria-modal="true" aria-label="FORMA Presence">
+   <header className="forma-presence-header"><div className="forma-presence-mark"><Sparkles size={18}/></div><div><span>FORMA / PERSONAL INTELLIGENCE</span><h2>Presence</h2><small><i/> Workspace-aware · Online</small></div><button onClick={()=>onOpenChange(false)} aria-label="Close"><X size={19}/></button></header>
+   <div className="forma-presence-context"><ShieldCheck size={15}/><span>Private workspace context is used to answer your request. Changes require your approval.</span></div>
+   <div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p></article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
+   {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small></div><button onClick={()=>execute(a)}><Check size={14}/> Approve</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
+   {error&&<div className="forma-presence-error" role="alert">{error}</div>}
+   <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask for advice or give FORMA a command…" rows={2}/><button disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button><small><Command size={11}/> Enter to send · Shift + Enter for a new line</small></form>
+   <footer className="forma-presence-footer"><span><Activity size={13}/> POWER UNDER CONTROL</span><span>AI can be wrong. Review important advice.</span></footer>
+  </section>
+ </div>
+}
