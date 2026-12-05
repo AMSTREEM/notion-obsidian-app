@@ -23,6 +23,12 @@ export default function PhysiqueWorkspace() {
   const weekStartKey = weekStart.getFullYear() + '-' + String(weekStart.getMonth()+1).padStart(2,'0') + '-' + String(weekStart.getDate()).padStart(2,'0')
   const recentTrainingDays = new Set(workouts.filter(item => item.date >= weekStartKey && item.date <= today()).map(item => item.date)).size
   const heaviestRecordedLoad = workouts.reduce((best, item) => Math.max(best, item.load), 0)
+  const liftRecords = Array.from(workouts.reduce((records, item) => {
+    const key = item.exercise.trim().toLocaleLowerCase()
+    const current = records.get(key)
+    if (!current || item.load > current.load || (item.load === current.load && item.reps > current.reps)) records.set(key, item)
+    return records
+  }, new Map<string, Workout>()).values()).sort((a,b) => b.load-a.load || b.date.localeCompare(a.date)).slice(0,6)
   const volumeLabel = totalVolume >= 100000 ? (totalVolume / 1000).toFixed(1) + 'k' : Math.round(totalVolume).toLocaleString()
   return <div className="pillar-workspace physique-workspace">
     <header className="pillar-hero">
@@ -37,6 +43,10 @@ export default function PhysiqueWorkspace() {
         <article><span>RECORDED VOLUME</span><strong>{volumeLabel}<small> kg</small></strong><p>Sets × reps × load, across logged work</p></article>
         <article><span>HEAVIEST RECORDED LOAD</span><strong>{heaviestRecordedLoad ? heaviestRecordedLoad.toLocaleString() : '—'}<small>{heaviestRecordedLoad ? ' kg' : ''}</small></strong><p>Highest load in the training ledger</p></article>
       </div>
+    </section>
+    <section className="physique-records" aria-label="Best recorded lifts">
+      <div className="physique-records-heading"><div><span>PROGRESSION / PERSONAL RECORDS</span><h2>Strength, recorded.</h2><p>Best logged load for each exercise. These are training records, not estimated one-rep maxes.</p></div><small>{liftRecords.length ? 'TOP '+liftRecords.length+' EXERCISES' : 'AWAITING BASELINES'}</small></div>
+      {liftRecords.length ? <div className="physique-record-list">{liftRecords.map((item,index)=><article key={item.exercise.toLocaleLowerCase()}><span>{String(index+1).padStart(2,'0')}</span><div><b>{item.exercise}</b><small>{item.sets} sets × {item.reps} reps · {item.date}</small></div><strong>{item.load ? item.load.toLocaleString()+' kg' : 'Unweighted'}</strong></article>)}</div> : <p className="physique-record-empty">Log a few sessions and your strongest recorded sets will appear here.</p>}
     </section>
     <section className="physique-principles"><div><span>STRENGTH</span><h2>Squat · Bench · Deadlift</h2><p>Build measurable strength through consistent, technically sound training.</p></div><div><span>HYPERTROPHY</span><h2>Complete development</h2><p>Train every major muscle group with enough volume, effort and recovery.</p></div><div><span>RECOVERY</span><h2>Adaptation happens here</h2><p>Sleep, nutrition, mobility and sensible fatigue management support progress.</p></div></section>
     <section className="physique-log">
