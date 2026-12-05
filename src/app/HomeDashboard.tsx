@@ -54,7 +54,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
   </section>
   <nav className="fh-pillars" aria-label="Your six life pillars">
-   <div className="fh-pillars-heading"><span className="fh-eyebrow">THE SIX PILLARS / YOUR LIFE IN FULL</span><p>Different disciplines. One direction.</p></div>
+   <div className="fh-pillars-heading"><span className="fh-eyebrow">THE SIX PILLARS / YOUR LIFE IN FULL</span><p>Your priorities across six pillars.</p></div>
    <div className="fh-pillars-grid">{pillars.map(({number,name,line,page:target,Icon})=><button type="button" key={name} className="fh-pillar-tile" data-pillar={name.toLowerCase()} onClick={()=>onNavigate(target)} aria-label={`Open ${name}`}>
     <span className="fh-pillar-number">{number} <ArrowUpRight size={13}/></span>
     <span className="fh-pillar-art" aria-hidden="true"><Icon size={25} strokeWidth={1.35}/></span>
