@@ -32,6 +32,10 @@ export default function DeenWorkspace() {
   }
   const memorised = ['At-Tawbah', 'Al-Anfal', 'Al-A’raf', 'Al-An’am']
   const nextSurahs = ['Al-Ma’idah', 'An-Nisa', 'Ali ‘Imran', 'Al-Baqarah']
+  const newPagesLogged = data.hifz.filter(item => item.kind === 'New memorisation').reduce((sum, item) => sum + item.pages, 0)
+  const murajaahPagesLogged = data.hifz.filter(item => item.kind === 'Muraja’ah').reduce((sum, item) => sum + item.pages, 0)
+  const hifzDays = new Set(data.hifz.map(item => item.date)).size
+  const latestSession = data.hifz.slice().sort((a,b) => b.date.localeCompare(a.date))[0]
   return <div className="pillar-workspace deen-workspace">
     <header className="pillar-hero">
       <div><span className="pillar-eyebrow">01 / DEEN · THE FOUNDATION</span><h1>Anchored in <em>faith.</em></h1><p>A private space for worship, Qur’an, learning and remembrance. The system supports your practice; it does not measure your worth.</p></div>
@@ -52,6 +56,12 @@ export default function DeenWorkspace() {
     </section>
     <section className="deen-hifz">
       <div className="pillar-section-heading"><div><span>QUR’AN · HIFZ & MURAJA’AH</span><h2>Memorise with care. Retain with consistency.</h2><p>Current pace: around one page of new memorisation when conditions allow. Revision remains part of the work.</p></div><div className="deen-retention"><b>4–6<span>/10</span></b><small>SELF-ASSESSED RETENTION</small></div></div>
+      <div className="deen-hifz-ledger" aria-label="Hifz and revision journal summary">
+        <article><span>NEW MEMORISATION</span><strong>{newPagesLogged.toLocaleString(undefined,{maximumFractionDigits:2})}<small> pages logged</small></strong><p>Recorded across {data.hifz.filter(item=>item.kind==='New memorisation').length} sessions</p></article>
+        <article><span>MURAJA’AH</span><strong>{murajaahPagesLogged.toLocaleString(undefined,{maximumFractionDigits:2})}<small> pages revised</small></strong><p>Revision is part of retaining what you know</p></article>
+        <article><span>ACTIVE JOURNAL DAYS</span><strong>{hifzDays.toLocaleString()}</strong><p>Distinct dates with a Hifz session</p></article>
+        <article><span>MOST RECENT SESSION</span><strong className="deen-ledger-latest">{latestSession?latestSession.surah:'—'}</strong><p>{latestSession?latestSession.date+' · '+latestSession.kind:'Your first session will appear here'}</p></article>
+      </div>
       <div className="deen-hifz-columns">
         <div className="deen-hifz-path"><span className="pillar-overline">ALREADY MEMORISED</span>{memorised.map((name,i)=><div className="deen-surah-row" key={name}><span>0{i+1}</span><b>{name}</b><small>Needs continued Muraja’ah</small></div>)}<div className="deen-path-divider"/><span className="pillar-overline">NEXT · COMPLETE THE FIRST TEN JUZ</span>{nextSurahs.map((name,i)=><div className="deen-surah-row is-next" key={name}><span>0{i+5}</span><b>{name}</b><small>{i===0?'Next in sequence':'Upcoming'}</small></div>)}<div className="deen-path-divider"/><span className="pillar-overline">THEN CONTINUE FROM YUNUS TO AN-NAS</span><p className="deen-path-note">Continue through the remaining surahs, while maintaining revision of what has already been memorised.</p></div>
         <div className="deen-hifz-log"><span className="pillar-overline">HIFZ JOURNAL</span><h3>Record a session</h3><form onSubmit={saveHifz}><label>Surah<select value={surah} onChange={e=>setSurah(e.target.value)}>{surahs.map(name=><option key={name}>{name}</option>)}</select></label><label>Session type<select value={kind} onChange={e=>setKind(e.target.value as HifzEntry['kind'])}><option>New memorisation</option><option>Muraja’ah</option></select></label><label>Pages<input type="number" min="0.25" step="0.25" value={pages} onChange={e=>setPages(e.target.value)}/></label><label>Notes<input value={note} onChange={e=>setNote(e.target.value)} placeholder="Optional: ayah range or correction to revisit"/></label><button type="submit">Save session <span>↗</span></button></form><div className="deen-recent-sessions"><span className="pillar-overline">RECENT SESSIONS</span>{data.hifz.slice(0,7).map(item=><article key={item.id}><time>{item.date}</time><div><b>{item.kind} · {item.surah}</b><small>{item.pages} page{item.pages===1?'':'s'}{item.note?' · '+item.note:''}</small></div></article>)}{!data.hifz.length&&<p>No sessions recorded yet. Your first entry will appear here.</p>}</div></div>
