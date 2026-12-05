@@ -57,6 +57,16 @@ export default function PhysiqueWorkspace() {
     return records
   }, new Map<string, Workout>()).values()).sort((a,b) => b.load-a.load || b.date.localeCompare(a.date)).slice(0,6)
   const volumeLabel = totalVolume >= 100000 ? (totalVolume / 1000).toFixed(1) + 'k' : Math.round(totalVolume).toLocaleString()
+  const weeklyVolume = Array.from({length:8},(_,index)=>{
+    const end=new Date();end.setHours(12,0,0,0);end.setDate(end.getDate()-(7-index)*7)
+    const start=new Date(end);start.setDate(start.getDate()-6)
+    const key=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')
+    const from=key(start),to=key(end)
+    const value=workouts.filter(item=>item.date>=from&&item.date<=to).reduce((sum,item)=>sum+item.sets*item.reps*item.load,0)
+    return {label:start.toLocaleDateString(undefined,{month:'short',day:'numeric'}),value}
+  })
+  const maxWeeklyVolume=Math.max(1,...weeklyVolume.map(item=>item.value))
+  const hasWeeklyVolume=weeklyVolume.some(item=>item.value>0)
   return <div className="pillar-workspace physique-workspace">
     <header className="pillar-hero">
       <div><span className="pillar-eyebrow">02 / PHYSIQUE · STRENGTH & SIZE</span><h1>Build <em>substance.</em></h1><p>Powerlifting strength and bodybuilding development, pursued together. Train progressively, recover properly and build a body that remains capable.</p></div>
@@ -70,6 +80,13 @@ export default function PhysiqueWorkspace() {
         <article><span>RECORDED VOLUME</span><strong>{volumeLabel}<small> kg</small></strong><p>Sets × reps × load, across logged work</p></article>
         <article><span>HEAVIEST RECORDED LOAD</span><strong>{heaviestRecordedLoad ? heaviestRecordedLoad.toLocaleString() : '—'}<small>{heaviestRecordedLoad ? ' kg' : ''}</small></strong><p>Highest load in the training ledger</p></article>
       </div>
+    </section>
+    <section className="physique-volume-field" aria-label="Eight week recorded training volume">
+      <div className="physique-volume-heading"><div><span>TRAINING MOMENTUM / 08 WEEKS</span><h2>The work, over time.</h2><p>Weekly recorded volume · sets × reps × load. Empty weeks mean no entries were logged, not necessarily no training.</p></div><strong>{Math.round(weeklyVolume.reduce((sum,item)=>sum+item.value,0)).toLocaleString()} <small>kg / 8 WEEKS</small></strong></div>
+      <div className="physique-volume-chart" role="img" aria-label={'Weekly recorded training volume: '+weeklyVolume.map(item=>item.label+' '+Math.round(item.value)+' kilograms').join(', ')}>
+        {weeklyVolume.map((item,index)=><div className="physique-volume-column" key={item.label}><div className="physique-volume-bar-track"><div className="physique-volume-bar" style={{height:(item.value/maxWeeklyVolume*100)+'%'}} title={Math.round(item.value).toLocaleString()+' kg'} /></div><b>{item.value?Math.round(item.value).toLocaleString():'—'}</b><small>{item.label}</small></div>)}
+      </div>
+      {!hasWeeklyVolume&&<p className="physique-volume-empty">Your weekly trend will take shape as you log training sessions.</p>}
     </section>
     <section className="physique-records" aria-label="Best recorded lifts">
       <div className="physique-records-heading"><div><span>PROGRESSION / PERSONAL RECORDS</span><h2>Strength, recorded.</h2><p>Best logged load for each exercise. These are training records, not estimated one-rep maxes.</p></div><small>{liftRecords.length ? 'TOP '+liftRecords.length+' EXERCISES' : 'AWAITING BASELINES'}</small></div>
