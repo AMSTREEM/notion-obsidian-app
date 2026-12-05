@@ -148,7 +148,7 @@ test('Life, Learn and Money use clear workspace-level sections',async({page})=>{
  await openNavigation().click()
  await page.getByRole('button',{name:'Money',exact:true}).click()
  await expect(page.locator('.ref-finance-workspace-tabs')).toBeVisible()
- await page.getByRole('button',{name:'Accounts & obligations'}).click()
+ await page.locator('.ref-finance-workspace-tabs').getByRole('button',{name:'Accounts & obligations',exact:true}).click()
  await expect(page.locator('.rs-finance-embed .rs-section h3')).toHaveText('Accounts & obligations')
  await expect(page.locator('.rs-finance-embed .rs-tabs')).toHaveCount(0)
 
