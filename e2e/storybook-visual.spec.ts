@@ -153,6 +153,11 @@ test('Character, Intellect and Wealth use clear workspace-level sections',async(
  await expect(page.locator('.rs-finance-embed .rs-tabs')).toHaveCount(0)
 
  await openNavigation().click()
+ await page.getByRole('button',{name:'Agency',exact:true}).click()
+ await expect(page.locator('.ref-workroom')).toBeVisible()
+ await expect(page.locator('.ref-work-banner')).toBeVisible()
+
+ await openNavigation().click()
  await page.getByRole('button',{name:'Intellect',exact:true}).click()
  await expect(page.locator('.ref-learn-workspace-tabs')).toBeVisible()
  await page.getByRole('button',{name:'Courses',exact:true}).click()
