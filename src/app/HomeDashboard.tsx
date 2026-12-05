@@ -1,4 +1,5 @@
 import { useMemo } from 'react'
+import LifeField from './LifeField'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles, BookOpen, Dumbbell, Brain, BriefcaseBusiness, Wallet, ShieldCheck } from 'lucide-react'
 
@@ -60,6 +61,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
     <span className="fh-pillar-copy"><b>{name}</b><small>{line}</small></span>
    </button>)}</div>
   </nav>
+  <LifeField />
   <div className="fh-today-grid">
    <section className="fh-next-move fh-card fh-span-8">
     <div className="fh-next-label"><span>01 / THE NEXT MOVE</span><span>{leadTask?'RECOMMENDED PRIORITY':'CLEAR RUNWAY'}</span></div>
