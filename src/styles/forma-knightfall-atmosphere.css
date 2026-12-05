@@ -105,3 +105,17 @@
 .forma-v3 .student-chart-caption{font-size:10px;line-height:1.5;color:#a99788;margin:14px 0 0}
 @media(max-width:760px){.forma-v3 .student-intelligence-field{grid-template-columns:1fr}}
 @media(max-width:480px){.forma-v3 .student-distribution-row{grid-template-columns:minmax(82px,1fr) minmax(45px,1fr) 45px;gap:8px}.forma-v3 .student-distribution-label{gap:5px}.forma-v3 .student-distribution-label b{font-size:9px}}
+
+/* Presence is a primary instrument, not a hidden utility. */
+.forma-v3 .v3-top-actions .v3-presence-trigger{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(224,112,72,.48)!important;border-radius:7px;background:linear-gradient(135deg,#64251a,#2a110d)!important;color:#f7e9dd!important;box-shadow:0 5px 24px rgba(143,43,25,.2);}
+.forma-v3 .v3-top-actions .v3-presence-trigger svg{color:#f0a06c}
+.forma-v3 .fh-welcome{min-height:350px!important;padding:clamp(34px,5vw,68px)!important;background:radial-gradient(ellipse at 78% 82%,rgba(201,78,40,.24),transparent 36%),radial-gradient(ellipse at 93% 15%,rgba(119,34,24,.22),transparent 35%),linear-gradient(112deg,#050302 0%,#140906 55%,#28100a 100%)!important;border-color:rgba(217,130,83,.27)!important;}
+.forma-v3 .fh-welcome h1{font-size:clamp(54px,7vw,100px)!important;line-height:.94!important;letter-spacing:-.065em!important;max-width:820px!important;}
+.forma-v3 .fh-welcome h1 em{color:#e78350!important;font-weight:400!important;}
+.forma-v3 .fh-welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative;z-index:2;}
+.forma-v3 .fh-presence-launch{display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 18px;border:1px solid rgba(236,150,101,.58);border-radius:7px;background:linear-gradient(135deg,#a43d25,#5a1c13);color:#fff2e8;font-size:12px;font-weight:650;letter-spacing:.025em;box-shadow:0 9px 34px rgba(139,43,23,.28);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.forma-v3 .fh-presence-launch:hover{transform:translateY(-2px);border-color:#f0a06c;box-shadow:0 13px 40px rgba(174,57,30,.35);}
+.forma-v3 .fh-presence-launch svg{color:#ffd0a4}
+.forma-v3 .fh-presence-launch span{font-size:16px;margin-left:8px;color:#ffd1ae}
+.forma-v3 .fh-welcome .fh-capture{min-height:46px;}
+@media(max-width:650px){.forma-v3 .fh-welcome{min-height:310px!important}.forma-v3 .fh-welcome-actions{width:100%}.forma-v3 .fh-presence-launch{flex:1;justify-content:center}}
