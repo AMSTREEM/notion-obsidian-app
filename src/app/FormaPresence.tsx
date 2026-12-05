@@ -11,8 +11,8 @@ type Props = {
   onOpenChange:(open:boolean)=>void
   courses:Course[]
   onCreateTask:(draft:{title:string;area:string;date:string;priority:'Low'|'Normal'|'High'})=>void
-  onAddCourse:(draft:{name:string;code:string;lecturer:string;credits:string;colour:string})=>void
-  onAddStudySession:(draft:{courseId:string;date:string;start:string;end:string;topic:string})=>void
+  onAddCourse:(draft:{name:string;code:string;lecturer:string;credits:string;colour:string})=>boolean
+  onAddStudySession:(draft:{courseId:string;date:string;start:string;end:string;topic:string})=>boolean
 }
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function text(value:unknown){return typeof value==='string'?value.trim():''}
@@ -51,12 +51,12 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
   }else if(action.type==='add_course'){
    const name=text(d.name)||text(d.title)||action.title
    if(!name){setError('The course name is missing.');return}
-   onAddCourse({name,code:text(d.code),lecturer:text(d.lecturer),credits:text(d.credits),colour:'#b85c3b'})
+   if(!onAddCourse({name,code:text(d.code),lecturer:text(d.lecturer),credits:text(d.credits),colour:'#b85c3b'})){setError('That course already exists in your register.');return}
   }else if(action.type==='schedule_study_session'){
    const courseName=text(d.course)||text(d.courseName),course=courses.find(c=>c.id===text(d.courseId)||c.name.toLowerCase()===courseName.toLowerCase()||c.code.toLowerCase()===courseName.toLowerCase())
    const date=text(d.date),start=text(d.start),end=text(d.end),topic=text(d.topic)||text(d.title)
    if(!course||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(end)||end<=start||!topic){setError('The study session needs an existing course, a date, valid start/end times and a topic.');return}
-   onAddStudySession({courseId:course.id,date,start,end,topic})
+   if(!onAddStudySession({courseId:course.id,date,start,end,topic})){setError('That time overlaps a class in your timetable. Choose another time.');return}
   }else{setError('That action is not enabled yet. I can still help you plan it.');return}
   setPending(v=>v.filter(x=>x!==action));setError('')
   setMessages(v=>[...v,{role:'assistant',content:'Added to your FORMA workspace. Your normal cloud sync will now save the change.'}])
