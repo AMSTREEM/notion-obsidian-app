@@ -12,13 +12,13 @@ type Course = { id:string; name:string; code:string }
 type Session = { id:string; courseId:string; date:string; start:string; end:string; topic:string; done:boolean }
 type ClassSession = { id:string; courseId:string; day:string; start:string; end:string; room:string; kind:string }
 type Props = {
- today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[]; areas:string[];
+ today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[];
  assignments:Assignment[]; courses:Course[]; classes:ClassSession[]; studySessions:Session[];
  onNavigate:(page:string)=>void; onToggleTask:(task:Task)=>void; onToggleHabit:(id:string)=>void; onCapture:()=>void;
 }
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
-export default function HomeDashboard({today,tasks,goals,habits,notes,projects,areas,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
+export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
  const reduceMotion=useReducedMotion()
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.priority==='High'?-1:b.priority==='High'?1:0)||a.date.localeCompare(b.date)).slice(0,7)
