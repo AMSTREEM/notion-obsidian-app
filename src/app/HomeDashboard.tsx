@@ -15,7 +15,7 @@ type ClassSession = { id:string; courseId:string; day:string; start:string; end:
 type Props = {
  today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[];
  assignments:Assignment[]; courses:Course[]; classes:ClassSession[]; studySessions:Session[];
- onNavigate:(page:string)=>void; onToggleTask:(task:Task)=>void; onToggleHabit:(id:string)=>void; onCapture:()=>void; onPresence:()=>void;
+ onNavigate:(page:string)=>void; onToggleTask:(task:Task)=>void; onToggleHabit:(id:string)=>void; onCapture:()=>void; onPresence?:()=>void;
 }
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
@@ -44,7 +44,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  return <motion.div className="forma-home-desk" initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.24,ease:"easeOut"}}>
   <header className="fh-welcome">
    <div><span className="fh-eyebrow">FORMA / YOUR PERSONAL COMMAND CENTRE</span><h1>Welcome, <em>Amstreem.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Six pillars. One direction. Power under control.</p></div>
-   <div className="fh-welcome-actions"><button className="fh-presence-launch" onClick={onPresence}><Sparkles size={16}/> Speak with Presence <span>↗</span></button><button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button></div>
+   <div className="fh-welcome-actions"><button className="fh-presence-launch" onClick={()=>onPresence?.()}><Sparkles size={16}/> Speak with Presence <span>↗</span></button><button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button></div>
   </header>
   <section className="fh-signal-line" aria-label="Daily status">
    <div><span>OPEN THIS WEEK</span><b>{String(weekCount).padStart(2,'0')}</b></div>
