@@ -22,7 +22,7 @@ type Props={projects:Array<{id:string;title:string;area?:string}>;goals:Array<{i
 const storageKey='forma.v3.reference-systems'
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const uid=()=>crypto.randomUUID()
-const areas=['Mind & Knowledge','Education & Enterprise','Health & Energy','Wealth','Relationships','Inner Life & Direction']
+const areas=['Deen','Physique','Intellect','Agency','Wealth','Character']
 const empty:Data={contacts:[],journal:[],lifeScores:{},lifeScoreHistory:[],books:[],content:[],accounts:[],accountEntries:[],subscriptions:[],debts:[],investments:[],workouts:[],routines:[],visions:[]}
 function read():Data{try{const raw=localStorage.getItem(storageKey);return raw?{...empty,...JSON.parse(raw)}:empty}catch{return empty}}
 const money=(n:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(n)
