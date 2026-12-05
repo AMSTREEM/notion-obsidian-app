@@ -399,10 +399,11 @@
     border-radius:11px!important;font-size:8px!important;white-space:nowrap;
   }
   .forma-v3 .v3-nav:nth-of-type(1),.forma-v3 .v3-nav:nth-of-type(2),
-  .forma-v3 .v3-nav:nth-of-type(6),.forma-v3 .v3-nav:nth-of-type(9){display:flex!important}
-  .forma-v3 .v3-nav:nth-of-type(3),.forma-v3 .v3-nav:nth-of-type(4),
-  .forma-v3 .v3-nav:nth-of-type(5),.forma-v3 .v3-nav:nth-of-type(7),
-  .forma-v3 .v3-nav:nth-of-type(8),.forma-v3 .v3-nav:nth-of-type(10){display:none!important}
+  .forma-v3 .v3-nav:nth-of-type(3),.forma-v3 .v3-nav:nth-of-type(9),
+  .forma-v3 .v3-nav:nth-of-type(10){display:flex!important}
+  .forma-v3 .v3-nav:nth-of-type(4),.forma-v3 .v3-nav:nth-of-type(5),
+  .forma-v3 .v3-nav:nth-of-type(6),.forma-v3 .v3-nav:nth-of-type(7),
+  .forma-v3 .v3-nav:nth-of-type(8),.forma-v3 .v3-nav:nth-of-type(11){display:none!important}
   .forma-v3 .v3-nav>span{width:22px!important;height:22px!important}
   .forma-v3 .v3-nav svg{width:17px;height:17px}
   .forma-v3 .v3-sidebar-backdrop{display:none!important}
