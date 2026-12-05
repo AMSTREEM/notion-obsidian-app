@@ -47,16 +47,14 @@ type Props = {
 }
 
 const destinations = [
-  ['Home', 'Daily briefing priorities and personal overview'],
-  ['Student', 'Courses classes assignments exams and study'],
-  ['Second Brain', 'Notes knowledge resources ideas and connections'],
-  ['Life & Work', 'Habits goals routines relationships and personal systems'],
-  ['Finance', 'Accounts income expenses budgets and obligations'],
-  ['Insights & Review', 'Progress reviews patterns and reflection'],
-  ['Planner', 'Calendar tasks deadlines and schedule'],
-  ['Focus Room', 'Deep work timer and focus sessions'],
-  ['Growth', 'Goals habits challenges and skills'],
-  ['Workroom', 'Projects milestones and execution']
+  ['Today', 'Home', 'A live daily briefing across your workspaces'],
+  ['Plan', 'Planner', 'Calendar, agenda, commitments and task execution'],
+  ['Life', 'Growth', 'Life areas, goals, habits, routines and reflection'],
+  ['Learn', 'Student', 'Terms, courses, classes, assignments and study'],
+  ['Knowledge', 'Second Brain', 'Capture, notes, resources and connected ideas'],
+  ['Projects', 'Workroom', 'Project briefs, milestones and linked next actions'],
+  ['Money', 'Finance', 'Accounts, transactions, budgets and commitments'],
+  ['Review', 'Insights & Review', 'Weekly reflection and evidence-led patterns']
 ] as const
 
 export default function CommandCentre(props: Props) {
@@ -102,9 +100,9 @@ export default function CommandCentre(props: Props) {
           </Command.Group>
 
           <Command.Group heading="Go to">
-            {destinations.map(([page, description]) => (
-              <Command.Item key={page} value={page + ' ' + description} onSelect={() => run(() => props.onNavigate(page))}>
-                <span className="forma-command-icon">↗</span><span><b>{page}</b><small>{description}</small></span>
+            {destinations.map(([label, target, description]) => (
+              <Command.Item key={target} value={label + ' ' + description} onSelect={() => run(() => props.onNavigate(target))}>
+                <span className="forma-command-icon">↗</span><span><b>{label}</b><small>{description}</small></span>
               </Command.Item>
             ))}
           </Command.Group>
