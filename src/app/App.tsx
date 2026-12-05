@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { House, CalendarDays, Timer, LibraryBig, Target, GraduationCap, FolderKanban, Wallet, ChartNoAxesCombined, Search, Palette, Plus, Menu, X, BookOpen, Dumbbell, Brain, BriefcaseBusiness, ShieldCheck } from 'lucide-react'
+import { House, CalendarDays, Timer, LibraryBig, Wallet, ChartNoAxesCombined, Search, Palette, Plus, Menu, X, BookOpen, Dumbbell, Brain, BriefcaseBusiness, ShieldCheck } from 'lucide-react'
 import DeenWorkspace from './DeenWorkspace'
 import PhysiqueWorkspace from './PhysiqueWorkspace'
 import { migrateLegacyFormaData } from './legacyMigration'
