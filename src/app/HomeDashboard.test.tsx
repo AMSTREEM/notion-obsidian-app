@@ -24,7 +24,7 @@ describe('HomeDashboard reference composition',()=>{
   expect(html).toContain('timetable')
   expect(html).toContain('Waiting to be clarified')
   expect(html).toContain('Projects in motion')
-  expect(html).toContain('2 life areas')
+  expect(html).toContain('Your priorities across six pillars.')
   expect(html).toContain('Research project')
  })
  it('derives area summaries from linked records',()=>{
