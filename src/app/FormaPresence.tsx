@@ -21,6 +21,13 @@ type Props = {
 }
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function text(value:unknown){return typeof value==='string'?value.trim():''}
+function actionSummary(action:Action){
+ const d=action.details||{},parts:string[]=[]
+ const add=(label:string,value:unknown)=>{const v=text(value);if(v)parts.push(label+': '+v)}
+ add('Date',d.date||d.dueDate);add('Time',d.start&&d.end?text(d.start)+'–'+text(d.end):d.dueTime)
+ add('Course',d.course||d.name);add('Day',d.day);add('Area',d.area);add('Target',d.target);add('Next step',d.next);add('Type',d.kind)
+ return parts.join(' · ')
+}
 export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession,onAddClass,onAddAssignment,onCreateGoal,onCreateProject}:Props){
  const [input,setInput]=useState('')
  const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
@@ -92,7 +99,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    <header className="forma-presence-header"><div className="forma-presence-mark"><Sparkles size={18}/></div><div><span>FORMA / PERSONAL INTELLIGENCE</span><h2>Presence</h2><small><i/> Workspace-aware · Online</small></div><button onClick={()=>onOpenChange(false)} aria-label="Close"><X size={19}/></button></header>
    <div className="forma-presence-context"><ShieldCheck size={15}/><span>Private workspace context is used to answer your request. Changes require your approval.</span></div>
    <div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p>{m.evidence?.length?<div className="forma-presence-evidence"><span>WORKSPACE EVIDENCE</span>{m.evidence.map((item,j)=><div key={j}><b>{item.label}</b><strong>{item.value}</strong><small>{item.source}</small></div>)}</div>:null}</article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
-   {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small></div><button onClick={()=>execute(a)}><Check size={14}/> Approve</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
+   {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small>{actionSummary(a)&&<p className="forma-presence-action-summary">{actionSummary(a)}</p>}</div><button onClick={()=>execute(a)}><Check size={14}/> Approve &amp; save</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
    {error&&<div className="forma-presence-error" role="alert">{error}</div>}
    <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask for advice or give FORMA a command…" rows={2}/><button disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button><small><Command size={11}/> Enter to send · Shift + Enter for a new line</small></form>
    <footer className="forma-presence-footer"><span><Activity size={13}/> POWER UNDER CONTROL</span><span>AI can be wrong. Review important advice.</span></footer>
