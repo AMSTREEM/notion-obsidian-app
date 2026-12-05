@@ -2,7 +2,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import HomeDashboard from './HomeDashboard'
 
 const meta:Meta<typeof HomeDashboard>={title:'FORMA/Workspaces/Home dashboard',component:HomeDashboard,parameters:{layout:'fullscreen'},args:{
- today:'2026-12-04',areas:['Deen & Reflection','Health & Energy','Learning','Income & Work','Relationships','Personal Growth'],
+ today:'2026-12-04',
  tasks:[{id:'t1',title:'Complete research outline',area:'Learning',date:'2026-12-04',done:false,priority:'High'},{id:'t2',title:'Review weekly priorities',area:'Personal Growth',date:'2026-12-05',done:false,priority:'Normal'},{id:'t3',title:'Read for 20 minutes',area:'Deen & Reflection',date:'2026-12-04',done:true,priority:'Low'}],
  goals:[{id:'g1',title:'Finish semester strongly',area:'Learning',target:'',done:false}],
  habits:[{id:'h1',title:'Daily reading',area:'Deen & Reflection',days:['2026-12-04']},{id:'h2',title:'Training session',area:'Health & Energy',days:[]}],
