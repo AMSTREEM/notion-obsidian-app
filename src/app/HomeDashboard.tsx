@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { motion, useReducedMotion } from 'motion/react'
-import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles, BookOpen, Dumbbell, Brain, BriefcaseBusiness, Wallet, ShieldCheck } from 'lucide-react'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High' }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
@@ -18,6 +18,14 @@ type Props = {
 }
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
+const pillars=[
+ {number:'01',name:'Deen',line:'Faith, worship & remembrance',page:'Deen',Icon:BookOpen},
+ {number:'02',name:'Physique',line:'Strength, size & recovery',page:'Physique',Icon:Dumbbell},
+ {number:'03',name:'Intellect',line:'Learning, thought & mastery',page:'Student',Icon:Brain},
+ {number:'04',name:'Agency',line:'Skills, creation & execution',page:'Workroom',Icon:BriefcaseBusiness},
+ {number:'05',name:'Wealth',line:'Enterprise, capital & freedom',page:'Finance',Icon:Wallet},
+ {number:'06',name:'Character',line:'Self-command, integrity & presence',page:'Growth',Icon:ShieldCheck},
+]
 export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
  const reduceMotion=useReducedMotion()
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
@@ -44,6 +52,14 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <div><span>ACTIVE PROJECTS</span><b>{activeProjects.length.toString().padStart(2,'0')}</b></div>
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
   </section>
+  <nav className="fh-pillars" aria-label="Your six life pillars">
+   <div className="fh-pillars-heading"><span className="fh-eyebrow">THE SIX PILLARS / YOUR LIFE IN FULL</span><p>Different disciplines. One direction.</p></div>
+   <div className="fh-pillars-grid">{pillars.map(({number,name,line,page:target,Icon})=><button type="button" key={name} className="fh-pillar-tile" data-pillar={name.toLowerCase()} onClick={()=>onNavigate(target)} aria-label={`Open ${name}`}>
+    <span className="fh-pillar-number">{number} <ArrowUpRight size={13}/></span>
+    <span className="fh-pillar-art" aria-hidden="true"><Icon size={25} strokeWidth={1.35}/></span>
+    <span className="fh-pillar-copy"><b>{name}</b><small>{line}</small></span>
+   </button>)}</div>
+  </nav>
   <div className="fh-today-grid">
    <section className="fh-next-move fh-card fh-span-8">
     <div className="fh-next-label"><span>01 / THE NEXT MOVE</span><span>{leadTask?'RECOMMENDED PRIORITY':'CLEAR RUNWAY'}</span></div>
