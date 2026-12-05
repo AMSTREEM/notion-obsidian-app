@@ -165,3 +165,20 @@ test('Life, Learn and Money use clear workspace-level sections',async({page})=>{
  await expect(page.locator('.student-gradebook')).toBeVisible()
  await expect(page.locator('.student-semester')).toBeHidden()
 })
+
+
+test('Review separates signals, trends and reflection',async({page})=>{
+ await openStory(page,'forma-shell-workspace-navigation--drawer-navigation','sandstone')
+ await page.getByRole('button',{name:'Open navigation'}).click()
+ await page.getByRole('button',{name:'Review',exact:true}).click()
+ await expect(page.locator('.ref-review-workspace-tabs')).toBeVisible()
+ await expect(page.locator('.review-intelligence')).toBeVisible()
+ await expect(page.locator('.insight-heatmap')).toBeHidden()
+ await page.getByRole('button',{name:'Patterns & trends',exact:true}).click()
+ await expect(page.locator('.insight-heatmap')).toBeVisible()
+ await expect(page.locator('.review-intelligence')).toBeHidden()
+ await page.getByRole('button',{name:'Review & reflection',exact:true}).click()
+ await expect(page.locator('.review-reflection-panel')).toBeVisible()
+ await expect(page.locator('.review-studio')).toBeVisible()
+ await expect(page.locator('.insight-heatmap')).toBeHidden()
+})
