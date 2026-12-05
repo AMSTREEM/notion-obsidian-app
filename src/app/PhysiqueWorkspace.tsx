@@ -18,12 +18,10 @@ export default function PhysiqueWorkspace() {
   const totalWorkingSets = workouts.reduce((sum, item) => sum + item.sets, 0)
   const totalVolume = workouts.reduce((sum, item) => sum + item.sets * item.reps * item.load, 0)
   const weekStart = new Date()
-  weekStart.setHours(0,0,0,0)
+  weekStart.setHours(12,0,0,0)
   weekStart.setDate(weekStart.getDate() - 6)
-  const recentTrainingDays = new Set(workouts.filter(item => {
-    const logged = new Date(item.date + 'T12:00:00')
-    return logged >= weekStart && logged <= new Date()
-  }).map(item => item.date)).size
+  const weekStartKey = weekStart.getFullYear() + '-' + String(weekStart.getMonth()+1).padStart(2,'0') + '-' + String(weekStart.getDate()).padStart(2,'0')
+  const recentTrainingDays = new Set(workouts.filter(item => item.date >= weekStartKey && item.date <= today()).map(item => item.date)).size
   const heaviestRecordedLoad = workouts.reduce((best, item) => Math.max(best, item.load), 0)
   const volumeLabel = totalVolume >= 100000 ? (totalVolume / 1000).toFixed(1) + 'k' : Math.round(totalVolume).toLocaleString()
   return <div className="pillar-workspace physique-workspace">
