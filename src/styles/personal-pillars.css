@@ -1,0 +1,72 @@
+.forma-v3 .pillar-workspace{--pillar-line:var(--theme-line);--pillar-muted:var(--theme-muted);--pillar-panel:var(--theme-surface);max-width:1500px;margin:0 auto;display:grid;gap:clamp(22px,3vw,38px);color:var(--theme-ink)}
+.forma-v3 .pillar-hero{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;padding:clamp(30px,5vw,72px) 0 clamp(24px,3vw,42px);border-bottom:1px solid var(--pillar-line)}
+.forma-v3 .pillar-eyebrow,.forma-v3 .pillar-section-heading>div>span,.forma-v3 .pillar-overline{font:10px 'DM Mono',monospace;letter-spacing:.12em;color:var(--theme-muted)}
+.forma-v3 .pillar-hero h1{font-size:clamp(44px,7vw,94px);line-height:.98;letter-spacing:-.075em;font-weight:500;margin:22px 0 12px}
+.forma-v3 .pillar-hero h1 em{font-family:'Playfair Display',Georgia,serif;font-weight:500;color:var(--theme-accent);letter-spacing:-.06em}
+.forma-v3 .pillar-hero p{max-width:660px;color:var(--theme-muted);font-size:14px;line-height:1.75;margin:0}
+.forma-v3 .pillar-hero-mark{display:flex;flex-direction:column;align-items:flex-end;gap:8px;color:var(--theme-muted);font:10px 'DM Mono',monospace;letter-spacing:.12em}
+.forma-v3 .pillar-hero-mark b{font:clamp(54px,8vw,100px)/.85 'DM Sans',sans-serif;letter-spacing:-.08em;color:color-mix(in srgb,var(--theme-ink) 18%,transparent)}
+.forma-v3 .pillar-section-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:22px}
+.forma-v3 .pillar-section-heading h2{font-size:clamp(21px,2.5vw,30px);font-weight:500;letter-spacing:-.045em;margin:9px 0}
+.forma-v3 .pillar-section-heading p{margin:0;color:var(--theme-muted);font-size:13px;line-height:1.65;max-width:700px}
+.forma-v3 .pillar-section-heading time,.forma-v3 .physique-log-count{font:10px 'DM Mono',monospace;color:var(--theme-muted);white-space:nowrap}
+.forma-v3 .pillar-practice,.forma-v3 .deen-hifz,.forma-v3 .physique-log{padding:clamp(20px,2.6vw,34px);border:1px solid var(--pillar-line);background:var(--pillar-panel)}
+.forma-v3 .deen-prayer-list{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--pillar-line);border-bottom:1px solid var(--pillar-line)}
+.forma-v3 .deen-prayer-list label{min-height:76px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-right:1px solid var(--pillar-line);cursor:pointer}
+.forma-v3 .deen-prayer-list label:last-child{border-right:0}
+.forma-v3 .deen-prayer-list input,.forma-v3 .deen-voluntary-list input{position:absolute;opacity:0;pointer-events:none}
+.forma-v3 .deen-check{width:19px;height:19px;display:grid;place-items:center;border:1px solid var(--pillar-line);border-radius:50%;font-size:11px;color:var(--theme-accent)}
+.forma-v3 .deen-prayer-list .is-checked .deen-check{background:color-mix(in srgb,var(--theme-accent) 13%,transparent);border-color:var(--theme-accent)}
+.forma-v3 .deen-prayer-list label b{font-size:13px;font-weight:550}
+.forma-v3 .deen-voluntary-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:18px}
+.forma-v3 .deen-voluntary-list label{display:flex;align-items:center;gap:12px;padding:12px 16px;border-left:1px solid var(--pillar-line);cursor:pointer}
+.forma-v3 .deen-voluntary-list label:first-child{border-left:0}
+.forma-v3 .deen-voluntary-list span{display:grid;gap:4px}
+.forma-v3 .deen-voluntary-list b{font-size:12px;font-weight:600}
+.forma-v3 .deen-voluntary-list small{font-size:11px;color:var(--theme-muted)}
+.forma-v3 .deen-voluntary-list label:has(input:checked){color:var(--theme-accent)}
+.forma-v3 .deen-hifz .pillar-section-heading{align-items:center}
+.forma-v3 .deen-retention{display:grid;justify-items:end;gap:4px;white-space:nowrap}
+.forma-v3 .deen-retention b{font-size:32px;font-weight:500;letter-spacing:-.06em}
+.forma-v3 .deen-retention b span{font-size:15px;color:var(--theme-muted)}
+.forma-v3 .deen-retention small{font:9px 'DM Mono',monospace;color:var(--theme-muted);letter-spacing:.08em}
+.forma-v3 .deen-hifz-columns{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(320px,.95fr);gap:clamp(22px,3vw,42px)}
+.forma-v3 .deen-hifz-path{min-width:0}
+.forma-v3 .deen-surah-row{display:grid;grid-template-columns:28px minmax(100px,.7fr) minmax(120px,1fr);gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid var(--pillar-line)}
+.forma-v3 .deen-surah-row span{font:10px 'DM Mono',monospace;color:var(--theme-muted)}
+.forma-v3 .deen-surah-row b{font-size:12px;font-weight:600}
+.forma-v3 .deen-surah-row small{font-size:11px;color:var(--theme-muted)}
+.forma-v3 .deen-surah-row.is-next b{font-weight:500}
+.forma-v3 .deen-path-divider{height:20px}
+.forma-v3 .deen-path-note{font-size:12px;line-height:1.7;color:var(--theme-muted)}
+.forma-v3 .deen-hifz-log{padding:20px;border-left:1px solid var(--pillar-line)}
+.forma-v3 .deen-hifz-log h3{font-size:20px;font-weight:500;letter-spacing:-.04em;margin:12px 0 18px}
+.forma-v3 .deen-hifz-log form{display:grid;gap:12px}
+.forma-v3 .deen-hifz-log form label,.forma-v3 .physique-entry-form label{display:grid;gap:6px;font-size:11px;color:var(--theme-muted)}
+.forma-v3 .deen-hifz-log input,.forma-v3 .deen-hifz-log select,.forma-v3 .physique-entry-form input{width:100%;min-width:0;min-height:38px;border:1px solid var(--pillar-line);background:transparent;color:var(--theme-ink);padding:8px 10px;border-radius:3px}
+.forma-v3 .deen-hifz-log button,.forma-v3 .physique-entry-form button{min-height:40px;padding:0 14px;border:1px solid var(--theme-accent);background:var(--theme-accent);color:var(--theme-bg);font-size:11px;font-weight:650;cursor:pointer}
+.forma-v3 .deen-hifz-log button span,.forma-v3 .physique-entry-form button span{float:right}
+.forma-v3 .deen-recent-sessions{margin-top:26px}
+.forma-v3 .deen-recent-sessions article{display:grid;grid-template-columns:74px 1fr;gap:10px;padding:11px 0;border-bottom:1px solid var(--pillar-line)}
+.forma-v3 .deen-recent-sessions time{font:10px 'DM Mono',monospace;color:var(--theme-muted)}
+.forma-v3 .deen-recent-sessions article div{display:grid;gap:4px}
+.forma-v3 .deen-recent-sessions article b{font-size:11px;font-weight:600}
+.forma-v3 .deen-recent-sessions article small,.forma-v3 .deen-recent-sessions p{font-size:11px;line-height:1.5;color:var(--theme-muted)}
+.forma-v3 .physique-principles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--pillar-line);border-bottom:1px solid var(--pillar-line)}
+.forma-v3 .physique-principles>div{padding:22px 24px;border-right:1px solid var(--pillar-line)}
+.forma-v3 .physique-principles>div:last-child{border-right:0}
+.forma-v3 .physique-principles span,.forma-v3 .physique-history-head,.forma-v3 .physique-history article>span{font:9px 'DM Mono',monospace;letter-spacing:.1em;color:var(--theme-muted)}
+.forma-v3 .physique-principles h2{font-size:18px;font-weight:500;letter-spacing:-.04em;margin:12px 0 7px}
+.forma-v3 .physique-principles p{font-size:12px;line-height:1.65;color:var(--theme-muted);margin:0}
+.forma-v3 .physique-entry-form{display:grid;grid-template-columns:1.1fr 2fr repeat(3,minmax(70px,.65fr));gap:12px;align-items:end}
+.forma-v3 .physique-entry-form .physique-exercise{grid-column:span 1}
+.forma-v3 .physique-entry-form .physique-notes{grid-column:span 4}
+.forma-v3 .physique-entry-form button{align-self:end}
+.forma-v3 .physique-history{margin-top:28px}
+.forma-v3 .physique-history-head,.forma-v3 .physique-history article{display:grid;grid-template-columns:100px minmax(180px,1fr) 90px 140px minmax(100px,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--pillar-line)}
+.forma-v3 .physique-history article time,.forma-v3 .physique-history article small{font:10px 'DM Mono',monospace;color:var(--theme-muted)}
+.forma-v3 .physique-history article b{font-size:12px;font-weight:600}
+.forma-v3 .physique-history article strong{font-size:12px;font-weight:550}
+.forma-v3 .physique-history>p{font-size:12px;color:var(--theme-muted);padding:14px 0}
+@media(max-width:900px){.forma-v3 .deen-hifz-columns{grid-template-columns:minmax(0,1fr)}.forma-v3 .deen-hifz-log{border-left:0;border-top:1px solid var(--pillar-line);padding:22px 0 0}.forma-v3 .physique-entry-form{grid-template-columns:repeat(3,minmax(0,1fr))}.forma-v3 .physique-entry-form .physique-notes{grid-column:span 2}.forma-v3 .physique-history-head,.forma-v3 .physique-history article{grid-template-columns:85px minmax(140px,1fr) 70px 120px}.forma-v3 .physique-history article small{grid-column:2/-1}}
+@media(max-width:620px){.forma-v3 .pillar-hero{align-items:flex-start}.forma-v3 .pillar-hero-mark{display:none}.forma-v3 .pillar-section-heading{align-items:flex-start;flex-direction:column}.forma-v3 .deen-prayer-list{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-v3 .deen-prayer-list label{border-bottom:1px solid var(--pillar-line)}.forma-v3 .deen-prayer-list label:nth-child(2n){border-right:0}.forma-v3 .deen-voluntary-list{grid-template-columns:1fr}.forma-v3 .deen-voluntary-list label{border-left:0;border-top:1px solid var(--pillar-line);padding-inline:0}.forma-v3 .deen-surah-row{grid-template-columns:24px minmax(100px,1fr)}.forma-v3 .deen-surah-row small{grid-column:2}.forma-v3 .physique-principles{grid-template-columns:1fr}.forma-v3 .physique-principles>div{border-right:0;border-bottom:1px solid var(--pillar-line);padding:18px 4px}.forma-v3 .physique-entry-form{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-v3 .physique-entry-form .physique-exercise,.forma-v3 .physique-entry-form .physique-notes{grid-column:span 2}.forma-v3 .physique-history-head{display:none}.forma-v3 .physique-history article{grid-template-columns:1fr 1fr;gap:6px}.forma-v3 .physique-history article b{grid-column:1/-1}.forma-v3 .physique-history article small{grid-column:1/-1}}
