@@ -9,7 +9,7 @@ const corsHeaders = {
 };
 
 type AgentAction = {
-  type: "create_task" | "schedule_study_session" | "add_course";
+  type: "create_task" | "schedule_study_session" | "add_course" | "add_class" | "add_assignment";
   title: string;
   details: Record<string, unknown>;
   requiresConfirmation: boolean;
@@ -30,7 +30,7 @@ Return ONLY valid JSON with this shape:
   "reply": "natural-language answer",
   "evidence": [{"label":"record or metric","value":"observed value","source":"workspace key / record title"}],
   "actions": [{
-    "type":"create_task | schedule_study_session | add_course",
+    "type":"create_task | schedule_study_session | add_course | add_class | add_assignment",
     "title":"short human-readable preview",
     "details": {},
     "requiresConfirmation": true
@@ -60,7 +60,7 @@ function parseModelJson(raw: string) {
 
 function validateActions(value: unknown): AgentAction[] {
   if (!Array.isArray(value)) return [];
-  const allowed = new Set(["create_task", "schedule_study_session", "add_course"]);
+  const allowed = new Set(["create_task", "schedule_study_session", "add_course", "add_class", "add_assignment"]);
   return value.slice(0, 5).flatMap((item) => {
     if (!item || typeof item !== "object") return [];
     const action = item as Record<string, unknown>;
