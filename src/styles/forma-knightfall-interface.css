@@ -1,0 +1,85 @@
+/* FORMA — Knightfall visual direction
+   Black-first surfaces, restrained crimson energy, cinematic motion and consistent breathing room. */
+.forma-v3{
+  --force-void:#030303;--force-deep:#080808;--force-panel:#101010;--force-panel-2:#171717;
+  --force-ink:#f2f0ef;--force-muted:#aaa3a1;--force-dim:#77716f;
+  --force-red:#a30d19;--force-red-hot:#ef2638;--force-red-dark:#51070d;
+  --force-steel:#aeb2b8;--force-line:rgba(220,215,214,.13);
+  color:var(--force-ink)!important;background:#030303!important;
+  --theme-accent:var(--force-red-hot);--theme-line:var(--force-line);
+}
+.forma-v3,.forma-v3 *{box-sizing:border-box}
+.forma-v3 .v3-main,.forma-v3 .v3-content{background:#030303!important}
+.forma-v3 .v3-content{padding:clamp(22px,3.2vw,52px)!important}
+.forma-v3 .v3-topbar{background:rgba(5,5,5,.88)!important;border-bottom:1px solid var(--force-line)!important;backdrop-filter:blur(22px);box-shadow:0 10px 35px #0008!important}
+.forma-v3 .v3-sidebar{background:linear-gradient(180deg,#070707,#0b090a)!important;border-right:1px solid var(--force-line)!important}
+.forma-v3 .v3-brand{color:#f4eeee!important;letter-spacing:.15em;text-shadow:0 0 24px #b30b222b}
+.forma-v3 .v3-brand:after{content:"POWER UNDER CONTROL";display:block;margin-top:7px;color:#9b777a;font:8px var(--fi-font-mono,monospace);letter-spacing:.2em}
+.forma-v3 .v3-nav{border-radius:7px!important;transition:background .22s ease,color .22s ease,transform .22s ease!important}
+.forma-v3 .v3-nav:hover{background:#a30d1918!important;transform:translateX(3px)}
+.forma-v3 .v3-nav.active{background:linear-gradient(90deg,#a30d1938,#a30d1908)!important;box-shadow:inset 2px 0 #d21c2c!important;color:#fff!important}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log){
+  background:linear-gradient(145deg,#151313,#0b0a0a)!important;border:1px solid var(--force-line)!important;
+  box-shadow:0 20px 55px #0009,inset 0 1px #ffffff08!important;border-radius:13px!important;
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card){padding:clamp(20px,2.1vw,32px)!important;min-width:0}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card){transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card):hover{border-color:#b51b2b66!important;box-shadow:0 24px 65px #000b,0 0 35px #a30d1910!important}
+.forma-v3 .forma-home-desk{gap:clamp(24px,3vw,42px)!important}
+.forma-v3 .fh-welcome{
+  min-height:430px!important;padding:clamp(30px,5vw,72px)!important;border:1px solid #b51b2b40!important;border-radius:18px!important;
+  background:radial-gradient(ellipse at 79% 46%,#a30d1929,transparent 34%),linear-gradient(105deg,#090808 0%,#10090a 54%,#19090c 100%)!important;
+  box-shadow:0 30px 100px #000b,inset 0 1px #ffffff0a!important;overflow:hidden;isolation:isolate;
+}
+.forma-v3 .fh-welcome:before{content:"";position:absolute;z-index:-1;right:8%;top:4%;width:min(38vw,440px);aspect-ratio:1;border-radius:50%;border:1px solid #c5a6a64a;background:radial-gradient(circle at 48% 48%,#f0d8d81c,#a30d1928 25%,#5b080f18 48%,transparent 69%);box-shadow:0 0 80px #b10b2026,inset 0 0 65px #b10b201c,0 0 0 28px #ffffff08,0 0 0 70px #a30d190d;animation:forma-vader-pulse 8s ease-in-out infinite}
+.forma-v3 .fh-welcome:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.17;background-image:radial-gradient(#f4dede 0.65px,transparent .9px);background-size:37px 37px;mask-image:linear-gradient(90deg,transparent 5%,#000)}
+.forma-v3 .fh-welcome h1,.forma-v3 .pillar-hero h1{font-family:var(--fi-font-display,Georgia,serif)!important;color:#f4eeee!important;letter-spacing:-.055em!important}
+.forma-v3 .fh-welcome h1{font-size:clamp(48px,6.8vw,90px)!important;line-height:.98!important;max-width:800px}
+.forma-v3 .fh-welcome h1 em,.forma-v3 .pillar-hero h1 em{color:#d04a55!important}
+.forma-v3 .fh-welcome p,.forma-v3 .pillar-hero p{color:#b7aeb0!important}
+.forma-v3 .fh-eyebrow{color:#bd737a!important;letter-spacing:.19em!important}
+.forma-v3 .fh-capture{padding:12px 16px!important;border:1px solid #c23a4659!important;border-radius:7px!important;background:#170b0dcc!important;color:#f4e9e9!important}
+.forma-v3 .fh-signal-line{gap:1px!important;padding:1px!important;border:1px solid var(--force-line)!important;border-radius:12px!important;background:#ffffff1b!important;overflow:hidden}
+.forma-v3 .fh-signal-line>div,.forma-v3 .fh-signal-line>button{min-height:88px;padding:18px 22px!important;background:linear-gradient(145deg,#171313,#0b090a)!important;color:#eee!important}
+.forma-v3 .fh-signal-line>div span{color:#a58d90!important;font:9px var(--fi-font-mono,monospace);letter-spacing:.13em}
+.forma-v3 .fh-signal-line>div b{color:#f3eded!important;font-size:26px;line-height:1}
+.forma-v3 .fh-signal-line>div i{color:#a89b9c!important}
+.forma-v3 .fh-signal-line>button strong{color:#e34a57!important;font-size:27px}
+.forma-v3 .fh-pillars{gap:18px!important}
+.forma-v3 .fh-pillars-grid{gap:14px!important}
+.forma-v3 .fh-pillar-tile{min-height:124px!important;padding:22px 24px!important;grid-template-columns:56px minmax(0,1fr) 18px!important;gap:17px!important;border:1px solid #ffffff17!important;border-radius:12px!important;background:linear-gradient(120deg,#171313,#0b0a0a)!important;box-shadow:inset 0 1px #ffffff08,0 15px 40px #0008!important;transition:transform .3s ease,border-color .3s ease,background .3s ease!important}
+.forma-v3 .fh-pillar-tile:before{background:radial-gradient(ellipse at 0% 50%,#a30d192b,transparent 65%)!important}
+.forma-v3 .fh-pillar-tile:after{width:2px!important;background:linear-gradient(180deg,transparent,#d32636,transparent)!important;opacity:.8!important}
+.forma-v3 .fh-pillar-tile:hover{transform:translateY(-5px)!important;border-color:#cf34475c!important;background:linear-gradient(120deg,#211416,#100c0d)!important}
+.forma-v3 .fh-pillar-art{width:52px!important;height:52px!important;border-color:#b32a394d!important;background:#090707!important;color:#d9a0a4!important;box-shadow:0 0 25px #a30d1925!important}
+.forma-v3 .fh-pillar-copy b{font-size:23px!important;color:#f1eaea!important}
+.forma-v3 .fh-pillar-copy small{font-size:11px!important;line-height:1.55!important;color:#aa9fa0!important}
+.forma-v3 .fh-pillar-number{color:#a58e90!important}
+.forma-v3 .fh-pillar-tile[data-pillar]{--pillar-ink:#d16a73!important}
+.forma-v3 .fh-today-grid{gap:18px!important}
+.forma-v3 .fh-next-move{min-height:250px!important;padding:clamp(26px,3vw,40px)!important;background:radial-gradient(ellipse at 100% 0%,#a30d192b,transparent 48%),linear-gradient(130deg,#1c1113,#0c090a 72%)!important}
+.forma-v3 .fh-next-content h2{font-family:var(--fi-font-display,Georgia,serif)!important;font-size:clamp(32px,3.5vw,48px)!important;line-height:1.05}
+.forma-v3 .fh-next-content>button,.forma-v3 .fh-next-content button{padding:12px 16px!important;border-radius:6px!important;background:linear-gradient(135deg,#a51625,#650b14)!important;border:1px solid #e35b6855!important;color:white!important;box-shadow:0 8px 28px #8d101e40}
+.forma-v3 .fh-week-rail{padding:clamp(22px,2.5vw,34px)!important;border:1px solid var(--force-line)!important;border-radius:13px!important;background:linear-gradient(120deg,#171313,#0b0a0a)!important}
+.forma-v3 .fh-week-strip button{min-height:94px!important;padding:13px!important;border:1px solid var(--force-line)!important;border-radius:8px!important;background:#ffffff06!important}
+.forma-v3 .fh-week-strip button.is-today{border-color:#c63b4d88!important;background:linear-gradient(160deg,#a30d192c,#171010)!important;box-shadow:inset 0 0 25px #a30d191b}
+.forma-v3 .pillar-workspace{gap:clamp(28px,3.2vw,48px)!important}
+.forma-v3 .pillar-hero{min-height:300px!important;padding:clamp(30px,4vw,62px)!important;border:1px solid #a30d1944!important;border-radius:16px!important;background:radial-gradient(ellipse at 82% 45%,#a30d192b,transparent 42%),linear-gradient(120deg,#1a1113,#090808 75%)!important;box-shadow:0 25px 75px #000a!important}
+.forma-v3 .pillar-hero:after{content:"";position:absolute;z-index:-1;right:9%;top:-35%;width:min(34vw,410px);aspect-ratio:1;border:1px solid #d2a7aa40;border-radius:50%;background:radial-gradient(circle,#a30d192a,transparent 68%);box-shadow:0 0 85px #a30d192b,0 0 0 32px #ffffff08,0 0 0 76px #a30d1910}
+.forma-v3 .pillar-hero h1{font-size:clamp(48px,7vw,96px)!important}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-work-banner,.ref-finance-banner,.ref-insight-banner,.rs-hero){border:1px solid #a30d1944!important;border-radius:14px!important;background:radial-gradient(ellipse at 85% 25%,#a30d192b,transparent 42%),linear-gradient(120deg,#1a1113,#0c090a 72%)!important}
+.forma-v3 :is(.ref-calendar-wrap,.ref-task-rail,.ref-growth .growth-week-panel,.ref-student .student-semester,.ref-student .student-study-desk,.ref-student .student-study-planning,.ref-student .student-workload-intelligence,.finance-month-card,.finance-category-card,.finance-income-card,.finance-trend-card,.forma-finance-budgets,.ref-insights .ref-paper,.insight-momentum-panel){background:linear-gradient(145deg,#171313,#0b0a0a)!important;border:1px solid var(--force-line)!important;border-radius:12px!important}
+.forma-v3 :is(input,textarea,select,[contenteditable="true"]){padding:11px 14px!important;min-width:0}
+.forma-v3 :is(button,a){-webkit-tap-highlight-color:transparent}
+@keyframes forma-vader-pulse{0%,100%{transform:scale(.97);opacity:.78}50%{transform:scale(1.035);opacity:1}}
+@media(max-width:760px){
+ .forma-v3 .v3-content{padding:16px!important}
+ .forma-v3 .fh-welcome{min-height:330px!important;padding:24px!important}
+ .forma-v3 .fh-welcome:before{right:-25%;top:4%;width:72vw}
+ .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px!important}
+ .forma-v3 .fh-pillar-tile{min-height:100px!important;padding:14px!important;grid-template-columns:38px minmax(0,1fr)!important;gap:10px!important}
+ .forma-v3 .fh-pillar-art{width:36px!important;height:36px!important}
+ .forma-v3 .fh-pillar-copy b{font-size:17px!important}
+ .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card){padding:18px!important}
+}
+@media(prefers-reduced-motion:reduce){.forma-v3 .fh-welcome:before,.forma-v3 :is(.fh-card,.fh-panel,.fh-pillar-tile){animation:none!important;transition:none!important}}
