@@ -54,7 +54,7 @@ const themeOptions = [
 ] as const
 type ThemeId = typeof themeOptions[number]['id']
 const today = localDateKey()
-const areas = ['Mind & Knowledge','Education & Enterprise','Health & Energy','Wealth','Relationships','Inner Life & Direction']
+const areas = ['Deen','Physique','Intellect','Agency','Wealth','Character']
 const key = {semester:'forma.v3.semester',tasks:'forma.v3.tasks',goals:'forma.v3.goals',habits:'forma.v3.habits',notes:'forma.v3.notes',resources:'forma.v3.resources',study:'forma.v3.study',courses:'forma.v3.courses',classes:'forma.v3.classes',studySessions:'forma.v3.study-sessions',courseTargets:'forma.v3.course-targets',examPrep:'forma.v3.exam-prep',assignments:'forma.v3.assignments',projects:'forma.v3.projects',money:'forma.v3.money',review:'forma.v3.review',reviewRecords:'forma.v3.review-records',badHabits:'forma.v3.bad-habits',challenges:'forma.v3.challenges',skills:'forma.v3.skills',focusSessions:'forma.v3.focus-sessions',budgets:'forma.v3.budgets'}
 function read<T,>(k:string,fallback:T):T { try { const v=localStorage.getItem(k); return v?JSON.parse(v) as T:fallback } catch { return fallback } }
 const uid=()=>crypto.randomUUID()
