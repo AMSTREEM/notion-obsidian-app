@@ -380,3 +380,15 @@
  .forma-v3 .physique-metric-grid article{padding:14px}
  .forma-v3 .physique-metric-grid article>span{font-size:8px}
 }
+
+
+/* Deen: a quiet journal ledger that honours both memorisation and revision. */
+.forma-v3 .deen-hifz-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:22px 0 26px}
+.forma-v3 .deen-hifz-ledger article{min-width:0;padding:18px;border:1px solid rgba(216,150,171,.15);border-radius:8px;background:linear-gradient(145deg,rgba(91,34,56,.2),rgba(255,255,255,.012))}
+.forma-v3 .deen-hifz-ledger article>span{display:block;min-height:25px;color:#c18b9e;font:9px var(--fi-font-mono,monospace);letter-spacing:.1em;line-height:1.5}
+.forma-v3 .deen-hifz-ledger strong{display:block;margin:8px 0 5px;color:#f2e7ec;font-size:clamp(23px,2.7vw,34px);font-weight:550;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.forma-v3 .deen-hifz-ledger strong small{font-size:10px;color:#bd9ba8;letter-spacing:0;font-weight:400}
+.forma-v3 .deen-hifz-ledger p{margin:0;color:#a9949e;font-size:10px;line-height:1.5}
+.forma-v3 .deen-hifz-ledger .deen-ledger-latest{font-size:clamp(17px,1.8vw,23px);line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:900px){.forma-v3 .deen-hifz-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.forma-v3 .deen-hifz-ledger article{padding:14px}.forma-v3 .deen-hifz-ledger article>span{font-size:8px}}
