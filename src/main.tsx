@@ -30,6 +30,7 @@ import './styles/forma-visual-system.css'
 import './styles/personal-pillars.css'
 import './styles/cinematic-rich-layer.css'
 import './styles/forma-force-interface.css'
+import './styles/forma-knightfall-interface.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
