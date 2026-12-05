@@ -4,7 +4,8 @@ import '../styles/forma-presence.css'
 
 type Course = { id:string; name:string; code:string; lecturer:string; credits:string; colour:string }
 type Action = { type:string; title:string; details:Record<string,unknown>; requiresConfirmation:boolean }
-type Message = { role:'user'|'assistant'; content:string }
+type Evidence = {label:string;value:string;source:string}
+type Message = { role:'user'|'assistant'; content:string; evidence?:Evidence[] }
 type Props = {
   accessToken:string
   open:boolean
@@ -22,6 +23,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
  const [input,setInput]=useState('')
  const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
  const [pending,setPending]=useState<Action[]>([])
+ const [evidence,setEvidence]=useState<Evidence[]>([])
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState('')
  async function send(){
@@ -38,7 +40,9 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    })
    const result=await response.json()
    if(!response.ok)throw new Error(result.error||'FORMA could not respond.')
-   setMessages(v=>[...v,{role:'assistant',content:result.reply||'I could not form a reliable answer.'}])
+   const grounded=Array.isArray(result.evidence)?result.evidence.filter((item:unknown)=>item&&typeof item==='object'&&typeof (item as Evidence).label==='string'&&typeof (item as Evidence).value==='string'&&typeof (item as Evidence).source==='string').slice(0,8) as Evidence[]:[]
+   setEvidence(grounded)
+   setMessages(v=>[...v,{role:'assistant',content:result.reply||'I could not form a reliable answer.',evidence:grounded}])
    if(Array.isArray(result.actions)&&result.actions.length)setPending(v=>[...v,...result.actions])
   }catch(e){setError(e instanceof Error?e.message:'Something went wrong. Try again.')}
   finally{setBusy(false)}
@@ -58,7 +62,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    const courseName=text(d.course)||text(d.courseName),course=courses.find(c=>c.id===text(d.courseId)||c.name.toLowerCase()===courseName.toLowerCase()||c.code.toLowerCase()===courseName.toLowerCase())
    const date=text(d.date),start=text(d.start),end=text(d.end),topic=text(d.topic)||text(d.title)
    if(!course||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(end)||end<=start||!topic){setError('The study session needs an existing course, a date, valid start/end times and a topic.');return}
-   if(!onAddStudySession({courseId:course.id,date,start,end,topic})){setError('That time overlaps a class in your timetable. Choose another time.');return}
+   if(!onAddStudySession({courseId:course.id,date,start,end,topic})){setError('That time overlaps another study session or a class in your timetable. Choose another time.');return}
   }else if(action.type==='add_class'){
    const courseName=text(d.course)||text(d.courseName),course=courses.find(c=>c.id===text(d.courseId)||c.name.toLowerCase()===courseName.toLowerCase()||c.code.toLowerCase()===courseName.toLowerCase())
    const day=text(d.day),start=text(d.start),end=text(d.end),room=text(d.room),kind=text(d.kind)
@@ -66,7 +70,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    if(!onAddClass({courseId:course.id,day,start,end,room,kind:kind as 'Lecture'|'Tutorial'|'Lab'|'Other'})){setError('That class overlaps another timetable entry.');return}
   }else if(action.type==='add_assignment'){
    const title=text(d.title)||action.title,dueDate=text(d.dueDate),course=text(d.course),kind=text(d.kind),dueTime=text(d.dueTime),details=text(d.details),priority=text(d.priority)
-   if(!title||!/^\\d{4}-\\d{2}-\\d{2}$/.test(dueDate)||!['Assignment','Exam'].includes(kind)){setError('An assessment needs a title, due date and type.');return}
+   if(!title||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dueDate)||!['Assignment','Exam'].includes(kind)){setError('An assessment needs a title, due date and type.');return}
    if(course&&!courses.some(c=>c.name.toLowerCase()===course.toLowerCase()||c.code.toLowerCase()===course.toLowerCase())){setError('That course is not in your semester register yet. Add the course first.');return}
    if(!onAddAssignment({title,course,kind:kind as 'Assignment'|'Exam',dueDate,dueTime,details,priority:priority==='High'||priority==='Low'?priority:'Normal'})){setError('That assessment already exists.');return}
   }else{setError('That action is not enabled yet. I can still help you plan it.');return}
@@ -79,7 +83,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
   <section className="forma-presence-panel" role="dialog" aria-modal="true" aria-label="FORMA Presence">
    <header className="forma-presence-header"><div className="forma-presence-mark"><Sparkles size={18}/></div><div><span>FORMA / PERSONAL INTELLIGENCE</span><h2>Presence</h2><small><i/> Workspace-aware · Online</small></div><button onClick={()=>onOpenChange(false)} aria-label="Close"><X size={19}/></button></header>
    <div className="forma-presence-context"><ShieldCheck size={15}/><span>Private workspace context is used to answer your request. Changes require your approval.</span></div>
-   <div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p></article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
+   <div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p>{m.evidence?.length?<div className="forma-presence-evidence"><span>WORKSPACE EVIDENCE</span>{m.evidence.map((item,j)=><div key={j}><b>{item.label}</b><strong>{item.value}</strong><small>{item.source}</small></div>)}</div>:null}</article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
    {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small></div><button onClick={()=>execute(a)}><Check size={14}/> Approve</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
    {error&&<div className="forma-presence-error" role="alert">{error}</div>}
    <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask for advice or give FORMA a command…" rows={2}/><button disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button><small><Command size={11}/> Enter to send · Shift + Enter for a new line</small></form>
