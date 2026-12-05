@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Activity, ArrowUpRight, Check, Command, LoaderCircle, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { Activity, Check, Command, LoaderCircle, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
 import '../styles/forma-presence.css'
 
 type Course = { id:string; name:string; code:string; lecturer:string; credits:string; colour:string }
@@ -19,7 +19,6 @@ type Props = {
   onCreateGoal:(draft:{title:string;area:string;target:string})=>boolean
   onCreateProject:(draft:{title:string;area:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done'})=>boolean
 }
-const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function text(value:unknown){return typeof value==='string'?value.trim():''}
 function actionSummary(action:Action){
  const d=action.details||{},parts:string[]=[]
