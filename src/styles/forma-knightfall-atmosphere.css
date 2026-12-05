@@ -65,3 +65,19 @@
 @media(max-width:900px){.forma-v3 .fh-life-field{grid-template-columns:1fr 190px}.forma-v3 .fh-life-field-controls{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.forma-v3 .fh-life-field{grid-template-columns:1fr;padding:20px}.forma-v3 .fh-life-field-visual{width:210px}.forma-v3 .fh-life-field-controls{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.forma-v3 .fh-welcome:before{animation:none}}
+
+.forma-v3 .physique-volume-field{margin:clamp(22px,3vw,38px) 0;padding:clamp(22px,3vw,34px);border:1px solid rgba(214,174,137,.16);border-radius:16px;background:radial-gradient(ellipse at 85% 10%,#a8472520,transparent 42%),linear-gradient(135deg,#17100c,#090604 82%);box-shadow:0 22px 55px #0007,inset 0 1px #fff1}
+.forma-v3 .physique-volume-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.forma-v3 .physique-volume-heading span{font:9px var(--fi-font-mono,monospace);letter-spacing:.14em;color:#c58d69}
+.forma-v3 .physique-volume-heading h2{font:clamp(25px,2.5vw,34px)/1.1 var(--fi-font-display,Georgia,serif);color:#f2e8de;margin:9px 0}
+.forma-v3 .physique-volume-heading p{max-width:560px;color:#b7a99b;line-height:1.6;margin:0;font-size:12px}
+.forma-v3 .physique-volume-heading>strong{white-space:nowrap;font:clamp(23px,3vw,34px) var(--fi-font-display,Georgia,serif);color:#e78b57;text-align:right}
+.forma-v3 .physique-volume-heading>strong small{display:block;margin-top:5px;font:8px var(--fi-font-mono,monospace);letter-spacing:.13em;color:#9b8574}
+.forma-v3 .physique-volume-chart{height:190px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:end;border-bottom:1px solid #b28a6a44;padding:0 4px 0}
+.forma-v3 .physique-volume-column{height:100%;min-width:0;display:grid;grid-template-rows:1fr auto auto;gap:7px;text-align:center;align-items:end}
+.forma-v3 .physique-volume-bar-track{height:100%;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#fff0,#c58d6908);border-radius:5px 5px 0 0;overflow:hidden}
+.forma-v3 .physique-volume-bar{width:min(100%,34px);min-height:0;background:linear-gradient(180deg,#e49a61,#a73c27 85%);border-radius:5px 5px 0 0;box-shadow:0 0 22px #c35b3330;transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.forma-v3 .physique-volume-column>b{font:10px var(--fi-font-mono,monospace);color:#d9b394;white-space:nowrap}
+.forma-v3 .physique-volume-column>small{font-size:9px;color:#9b897a;white-space:nowrap}
+.forma-v3 .physique-volume-empty{font-size:11px;color:#a99686;margin:15px 0 0}
+@media(max-width:560px){.forma-v3 .physique-volume-field{padding:18px}.forma-v3 .physique-volume-heading{align-items:flex-start;flex-direction:column;gap:12px}.forma-v3 .physique-volume-heading>strong{text-align:left}.forma-v3 .physique-volume-chart{height:150px;gap:5px}.forma-v3 .physique-volume-column>b{font-size:8px}.forma-v3 .physique-volume-column>small{font-size:8px}}
