@@ -6,6 +6,7 @@ type HifzEntry = { id: string; date: string; surah: string; pages: number; kind:
 type DeenData = { daily: Record<string, DailyPractice>; hifz: HifzEntry[] }
 const KEY = 'forma.v3.deen'
 const prayers: PrayerName[] = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha']
+const foundations = [{number:'01',title:'Shahadah',detail:'Tawhid, sincerity and living by the testimony of faith.'},{number:'02',title:'Salah',detail:'Protect the five obligatory prayers.'},{number:'03',title:'Zakat',detail:'Understand its rulings and fulfil the obligation when due.'},{number:'04',title:'Sawm',detail:'Observe Ramadan and learn the guidance around fasting.'},{number:'05',title:'Hajj',detail:'Learn its obligations and fulfil it when able.'}]
 const surahs = ['At-Tawbah', 'Al-Anfal', 'Al-A’raf', 'Al-An’am', 'Al-Ma’idah', 'An-Nisa', 'Ali ‘Imran', 'Al-Baqarah', 'Yunus', 'Hud', 'Yusuf', 'Ar-Ra’d', 'Ibrahim', 'Al-Hijr', 'An-Nahl', 'Al-Isra', 'Al-Kahf', 'Maryam', 'Ta-Ha', 'Al-Anbiya', 'Al-Hajj', 'Al-Mu’minun', 'An-Nur', 'Al-Furqan', 'Ash-Shu’ara', 'An-Naml', 'Al-Qasas', 'Al-‘Ankabut', 'Ar-Rum', 'Luqman', 'As-Sajdah', 'Al-Ahzab', 'Saba', 'Fatir', 'Ya-Sin', 'As-Saffat', 'Sad', 'Az-Zumar', 'Ghafir', 'Fussilat', 'Ash-Shura', 'Az-Zukhruf', 'Ad-Dukhan', 'Al-Jathiyah', 'Al-Ahqaf', 'Muhammad', 'Al-Fath', 'Al-Hujurat', 'Qaf', 'Adh-Dhariyat', 'At-Tur', 'An-Najm', 'Al-Qamar', 'Ar-Rahman', 'Al-Waqi’ah', 'Al-Hadid', 'Al-Mujadilah', 'Al-Hashr', 'Al-Mumtahanah', 'As-Saff', 'Al-Jumu’ah', 'Al-Munafiqun', 'At-Taghabun', 'At-Talaq', 'At-Tahrim', 'Al-Mulk', 'Al-Qalam', 'Al-Haqqah', 'Al-Ma’arij', 'Nuh', 'Al-Jinn', 'Al-Muzzammil', 'Al-Muddaththir', 'Al-Qiyamah', 'Al-Insan', 'Al-Mursalat', 'An-Naba', 'An-Nazi’at', 'Abasa', 'At-Takwir', 'Al-Infitar', 'Al-Mutaffifin', 'Al-Inshiqaq', 'Al-Buruj', 'At-Tariq', 'Al-A’la', 'Al-Ghashiyah', 'Al-Fajr', 'Al-Balad', 'Ash-Shams', 'Al-Layl', 'Ad-Duha', 'Ash-Sharh', 'At-Tin', 'Al-Alaq', 'Al-Qadr', 'Al-Bayyinah', 'Az-Zalzalah', 'Al-Adiyat', 'Al-Qari’ah', 'At-Takathur', 'Al-Asr', 'Al-Humazah', 'Al-Fil', 'Quraysh', 'Al-Ma’un', 'Al-Kawthar', 'Al-Kafirun', 'An-Nasr', 'Al-Masad', 'Al-Ikhlas', 'Al-Falaq', 'An-Nas']
 const initial: DeenData = { daily: {}, hifz: [] }
 const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0') }
@@ -44,6 +45,10 @@ export default function DeenWorkspace() {
         <label><input type="checkbox" checked={practice.morningDhikr} onChange={e=>updatePractice({morningDhikr:e.target.checked})}/><span><b>Morning adhkar</b><small>Remembrance</small></span></label>
         <label><input type="checkbox" checked={practice.eveningDhikr} onChange={e=>updatePractice({eveningDhikr:e.target.checked})}/><span><b>Evening adhkar</b><small>Remembrance</small></span></label>
       </div>
+    </section>
+    <section className="deen-foundations">
+      <div className="pillar-section-heading"><div><span>THE FIVE PILLARS OF ISLAM</span><h2>The foundations remain central.</h2><p>Obligations and understanding come before optional achievements.</p></div></div>
+      <div className="deen-foundation-grid">{foundations.map(item=><article key={item.number}><span>{item.number}</span><h3>{item.title}</h3><p>{item.detail}</p></article>)}</div>
     </section>
     <section className="deen-hifz">
       <div className="pillar-section-heading"><div><span>QUR’AN · HIFZ & MURAJA’AH</span><h2>Memorise with care. Retain with consistency.</h2><p>Current pace: around one page of new memorisation when conditions allow. Revision remains part of the work.</p></div><div className="deen-retention"><b>4–6<span>/10</span></b><small>SELF-ASSESSED RETENTION</small></div></div>
