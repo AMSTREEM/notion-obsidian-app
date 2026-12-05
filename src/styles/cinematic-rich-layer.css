@@ -318,3 +318,36 @@
  .forma-v3 .fh-pillar-copy small{font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.forma-v3 .fh-pillar-tile,.forma-v3 .fh-pillar-tile:before,.forma-v3 .fh-pillar-number svg{transition:none!important}}
+
+
+/* Pillar-specific atmospheres: one visual language, six distinct identities. */
+.forma-v3.page-deen .pillar-hero{
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.22)),
+ radial-gradient(ellipse at 82% 48%,rgba(174,29,65,.38),transparent 43%),linear-gradient(135deg,#25101b,#0b0c11 72%)!important;
+}
+.forma-v3.page-physique .pillar-hero{
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(188,101,54,.31),transparent 43%),linear-gradient(135deg,#21150f,#0b0c11 72%)!important;
+}
+.forma-v3.page-student :is(.ref-student-banner,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(60,110,165,.32),transparent 43%),linear-gradient(135deg,#101a28,#0b0c11 72%)!important;
+}
+.forma-v3.page-workroom :is(.ref-work-banner,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(168,126,67,.28),transparent 43%),linear-gradient(135deg,#211a10,#0b0c11 72%)!important;
+}
+.forma-v3.page-finance :is(.ref-finance-banner,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(75,139,103,.29),transparent 43%),linear-gradient(135deg,#102019,#0b0c11 72%)!important;
+}
+.forma-v3.page-growth :is(.ref-growth-intro,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(127,104,166,.3),transparent 43%),linear-gradient(135deg,#1b1426,#0b0c11 72%)!important;
+}
+.forma-v3.page-deen .pillar-hero:after{border-color:rgba(230,145,170,.3);box-shadow:0 0 0 22px rgba(174,31,69,.05),0 0 0 52px rgba(174,31,69,.03),0 0 90px rgba(174,31,69,.19)}
+.forma-v3.page-physique .pillar-hero:after{border-color:rgba(224,163,122,.28);box-shadow:0 0 0 22px rgba(188,101,54,.05),0 0 0 52px rgba(188,101,54,.03),0 0 90px rgba(188,101,54,.16)}
+.forma-v3.page-student .ref-student-banner:after{border-color:rgba(147,183,221,.28);box-shadow:0 0 0 22px rgba(60,110,165,.05),0 0 0 52px rgba(60,110,165,.03)}
+.forma-v3.page-workroom .ref-work-banner:after{border-color:rgba(219,187,133,.28);box-shadow:0 0 0 22px rgba(168,126,67,.05),0 0 0 52px rgba(168,126,67,.03)}
+.forma-v3.page-finance .ref-finance-banner:after{border-color:rgba(151,199,165,.28);box-shadow:0 0 0 22px rgba(75,139,103,.05),0 0 0 52px rgba(75,139,103,.03)}
+.forma-v3.page-growth .ref-growth-intro:after{border-color:rgba(189,174,220,.28);box-shadow:0 0 0 22px rgba(127,104,166,.05),0 0 0 52px rgba(127,104,166,.03)}
