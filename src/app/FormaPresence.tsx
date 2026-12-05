@@ -16,10 +16,12 @@ type Props = {
   onAddStudySession:(draft:{courseId:string;date:string;start:string;end:string;topic:string})=>boolean
   onAddClass:(draft:{courseId:string;day:string;start:string;end:string;room:string;kind:'Lecture'|'Tutorial'|'Lab'|'Other'})=>boolean
   onAddAssignment:(draft:{title:string;course:string;kind:'Assignment'|'Exam';dueDate:string;dueTime:string;details:string;priority:'Low'|'Normal'|'High'})=>boolean
+  onCreateGoal:(draft:{title:string;area:string;target:string})=>void
+  onCreateProject:(draft:{title:string;area:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done'})=>void
 }
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function text(value:unknown){return typeof value==='string'?value.trim():''}
-export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession,onAddClass,onAddAssignment}:Props){
+export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession,onAddClass,onAddAssignment,onCreateGoal,onCreateProject}:Props){
  const [input,setInput]=useState('')
  const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
  const [pending,setPending]=useState<Action[]>([])
@@ -71,6 +73,14 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    if(!title||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(dueDate)||!['Assignment','Exam'].includes(kind)){setError('An assessment needs a title, due date and type.');return}
    if(course&&!courses.some(c=>c.name.toLowerCase()===course.toLowerCase()||c.code.toLowerCase()===course.toLowerCase())){setError('That course is not in your semester register yet. Add the course first.');return}
    if(!onAddAssignment({title,course,kind:kind as 'Assignment'|'Exam',dueDate,dueTime,details,priority:priority==='High'||priority==='Low'?priority:'Normal'})){setError('That assessment already exists.');return}
+  }else if(action.type==='create_goal'){
+   const title=text(d.title)||action.title,area=text(d.area)||'Character',target=text(d.target)
+   if(!title||!target){setError('A goal needs a clear title and a measurable target.');return}
+   onCreateGoal({title,area,target})
+  }else if(action.type==='create_project'){
+   const title=text(d.title)||action.title,area=text(d.area)||'Agency',context=text(d.context),next=text(d.next),status=text(d.status)
+   if(!title||!next){setError('A project needs a title and a clear next step.');return}
+   onCreateProject({title,area,context,next,status:status==='Active'||status==='Paused'||status==='Done'?status:'Planning'})
   }else{setError('That action is not enabled yet. I can still help you plan it.');return}
   setPending(v=>v.filter(x=>x!==action));setError('')
   setMessages(v=>[...v,{role:'assistant',content:'Added to your FORMA workspace. Your normal cloud sync will now save the change.'}])
