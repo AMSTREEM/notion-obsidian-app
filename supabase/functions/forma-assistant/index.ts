@@ -58,6 +58,27 @@ function parseModelJson(raw: string) {
   return JSON.parse(clean.slice(start, end + 1));
 }
 
+function isDate(value: unknown): value is string {
+  if (typeof value !== "string" || !/^\\d{4}-\\d{2}-\\d{2}$/.test(value)) return false;
+  const parsed = new Date(value + "T12:00:00Z");
+  return !Number.isNaN(parsed.getTime()) && parsed.toISOString().slice(0, 10) === value;
+}
+function isTime(value: unknown): value is string {
+  return typeof value === "string" && /^(?:[01]\\d|2[0-3]):[0-5]\\d$/.test(value);
+}
+function validActionDetails(type: string, details: Record<string, unknown>) {
+  const str = (key: string) => typeof details[key] === "string" && String(details[key]).trim().length > 0;
+  switch (type) {
+    case "create_task": return str("title") && isDate(details.date);
+    case "add_course": return str("name");
+    case "schedule_study_session": return (str("course") || str("courseId")) && isDate(details.date) && isTime(details.start) && isTime(details.end) && String(details.end) > String(details.start) && str("topic");
+    case "add_class": return (str("course") || str("courseId")) && ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"].includes(String(details.day)) && isTime(details.start) && isTime(details.end) && String(details.end) > String(details.start) && ["Lecture","Tutorial","Lab","Other"].includes(String(details.kind));
+    case "add_assignment": return str("title") && isDate(details.dueDate) && ["Assignment","Exam"].includes(String(details.kind));
+    case "create_goal": return str("title") && str("target");
+    case "create_project": return str("title") && str("next");
+    default: return false;
+  }
+}
 function validateActions(value: unknown): AgentAction[] {
   if (!Array.isArray(value)) return [];
   const allowed = new Set(["create_task", "schedule_study_session", "add_course", "add_class", "add_assignment", "create_goal", "create_project"]);
@@ -65,8 +86,9 @@ function validateActions(value: unknown): AgentAction[] {
     if (!item || typeof item !== "object") return [];
     const action = item as Record<string, unknown>;
     if (typeof action.type !== "string" || !allowed.has(action.type) ||
-        typeof action.title !== "string" || !action.details || typeof action.details !== "object" ||
-        Array.isArray(action.details)) return [];
+        typeof action.title !== "string" || !action.title.trim() || !action.details ||
+        typeof action.details !== "object" || Array.isArray(action.details) ||
+        !validActionDetails(action.type, action.details as Record<string, unknown>)) return [];
     return [{
       type: action.type as AgentAction["type"],
       title: action.title.slice(0, 180),
