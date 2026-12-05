@@ -13,10 +13,12 @@ type Props = {
   onCreateTask:(draft:{title:string;area:string;date:string;priority:'Low'|'Normal'|'High'})=>void
   onAddCourse:(draft:{name:string;code:string;lecturer:string;credits:string;colour:string})=>boolean
   onAddStudySession:(draft:{courseId:string;date:string;start:string;end:string;topic:string})=>boolean
+  onAddClass:(draft:{courseId:string;day:string;start:string;end:string;room:string;kind:'Lecture'|'Tutorial'|'Lab'|'Other'})=>boolean
+  onAddAssignment:(draft:{title:string;course:string;kind:'Assignment'|'Exam';dueDate:string;dueTime:string;details:string;priority:'Low'|'Normal'|'High'})=>boolean
 }
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function text(value:unknown){return typeof value==='string'?value.trim():''}
-export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession}:Props){
+export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession,onAddClass,onAddAssignment}:Props){
  const [input,setInput]=useState('')
  const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
  const [pending,setPending]=useState<Action[]>([])
@@ -57,6 +59,16 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    const date=text(d.date),start=text(d.start),end=text(d.end),topic=text(d.topic)||text(d.title)
    if(!course||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(start)||!/^([01]\d|2[0-3]):[0-5]\d$/.test(end)||end<=start||!topic){setError('The study session needs an existing course, a date, valid start/end times and a topic.');return}
    if(!onAddStudySession({courseId:course.id,date,start,end,topic})){setError('That time overlaps a class in your timetable. Choose another time.');return}
+  }else if(action.type==='add_class'){
+   const courseName=text(d.course)||text(d.courseName),course=courses.find(c=>c.id===text(d.courseId)||c.name.toLowerCase()===courseName.toLowerCase()||c.code.toLowerCase()===courseName.toLowerCase())
+   const day=text(d.day),start=text(d.start),end=text(d.end),room=text(d.room),kind=text(d.kind)
+   if(!course||!['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'].includes(day)||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(start)||!/^([01]\\d|2[0-3]):[0-5]\\d$/.test(end)||end<=start||!['Lecture','Tutorial','Lab','Other'].includes(kind)){setError('A timetable entry needs an existing course, weekday, valid start/end times and class type.');return}
+   if(!onAddClass({courseId:course.id,day,start,end,room,kind:kind as 'Lecture'|'Tutorial'|'Lab'|'Other'})){setError('That class overlaps another timetable entry.');return}
+  }else if(action.type==='add_assignment'){
+   const title=text(d.title)||action.title,dueDate=text(d.dueDate),course=text(d.course),kind=text(d.kind),dueTime=text(d.dueTime),details=text(d.details),priority=text(d.priority)
+   if(!title||!/^\\d{4}-\\d{2}-\\d{2}$/.test(dueDate)||!['Assignment','Exam'].includes(kind)){setError('An assessment needs a title, due date and type.');return}
+   if(course&&!courses.some(c=>c.name.toLowerCase()===course.toLowerCase()||c.code.toLowerCase()===course.toLowerCase())){setError('That course is not in your semester register yet. Add the course first.');return}
+   if(!onAddAssignment({title,course,kind:kind as 'Assignment'|'Exam',dueDate,dueTime,details,priority:priority==='High'||priority==='Low'?priority:'Normal'})){setError('That assessment already exists.');return}
   }else{setError('That action is not enabled yet. I can still help you plan it.');return}
   setPending(v=>v.filter(x=>x!==action));setError('')
   setMessages(v=>[...v,{role:'assistant',content:'Added to your FORMA workspace. Your normal cloud sync will now save the change.'}])
