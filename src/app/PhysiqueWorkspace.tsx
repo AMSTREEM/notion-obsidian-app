@@ -84,7 +84,7 @@ export default function PhysiqueWorkspace() {
     <section className="physique-volume-field" aria-label="Eight week recorded training volume">
       <div className="physique-volume-heading"><div><span>TRAINING MOMENTUM / 08 WEEKS</span><h2>The work, over time.</h2><p>Weekly recorded volume · sets × reps × load. Empty weeks mean no entries were logged, not necessarily no training.</p></div><strong>{Math.round(weeklyVolume.reduce((sum,item)=>sum+item.value,0)).toLocaleString()} <small>kg / 8 WEEKS</small></strong></div>
       <div className="physique-volume-chart" role="img" aria-label={'Weekly recorded training volume: '+weeklyVolume.map(item=>item.label+' '+Math.round(item.value)+' kilograms').join(', ')}>
-        {weeklyVolume.map((item,index)=><div className="physique-volume-column" key={item.label}><div className="physique-volume-bar-track"><div className="physique-volume-bar" style={{height:(item.value/maxWeeklyVolume*100)+'%'}} title={Math.round(item.value).toLocaleString()+' kg'} /></div><b>{item.value?Math.round(item.value).toLocaleString():'—'}</b><small>{item.label}</small></div>)}
+        {weeklyVolume.map(item=><div className="physique-volume-column" key={item.label}><div className="physique-volume-bar-track"><div className="physique-volume-bar" style={{height:(item.value/maxWeeklyVolume*100)+'%'}} title={Math.round(item.value).toLocaleString()+' kg'} /></div><b>{item.value?Math.round(item.value).toLocaleString():'—'}</b><small>{item.label}</small></div>)}
       </div>
       {!hasWeeklyVolume&&<p className="physique-volume-empty">Your weekly trend will take shape as you log training sessions.</p>}
     </section>
