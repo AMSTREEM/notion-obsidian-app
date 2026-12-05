@@ -81,3 +81,27 @@
 .forma-v3 .physique-volume-column>small{font-size:9px;color:#9b897a;white-space:nowrap}
 .forma-v3 .physique-volume-empty{font-size:11px;color:#a99686;margin:15px 0 0}
 @media(max-width:560px){.forma-v3 .physique-volume-field{padding:18px}.forma-v3 .physique-volume-heading{align-items:flex-start;flex-direction:column;gap:12px}.forma-v3 .physique-volume-heading>strong{text-align:left}.forma-v3 .physique-volume-chart{height:150px;gap:5px}.forma-v3 .physique-volume-column>b{font-size:8px}.forma-v3 .physique-volume-column>small{font-size:8px}}
+
+.forma-v3 .student-intelligence-field{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;margin-top:20px}
+.forma-v3 .student-study-field{padding:clamp(20px,2.5vw,30px);min-width:0;background:radial-gradient(ellipse at 90% 0%,#a8472519,transparent 42%),linear-gradient(145deg,#17100c,#090604)!important;border:1px solid rgba(214,174,137,.15);border-radius:15px}
+.forma-v3 .student-study-field .student-panel-head{margin-bottom:24px}
+.forma-v3 .student-study-field .student-panel-head h3{font:25px var(--fi-font-display,Georgia,serif);color:#f2e8de;margin:8px 0 0}
+.forma-v3 .student-study-field .student-panel-head>small{font:8px var(--fi-font-mono,monospace);letter-spacing:.12em;color:#a98b76}
+.forma-v3 .student-distribution-list{display:grid;gap:17px}
+.forma-v3 .student-distribution-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(70px,1.4fr) 54px;gap:12px;align-items:center}
+.forma-v3 .student-distribution-label{display:flex;align-items:center;gap:8px;min-width:0}
+.forma-v3 .student-distribution-label i{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.forma-v3 .student-distribution-label b{font:10px var(--fi-font-mono,monospace);color:#e3d4c6;overflow:hidden;text-overflow:ellipsis}
+.forma-v3 .student-distribution-label span{font:9px var(--fi-font-mono,monospace);color:#a98b76;margin-left:auto}
+.forma-v3 .student-distribution-track{height:5px;border-radius:9px;background:#ffffff0c;overflow:hidden}
+.forma-v3 .student-distribution-track i{display:block;height:100%;border-radius:9px;box-shadow:0 0 12px #d87b4b35}
+.forma-v3 .student-distribution-row>small{font:9px var(--fi-font-mono,monospace);color:#a99788;text-align:right;white-space:nowrap}
+.forma-v3 .student-week-bars{height:156px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(7px,1.5vw,16px);align-items:end;border-bottom:1px solid #b28a6a44;padding:0 3px}
+.forma-v3 .student-week-day{height:100%;display:grid;grid-template-rows:1fr auto auto;gap:8px;align-items:end;text-align:center;min-width:0}
+.forma-v3 .student-week-track{height:100%;display:flex;align-items:flex-end;justify-content:center;background:#ffffff06;border-radius:5px 5px 0 0;overflow:hidden}
+.forma-v3 .student-week-track i{display:block;width:min(65%,24px);background:linear-gradient(180deg,#e9a36d,#a83e28);border-radius:5px 5px 0 0;box-shadow:0 0 20px #c65a3433;transition:height .5s ease}
+.forma-v3 .student-week-day b{font:9px var(--fi-font-mono,monospace);color:#d9b394}
+.forma-v3 .student-week-day small{font-size:9px;color:#a99788}
+.forma-v3 .student-chart-caption{font-size:10px;line-height:1.5;color:#a99788;margin:14px 0 0}
+@media(max-width:760px){.forma-v3 .student-intelligence-field{grid-template-columns:1fr}}
+@media(max-width:480px){.forma-v3 .student-distribution-row{grid-template-columns:minmax(82px,1fr) minmax(45px,1fr) 45px;gap:8px}.forma-v3 .student-distribution-label{gap:5px}.forma-v3 .student-distribution-label b{font-size:9px}}
