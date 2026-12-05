@@ -42,9 +42,10 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  const timeline=[...todayClasses.map(c=>({id:c.id,start:c.start,end:c.end,title:courses.find(x=>x.id===c.courseId)?.name||'Class session',meta:c.kind+' · '+(c.room||'Room not set')})),...todayStudy.map(s=>({id:s.id,start:s.start,end:s.end,title:s.topic||'Study session',meta:courses.find(x=>x.id===s.courseId)?.code||'Independent study'}))].sort((a,b)=>a.start.localeCompare(b.start))
  const todayTasks=tasks.filter(t=>t.date===today), completion=todayTasks.length?Math.round(todayTasks.filter(t=>t.done).length/todayTasks.length*100):0
  return <motion.div className="forma-home-desk" initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.24,ease:"easeOut"}}>
-  <header className="fh-welcome">
-   <div><span className="fh-eyebrow">FORMA / YOUR PERSONAL COMMAND CENTRE</span><h1>Welcome, <em>Amstreem.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Six pillars. One direction. Power under control.</p></div>
+  <header className="fh-welcome fh-welcome-command">
+   <div className="fh-welcome-copy"><span className="fh-eyebrow">FORMA / PERSONAL COMMAND CENTRE</span><h1>Welcome, <em>Amstreem.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Deen → Physique → Wealth → University</p><small>POWER UNDER CONTROL / SIX PILLARS · ONE DIRECTION</small></div>
    <div className="fh-welcome-actions"><button className="fh-presence-launch" onClick={()=>onPresence?.()}><Sparkles size={16}/> Speak with Presence <span>↗</span></button><button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button></div>
+   <LifeField />
   </header>
   <section className="fh-signal-line" aria-label="Daily status">
    <div><span>OPEN THIS WEEK</span><b>{String(weekCount).padStart(2,'0')}</b></div>
@@ -61,7 +62,6 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
     <span className="fh-pillar-copy"><b>{name}</b><small>{line}</small></span>
    </button>)}</div>
   </nav>
-  <LifeField />
   <div className="fh-today-grid">
    <section className="fh-next-move fh-card fh-span-8">
     <div className="fh-next-label"><span>01 / THE NEXT MOVE</span><span>{leadTask?'RECOMMENDED PRIORITY':'CLEAR RUNWAY'}</span></div>
