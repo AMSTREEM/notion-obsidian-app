@@ -12,14 +12,14 @@ const STORAGE_KEYS = [
   'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.v2.entries','forma.v2.notes','forma.v2.review','forma.v2.learning','forma.v2.projects',
   'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
   'forma.v3.tasks','forma.v3.goals','forma.v3.habits','forma.v3.notes','forma.v3.resources','forma.v3.study','forma.v3.courses','forma.v3.classes','forma.v3.study-sessions','forma.v3.course-targets','forma.v3.exam-prep','forma.v3.semester','forma.v3.assignments','forma.v3.projects','forma.v3.money','forma.v3.review','forma.v3.review-records',
-  'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills','forma.v3.focus-sessions','forma.v3.focus-timer','forma.v3.budgets','forma.v3.reference-systems','forma.v3.travel-cycles','forma.v3.brain-views',
+  'forma.v3.deen','forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills','forma.v3.focus-sessions','forma.v3.focus-timer','forma.v3.budgets','forma.v3.reference-systems','forma.v3.travel-cycles','forma.v3.brain-views',
   'forma.work.clients','forma.work.deliverables','forma.work.content','forma.knowledge.sources',
   'forma.appearance.preset','forma.appearance.dark','forma.calendar.layout','forma.walkthrough.completed'
 ] as const
 // These records were introduced after the first cloud-sync version. Preserve existing
 // browser copies once when upgrading an older cloud snapshot that has no matching key.
 const LEGACY_LOCAL_KEYS = [
-  'forma.v3.review-records',
+  'forma.v3.review-records','forma.v3.deen',
   'forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables',
   'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills','forma.v3.focus-sessions','forma.v3.focus-timer','forma.v3.budgets','forma.v3.reference-systems','forma.v3.travel-cycles','forma.v3.brain-views',
   'forma.work.content','forma.knowledge.sources','forma.appearance.preset','forma.appearance.dark',
