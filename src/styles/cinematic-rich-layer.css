@@ -410,3 +410,39 @@
 .forma-v3 .physique-record-list strong{color:#e1ae8d;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .forma-v3 .physique-record-empty{margin:0;padding:20px;border:1px dashed rgba(219,157,119,.18);border-radius:8px;color:#a9978c;font-size:12px}
 @media(max-width:700px){.forma-v3 .physique-record-list{grid-template-columns:1fr}.forma-v3 .physique-records-heading{align-items:flex-start;flex-direction:column;gap:8px}}
+
+
+/* Agency: a capability pipeline beside project delivery. */
+.forma-v3 .agency-skills{margin:18px 0;border:1px solid rgba(199,166,120,.17);background:linear-gradient(145deg,rgba(42,32,20,.58),rgba(16,16,17,.96))!important}
+.forma-v3 .agency-skills .ref-section-head h2{color:#eadcc7}
+.forma-v3 .agency-skills .ref-section-head p{max-width:560px;color:#b5a58f}
+.forma-v3 .agency-skills .ref-skill-row{border-color:rgba(199,166,120,.15)}
+.forma-v3 .agency-skills .ref-skill-row b{color:#eadcc7}
+.forma-v3 .agency-skills .ref-skill-row small{color:#b5a58f}
+
+/* Physique: recovery and food notes support training without rigid targets. */
+.forma-v3 .physique-recovery{padding:clamp(20px,2.4vw,32px);border:1px solid rgba(219,157,119,.16);border-radius:12px;background:linear-gradient(135deg,rgba(32,24,20,.9),rgba(15,16,19,.98))}
+.forma-v3 .physique-recovery .physique-records-heading{margin-bottom:20px}
+.forma-v3 .physique-wellness-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.forma-v3 .physique-wellness-panel{min-width:0;padding:20px;border:1px solid rgba(219,157,119,.14);border-radius:9px;background:rgba(255,255,255,.025)}
+.forma-v3 .physique-wellness-panel>div:first-child>span{color:#d59a78;font:9px var(--fi-font-mono,monospace);letter-spacing:.13em}
+.forma-v3 .physique-wellness-panel h3{margin:8px 0 5px;color:#f0e6df;font-size:21px;letter-spacing:-.035em}
+.forma-v3 .physique-wellness-panel>div:first-child p{margin:0 0 16px;color:#a9978c;font-size:11px;line-height:1.55}
+.forma-v3 .physique-wellness-panel form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.forma-v3 .physique-wellness-panel form label{display:grid;gap:6px;color:#c0a99a;font-size:10px}
+.forma-v3 .physique-wellness-panel form input,.forma-v3 .physique-wellness-panel form select{width:100%;min-width:0;min-height:39px;padding:9px 10px;border:1px solid rgba(219,157,119,.17);border-radius:5px;background:rgba(0,0,0,.2);color:#f1e8e2;font:12px 'DM Sans',sans-serif}
+.forma-v3 .physique-wellness-panel form input:focus,.forma-v3 .physique-wellness-panel form select:focus{outline:2px solid rgba(219,157,119,.42);outline-offset:1px}
+.forma-v3 .physique-wellness-panel form .physique-wellness-notes{grid-column:1/-1}
+.forma-v3 .physique-wellness-panel form button{grid-column:1/-1;min-height:40px;border:1px solid rgba(219,157,119,.26);border-radius:5px;background:linear-gradient(135deg,#8c4e32,#58301f);color:#fff1e7;font-size:11px;cursor:pointer}
+.forma-v3 .physique-protein-today{display:flex;align-items:baseline;gap:10px;margin:2px 0 15px;padding:12px 14px;border:1px solid rgba(219,157,119,.13);border-radius:7px;background:rgba(190,111,71,.08)}
+.forma-v3 .physique-protein-today strong{color:#f0d4c0;font-size:28px;font-weight:550;font-variant-numeric:tabular-nums}
+.forma-v3 .physique-protein-today strong small{font-size:13px;color:#c79b80}
+.forma-v3 .physique-protein-today span{color:#b99a87;font:9px var(--fi-font-mono,monospace);letter-spacing:.1em}
+.forma-v3 .physique-wellness-history{display:grid;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(219,157,119,.12)}
+.forma-v3 .physique-wellness-history>b{color:#c69b82;font:9px var(--fi-font-mono,monospace);letter-spacing:.12em}
+.forma-v3 .physique-wellness-history article{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid rgba(219,157,119,.09)}
+.forma-v3 .physique-wellness-history time{color:#b98e75;font:9px var(--fi-font-mono,monospace)}
+.forma-v3 .physique-wellness-history article span{color:#e2d5cb;font-size:11px;line-height:1.45}
+.forma-v3 .physique-wellness-history article small,.forma-v3 .physique-wellness-history>p{margin:0;color:#a9978c;font-size:10px;line-height:1.5}
+@media(max-width:760px){.forma-v3 .physique-wellness-grid{grid-template-columns:1fr}.forma-v3 .physique-wellness-panel{padding:15px}}
+@media(max-width:420px){.forma-v3 .physique-wellness-panel form{grid-template-columns:1fr}.forma-v3 .physique-wellness-panel form .physique-wellness-notes,.forma-v3 .physique-wellness-panel form button{grid-column:auto}}
