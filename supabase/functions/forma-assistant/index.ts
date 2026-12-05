@@ -141,7 +141,7 @@ async function generate(messages: unknown[]) {
       name: "Gemini",
       key: Deno.env.get("GEMINI_API_KEY"),
       url: "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-      model: Deno.env.get("GEMINI_MODEL") ?? "gemini-2.5-flash",
+      model: Deno.env.get("GEMINI_MODEL") ?? "gemini-3.5-flash-lite",
     },
     {
       name: "Groq",
