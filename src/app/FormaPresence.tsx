@@ -29,7 +29,7 @@ function actionSummary(action:Action){
 }
 export default function FormaPresence({accessToken,open,onOpenChange,courses,onCreateTask,onAddCourse,onAddStudySession,onAddClass,onAddAssignment,onCreateGoal,onCreateProject}:Props){
  const [input,setInput]=useState('')
- const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'I’m here. I can examine your FORMA workspace, help you decide what matters, and prepare actions for your approval. What do you want to work on?'}])
+ const [messages,setMessages]=useState<Message[]>([{role:'assistant',content:'Welcome, Amstreem. I’m Presence — your workspace intelligence. I can examine the information currently connected to FORMA, help you think clearly, and prepare supported changes for your approval. Tell me what is on your mind.'}])
  const [pending,setPending]=useState<Action[]>([])
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState('')
