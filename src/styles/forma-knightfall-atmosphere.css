@@ -509,3 +509,49 @@
  .forma-v3 .forma-presence-composer{padding-left:14px!important;padding-right:14px!important}
  .forma-v3 .fh-week-rail{padding:18px!important}
 }
+
+
+
+/* Today command hero: identity and live six-pillar self-assessment in one split stage. */
+.forma-v3 .fh-welcome-command{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(370px,.95fr);
+  grid-template-rows:auto 1fr;align-items:center;column-gap:clamp(22px,3vw,42px);
+  row-gap:16px;min-height:390px!important;
+}
+.forma-v3 .fh-welcome-command .fh-welcome-copy{grid-column:1;grid-row:1}
+.forma-v3 .fh-welcome-command .fh-welcome-actions{grid-column:1;grid-row:2;align-self:start}
+.forma-v3 .fh-welcome-command>.fh-life-field{
+  grid-column:2;grid-row:1/span 2;align-self:stretch;min-width:0;
+  display:grid!important;grid-template-columns:minmax(0,1fr) 160px!important;
+  grid-template-rows:auto auto;align-content:center;align-items:center;
+  gap:12px 18px!important;margin:0!important;padding:12px!important;
+  border:0!important;border-left:1px solid #ffffff16!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.forma-v3 .fh-welcome-command .fh-life-field-intro{grid-column:1;grid-row:1}
+.forma-v3 .fh-welcome-command .fh-life-field-intro h2{font-size:25px!important;margin:7px 0!important}
+.forma-v3 .fh-welcome-command .fh-life-field-intro p{font-size:10px!important;line-height:1.5!important}
+.forma-v3 .fh-welcome-command .fh-life-field-stat{margin-top:10px!important}
+.forma-v3 .fh-welcome-command .fh-life-field-stat strong{font-size:28px!important}
+.forma-v3 .fh-welcome-command .fh-life-field-note{font-size:8px!important;margin-top:7px!important}
+.forma-v3 .fh-welcome-command .fh-life-field-visual{grid-column:2;grid-row:1;width:160px!important;max-width:100%;justify-self:center}
+.forma-v3 .fh-welcome-command .fh-life-field-controls{
+  grid-column:1/span 2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px 14px!important;padding-top:12px;border-top:1px solid #ffffff12;
+}
+.forma-v3 .fh-welcome-command .fh-life-rating{grid-template-columns:65px minmax(30px,1fr) 18px!important;gap:6px!important;font-size:9px!important}
+.forma-v3 .fh-welcome-command .fh-life-reset{grid-column:1/-1}
+.forma-v3 .fh-welcome-command .fh-welcome-copy>small{display:block;margin-top:23px;color:#9ca3af;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.17em}
+@media(max-width:1050px){
+ .forma-v3 .fh-welcome-command{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+ .forma-v3 .fh-welcome-command .fh-welcome-copy,.forma-v3 .fh-welcome-command .fh-welcome-actions,
+ .forma-v3 .fh-welcome-command>.fh-life-field{grid-column:1!important;grid-row:auto!important}
+ .forma-v3 .fh-welcome-command>.fh-life-field{border-left:0!important;border-top:1px solid #ffffff16!important;padding:18px 0 0!important}
+}
+@media(max-width:767px){
+ .forma-v3 .fh-welcome-command{min-height:0!important;row-gap:15px!important}
+ .forma-v3 .fh-welcome-command>.fh-life-field{grid-template-columns:minmax(0,1fr) 145px!important;padding-top:14px!important}
+ .forma-v3 .fh-welcome-command .fh-life-field-visual{width:145px!important}
+ .forma-v3 .fh-welcome-command .fh-life-field-controls{grid-template-columns:1fr!important}
+ .forma-v3 .fh-welcome-command .fh-welcome-copy>small{margin-top:14px}
+}
