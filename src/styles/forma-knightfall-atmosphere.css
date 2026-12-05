@@ -1,0 +1,67 @@
+/* FORMA / Knightfall atmosphere — organic heat, ash and ember; no mechanical orbit motif. */
+.forma-v3{
+  --force-void:#030201;--force-deep:#090604;--force-panel:#120d0a;--force-panel-2:#1b110d;
+  --force-ink:#f4eee7;--force-muted:#b9a99b;--force-dim:#83766b;
+  --force-red:#9d251d;--force-red-hot:#e65a32;--force-red-dark:#4d1712;
+  --force-ember:#d78a45;--force-bronze:#806044;--force-ash:#b6a99c;
+  --force-steel:var(--force-ash);--force-line:rgba(214,174,137,.15);
+  --theme-accent:var(--force-red-hot);--theme-line:var(--force-line);
+}
+.forma-v3 .v3-main,.forma-v3 .v3-content{background:#030201!important}
+.forma-v3 .v3-sidebar{background:linear-gradient(180deg,#080503,#100906 58%,#080503)!important}
+.forma-v3 .v3-brand:after{color:#b68a69!important}
+.forma-v3 .v3-nav:hover{background:#c34a2519!important}
+.forma-v3 .v3-nav.active{background:linear-gradient(90deg,#9d251d38,#6b24120a)!important;box-shadow:inset 2px 0 #dc6940!important}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log){
+ background:linear-gradient(145deg,#1a110c,#0c0806 76%)!important;border-color:var(--force-line)!important;
+ box-shadow:0 20px 55px #0009,inset 0 1px #f7d9b208!important
+}
+.forma-v3 .fh-welcome{
+ background:radial-gradient(ellipse at 76% 100%,#b84b262c,transparent 43%),radial-gradient(ellipse at 88% 18%,#6d211d24,transparent 36%),linear-gradient(112deg,#090604 0%,#170b08 58%,#21100b 100%)!important;
+ border-color:#b66a4145!important
+}
+.forma-v3 .fh-welcome:before{
+ content:"";position:absolute;z-index:-1;right:5%;bottom:-48%;width:min(48vw,570px);height:min(55vw,520px);
+ border-radius:48% 52% 61% 39% / 57% 38% 62% 43%;
+ background:radial-gradient(ellipse at 42% 38%,#e9a05a35 0%,#b7432928 24%,#651b1820 48%,transparent 72%);
+ filter:blur(5px);transform:rotate(-21deg);animation:forma-heat-breath 11s ease-in-out infinite
+}
+.forma-v3 .fh-welcome:after{opacity:.1;background-image:radial-gradient(#f5d9bc .55px,transparent .85px);background-size:53px 53px}
+.forma-v3 .fh-welcome h1 em,.forma-v3 .pillar-hero h1 em{color:#e17a4c!important}
+.forma-v3 .fh-eyebrow{color:#c58d69!important}
+.forma-v3 .fh-capture{background:#21100bcc!important;border-color:#c06b4a55!important}
+.forma-v3 .fh-pillar-tile{background:linear-gradient(125deg,#1c120d,#0c0806)!important;border-color:#d8b79a1c!important}
+.forma-v3 .fh-pillar-tile:before{background:radial-gradient(ellipse at 0% 50%,#bd4a2c30,transparent 68%)!important}
+.forma-v3 .fh-pillar-tile:after{background:linear-gradient(180deg,transparent,#d76b3d,transparent)!important}
+.forma-v3 .fh-pillar-art{background:#100906!important;border-color:#b96b4948!important;color:#e1a77c!important;box-shadow:0 0 28px #a6402420!important}
+.forma-v3 .fh-pillar-tile:hover{border-color:#d078505c!important;background:linear-gradient(125deg,#25150f,#100906)!important}
+.forma-v3 .fh-next-move,.forma-v3 .pillar-hero{background:radial-gradient(ellipse at 100% 100%,#b34b292d,transparent 46%),linear-gradient(130deg,#21120d,#0c0806 76%)!important}
+.forma-v3 .fh-next-content>button,.forma-v3 .fh-next-content button{background:linear-gradient(135deg,#a93b26,#642016)!important;border-color:#e18a5a55!important}
+.forma-v3 .fh-week-strip button.is-today{border-color:#cf704d88!important;background:linear-gradient(160deg,#9c3b282c,#17100c)!important}
+.forma-v3 .pillar-hero:after{border-color:#d6a47d35!important;background:radial-gradient(ellipse,#b74a2b2b,transparent 70%)!important;box-shadow:0 0 85px #a8442520!important}
+.forma-v3 .fh-life-field{display:grid;grid-template-columns:minmax(210px,1fr) minmax(190px,.9fr) minmax(250px,1.15fr);align-items:center;gap:clamp(20px,3vw,42px);padding:clamp(22px,3vw,38px);margin:clamp(24px,3vw,42px) 0;border:1px solid var(--force-line);border-radius:16px;background:radial-gradient(ellipse at 50% 55%,#9c3b241c,transparent 55%),linear-gradient(125deg,#17100c,#090604 82%);box-shadow:0 24px 65px #0008,inset 0 1px #fff1}
+.forma-v3 .fh-life-field-intro h2{font:clamp(28px,3vw,40px)/1.05 var(--fi-font-display,Georgia,serif);margin:10px 0;color:#f2e8de}
+.forma-v3 .fh-life-field-intro p{color:#b7a99b;line-height:1.65;max-width:330px;margin:0}
+.forma-v3 .fh-life-field-stat{display:flex;align-items:baseline;gap:10px;margin-top:20px}
+.forma-v3 .fh-life-field-stat strong{font:36px/1 var(--fi-font-display,Georgia,serif);color:#e78b57}
+.forma-v3 .fh-life-field-stat span,.forma-v3 .fh-life-field-note{font:9px var(--fi-font-mono,monospace);letter-spacing:.12em;color:#9b8574}
+.forma-v3 .fh-life-field-note{display:block;margin-top:12px;line-height:1.6;letter-spacing:.04em}
+.forma-v3 .fh-life-field-visual{position:relative;width:min(100%,250px);justify-self:center}
+.forma-v3 .fh-life-field-visual svg{display:block;width:100%;overflow:visible}
+.forma-v3 .fh-life-field-visual polygon{fill:none;stroke:#a98b713d;stroke-width:1}
+.forma-v3 .fh-life-field-visual line{stroke:#b28a6a55;stroke-width:1}
+.forma-v3 .fh-life-field-visual .fh-life-field-area{fill:#c75a3633;stroke:#ed8b5b;stroke-width:2;filter:drop-shadow(0 0 7px #d45a3444)}
+.forma-v3 .fh-life-field-visual circle{fill:#e8a06b;stroke:#160b07;stroke-width:2}
+.forma-v3 .fh-life-field-visual circle.is-unrated{fill:#574337}
+.forma-v3 .fh-life-field-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.forma-v3 .fh-life-field-center b{font:24px var(--fi-font-display,Georgia,serif);color:#f0d8c2}
+.forma-v3 .fh-life-field-center small{font:8px var(--fi-font-mono,monospace);letter-spacing:.14em;color:#a88d78}
+.forma-v3 .fh-life-field-controls{display:grid;gap:11px}
+.forma-v3 .fh-life-rating{display:grid;grid-template-columns:78px minmax(60px,1fr) 20px;align-items:center;gap:10px;color:#d8c8b8;font-size:11px}
+.forma-v3 .fh-life-rating input{width:100%;accent-color:#d66b42;padding:0!important}
+.forma-v3 .fh-life-rating output{text-align:right;color:#e8a071;font:12px var(--fi-font-mono,monospace)}
+.forma-v3 .fh-life-reset{justify-self:start;border:0;background:none;color:#aa8a74;font-size:10px;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+@keyframes forma-heat-breath{0%,100%{transform:rotate(-21deg) scale(.96);opacity:.75}50%{transform:rotate(-15deg) scale(1.05);opacity:1}}
+@media(max-width:900px){.forma-v3 .fh-life-field{grid-template-columns:1fr 190px}.forma-v3 .fh-life-field-controls{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.forma-v3 .fh-life-field{grid-template-columns:1fr;padding:20px}.forma-v3 .fh-life-field-visual{width:210px}.forma-v3 .fh-life-field-controls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.forma-v3 .fh-welcome:before{animation:none}}
