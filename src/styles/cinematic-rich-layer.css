@@ -257,3 +257,64 @@
 @media(prefers-reduced-motion:reduce){
  .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.v3-nav){transition:none!important}
 }
+
+
+/* Six-pillar navigation — each discipline has its own visual temperature. */
+.forma-v3 .fh-pillars{display:grid;gap:14px;margin:2px 0 4px}
+.forma-v3 .fh-pillars-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.forma-v3 .fh-pillars-heading p{margin:0;color:#9e8c93;font-size:12px}
+.forma-v3 .fh-pillars-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.forma-v3 .fh-pillar-tile{
+  --pillar-glow:rgba(170,42,75,.24);
+  --pillar-edge:rgba(208,161,174,.2);
+  position:relative;isolation:isolate;display:flex;min-width:0;min-height:178px;
+  flex-direction:column;align-items:flex-start;justify-content:space-between;
+  overflow:hidden;padding:17px 16px!important;text-align:left;
+  color:#f4edf0!important;border:1px solid var(--pillar-edge)!important;border-radius:9px!important;
+  background:linear-gradient(150deg,rgba(30,23,29,.98),rgba(13,14,19,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 32px rgba(0,0,0,.16);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.forma-v3 .fh-pillar-tile:before{
+  content:"";position:absolute;z-index:-1;right:-34px;top:17px;width:126px;height:126px;
+  border:1px solid var(--pillar-edge);border-radius:50%;
+  box-shadow:0 0 0 15px color-mix(in srgb,var(--pillar-glow) 24%,transparent),0 0 48px var(--pillar-glow);
+  opacity:.8;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s ease;
+}
+.forma-v3 .fh-pillar-tile:after{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(135deg,var(--pillar-glow),transparent 58%);
+  opacity:.52;pointer-events:none;
+}
+.forma-v3 .fh-pillar-tile:hover{
+  transform:translateY(-4px);border-color:color-mix(in srgb,var(--pillar-edge),white 28%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 18px 42px rgba(0,0,0,.28),0 0 24px var(--pillar-glow);
+}
+.forma-v3 .fh-pillar-tile:hover:before{transform:scale(1.2) translate(-5px,4px);opacity:1}
+.forma-v3 .fh-pillar-number{display:flex;width:100%;align-items:center;justify-content:space-between;color:#a9949d;font:9px var(--fi-font-mono,monospace);letter-spacing:.12em}
+.forma-v3 .fh-pillar-number svg{opacity:.65;transition:transform .2s ease}
+.forma-v3 .fh-pillar-tile:hover .fh-pillar-number svg{transform:translate(2px,-2px)}
+.forma-v3 .fh-pillar-art{
+  display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--pillar-edge);
+  border-radius:50%;background:rgba(8,8,13,.34);color:var(--pillar-ink,#e4a2b2);
+  box-shadow:0 0 26px var(--pillar-glow);
+}
+.forma-v3 .fh-pillar-copy{display:grid;gap:5px}
+.forma-v3 .fh-pillar-copy b{font-size:18px;letter-spacing:-.035em;color:#f4edf0}
+.forma-v3 .fh-pillar-copy small{max-width:170px;color:#ad9da4;font-size:10px;line-height:1.45}
+.forma-v3 .fh-pillar-tile[data-pillar="deen"]{--pillar-glow:rgba(181,49,83,.24);--pillar-edge:rgba(216,133,155,.25);--pillar-ink:#e6a1b4}
+.forma-v3 .fh-pillar-tile[data-pillar="physique"]{--pillar-glow:rgba(185,104,65,.2);--pillar-edge:rgba(212,151,117,.23);--pillar-ink:#e0a47f}
+.forma-v3 .fh-pillar-tile[data-pillar="intellect"]{--pillar-glow:rgba(76,119,165,.22);--pillar-edge:rgba(132,169,207,.22);--pillar-ink:#9fc2e7}
+.forma-v3 .fh-pillar-tile[data-pillar="agency"]{--pillar-glow:rgba(155,119,75,.2);--pillar-edge:rgba(199,166,120,.23);--pillar-ink:#d7b98d}
+.forma-v3 .fh-pillar-tile[data-pillar="wealth"]{--pillar-glow:rgba(87,132,105,.2);--pillar-edge:rgba(142,181,153,.22);--pillar-ink:#a7d0b1}
+.forma-v3 .fh-pillar-tile[data-pillar="character"]{--pillar-glow:rgba(127,111,158,.2);--pillar-edge:rgba(173,157,202,.22);--pillar-ink:#c3b2e2}
+@media(max-width:1180px){.forma-v3 .fh-pillars-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.forma-v3 .fh-pillar-tile{min-height:156px}}
+@media(max-width:760px){
+ .forma-v3 .fh-pillars-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .forma-v3 .fh-pillar-tile{min-height:145px;padding:14px!important}
+ .forma-v3 .fh-pillar-art{width:40px;height:40px}
+ .forma-v3 .fh-pillar-copy b{font-size:16px}
+ .forma-v3 .fh-pillar-copy small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.forma-v3 .fh-pillar-tile,.forma-v3 .fh-pillar-tile:before,.forma-v3 .fh-pillar-number svg{transition:none!important}}
