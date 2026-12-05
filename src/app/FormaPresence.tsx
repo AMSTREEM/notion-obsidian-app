@@ -16,8 +16,8 @@ type Props = {
   onAddStudySession:(draft:{courseId:string;date:string;start:string;end:string;topic:string})=>boolean
   onAddClass:(draft:{courseId:string;day:string;start:string;end:string;room:string;kind:'Lecture'|'Tutorial'|'Lab'|'Other'})=>boolean
   onAddAssignment:(draft:{title:string;course:string;kind:'Assignment'|'Exam';dueDate:string;dueTime:string;details:string;priority:'Low'|'Normal'|'High'})=>boolean
-  onCreateGoal:(draft:{title:string;area:string;target:string})=>void
-  onCreateProject:(draft:{title:string;area:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done'})=>void
+  onCreateGoal:(draft:{title:string;area:string;target:string})=>boolean
+  onCreateProject:(draft:{title:string;area:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done'})=>boolean
 }
 const today=()=>{const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
 function text(value:unknown){return typeof value==='string'?value.trim():''}
@@ -76,11 +76,11 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
   }else if(action.type==='create_goal'){
    const title=text(d.title)||action.title,area=text(d.area)||'Character',target=text(d.target)
    if(!title||!target){setError('A goal needs a clear title and a measurable target.');return}
-   onCreateGoal({title,area,target})
+   if(!onCreateGoal({title,area,target})){setError('A goal with that title already exists.');return}
   }else if(action.type==='create_project'){
    const title=text(d.title)||action.title,area=text(d.area)||'Agency',context=text(d.context),next=text(d.next),status=text(d.status)
    if(!title||!next){setError('A project needs a title and a clear next step.');return}
-   onCreateProject({title,area,context,next,status:status==='Active'||status==='Paused'||status==='Done'?status:'Planning'})
+   if(!onCreateProject({title,area,context,next,status:status==='Active'||status==='Paused'||status==='Done'?status:'Planning'})){setError('A project with that title already exists.');return}
   }else{setError('That action is not enabled yet. I can still help you plan it.');return}
   setPending(v=>v.filter(x=>x!==action));setError('')
   setMessages(v=>[...v,{role:'assistant',content:'Added to your FORMA workspace. Your normal cloud sync will now save the change.'}])
