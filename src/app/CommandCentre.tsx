@@ -34,6 +34,7 @@ type Props = {
   resources: Resource[]
   goals: Goal[]
   study: Study[]
+  today: string
   onCreateTask: () => void
   onCreateNote: () => void
   onCreateResource: () => void
@@ -103,6 +104,12 @@ export default function CommandCentre(props: Props) {
           </Command.Group>
 
           <Command.Group heading="Execute">
+            <Command.Item value="today plan agenda schedule open today's planner" onSelect={() => run(() => props.onSelectTask(props.today))}>
+              <span className="forma-command-icon">◷</span><span><b>Open today’s plan</b><small>Jump straight to today’s commitments</small></span><kbd>Today</kbd>
+            </Command.Item>
+            {props.tasks.some(task=>!task.done&&task.date<props.today)&&<Command.Item value="overdue late unfinished tasks review reschedule" onSelect={() => run(() => props.onSelectTask(props.tasks.filter(task=>!task.done&&task.date<props.today).sort((a,b)=>a.date.localeCompare(b.date))[0].date))}>
+              <span className="forma-command-icon">!</span><span><b>Review overdue work</b><small>{props.tasks.filter(task=>!task.done&&task.date<props.today).length} unfinished items need a decision</small></span>
+            </Command.Item>}
             <Command.Item value="focus start deep work concentration timer session" onSelect={() => run(() => props.onNavigate('Focus Room'))}>
               <span className="forma-command-icon">◉</span><span><b>Enter Focus Room</b><small>Start a dedicated deep-work session</small></span><kbd>⌘⇧F</kbd>
             </Command.Item>
