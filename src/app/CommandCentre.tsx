@@ -104,7 +104,7 @@ export default function CommandCentre(props: Props) {
 
           <Command.Group heading="Execute">
             <Command.Item value="focus start deep work concentration timer session" onSelect={() => run(() => props.onNavigate('Focus Room'))}>
-              <span className="forma-command-icon">◉</span><span><b>Enter Focus Room</b><small>Start a dedicated deep-work session</small></span><kbd>F</kbd>
+              <span className="forma-command-icon">◉</span><span><b>Enter Focus Room</b><small>Start a dedicated deep-work session</small></span><kbd>⌘⇧F</kbd>
             </Command.Item>
             <Command.Item value="today dashboard home daily command centre" onSelect={() => run(() => props.onNavigate('Home'))}>
               <span className="forma-command-icon">⌂</span><span><b>Return to Today</b><small>See the daily command centre</small></span>
