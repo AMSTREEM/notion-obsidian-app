@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react'
-import { SECTORS, type KnightfallWorkspace, type SectorId, type TaskPriority } from '../../knightfall'
+import { useState } from 'react'
+import { SECTORS, type KnightfallWorkspace, type SectorId } from '../../knightfall'
 
 type Props={workspace:KnightfallWorkspace;setWorkspace:React.Dispatch<React.SetStateAction<KnightfallWorkspace>>;navigate:(view:string,sectorId?:SectorId)=>void}
 const dateKey=(d:Date)=>{const y=d.getFullYear(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return y+'-'+m+'-'+day}
@@ -61,7 +61,7 @@ function AfterAction({workspace,setWorkspace}:{workspace:KnightfallWorkspace;set
  return <Panel eyebrow="DEBRIEF // DAILY RECORD" title="After-action log" action={<span className="kf-module-count">AUTO-SAVE</span>}><div className="kf-aar-form"><label>PRIMARY OBJECTIVE<input value={values.highlight} onChange={e=>save('highlight',e.target.value)} placeholder="What mattered most today?"/></label><label>FRICTION ENCOUNTERED<textarea rows={2} value={values.lesson} onChange={e=>save('lesson',e.target.value)} placeholder="What created resistance or slowed progress?"/></label><label>TACTICAL ADJUSTMENT<textarea rows={2} value={values.adjustment} onChange={e=>save('adjustment',e.target.value)} placeholder="What will change tomorrow?"/></label></div></Panel>
 }
 export default function CommandBridge({workspace,setWorkspace,navigate}:Props) {
- const today=todayKey(),overdue=workspace.tasks.filter(t=>!t.completed&&t.dueDate<today),completedTasks=workspace.tasks.filter(t=>t.completed&&t.dueDate===today).length,habits=workspace.habits.filter(h=>h.active),completedHabits=workspace.habitLogs.filter(l=>l.date===today&&l.completed&&habits.some(h=>h.id===l.habitId)).length,total=completedTasks+habits.length,readiness=total?Math.round((completedTasks+completedHabits)/total*100):0
+ const today=todayKey(),overdue=workspace.tasks.filter(t=>!t.completed&&t.dueDate<today),todayTasks=workspace.tasks.filter(t=>t.dueDate===today),completedTasks=todayTasks.filter(t=>t.completed).length,habits=workspace.habits.filter(h=>h.active),completedHabits=workspace.habitLogs.filter(l=>l.date===today&&l.completed&&habits.some(h=>h.id===l.habitId)).length,total=todayTasks.length+habits.length,readiness=total?Math.round((completedTasks+completedHabits)/total*100):0
  const moveAll=()=>setWorkspace(w=>({...w,tasks:w.tasks.map(t=>!t.completed&&t.dueDate<today?{...t,dueDate:today}:t)}))
  return <div className="kf-command-bridge"><section className="kf-readiness"><div><span className="kf-eyebrow">DAILY READINESS // LIVE</span><b>{readiness}%</b><small>{completedTasks} TASKS + {completedHabits}/{habits.length} HABITS COMPLETE</small></div><div className="kf-readiness-track"><i style={{width:readiness+'%'}}/></div></section>
  {overdue.length>0&&<div className="kf-overdue-strip"><div><b>OVERDUE DIRECTIVES</b><span>{overdue.length} unresolved orders require reassignment</span></div><button onClick={moveAll}>MOVE ALL TO TODAY ↗</button></div>}
