@@ -189,3 +189,25 @@
  .forma-v3[data-theme="mustafar"] .fh-life-field-intro {grid-column:auto}
  .forma-v3[data-theme="mustafar"] .fh-life-field-visual {max-width:230px}
 }
+
+
+/* PHASE 07 — explainable cross-system intelligence, surfaced in the daily briefing */
+.forma-v3[data-theme="mustafar"] .kn-intelligence-brief{display:grid;gap:13px;margin:28px 0;padding:20px 22px;border:1px solid var(--kn-rule);border-radius:9px;background:linear-gradient(145deg,#130e0a,#090604)}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>header{display:flex;align-items:end;justify-content:space-between;gap:18px}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>header h2{margin:6px 0 4px;color:#f2e9e0;font-size:clamp(19px,2.1vw,26px);letter-spacing:-.05em}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>header p{margin:0;color:#a99686;font-size:10px}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>header>button{display:flex;align-items:center;gap:6px;padding:8px 0;border:0;background:none;color:#df9166;font-size:9px;white-space:nowrap}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signals{display:grid;gap:0;border-top:1px solid #ffffff12}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:start;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-index{padding-top:2px;color:#9a7762;font:9px var(--fi-font-mono,monospace)}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal>div{display:grid;gap:5px;min-width:0}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal>div>small{color:#c1825d;font:7px var(--fi-font-mono,monospace);letter-spacing:.12em}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal>div>b{color:#f0e6dc;font-size:12px;font-weight:650}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal>div>p{margin:0;color:#b5a394;font-size:10px;line-height:1.55}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-evidence{color:#8e7b6c;font-size:8px;line-height:1.5}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal>button{display:flex;align-items:center;gap:5px;align-self:center;padding:7px 0 7px 10px;border:0;background:none;color:#e99a6c;font-size:9px;white-space:nowrap}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-signal.priority-high .kn-intelligence-index{color:#f0a071}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-clear{display:flex;align-items:center;gap:10px;padding:15px;border:1px solid #ffffff12;color:#b9a795;font-size:10px;line-height:1.6}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-clear svg{flex:0 0 auto;color:#df9166}
+.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>footer{display:flex;justify-content:space-between;gap:10px;color:#88776a;font:7px var(--fi-font-mono,monospace);letter-spacing:.1em}
+@media(max-width:680px){.forma-v3[data-theme="mustafar"] .kn-intelligence-brief{padding:15px}.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>header{align-items:flex-start;flex-direction:column;gap:6px}.forma-v3[data-theme="mustafar"] .kn-intelligence-signal{grid-template-columns:22px minmax(0,1fr);gap:8px}.forma-v3[data-theme="mustafar"] .kn-intelligence-signal>button{grid-column:2;justify-self:start;padding:2px 0}.forma-v3[data-theme="mustafar"] .kn-intelligence-brief>footer{flex-direction:column;gap:5px}}
