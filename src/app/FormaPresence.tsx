@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { addForceMemory, emptyForceMemoryStore, parseForceMemoryStore, type ForceMemoryCategory } from '../lib/force-memory'
 import { Activity, Check, Command, LoaderCircle, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
 import '../styles/forma-presence.css'
 import ForceMemoryPanel from './ForceMemoryPanel'
@@ -7,6 +8,7 @@ type Course = { id:string; name:string; code:string; lecturer:string; credits:st
 type Action = { type:string; title:string; details:Record<string,unknown>; requiresConfirmation:boolean }
 type Evidence = {label:string;value:string;source:string}
 type Message = { role:'user'|'assistant'; content:string; evidence?:Evidence[] }
+type MemorySuggestion = { content:string; category:ForceMemoryCategory; confidence:number; importance:number; tags:string[]; sourceRef:string }
 type Props = {
   accessToken:string
   open:boolean
@@ -35,6 +37,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState('')
  const [view,setView]=useState<'presence'|'memory'>('presence')
+ const [memorySuggestions,setMemorySuggestions]=useState<MemorySuggestion[]>([])
  async function send(){
   const prompt=input.trim()
   if(!prompt||busy)return
@@ -52,8 +55,25 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    const grounded=Array.isArray(result.evidence)?result.evidence.filter((item:unknown)=>item&&typeof item==='object'&&typeof (item as Evidence).label==='string'&&typeof (item as Evidence).value==='string'&&typeof (item as Evidence).source==='string').slice(0,8) as Evidence[]:[]
    setMessages(v=>[...v,{role:'assistant',content:result.reply||'I could not form a reliable answer.',evidence:grounded}])
    if(Array.isArray(result.actions)&&result.actions.length)setPending(v=>[...v,...result.actions])
+   if(Array.isArray(result.memorySuggestions)&&result.memorySuggestions.length)setMemorySuggestions(v=>[...v,...result.memorySuggestions.filter((item:unknown)=>item&&typeof item==='object'&&typeof (item as MemorySuggestion).content==='string'&&typeof (item as MemorySuggestion).category==='string')])
   }catch(e){setError(e instanceof Error?e.message:'Something went wrong. Try again.')}
   finally{setBusy(false)}
+ }
+ function approveMemory(item:MemorySuggestion){
+  try{
+   const raw=localStorage.getItem('forma.force.memory')
+   const store=raw?parseForceMemoryStore(JSON.parse(raw)):emptyForceMemoryStore()
+   const now=new Date().toISOString()
+   const next=addForceMemory(store,{
+    id:crypto.randomUUID(),content:item.content,category:item.category,source:'conversation',
+    sourceRef:item.sourceRef,confidence:item.confidence,importance:Math.max(1,Math.min(5,Math.round(item.importance))) as 1|2|3|4|5,
+    createdAt:now,updatedAt:now,status:'active',tags:item.tags||[],relatedIds:[],
+   },now)
+   localStorage.setItem('forma.force.memory',JSON.stringify(next))
+   window.dispatchEvent(new Event('forma:local-change'))
+   setMemorySuggestions(v=>v.filter(x=>x!==item))
+   setMessages(v=>[...v,{role:'assistant',content:'I will carry this forward. The memory has been added to your private workspace.'}])
+  }catch{setError('I could not save that memory. Your existing records have been left untouched.')}
  }
  function execute(action:Action){
   const d=action.details||{}
@@ -101,6 +121,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    <div className="forma-presence-context"><ShieldCheck size={15}/><span>Private workspace context is used to answer your request. Changes require your approval.</span></div>
    <nav className="forma-presence-tabs" aria-label="Force sections"><button className={view==='presence'?'active':''} onClick={()=>setView('presence')}>The Force</button><button className={view==='memory'?'active':''} onClick={()=>setView('memory')}>Memory</button></nav>
    {view==='presence'?<><div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p>{m.evidence?.length?<div className="forma-presence-evidence"><span>WORKSPACE EVIDENCE</span>{m.evidence.map((item,j)=><div key={j}><b>{item.label}</b><strong>{item.value}</strong><small>{item.source}</small></div>)}</div>:null}</article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
+   {memorySuggestions.length>0&&<section className="forma-presence-actions forma-memory-suggestions"><div className="forma-presence-actions-title"><span>MEMORY / SUGGESTED</span><small>Nothing is saved without your approval</small></div>{memorySuggestions.map((item,i)=><article className="forma-presence-action" key={i}><div><b>{item.category.replaceAll('_',' ')}</b><p className="forma-presence-action-summary">{item.content}</p><small>Confidence {Math.round(item.confidence*100)}% · Importance {item.importance}/5</small></div><button onClick={()=>approveMemory(item)}><Check size={14}/> Remember</button><button className="dismiss" onClick={()=>setMemorySuggestions(v=>v.filter(x=>x!==item))}>Dismiss</button></article>)}</section>}
    {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small>{actionSummary(a)&&<p className="forma-presence-action-summary">{actionSummary(a)}</p>}</div><button onClick={()=>execute(a)}><Check size={14}/> Approve &amp; save</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
    {error&&<div className="forma-presence-error" role="alert">{error}</div>}
    <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask for advice or give FORMA a command…" rows={2}/><button disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button><small><Command size={11}/> Enter to send · Shift + Enter for a new line</small></form>
