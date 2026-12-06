@@ -127,7 +127,36 @@ function buildAssociativeMemoryContext(payload: Record<string, unknown>, query: 
 }
 
 
-function buildSituationalAwarenessContext(payload: Record<string, unknown>, now = new Date()) {
+
+
+function buildRecurringMemoryContext(payload: Record<string, unknown>) {
+  const raw = payload["forma.force.memory"];
+  if (!raw || typeof raw !== "object" || !Array.isArray((raw as Record<string, unknown>).records)) return "";
+  const records = ((raw as {records: unknown[]}).records).filter((item): item is Record<string, unknown> =>
+    Boolean(item) && typeof item === "object" && (item as Record<string, unknown>).status === "active" &&
+    typeof (item as Record<string, unknown>).id === "string" && typeof (item as Record<string, unknown>).updatedAt === "string");
+  const themes = new Map<string, {ids: string[]; days: Set<string>}>();
+  for (const item of records) {
+    const day = String(item.updatedAt).slice(0,10);
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day) || !Array.isArray(item.tags)) continue;
+    for (const tag of item.tags) {
+      if (typeof tag !== "string" || !tag.trim()) continue;
+      const key = tag.trim().toLocaleLowerCase();
+      const entry = themes.get(key) ?? {ids: [], days: new Set<string>()};
+      if (!entry.ids.includes(String(item.id))) entry.ids.push(String(item.id));
+      entry.days.add(day);
+      themes.set(key, entry);
+    }
+  }
+  const recurring = [...themes.entries()].filter(([,value]) => value.ids.length >= 2 && value.days.size >= 2)
+    .map(([tag,value]) => ({tag,recordCount:value.ids.length,dateCount:value.days.size,firstSeen:[...value.days].sort()[0],lastSeen:[...value.days].sort().at(-1)}))
+    .sort((a,b)=>b.recordCount-a.recordCount).slice(0,8);
+  if (!recurring.length) return "";
+  return "Recurring themes from separately dated active personal memories (recorded themes, not proof of behaviour):\\n" +
+    JSON.stringify(recurring) +
+    "\\nUse cautious language such as 'you have recorded this theme repeatedly'. Do not infer success, failure, motivation or personality from tag frequency.";
+}
+\nfunction buildSituationalAwarenessContext(payload: Record<string, unknown>, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
   const date14 = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const arrayAt = (key: string) => Array.isArray(payload[key])
@@ -339,12 +368,12 @@ Deno.serve(async (request: Request) => {
     if (assistantWorkspaceText.length > 120000) return jsonResponse({ error: "Your workspace and memory context are too large for this request." }, 413);
 
     const associativeMemoryContext = buildAssociativeMemoryContext(assistantPayload, message);
-    const situationalAwarenessContext = buildSituationalAwarenessContext(state.payload as Record<string, unknown>);
+    const recurringMemoryContext = buildRecurringMemoryContext(assistantPayload);\n    const situationalAwarenessContext = buildSituationalAwarenessContext(state.payload as Record<string, unknown>);
 
     const messages = [
       { role: "system", content: systemPrompt },
       { role: "system", content: `Authenticated workspace snapshot (version ${state.version}):\n${assistantWorkspaceText}` },
-      ...(associativeMemoryContext ? [{ role: "system", content: associativeMemoryContext }] : []),
+      ...(associativeMemoryContext ? [{ role: "system", content: associativeMemoryContext }] : []),\n      ...(recurringMemoryContext ? [{ role: "system", content: recurringMemoryContext }] : []),
       ...(situationalAwarenessContext ? [{ role: "system", content: situationalAwarenessContext }] : []),
       ...conversation,
       { role: "user", content: message },
