@@ -11,7 +11,7 @@ const groups = [
  {title:'LIFE EXECUTION',items:['Tasks','Projects','Goals','Habit Matrix','Treasury']},
  {title:'SECOND BRAIN',items:['Notes','Resources & Links','Books & Courses','AI Prompts','Resonance','Archive']},
 ]
-const quick:[string,CaptureKind|'CHAMBER'][]=[['+ TASK','TASK'],['+ INTEL','INTEL'],['+ GOAL','GOAL'],['+ TXN','TXN'],['+ BOOK','BOOK'],['CHAMBER','CHAMBER']]
+const quick:[string,CaptureKind|'CHAMBER'|'BOOK'][]=[['+ TASK','TASK'],['+ INTEL','INTEL'],['+ GOAL','GOAL'],['+ TXN','TXN'],['+ BOOK','BOOK'],['CHAMBER','CHAMBER']]
 export default function KnightfallShell({onSignOut}:{onSignOut:()=>void}) {
  const [workspace,setWorkspace]=useState<KnightfallWorkspace>(()=>loadWorkspace())
  const [view,setView]=useState('Command Bridge'),[sector,setSector]=useState<SectorId|null>(null)
