@@ -1,6 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addForceMemory, emptyForceMemoryStore, parseForceMemoryStore, type ForceMemoryCategory } from '../lib/force-memory'
-import { Activity, Check, Command, LoaderCircle, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
+import { Activity, Check, Command, LoaderCircle, Mic, MicOff, Send, ShieldCheck, Sparkles, Volume2, VolumeX, X } from 'lucide-react'
 import '../styles/forma-presence.css'
 import ForceMemoryPanel from './ForceMemoryPanel'
 
@@ -9,6 +9,9 @@ type Action = { type:string; title:string; details:Record<string,unknown>; requi
 type Evidence = {label:string;value:string;source:string}
 type Message = { role:'user'|'assistant'; content:string; evidence?:Evidence[] }
 type MemorySuggestion = { content:string; category:ForceMemoryCategory; confidence:number; importance:number; tags:string[]; sourceRef:string }
+type SpeechResultEvent = { results:ArrayLike<ArrayLike<{transcript:string}>> }
+type SpeechRecognizer = { lang:string; interimResults:boolean; onresult:((event:SpeechResultEvent)=>void)|null; onerror:((event:{error:string})=>void)|null; onend:(()=>void)|null; start:()=>void; stop:()=>void }
+type SpeechWindow = Window & { SpeechRecognition?:new()=>SpeechRecognizer; webkitSpeechRecognition?:new()=>SpeechRecognizer }
 type Props = {
   accessToken:string
   open:boolean
@@ -38,6 +41,29 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
  const [error,setError]=useState('')
  const [view,setView]=useState<'presence'|'memory'>('presence')
  const [memorySuggestions,setMemorySuggestions]=useState<MemorySuggestion[]>([])
+ const [listening,setListening]=useState(false)
+ const [voiceReplies,setVoiceReplies]=useState(false)
+ const recognitionRef=useRef<SpeechRecognizer|null>(null)
+ useEffect(()=>()=>{recognitionRef.current?.stop();if('speechSynthesis' in window)window.speechSynthesis.cancel()},[])
+ function toggleListening(){
+  if(listening){recognitionRef.current?.stop();setListening(false);return}
+  const speechWindow=window as SpeechWindow
+  const Speech=speechWindow.SpeechRecognition||speechWindow.webkitSpeechRecognition
+  if(!Speech){setError('Voice input is not supported in this browser. Try a Chromium-based browser with microphone access.');return}
+  try{
+   const recognition=new Speech();recognition.lang='en-NG';recognition.interimResults=false
+   recognition.onresult=event=>{const transcript=event.results[0]?.[0]?.transcript?.trim();if(transcript)setInput(transcript)}
+   recognition.onerror=event=>{setListening(false);setError(event.error==='not-allowed'?'Microphone permission was denied. Allow microphone access in your browser settings.':'Voice input stopped: '+event.error)}
+   recognition.onend=()=>setListening(false)
+   recognitionRef.current=recognition;setError('');setListening(true);recognition.start()
+  }catch{setListening(false);setError('Could not start voice input. Check microphone access and try again.')}
+ }
+ function speakReply(reply:string){
+  if(!voiceReplies||!('speechSynthesis' in window))return
+  window.speechSynthesis.cancel()
+  const utterance=new SpeechSynthesisUtterance(reply);utterance.lang='en-NG';utterance.rate=.96;utterance.pitch=.88
+  window.speechSynthesis.speak(utterance)
+ }
  async function send(){
   const prompt=input.trim()
   if(!prompt||busy)return
@@ -53,7 +79,9 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    const result=await response.json()
    if(!response.ok)throw new Error(result.error||'FORMA could not respond.')
    const grounded=Array.isArray(result.evidence)?result.evidence.filter((item:unknown)=>item&&typeof item==='object'&&typeof (item as Evidence).label==='string'&&typeof (item as Evidence).value==='string'&&typeof (item as Evidence).source==='string').slice(0,8) as Evidence[]:[]
-   setMessages(v=>[...v,{role:'assistant',content:result.reply||'I could not form a reliable answer.',evidence:grounded}])
+   const reply=result.reply||'I could not form a reliable answer.'
+   setMessages(v=>[...v,{role:'assistant',content:reply,evidence:grounded}])
+   speakReply(reply)
    if(Array.isArray(result.actions)&&result.actions.length)setPending(v=>[...v,...result.actions])
    if(Array.isArray(result.memorySuggestions)&&result.memorySuggestions.length)setMemorySuggestions(v=>[...v,...result.memorySuggestions.filter((item:unknown)=>item&&typeof item==='object'&&typeof (item as MemorySuggestion).content==='string'&&typeof (item as MemorySuggestion).category==='string')])
   }catch(e){setError(e instanceof Error?e.message:'Something went wrong. Try again.')}
@@ -125,7 +153,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    {memorySuggestions.length>0&&<section className="forma-presence-actions forma-memory-suggestions"><div className="forma-presence-actions-title"><span>MEMORY / SUGGESTED</span><small>Nothing is saved without your approval</small></div>{memorySuggestions.map((item,i)=><article className="forma-presence-action" key={i}><div><b>{item.category.replaceAll('_',' ')}</b><p className="forma-presence-action-summary">{item.content}</p><small>Confidence {Math.round(item.confidence*100)}% · Importance {item.importance}/5</small></div><button onClick={()=>approveMemory(item)}><Check size={14}/> Remember</button><button className="dismiss" onClick={()=>setMemorySuggestions(v=>v.filter(x=>x!==item))}>Dismiss</button></article>)}</section>}
    {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small>{actionSummary(a)&&<p className="forma-presence-action-summary">{actionSummary(a)}</p>}</div><button onClick={()=>execute(a)}><Check size={14}/> Approve &amp; save</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
    {error&&<div className="forma-presence-error" role="alert">{error}</div>}
-   <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask for advice or give FORMA a command…" rows={2}/><button disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button><small><Command size={11}/> Enter to send · Shift + Enter for a new line</small></form>
+   <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder={listening?"Listening… speak your command":"Ask for advice or give FORMA a command…"} rows={2}/><div className="forma-presence-voice-controls"><button type="button" className={listening?"voice-active":""} onClick={toggleListening} aria-label={listening?"Stop listening":"Start voice input"} title={listening?"Stop listening":"Speak to the Force"}>{listening?<MicOff size={17}/>:<Mic size={17}/>}</button><button type="button" className={voiceReplies?"voice-active":""} onClick={()=>{setVoiceReplies(v=>!v);if(voiceReplies&&"speechSynthesis" in window)window.speechSynthesis.cancel()}} aria-label={voiceReplies?"Turn spoken replies off":"Turn spoken replies on"} title={voiceReplies?"Spoken replies on":"Spoken replies off"}>{voiceReplies?<Volume2 size={17}/>:<VolumeX size={17}/>}</button><button type="submit" disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button></div><small><Command size={11}/> Enter to send · Shift + Enter for a new line · Mic to dictate</small></form>
    </>:<ForceMemoryPanel/>}
    <footer className="forma-presence-footer"><span><Activity size={13}/> POWER UNDER CONTROL</span><span>AI can be wrong. Review important advice.</span></footer>
   </section>
