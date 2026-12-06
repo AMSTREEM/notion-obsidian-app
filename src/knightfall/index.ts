@@ -1,1 +1,3 @@
-export * from './model'\nexport * from './seed'\nexport * from './storage'\n
+export * from './model'
+export * from './seed'
+export * from './storage'
