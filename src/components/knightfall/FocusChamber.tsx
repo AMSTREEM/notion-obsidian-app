@@ -1,9 +1,10 @@
 import { useEffect,useMemo,useState } from 'react'
 import type { KnightfallWorkspace } from '../../knightfall'
 type Props={workspace:KnightfallWorkspace;setWorkspace:React.Dispatch<React.SetStateAction<KnightfallWorkspace>>}
-const today=()=>{const d=new Date(),m=String(d.getMonth()+1).padStart(2,'0'),day=String(d.getDate()).padStart(2,'0');return d.getFullYear()+'-'+m+'-'+day}
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const rank={CRITICAL:0,HIGH:1,MEDIUM:2}
 export default function FocusChamber({workspace,setWorkspace}:Props) {
- const task=useMemo(()=>workspace.tasks.filter(t=>!t.completed).sort((a,b)=>({CRITICAL:0,HIGH:1,MEDIUM:2}[a.priority]-({CRITICAL:0,HIGH:1,MEDIUM:2}[b.priority])||a.dueDate.localeCompare(b.dueDate))[0],[workspace.tasks])
+ const task=useMemo(()=>workspace.tasks.filter(t=>!t.completed).sort((a,b)=>rank[a.priority]-rank[b.priority]||a.dueDate.localeCompare(b.dueDate))[0],[workspace.tasks])
  const [duration,setDuration]=useState(25),[seconds,setSeconds]=useState(1500),[running,setRunning]=useState(false)
  useEffect(()=>{if(!running)return;const id=window.setInterval(()=>setSeconds(s=>{if(s<=1){setRunning(false);return 0}return s-1}),1000);return()=>window.clearInterval(id)},[running])
  const select=(n:number)=>{setDuration(n);setSeconds(n*60);setRunning(false)}
