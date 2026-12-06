@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest'
 import HomeDashboard from './HomeDashboard'
 
 const props:ComponentProps<typeof HomeDashboard>={
+ insights:[],
  today:'2026-12-04',
  tasks:[{id:'t1',title:'Finish research notes',area:'Learning',date:'2026-12-04',done:false,priority:'High'},{id:'t2',title:'Review weekly plan',area:'Personal',date:'2026-12-05',done:false,priority:'Normal'},{id:'t3',title:'Completed action',area:'Personal',date:'2026-12-04',done:true,priority:'Low'}],
  goals:[{id:'g1',title:'Complete semester',area:'Learning',target:'',done:false}],
