@@ -2853,3 +2853,43 @@ html[data-forma-theme="dark-knight"] .forma-v3 :is(.v3-nav.active,.v3-top-action
   width:100vw!important;height:100vh!important;display:block!important;
  }
 }
+
+
+/* Phase 09 — consistent touch targets and system motion preferences. */
+.forma-v3 button,
+.forma-v3 a,
+.forma-v3 input,
+.forma-v3 select,
+.forma-v3 textarea{
+ -webkit-tap-highlight-color:transparent;
+}
+.forma-v3 button,
+.forma-v3 a{
+ touch-action:manipulation;
+}
+@media(max-width:700px){
+ html[data-forma-theme] .forma-v3 .v3-nav{
+  min-height:44px!important;height:44px!important;
+ }
+ html[data-forma-theme] .forma-v3 .v3-sidebar{
+  padding-bottom:calc(24px + env(safe-area-inset-bottom))!important;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ *,
+ *::before,
+ *::after{
+  scroll-behavior:auto!important;
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  transition-duration:.01ms!important;
+ }
+ .forma-v3 .v3-sidebar,
+ .forma-v3 .v3-sidebar-backdrop,
+ .forma-command-overlay,
+ .forma-command-dialog{
+  animation:none!important;
+  transition:none!important;
+ }
+}
