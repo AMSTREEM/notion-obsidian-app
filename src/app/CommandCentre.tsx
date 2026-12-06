@@ -84,13 +84,13 @@ export default function CommandCentre(props: Props) {
 
           <Command.Group heading="Create something">
             <Command.Item value="create task new task planner" onSelect={() => run(props.onCreateTask)}>
-              <span className="forma-command-icon">＋</span><span><b>New task</b><small>Add a commitment to your planner</small></span><kbd>T</kbd>
+              <span className="forma-command-icon">＋</span><span><b>New task</b><small>Add a commitment to your planner</small></span><kbd>⌥⇧T</kbd>
             </Command.Item>
             <Command.Item value="create note idea thought second brain" onSelect={() => run(props.onCreateNote)}>
-              <span className="forma-command-icon">✳</span><span><b>New note</b><small>Capture an idea in your knowledge library</small></span><kbd>N</kbd>
+              <span className="forma-command-icon">✳</span><span><b>New note</b><small>Capture an idea in your knowledge library</small></span><kbd>⌥⇧N</kbd>
             </Command.Item>
             <Command.Item value="save resource link article book" onSelect={() => run(props.onCreateResource)}>
-              <span className="forma-command-icon">↗</span><span><b>Save a resource</b><small>Keep a useful reference for later</small></span><kbd>R</kbd>
+              <span className="forma-command-icon">↗</span><span><b>Save a resource</b><small>Keep a useful reference for later</small></span><kbd>⌥⇧R</kbd>
             </Command.Item>
             <Command.Item value="create project new project workroom" onSelect={() => run(props.onCreateProject)}>
               <span className="forma-command-icon">◇</span><span><b>New project</b><small>Start a project with a clear next step</small></span>
