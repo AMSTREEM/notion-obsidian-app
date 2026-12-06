@@ -126,6 +126,20 @@ describe('buildPersonalInsights',()=>{
   })
   expect(result.some(item=>item.id==='budget-pressure')).toBe(false)
  })
+
+ it('compares equal seven-day windows before calling a practice rhythm change',()=>{
+  const result=buildPersonalInsights({...base,
+   habits:[{id:'h',title:'Memorise',days:['2026-11-24','2026-11-25','2026-11-26','2026-11-27','2026-12-01','2026-12-02','2026-12-03']}]
+  })
+  const rhythm=result.find(item=>item.id==='practice-rhythm-shift')
+  expect(rhythm?.title).toContain('becoming more frequent')
+  expect(rhythm?.evidence).toContain('4 from 2026-11-28 to 2026-12-04')
+  expect(rhythm?.evidence).toContain('3 from 2026-11-21 to 2026-11-27')
+ })
+ it('does not infer a practice trend from sparse records',()=>{
+  const result=buildPersonalInsights({...base,habits:[{id:'h',title:'Read',days:['2026-12-03']}]})
+  expect(result.some(item=>item.id==='practice-rhythm-shift')).toBe(false)
+ })
  it('returns no invented recommendations when there is no evidence',()=>{
   expect(buildPersonalInsights(base)).toEqual([])
  })
