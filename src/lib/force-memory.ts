@@ -143,7 +143,7 @@ export function deleteForceMemory(store: ForceMemoryStore, id: string, now = new
 }
 
 export function searchForceMemory(store: ForceMemoryStore, query: string, limit = 12): ForceMemoryRecord[] {
-  const terms = query.toLocaleLowerCase().split(/\\s+/).filter(Boolean)
+  const terms = query.toLocaleLowerCase().split(/\s+/).filter(Boolean)
   return store.records.filter(item => item.status === 'active')
     .map(item => {
       const haystack = [item.content, item.category, ...item.tags].join(' ').toLocaleLowerCase()
