@@ -3,7 +3,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react
 import type { FormEvent } from 'react'
 import { createClient } from '@supabase/supabase-js'
 import type { Session, User } from '@supabase/supabase-js'
-import App from './App'
+import KnightfallShell from './KnightfallShell'
 
 const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
@@ -417,5 +417,5 @@ export default function CloudApp() {
     </div><div className="cloud-private">PRIVATE BY DEFAULT <i/> BUILT AROUND YOUR LIFE</div>
   </section></div>
   if (!workspaceReady) return <div className="cloud-loading">FORMA <span>{message || 'Preparing your private workspace…'}</span></div>
-  return <App accountEmail={session.user.email ?? ''} accessToken={session.access_token} syncState={syncState} hasConflict={hasConflict} onReloadCloud={reloadCloudVersion} onDownloadLocalCopy={downloadLocalCopy} onSignOut={() => { void supabase.auth.signOut() }} />
+  return <KnightfallShell onSignOut={() => { void supabase.auth.signOut() }} />
 }
