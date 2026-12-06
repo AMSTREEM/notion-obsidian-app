@@ -43,10 +43,19 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  const todayTasks=tasks.filter(t=>t.date===today), completion=todayTasks.length?Math.round(todayTasks.filter(t=>t.done).length/todayTasks.length*100):0
  return <motion.div className="forma-home-desk" initial={reduceMotion?false:{opacity:0,y:8}} animate={{opacity:1,y:0}} transition={{duration:reduceMotion?0:.24,ease:"easeOut"}}>
   <header className="fh-welcome fh-welcome-command">
-   <div className="fh-welcome-copy"><span className="fh-eyebrow">FORMA / PERSONAL COMMAND CENTRE</span><h1>Welcome, <em>Amstreem.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Deen → Physique → Wealth → University</p><small>POWER UNDER CONTROL / SIX PILLARS · ONE DIRECTION</small></div>
+   <div className="fh-welcome-copy"><span className="fh-eyebrow">KNIGHTFALL / PERSONAL COMMAND CENTRE</span><h1>Your life, <em>in command.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Deen → Physique → Wealth → University</p><small>DISCIPLINE / PURPOSE / EXECUTION</small></div>
    <div className="fh-welcome-actions"><button className="fh-presence-launch" onClick={()=>onPresence?.()}><Sparkles size={16}/> Speak with Presence <span>↗</span></button><button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button></div>
    <LifeField />
   </header>
+  <nav className="kn-four-c" aria-label="The four C workflow">
+   <div className="kn-four-c-heading"><span className="fh-eyebrow">THE OPERATING CYCLE / 4C</span><small>FROM RAW INPUT TO MEANINGFUL OUTPUT</small></div>
+   <div className="kn-four-c-grid">
+    <button type="button" onClick={onCapture}><span className="kn-four-c-index">01 / INTAKE</span><b>Capture</b><small>Get it out of your head.</small><ArrowUpRight size={15}/></button>
+    <button type="button" onClick={()=>onNavigate('Second Brain')}><span className="kn-four-c-index">02 / DECISION</span><b>Clarify</b><small>Decide what it means.</small><ArrowUpRight size={15}/></button>
+    <button type="button" onClick={()=>onNavigate('Growth')}><span className="kn-four-c-index">03 / CONTEXT</span><b>Connect</b><small>Link it to what matters.</small><ArrowUpRight size={15}/></button>
+    <button type="button" onClick={()=>onNavigate('Workroom')}><span className="kn-four-c-index">04 / OUTPUT</span><b>Create</b><small>Turn intent into action.</small><ArrowUpRight size={15}/></button>
+   </div>
+  </nav>
   <section className="fh-signal-line" aria-label="Daily status">
    <div><span>OPEN THIS WEEK</span><b>{String(weekCount).padStart(2,'0')}</b></div>
    <div><span>PRACTICES COMPLETED</span><b>{todayHabits.length}<i> / {habits.length}</i></b></div>
@@ -56,7 +65,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
   </section>
   <section className="fh-force-entry" aria-label="The Force intelligence presence">
    <div className="fh-force-orbit" aria-hidden="true"><span className="fh-force-ring fh-force-ring-one"/><span className="fh-force-ring fh-force-ring-two"/><span className="fh-force-core"><i/></span><span className="fh-force-spark fh-force-spark-one"/><span className="fh-force-spark fh-force-spark-two"/></div>
-   <div className="fh-force-copy"><span className="fh-eyebrow">THE FORCE / PERSONAL INTELLIGENCE</span><h2>Not another assistant.<br/><em>A presence within your system.</em></h2><p>Your memories, commitments and direction belong together. Open the Force to think, question, plan and act across FORMA.</p><div className="fh-force-capabilities"><span>REMEMBERS</span><i/><span>CONNECTS</span><i/><span>GUIDES</span></div></div>
+   <div className="fh-force-copy"><span className="fh-eyebrow">KNIGHTFALL / PERSONAL INTELLIGENCE</span><h2>Not another assistant.<br/><em>A presence within your system.</em></h2><p>Your memories, commitments and direction belong together. Use your connected system to think clearly, plan deliberately and turn decisions into action.</p><div className="fh-force-capabilities"><span>REMEMBERS</span><i/><span>CONNECTS</span><i/><span>GUIDES</span></div></div>
    <button type="button" className="fh-force-open" onClick={()=>onPresence?.()}><Sparkles size={15}/> Enter the Force <ArrowUpRight size={14}/></button>
   </section>
   <nav className="fh-pillars" aria-label="Your six life pillars">
