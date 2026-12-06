@@ -32,6 +32,7 @@ import './styles/cinematic-rich-layer.css'
 import './styles/forma-force-interface.css'
 import './styles/forma-knightfall-interface.css'
 import './styles/forma-knightfall-atmosphere.css'
+import './styles/forma-fallen-temple.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
