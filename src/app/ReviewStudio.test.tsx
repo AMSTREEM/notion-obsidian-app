@@ -13,8 +13,8 @@ const snapshot:ComponentProps<typeof ReviewStudio>['snapshot']={
 }
 const props:ComponentProps<typeof ReviewStudio>={
  snapshot,period:'Week',onPeriodChange:()=>{},records:[],
- legacy:{wins:'A useful win',lessons:'A useful lesson',next:'Plan the next move'},
- onSave:()=>{},onCreateTask:()=>{},onCreateNote:()=>{}
+ draft:{wins:'A useful win',lessons:'A useful lesson',next:'Plan the next move'},
+ onDraftChange:()=>{},onSave:()=>{},onCreateTask:()=>{},onCreateNote:()=>{}
 }
 describe('ReviewStudio',()=>{
  it('shows evidence metrics and reflection prompts',()=>{
