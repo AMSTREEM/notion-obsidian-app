@@ -64,6 +64,14 @@ const destinations = [
 export default function CommandCentre(props: Props) {
   const close = () => props.onOpenChange(false)
   const personalRecords=readPersonalRecords()
+  const nextOpenTask=[...props.tasks].filter(task=>!task.done).sort((a,b)=>{
+    const overdueA=a.date<props.today?0:1,overdueB=b.date<props.today?0:1
+    if(overdueA!==overdueB)return overdueA-overdueB
+    const dateOrder=a.date.localeCompare(b.date)
+    if(dateOrder!==0)return dateOrder
+    const priority:Record<string,number>={High:0,Normal:1,Low:2}
+    return (priority[a.priority]??1)-(priority[b.priority]??1)
+  })[0]
   const run = (action: () => void) => { action(); close() }
 
   return (
@@ -104,18 +112,8 @@ export default function CommandCentre(props: Props) {
           </Command.Group>
 
           <Command.Group heading="Execute">
-            {props.tasks.some(task=>!task.done)&&<Command.Item value="next task continue resume commitment priority due date" onSelect={() => run(() => {
-              const next=[...props.tasks].filter(task=>!task.done).sort((a,b)=>{
-                const overdueA=a.date<props.today?0:1,overdueB=b.date<props.today?0:1
-                if(overdueA!==overdueB)return overdueA-overdueB
-                const dateOrder=a.date.localeCompare(b.date)
-                if(dateOrder!==0)return dateOrder
-                const priority={High:0,Normal:1,Low:2}
-                return (priority[a.priority as keyof typeof priority]??1)-(priority[b.priority as keyof typeof priority]??1)
-              })[0]
-              if(next)props.onSelectTask(next.date)
-            })}>
-              <span className="forma-command-icon">↗</span><span><b>Open next commitment</b><small>{(()=>{const next=[...props.tasks].filter(task=>!task.done).sort((a,b)=>{const overdueA=a.date<props.today?0:1,overdueB=b.date<props.today?0:1;return overdueA-overdueB||a.date.localeCompare(b.date)||(a.priority==='High'?-1:0)-(b.priority==='High'?-1:0)})[0];return next?next.title+' · '+(next.date<props.today?'Overdue':next.date===props.today?'Today':next.date):'No open tasks'})()}</small></span>
+            {nextOpenTask&&<Command.Item value="next task continue resume commitment priority due date" onSelect={() => run(() => props.onSelectTask(nextOpenTask.date))}>
+              <span className="forma-command-icon">↗</span><span><b>Open next commitment</b><small>{nextOpenTask.title} · {nextOpenTask.date<props.today?'Overdue':nextOpenTask.date===props.today?'Today':nextOpenTask.date}</small></span>
             </Command.Item>}
             <Command.Item value="today plan agenda schedule open today's planner" onSelect={() => run(() => props.onSelectTask(props.today))}>
               <span className="forma-command-icon">◷</span><span><b>Open today’s plan</b><small>Jump straight to today’s commitments</small></span><kbd>Today</kbd>
