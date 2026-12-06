@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Activity, Check, Command, LoaderCircle, Send, ShieldCheck, Sparkles, X } from 'lucide-react'
 import '../styles/forma-presence.css'
+import ForceMemoryPanel from './ForceMemoryPanel'
 
 type Course = { id:string; name:string; code:string; lecturer:string; credits:string; colour:string }
 type Action = { type:string; title:string; details:Record<string,unknown>; requiresConfirmation:boolean }
@@ -33,6 +34,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
  const [pending,setPending]=useState<Action[]>([])
  const [busy,setBusy]=useState(false)
  const [error,setError]=useState('')
+ const [view,setView]=useState<'presence'|'memory'>('presence')
  async function send(){
   const prompt=input.trim()
   if(!prompt||busy)return
@@ -97,10 +99,12 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
   <section className="forma-presence-panel" role="dialog" aria-modal="true" aria-label="FORMA Presence">
    <header className="forma-presence-header"><div className="forma-presence-mark"><Sparkles size={18}/></div><div><span>FORMA / PERSONAL INTELLIGENCE</span><h2>Presence</h2><small><i/> Workspace-aware · Online</small></div><button onClick={()=>onOpenChange(false)} aria-label="Close"><X size={19}/></button></header>
    <div className="forma-presence-context"><ShieldCheck size={15}/><span>Private workspace context is used to answer your request. Changes require your approval.</span></div>
-   <div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p>{m.evidence?.length?<div className="forma-presence-evidence"><span>WORKSPACE EVIDENCE</span>{m.evidence.map((item,j)=><div key={j}><b>{item.label}</b><strong>{item.value}</strong><small>{item.source}</small></div>)}</div>:null}</article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
+   <nav className="forma-presence-tabs" aria-label="Force sections"><button className={view==='presence'?'active':''} onClick={()=>setView('presence')}>The Force</button><button className={view==='memory'?'active':''} onClick={()=>setView('memory')}>Memory</button></nav>
+   {view==='presence'?<><div className="forma-presence-messages">{messages.map((m,i)=><article key={i} className={'forma-presence-message '+m.role}><span>{m.role==='assistant'?'FORMA':'YOU'}</span><p>{m.content}</p>{m.evidence?.length?<div className="forma-presence-evidence"><span>WORKSPACE EVIDENCE</span>{m.evidence.map((item,j)=><div key={j}><b>{item.label}</b><strong>{item.value}</strong><small>{item.source}</small></div>)}</div>:null}</article>)}{busy&&<div className="forma-presence-thinking"><LoaderCircle size={16}/> Thinking across your workspace…</div>}</div>
    {pending.length>0&&<div className="forma-presence-actions"><div className="forma-presence-actions-title"><span>PROPOSED ACTIONS</span><small>Review before saving</small></div>{pending.map((a,i)=><article className="forma-presence-action" key={i}><div><b>{a.title}</b><small>{a.type.replaceAll('_',' ')}</small>{actionSummary(a)&&<p className="forma-presence-action-summary">{actionSummary(a)}</p>}</div><button onClick={()=>execute(a)}><Check size={14}/> Approve &amp; save</button><button className="dismiss" onClick={()=>setPending(v=>v.filter(x=>x!==a))}>Dismiss</button></article>)}</div>}
    {error&&<div className="forma-presence-error" role="alert">{error}</div>}
    <form className="forma-presence-composer" onSubmit={e=>{e.preventDefault();void send()}}><textarea value={input} onChange={e=>setInput(e.target.value)} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();void send()}}} placeholder="Ask for advice or give FORMA a command…" rows={2}/><button disabled={busy||!input.trim()} aria-label="Send message">{busy?<LoaderCircle size={17}/>:<Send size={17}/>}</button><small><Command size={11}/> Enter to send · Shift + Enter for a new line</small></form>
+   </>:<ForceMemoryPanel/>}
    <footer className="forma-presence-footer"><span><Activity size={13}/> POWER UNDER CONTROL</span><span>AI can be wrong. Review important advice.</span></footer>
   </section>
  </div>
