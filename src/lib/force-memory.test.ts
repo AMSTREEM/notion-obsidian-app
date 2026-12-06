@@ -1,0 +1,49 @@
+import { describe, expect, it } from 'vitest'
+import {
+  addForceMemory, correctForceMemory, deleteForceMemory, emptyForceMemoryStore,
+  parseForceMemoryStore, searchForceMemory, type ForceMemoryRecord,
+} from './force-memory'
+
+const memory = (id: string, content: string): ForceMemoryRecord => ({
+  id, content, category: 'principle', source: 'user_explicit', confidence: 1,
+  importance: 4, createdAt: '2026-12-06T00:00:00.000Z', updatedAt: '2026-12-06T00:00:00.000Z',
+  status: 'active', tags: ['discipline'], relatedIds: [],
+})
+
+describe('Force memory', () => {
+  it('starts with an empty versioned store', () => {
+    expect(emptyForceMemoryStore('now')).toEqual({ version: 1, updatedAt: 'now', records: [] })
+  })
+
+  it('sanitises unknown input and clamps confidence and importance', () => {
+    const parsed = parseForceMemoryStore({ records: [{
+      ...memory('a', 'A principle'), confidence: 4, importance: 9, tags: [' x ', 'x', 4],
+    }] })
+    expect(parsed.records[0].confidence).toBe(1)
+    expect(parsed.records[0].importance).toBe(5)
+    expect(parsed.records[0].tags).toEqual(['x'])
+  })
+
+  it('deduplicates equivalent active memories without losing provenance', () => {
+    const first = addForceMemory(emptyForceMemoryStore(), memory('a', 'Act with discipline'), 'one')
+    const next = addForceMemory(first, { ...memory('b', ' act with DISCIPLINE '), sourceRef: 'chat-2', importance: 5 }, 'two')
+    expect(next.records).toHaveLength(1)
+    expect(next.records[0].sourceRef).toBe('chat-2')
+    expect(next.records[0].importance).toBe(5)
+  })
+
+  it('preserves the previous version when a memory is corrected', () => {
+    const first = addForceMemory(emptyForceMemoryStore(), memory('a', 'Old principle'))
+    const corrected = correctForceMemory(first, 'a', memory('b', 'Corrected principle'), 'later')
+    expect(corrected.records.find(item => item.id === 'a')?.status).toBe('superseded')
+    expect(corrected.records[0].supersedesId).toBe('a')
+    expect(corrected.records[0].source).toBe('user_explicit')
+  })
+
+  it('deletes a memory and finds related active records', () => {
+    const first = addForceMemory(emptyForceMemoryStore(), memory('a', 'Discipline compounds'))
+    const second = addForceMemory(first, { ...memory('b', 'Protect deep work'), tags: ['focus'] })
+    expect(searchForceMemory(second, 'focus')).toHaveLength(1)
+    expect(deleteForceMemory(second, 'b').records.map(item => item.id)).toEqual(['a'])
+  })
+})
