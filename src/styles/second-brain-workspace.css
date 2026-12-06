@@ -94,3 +94,13 @@
 .sb-process-card>label{display:grid;gap:5px;color:var(--sb-muted);font-size:8px;font-weight:750;letter-spacing:.08em}
 .sb-process-card>label select{width:100%;padding:8px;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-ink);font:10px inherit}
 .sb-process-card>button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;border:1px solid var(--theme-accent);background:var(--theme-accent);color:white;font-size:9px;font-weight:700}
+
+
+/* Evidence-led suggestions: these are prompts, never automatic links. */
+.sb-suggestions{margin-top:12px;padding-top:12px;border-top:1px solid var(--sb-line)}
+.sb-suggestion{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--sb-line)}
+.sb-suggestion-open{display:grid;gap:3px;flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;color:var(--sb-ink)}
+.sb-suggestion-open span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+.sb-suggestion-open small{font-size:8px;color:var(--sb-muted);text-transform:uppercase;letter-spacing:.06em}
+.sb-suggestion-link{display:grid;place-items:center;width:27px;height:27px;flex:none;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-accent)}
+.sb-suggestion-link:hover{border-color:var(--theme-accent);background:color-mix(in srgb,var(--theme-accent) 9%,var(--sb-surface))}
