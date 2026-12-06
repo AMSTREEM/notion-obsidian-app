@@ -2,11 +2,11 @@ import {useState} from 'react'
 import {Check,ClipboardList,History,Plus,Save} from 'lucide-react'
 import type {ReviewPeriod,ReviewSnapshot} from '../lib/review-cycle'
 export type ReviewRecord={id:string;period:ReviewPeriod;start:string;end:string;savedAt:string;wins:string;lessons:string;next:string;snapshot:ReviewSnapshot}
-type Props={snapshot:ReviewSnapshot;period:ReviewPeriod;onPeriodChange:(period:ReviewPeriod)=>void;records:ReviewRecord[];legacy:{wins:string;lessons:string;next:string};onSave:(record:ReviewRecord)=>void;onCreateTask:(title:string)=>void;onCreateNote:(title:string,body:string)=>void}
+type Props={snapshot:ReviewSnapshot;period:ReviewPeriod;onPeriodChange:(period:ReviewPeriod)=>void;records:ReviewRecord[];draft:{wins:string;lessons:string;next:string};onDraftChange:(draft:{wins:string;lessons:string;next:string})=>void;onSave:(record:ReviewRecord)=>void;onCreateTask:(title:string)=>void;onCreateNote:(title:string,body:string)=>void}
 const dateLabel=(value:string)=>new Date(value+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})
 const money=(value:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(value)
-export default function ReviewStudio({snapshot,period,onPeriodChange,records,legacy,onSave,onCreateTask,onCreateNote}:Props){
- const [wins,setWins]=useState(legacy.wins),[lessons,setLessons]=useState(legacy.lessons),[next,setNext]=useState(legacy.next)
+export default function ReviewStudio({snapshot,period,onPeriodChange,records,draft,onDraftChange,onSave,onCreateTask,onCreateNote}:Props){
+ const {wins,lessons,next}=draft
  const [savedId,setSavedId]=useState(''),[expandedId,setExpandedId]=useState('')
  const save=()=>{
   if(!wins.trim()&&!lessons.trim()&&!next.trim())return
@@ -27,11 +27,11 @@ export default function ReviewStudio({snapshot,period,onPeriodChange,records,leg
    <div className="review-context-line"><span>{snapshot.activeProjects} active projects · {snapshot.completedProjects} completed</span><span>{snapshot.goalsReached} goals reached · {snapshot.goalsInProgress} still in progress</span><span>Net flow {money(snapshot.netFlow)}</span></div>
   </section>
   <section className="review-reflection">
-   <div className="review-reflection-title"><div><span className="ref-eyebrow">YOUR PRIVATE INTERPRETATION</span><h2>Turn activity into direction.</h2><p>Skip anything that does not feel useful. There is no perfect review.</p></div><span className="review-autosave-note">DRAFT IN THIS SESSION</span></div>
+   <div className="review-reflection-title"><div><span className="ref-eyebrow">YOUR PRIVATE INTERPRETATION</span><h2>Turn activity into direction.</h2><p>Skip anything that does not feel useful. There is no perfect review.</p></div><span className="review-autosave-note">DRAFT AUTOSAVED</span></div>
    <div className="review-prompts">
-    <label><span><i>01</i> What deserves to be remembered?</span><textarea value={wins} onChange={event=>setWins(event.target.value)} placeholder="A win, a moment of clarity, something you handled well…"/></label>
-    <label><span><i>02</i> What did this period teach you?</span><textarea value={lessons} onChange={event=>setLessons(event.target.value)} placeholder="A pattern you noticed. Something you would approach differently…"/></label>
-    <label><span><i>03</i> What is the next meaningful move?</span><textarea value={next} onChange={event=>setNext(event.target.value)} placeholder="One commitment worth carrying into the next period…"/></label>
+    <label><span><i>01</i> What deserves to be remembered?</span><textarea value={wins} onChange={event=>onDraftChange({...draft,wins:event.target.value})} placeholder="A win, a moment of clarity, something you handled well…"/></label>
+    <label><span><i>02</i> What did this period teach you?</span><textarea value={lessons} onChange={event=>onDraftChange({...draft,lessons:event.target.value})} placeholder="A pattern you noticed. Something you would approach differently…"/></label>
+    <label><span><i>03</i> What is the next meaningful move?</span><textarea value={next} onChange={event=>onDraftChange({...draft,next:event.target.value})} placeholder="One commitment worth carrying into the next period…"/></label>
    </div>
    <div className="review-save-row"><button type="button" className="ref-action-button" onClick={save} disabled={!wins.trim()&&!lessons.trim()&&!next.trim()}><Save size={15}/> SAVE THIS REVIEW</button>{savedId&&<span><Check size={14}/> Review saved</span>}{next.trim()&&<button type="button" className="review-carry-forward" onClick={()=>onCreateTask(next.trim())}><Plus size={14}/> Carry next move into Planner</button>}{lessons.trim()&&<button type="button" className="review-carry-forward" onClick={()=>onCreateNote('Review lesson · '+dateLabel(snapshot.end),lessons.trim())}><Plus size={14}/> Keep lesson in Second Brain</button>}</div>
   </section>
