@@ -155,3 +155,35 @@ export function searchForceMemory(store: ForceMemoryStore, query: string, limit 
     .slice(0, Math.max(0, limit))
     .map(entry => entry.item)
 }
+
+const stopWords = new Set(['about','after','again','also','been','being','could','from','have','into','just','more','most','only','other','over','same','some','such','than','that','their','them','then','there','these','they','this','those','through','under','very','what','when','where','which','while','with','would','your','you','will','want'])
+function memoryTerms(value: string): Set<string> {
+  return new Set(value.toLocaleLowerCase().normalize('NFKC').match(/[\p{L}\p{N}]{3,}/gu)?.filter(term => !stopWords.has(term)) ?? [])
+}
+export function findRelatedForceMemories(store: ForceMemoryStore, memoryId: string, limit = 8): ForceMemoryRecord[] {
+  const source = store.records.find(item => item.id === memoryId && item.status === 'active')
+  if (!source) return []
+  const sourceTerms = memoryTerms(source.content)
+  const sourceTags = new Set(source.tags.map(tag => tag.toLocaleLowerCase()))
+  return store.records.filter(item => item.status === 'active' && item.id !== source.id)
+    .map(item => {
+      const sharedTerms = [...sourceTerms].filter(term => memoryTerms(item.content).has(term))
+      const sharedTags = item.tags.filter(tag => sourceTags.has(tag.toLocaleLowerCase()))
+      const explicit = source.relatedIds.includes(item.id) || item.relatedIds.includes(source.id)
+      return { item, score: sharedTags.length * 3 + sharedTerms.length + (explicit ? 5 : 0) }
+    }).filter(result => result.score > 0)
+    .sort((a,b) => b.score-a.score || b.item.importance-a.item.importance || b.item.updatedAt.localeCompare(a.item.updatedAt))
+    .slice(0, Math.max(0,limit)).map(result => result.item)
+}
+export function retrieveRelatedForceMemories(store: ForceMemoryStore, query: string, limit = 12): ForceMemoryRecord[] {
+  const direct = searchForceMemory(store, query, limit)
+  const selected = new Map(direct.map(item => [item.id,item]))
+  for (const item of direct) {
+    for (const related of findRelatedForceMemories(store,item.id,3)) {
+      if (selected.size >= limit) break
+      selected.set(related.id,related)
+    }
+    if (selected.size >= limit) break
+  }
+  return [...selected.values()].slice(0,Math.max(0,limit))
+}
