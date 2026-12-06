@@ -95,3 +95,13 @@ html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-eyebrow{color:#bd80
 .kn-goal-milestones form input{flex:1;min-width:0;height:31px;padding:0 9px;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-surface);color:var(--theme-ink);font:10px inherit}
 .kn-goal-milestones form button{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-soft);color:var(--theme-accent);cursor:pointer}
 .kn-goal-milestones form button:disabled{opacity:.4;cursor:not-allowed}
+
+
+/* KNIGHTFALL / HABIT REGISTER — explicit daily states and keyboard clarity */
+.ref-growth .ref-habit-checks button{position:relative;display:grid;place-items:center;flex:0 0 22px;min-width:22px;min-height:22px;cursor:pointer;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.ref-growth .ref-habit-checks button.is-today{border-color:var(--theme-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme-accent) 20%,transparent)}
+.ref-growth .ref-habit-checks button[aria-pressed="true"]{font-weight:700}
+.ref-growth .ref-habit-checks button:focus-visible{outline:2px solid var(--theme-accent);outline-offset:3px;z-index:1}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-habit-checks button.is-today{border-color:#f0a071;box-shadow:0 0 0 2px #e77b4933}
+@media(max-width:560px){.ref-growth .ref-habit-checks{flex-wrap:wrap;gap:7px}.ref-growth .ref-habit-checks button{flex-basis:25px;min-width:25px;min-height:25px}}
+@media(prefers-reduced-motion:reduce){.ref-growth .ref-habit-checks button{transition:none}}
