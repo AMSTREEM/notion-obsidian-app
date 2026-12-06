@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
 import LifeField from './LifeField'
+import type { PersonalInsight } from '../lib/personal-intelligence'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles, BookOpen, Dumbbell, Brain, BriefcaseBusiness, Wallet, ShieldCheck } from 'lucide-react'
 
@@ -13,7 +14,7 @@ type Course = { id:string; name:string; code:string }
 type Session = { id:string; courseId:string; date:string; start:string; end:string; topic:string; done:boolean }
 type ClassSession = { id:string; courseId:string; day:string; start:string; end:string; room:string; kind:string }
 type Props = {
- today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[];
+ today:string; tasks:Task[]; goals:Goal[]; habits:Habit[]; notes:Note[]; projects:Project[]; insights:PersonalInsight[];
  assignments:Assignment[]; courses:Course[]; classes:ClassSession[]; studySessions:Session[];
  onNavigate:(page:string)=>void; onToggleTask:(task:Task)=>void; onToggleHabit:(id:string)=>void; onCapture:()=>void; onPresence?:()=>void;
 }
@@ -27,7 +28,7 @@ const pillars=[
  {number:'05',name:'Wealth',line:'Enterprise, capital & freedom',page:'Finance',Icon:Wallet},
  {number:'06',name:'Character',line:'Self-command, integrity & presence',page:'Growth',Icon:ShieldCheck},
 ]
-export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture,onPresence}:Props){
+export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture,onPresence,insights}:Props){
  const reduceMotion=useReducedMotion()
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.priority==='High'?-1:b.priority==='High'?1:0)||a.date.localeCompare(b.date)).slice(0,7)
@@ -63,6 +64,11 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
   </section>
   <section className="kn-life-intel" aria-label="Life balance assessment"><LifeField /></section>
+  <section className="kn-intelligence-brief" aria-label="Personal intelligence briefing">
+   <header><div><span className="fh-eyebrow">KNIGHTFALL / CROSS-SYSTEM INTELLIGENCE</span><h2>Signals worth your attention.</h2><p>Useful connections drawn from the records you have actually saved.</p></div><button type="button" onClick={()=>onNavigate('Insights & Review')}>Open full intelligence <ArrowUpRight size={14}/></button></header>
+   {insights.length?<div className="kn-intelligence-signals">{insights.slice(0,3).map((insight,index)=><article key={insight.id} className={'kn-intelligence-signal priority-'+(insight.priority>=85?'high':insight.priority>=60?'medium':'low')}><span className="kn-intelligence-index">{String(index+1).padStart(2,'0')}</span><div><small>{insight.kind.toUpperCase()} · {insight.priority>=85?'NEEDS ATTENTION':insight.priority>=60?'WORTH REVIEWING':'PATTERN TO NOTICE'}</small><b>{insight.title}</b><p>{insight.message}</p><span className="kn-intelligence-evidence">{insight.evidence}</span></div><button type="button" onClick={()=>onNavigate(insight.destination)}>{insight.action}<ArrowUpRight size={13}/></button></article>)}</div>:<div className="kn-intelligence-clear"><Sparkles size={16}/><span>No cross-system signals need your attention right now. As you record real activity, this briefing will surface useful next steps.</span></div>}
+   <footer><span>EXPLAINABLE BY DESIGN</span><span>{insights.length} signals · Based on saved workspace records</span></footer>
+  </section>
   <section className="kn-telemetry" aria-label="Performance telemetry">
    <header className="kn-telemetry-heading"><div><span className="fh-eyebrow">KNIGHTFALL / PERFORMANCE TELEMETRY</span><h2>Progress is built, not announced.</h2></div><button type="button" onClick={()=>onNavigate('Insights & Review')}>Open full intelligence <ArrowUpRight size={14}/></button></header>
    <div className="kn-telemetry-grid">
