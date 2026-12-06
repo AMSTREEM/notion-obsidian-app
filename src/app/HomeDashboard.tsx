@@ -63,6 +63,20 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <div><span>ACTIVE PROJECTS</span><b>{activeProjects.length.toString().padStart(2,'0')}</b></div>
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
   </section>
+  <section className="kn-telemetry" aria-label="Performance telemetry">
+   <header className="kn-telemetry-heading"><div><span className="fh-eyebrow">KNIGHTFALL / PERFORMANCE TELEMETRY</span><h2>Progress is built, not announced.</h2></div><button type="button" onClick={()=>onNavigate('Insights & Review')}>Open full intelligence <ArrowUpRight size={14}/></button></header>
+   <div className="kn-telemetry-grid">
+    <article className="kn-telemetry-chart kn-activity-chart"><div className="kn-chart-top"><div><span>EXECUTION / 07 DAYS</span><b>Activity rhythm</b></div><strong>{tasks.filter(t=>t.done&&t.date>=week[0]&&t.date<=week[6]).length}<small> TASKS CLOSED</small></strong></div>
+     <div className="kn-bar-chart" role="img" aria-label="Completed tasks by day this week">{week.map((day,i)=>{const count=tasks.filter(t=>t.done&&t.date===day).length;const max=Math.max(1,...week.map(d=>tasks.filter(t=>t.done&&t.date===d).length));return <div className="kn-bar-column" key={day}><span>{count||''}</span><i style={{height:(count?Math.max(8,count/max*100):3)+'%'}}/><small>{dateText(day,{weekday:'short'}).slice(0,2).toUpperCase()}</small></div>})}</div>
+    </article>
+    <article className="kn-telemetry-chart kn-habit-chart"><div className="kn-chart-top"><div><span>CONSISTENCY / TODAY</span><b>Daily practices</b></div><strong>{todayHabits.length}<small> ACTIVE</small></strong></div>
+     <div className="kn-habit-orbit"><div className="kn-orbit-ring"><svg viewBox="0 0 120 120" role="img" aria-label={habits.length?Math.round(habits.filter(x=>x.days.includes(today)).length/habits.length*100)+' percent of habits completed today':'No habits recorded'}><circle cx="60" cy="60" r="48" className="kn-orbit-track"/><circle cx="60" cy="60" r="48" className="kn-orbit-progress" strokeDasharray={String(2*Math.PI*48)} strokeDashoffset={String(2*Math.PI*48*(1-(habits.length?habits.filter(x=>x.days.includes(today)).length/habits.length:0)))} /></svg><div><b>{habits.length?Math.round(habits.filter(x=>x.days.includes(today)).length/habits.length*100):0}%</b><small>COMPLETE</small></div></div><p>{habits.length?habits.filter(x=>x.days.includes(today)).length+' of '+habits.length+' practices checked in':'Add a practice to begin tracking consistency.'}</p></div>
+    </article>
+    <article className="kn-telemetry-chart kn-project-chart"><div className="kn-chart-top"><div><span>LONG HORIZON / ACTIVE</span><b>Project portfolio</b></div><strong>{activeProjects.length.toString().padStart(2,'0')}<small> IN MOTION</small></strong></div>
+     <div className="kn-project-metrics">{activeProjects.length?activeProjects.map(p=><button type="button" key={p.id} onClick={()=>onNavigate('Workroom')}><span>{p.title}</span><i/><small>{p.status.toUpperCase()}</small></button>):<p>No active projects. Choose one meaningful outcome to build.</p>}</div>
+    </article>
+   </div>
+  </section>
   <section className="fh-force-entry" aria-label="The Force intelligence presence">
    <div className="fh-force-orbit" aria-hidden="true"><span className="fh-force-ring fh-force-ring-one"/><span className="fh-force-ring fh-force-ring-two"/><span className="fh-force-core"><i/></span><span className="fh-force-spark fh-force-spark-one"/><span className="fh-force-spark fh-force-spark-two"/></div>
    <div className="fh-force-copy"><span className="fh-eyebrow">KNIGHTFALL / PERSONAL INTELLIGENCE</span><h2>Not another assistant.<br/><em>A presence within your system.</em></h2><p>Your memories, commitments and direction belong together. Use your connected system to think clearly, plan deliberately and turn decisions into action.</p><div className="fh-force-capabilities"><span>REMEMBERS</span><i/><span>CONNECTS</span><i/><span>GUIDES</span></div></div>
