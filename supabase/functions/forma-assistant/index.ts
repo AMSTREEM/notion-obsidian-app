@@ -317,12 +317,33 @@ Deno.serve(async (request: Request) => {
           .slice(-10).map((item: any) => ({ role: item.role, content: item.content.slice(0, 5000) }))
       : [];
 
-    const associativeMemoryContext = buildAssociativeMemoryContext(state.payload as Record<string, unknown>, message);
+    const localMemory = body?.forceMemory && typeof body.forceMemory === "object" && Array.isArray(body.forceMemory.records)
+      ? body.forceMemory.records.slice(0, 500).flatMap((item: unknown) => {
+          if (!item || typeof item !== "object") return [];
+          const record = item as Record<string, unknown>;
+          if (record.status !== "active" || typeof record.id !== "string" || typeof record.content !== "string" ||
+              !record.content.trim() || record.content.length > 2000) return [];
+          return [{
+            id: record.id.slice(0, 120), content: record.content.slice(0, 2000),
+            category: typeof record.category === "string" ? record.category.slice(0, 40) : "knowledge",
+            source: typeof record.source === "string" ? record.source.slice(0, 40) : "user_explicit",
+            confidence: Number.isFinite(Number(record.confidence)) ? Math.max(0, Math.min(1, Number(record.confidence))) : 0.5,
+            importance: Number.isFinite(Number(record.importance)) ? Math.max(1, Math.min(5, Math.round(Number(record.importance)))) : 3,
+            tags: Array.isArray(record.tags) ? record.tags.filter((tag: unknown): tag is string => typeof tag === "string").slice(0, 24) : [],
+            relatedIds: Array.isArray(record.relatedIds) ? record.relatedIds.filter((id: unknown): id is string => typeof id === "string").slice(0, 24) : [],
+          }];
+        })
+      : [];
+    const assistantPayload = { ...(state.payload as Record<string, unknown>), "forma.force.memory": { version: 1, records: localMemory } };
+    const assistantWorkspaceText = JSON.stringify(assistantPayload);
+    if (assistantWorkspaceText.length > 120000) return jsonResponse({ error: "Your workspace and memory context are too large for this request." }, 413);
+
+    const associativeMemoryContext = buildAssociativeMemoryContext(assistantPayload, message);
     const situationalAwarenessContext = buildSituationalAwarenessContext(state.payload as Record<string, unknown>);
 
     const messages = [
       { role: "system", content: systemPrompt },
-      { role: "system", content: `Authenticated workspace snapshot (version ${state.version}):\n${workspaceText}` },
+      { role: "system", content: `Authenticated workspace snapshot (version ${state.version}):\n${assistantWorkspaceText}` },
       ...(associativeMemoryContext ? [{ role: "system", content: associativeMemoryContext }] : []),
       ...(situationalAwarenessContext ? [{ role: "system", content: situationalAwarenessContext }] : []),
       ...conversation,
