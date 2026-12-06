@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { elapsedFocusMinutes, formatFocusTime, remainingFocusSeconds } from '../lib/focus-timer'
 
 export type FocusTask = { id:string; title:string; area:string; projectId?:string }
@@ -55,7 +55,6 @@ export default function FocusRoom({active,onClose,sessions,tasks,projects,onSave
   const [endsAt,setEndsAt]=useState<number|null>(restored.endsAt)
   const [taskId,setTaskId]=useState(restored.taskId)
   const [projectId,setProjectId]=useState(restored.projectId)
-  const previousRunning=useRef(restored.running)
   const [showHistory,setShowHistory]=useState(false)
   const [completedPulse,setCompletedPulse]=useState(false)
 
@@ -68,12 +67,11 @@ export default function FocusRoom({active,onClose,sessions,tasks,projects,onSave
     try{localStorage.setItem(focusTimerKey,JSON.stringify(snapshot))}catch{/* Keep the in-memory timer usable when storage is unavailable. */}
   },[duration,remaining,running,startedAt,intention,endsAt,taskId,projectId])
 
+  // Sync meaningful timer changes, but not the half-second countdown ticks.
+  // Pausing captures the latest remaining time because `running` changes here.
   useEffect(()=>{
-    if(previousRunning.current!==running){
-      previousRunning.current=running
-      window.dispatchEvent(new Event('forma:local-change'))
-    }
-  },[running])
+    window.dispatchEvent(new Event('forma:local-change'))
+  },[duration,running,startedAt,intention,endsAt,taskId,projectId])
 
   useEffect(()=>{
     if(!running||endsAt===null)return
