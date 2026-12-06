@@ -287,3 +287,74 @@
 @media(prefers-reduced-motion:reduce) {
   .forma-v3[data-theme="mustafar"] .fh-welcome:before { animation:none!important; }
 }
+
+/* 4C operating cycle — an integrated workflow, not four duplicate destinations. */
+.forma-v3[data-theme="mustafar"] .kn-four-c {
+  display:grid;
+  gap:14px;
+  padding:22px 0 4px;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-heading small {
+  color:#8f7c6c;
+  font:8px var(--fi-font-mono,monospace);
+  letter-spacing:.14em;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-grid {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-grid button {
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:8px 12px;
+  align-content:start;
+  min-height:118px;
+  padding:18px 19px!important;
+  text-align:left;
+  border:1px solid var(--kn-rule)!important;
+  border-radius:8px!important;
+  background:linear-gradient(145deg,#15100c,#0b0806)!important;
+  transition:transform .2s ease,border-color .2s ease,background .2s ease;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-grid button:hover {
+  transform:translateY(-2px);
+  border-color:#d45b3270!important;
+  background:linear-gradient(145deg,#20130c,#0e0906)!important;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-index {
+  grid-column:1/-1;
+  color:#bd805e;
+  font:8px var(--fi-font-mono,monospace);
+  letter-spacing:.13em;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-grid b {
+  color:#f2e9e0;
+  font-size:17px;
+  letter-spacing:-.035em;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-grid small {
+  grid-column:1;
+  color:#aa9b8d;
+  font-size:10px;
+}
+.forma-v3[data-theme="mustafar"] .kn-four-c-grid svg {
+  grid-column:2;
+  grid-row:2/4;
+  align-self:center;
+  color:#d98254;
+}
+@media(max-width:850px) {
+  .forma-v3[data-theme="mustafar"] .kn-four-c-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:520px) {
+  .forma-v3[data-theme="mustafar"] .kn-four-c-heading { align-items:flex-start;flex-direction:column;gap:5px; }
+  .forma-v3[data-theme="mustafar"] .kn-four-c-grid button { min-height:108px;padding:15px!important; }
+}
