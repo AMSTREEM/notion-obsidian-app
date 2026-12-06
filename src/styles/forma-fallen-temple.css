@@ -1,0 +1,226 @@
+/* FORMA / THE FALLEN TEMPLE
+   A monumental sanctuary in the hour of its fall.
+   Architectural depth, blackened stone, ash and restrained emergency crimson. */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+.forma-v3{
+  --temple-void:#050505;--temple-black:#080808;--temple-stone:#101010;--temple-stone-2:#171616;
+  --temple-stone-3:#201d1c;--temple-ash:#b9b2aa;--temple-muted:#817b75;--temple-ivory:#eee8df;
+  --temple-red:#721d24;--temple-red-hot:#a52c35;--temple-red-light:#d15a5c;
+  --temple-brass:#8d765c;--temple-line:rgba(190,171,150,.16);
+  --theme-bg:var(--temple-void)!important;--theme-soft:var(--temple-void)!important;
+  --theme-surface:var(--temple-stone)!important;--theme-ink:var(--temple-ivory)!important;
+  --theme-muted:var(--temple-muted)!important;--theme-accent:var(--temple-red-hot)!important;
+  --theme-line:var(--temple-line)!important;
+  color:var(--temple-ivory)!important;background:var(--temple-void)!important;
+  font-family:'Manrope',sans-serif!important;min-height:100vh;isolation:isolate;
+}
+.forma-v3 *{scrollbar-color:#51413d #090909}
+.forma-v3 :is(button,input,textarea,select){font-family:'Manrope',sans-serif}
+.forma-v3 button{color:inherit}
+.forma-v3 .v3-sidebar{
+  width:272px!important;background:
+   linear-gradient(90deg,transparent 0 7%,rgba(180,150,122,.045) 7.2%,transparent 7.5% 92%,rgba(180,150,122,.04) 92.2%,transparent 92.5%),
+   linear-gradient(180deg,#090909 0%,#11100f 44%,#090909 100%)!important;
+  border-right:1px solid rgba(191,171,148,.17)!important;box-shadow:18px 0 60px #0009!important;
+}
+.forma-v3 .v3-sidebar:before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.36;
+  background:
+   linear-gradient(90deg,transparent 0 17px,rgba(190,165,139,.11) 18px,transparent 19px),
+   linear-gradient(90deg,transparent calc(100% - 19px),rgba(190,165,139,.09) calc(100% - 18px),transparent calc(100% - 17px)),
+   repeating-linear-gradient(180deg,transparent 0 95px,rgba(190,165,139,.035) 96px,transparent 97px 190px);
+}
+.forma-v3 .v3-brand{
+  position:relative!important;display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:8px!important;margin:0 18px!important;padding:31px 10px 27px!important;width:calc(100% - 36px)!important;
+  border:0!important;border-bottom:1px solid var(--temple-line)!important;background:transparent!important;
+  color:#f0e9df!important;font:600 24px/1 'Cinzel',serif!important;letter-spacing:.19em!important;text-align:left!important;
+}
+.forma-v3 .v3-brand:before{
+  content:"";display:block;width:48px;height:3px;margin-bottom:9px;
+  background:linear-gradient(90deg,#a12b32,#5d171d 72%,transparent);
+  box-shadow:0 0 18px #8f252c66;
+}
+.forma-v3 .v3-brand span{font:9px 'IBM Plex Mono',monospace!important;letter-spacing:.19em!important;color:#9d8d80!important}
+.forma-v3 .v3-navigation{padding:18px 15px 22px!important;gap:5px!important}
+.forma-v3 .v3-side-label{
+  margin:21px 10px 9px!important;color:#88776b!important;font:9px 'IBM Plex Mono',monospace!important;
+  letter-spacing:.2em!important;text-transform:uppercase!important;
+}
+.forma-v3 .v3-nav{
+  position:relative!important;min-height:42px!important;padding:0 12px!important;border:1px solid transparent!important;
+  border-radius:3px!important;color:#aaa39a!important;font-size:12px!important;letter-spacing:.015em!important;
+  transition:background .28s ease,border-color .28s ease,color .28s ease,transform .28s ease!important;
+}
+.forma-v3 .v3-nav>span:first-child{color:#82766c!important}
+.forma-v3 .v3-nav:hover{background:#ffffff08!important;border-color:#c2a58a1c!important;color:#f0e9df!important;transform:translateX(2px)}
+.forma-v3 .v3-nav.active{
+  color:#fff2e8!important;background:linear-gradient(90deg,#6e1c253d,#3511161c)!important;
+  border-color:#a23b4238!important;box-shadow:inset 2px 0 #a7353e,0 7px 20px #0005!important;
+}
+.forma-v3 .v3-nav.active>span:first-child{color:#d66a68!important}
+.forma-v3 .v3-sidebar-bottom{margin:0 17px 17px!important;padding:16px 3px 0!important;border-top:1px solid var(--temple-line)!important}
+.forma-v3 .v3-user-dot{background:linear-gradient(145deg,#62232a,#241315)!important;border:1px solid #b05b5b55!important;color:#f0ded5!important}
+.forma-v3 .v3-user-copy b{color:#e8dfd5!important;font:10px 'IBM Plex Mono',monospace!important;letter-spacing:.07em}
+.forma-v3 .v3-user-copy small{color:#817970!important}
+.forma-v3 .v3-main{margin-left:272px!important;background:
+ radial-gradient(ellipse at 75% 0%,rgba(93,27,31,.09),transparent 36%),
+ linear-gradient(180deg,#080808,#050505 52%,#080707)!important;min-width:0}
+.forma-v3 .v3-topbar{
+  height:68px!important;padding:0 clamp(22px,4vw,58px)!important;
+  background:rgba(7,7,7,.88)!important;border-bottom:1px solid var(--temple-line)!important;
+  backdrop-filter:blur(18px)!important;box-shadow:0 8px 28px #0005!important;
+}
+.forma-v3 .v3-breadcrumb{font:10px 'IBM Plex Mono',monospace!important;letter-spacing:.09em!important;color:#aaa097!important}
+.forma-v3 .v3-breadcrumb span{color:#6f252b!important;padding:0 9px}
+.forma-v3 .v3-top-actions{gap:7px!important}
+.forma-v3 .v3-top-actions>button{
+  min-height:34px!important;padding:0 11px!important;border:1px solid transparent!important;border-radius:2px!important;
+  background:transparent!important;color:#b8b0a7!important;font-size:10px!important;
+}
+.forma-v3 .v3-top-actions>button:hover{border-color:#a14a4c55!important;background:#7a252b20!important;color:#f4e9df!important}
+.forma-v3 .v3-top-actions .v3-presence-trigger{border-color:#7d2c344f!important;background:#55192029!important;color:#e3b9ae!important}
+.forma-v3 .v3-sync{font:9px 'IBM Plex Mono',monospace!important;letter-spacing:.08em!important;color:#a79b8e!important}
+.forma-v3 .v3-content{position:relative!important;max-width:1740px!important;margin:0 auto!important;padding:clamp(28px,4vw,58px) clamp(22px,4vw,62px) 90px!important;background:transparent!important;min-height:calc(100vh - 68px)!important}
+.forma-v3 .v3-content:before{
+  content:"";position:fixed;z-index:-1;inset:68px 0 0 272px;pointer-events:none;opacity:.16;
+  background:
+   linear-gradient(90deg,transparent 0 8%,rgba(193,165,138,.08) 8.05%,transparent 8.12% 91.88%,rgba(193,165,138,.07) 91.95%,transparent 92%),
+   radial-gradient(ellipse at 50% -20%,#7c252b20,transparent 62%);
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.student-study-field,.student-panel,.finance-panel,.review-panel){
+  position:relative!important;overflow:hidden!important;border:1px solid var(--temple-line)!important;border-radius:3px!important;
+  background:linear-gradient(145deg,rgba(30,28,27,.97),rgba(12,12,12,.99) 72%)!important;
+  box-shadow:0 22px 60px #0008,inset 0 1px #fff1!important;
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log)::before{
+  content:"";position:absolute;pointer-events:none;inset:0 0 auto;height:1px;
+  background:linear-gradient(90deg,transparent,#c4aa8a35 24%,#c4aa8a12 76%,transparent);
+}
+.forma-v3 :is(h1,h2,h3,.fh-next-content h2,.fh-panel h2,.pillar-hero h1,.ref-planner-banner h2){
+  color:#f0e9df!important;font-family:'Cormorant Garamond',Georgia,serif!important;font-weight:500!important;letter-spacing:-.025em!important;
+}
+.forma-v3 :is(p,.fh-empty,.v3-empty){color:#aaa198}
+.forma-v3 :is(.fh-eyebrow,.ref-eyebrow,.v3-side-label,.section-eyebrow){
+  color:#a78b79!important;font:9px 'IBM Plex Mono',monospace!important;letter-spacing:.17em!important;
+}
+.forma-v3 :is(input,textarea,select){
+  min-height:39px!important;background:#090909!important;color:#eee7df!important;
+  border:1px solid rgba(185,160,137,.25)!important;border-radius:2px!important;box-shadow:none!important;
+}
+.forma-v3 :is(input,textarea,select):focus{outline:1px solid #9d3d43!important;border-color:#b84b51!important;box-shadow:0 0 0 3px #8c242c20!important}
+.forma-v3 :is(button,.v3-primary,.fh-next-content>button){
+  transition:background .22s ease,border-color .22s ease,color .22s ease,transform .22s ease,box-shadow .22s ease;
+}
+.forma-v3 :is(.v3-primary,.fh-next-content>button,.fh-presence-launch){
+  border:1px solid #a4464c88!important;border-radius:2px!important;
+  background:linear-gradient(135deg,#77242b,#45171c)!important;color:#f4e9e0!important;
+  box-shadow:0 8px 24px #54171d38!important;
+}
+.forma-v3 :is(.v3-primary,.fh-next-content>button,.fh-presence-launch):hover{background:linear-gradient(135deg,#96343b,#5c1b22)!important;box-shadow:0 10px 30px #7e202b55!important;transform:translateY(-1px)}
+.forma-v3 :is(.v3-quiet,.fh-add-line,.text-action){color:#c1b2a5!important}
+.forma-v3 .fh-welcome{
+  position:relative!important;isolation:isolate!important;min-height:300px!important;padding:clamp(34px,5vw,72px)!important;
+  border:1px solid #a98a773b!important;border-radius:2px!important;overflow:hidden!important;
+  background:
+   linear-gradient(90deg,rgba(4,4,4,.98) 0%,rgba(7,6,6,.88) 48%,rgba(10,7,8,.62) 100%),
+   radial-gradient(ellipse at 83% 64%,#8d202a55,transparent 38%),
+   linear-gradient(135deg,#191615,#090909 65%)!important;
+  box-shadow:0 28px 90px #000b,inset 0 0 0 7px #fff1,inset 0 0 0 8px #c4a58a14!important;
+}
+.forma-v3 .fh-welcome:before{
+  content:"";position:absolute;z-index:-1;inset:0 0 0 auto;width:52%;opacity:.52;pointer-events:none;
+  background:
+   linear-gradient(90deg,transparent 0 7%,#c4a58a12 7.2%,transparent 7.5% 93%,#c4a58a12 93.2%,transparent 93.5%),
+   repeating-linear-gradient(90deg,transparent 0 8%,rgba(202,177,148,.08) 8.1% 8.5%,transparent 8.6% 16.5%),
+   linear-gradient(180deg,transparent 0 19%,#d2b49a15 19.2% 19.6%,transparent 19.8% 78%,#d2b49a14 78.2% 78.6%,transparent 78.8%),
+   radial-gradient(ellipse at 50% 90%,#8e242c5c,transparent 55%);
+  mask-image:linear-gradient(90deg,transparent,#000 18%);
+}
+.forma-v3 .fh-welcome:after{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;opacity:.13;
+  background:repeating-linear-gradient(0deg,transparent 0 3px,#e8d5c51a 4px,transparent 5px 8px);
+  mix-blend-mode:screen;
+}
+.forma-v3 .fh-welcome-copy{position:relative;z-index:2;max-width:680px}
+.forma-v3 .fh-welcome h1{font:clamp(54px,7.2vw,100px)/.94 'Cormorant Garamond',serif!important;letter-spacing:-.045em!important;margin:26px 0 15px!important}
+.forma-v3 .fh-welcome h1 em{color:#c65a61!important;font-style:italic!important}
+.forma-v3 .fh-welcome-copy>p{color:#c0b5aa!important;font:13px 'IBM Plex Mono',monospace!important;letter-spacing:.03em!important}
+.forma-v3 .fh-welcome-copy>small{display:block;margin-top:26px;color:#917d70!important;font:9px 'IBM Plex Mono',monospace!important;letter-spacing:.19em!important}
+.forma-v3 .fh-eyebrow{color:#b79a85!important}
+.forma-v3 .fh-welcome-actions{position:relative;z-index:2}
+.forma-v3 .fh-signal-line{border-color:var(--temple-line)!important;background:#0b0b0b!important}
+.forma-v3 .fh-signal-line>div{border-color:var(--temple-line)!important}
+.forma-v3 .fh-signal-line b,.forma-v3 .fh-signal-line strong{color:#dfcfc0!important}
+.forma-v3 .fh-pillar-tile{
+  background:linear-gradient(145deg,#1d1a19,#0b0b0b)!important;border:1px solid #bba58d24!important;border-radius:2px!important;
+}
+.forma-v3 .fh-pillar-tile:hover{background:linear-gradient(145deg,#2a1c1d,#100b0c)!important;border-color:#a7464d88!important}
+.forma-v3 .fh-pillar-art{background:#0b0b0b!important;border:1px solid #9f6f5e55!important;color:#c6a78e!important;border-radius:2px!important}
+.forma-v3 .fh-pillar-number{color:#a78a77!important}
+.forma-v3 .fh-next-move{background:linear-gradient(130deg,#21191a,#0c0b0b 78%)!important}
+.forma-v3 .fh-week-strip button.is-today{background:#6e20262e!important;border-color:#a4454b!important}
+.forma-v3 .v3-theme-studio,.forma-v3 .v3-capture-panel,.forma-v3 .v3-command-centre,.forma-v3 .v3-modal{
+  background:linear-gradient(145deg,#191716,#090909)!important;border:1px solid #b39a8140!important;border-radius:3px!important;color:#eee7df!important;
+  box-shadow:0 28px 90px #000c!important;
+}
+.forma-v3 .v3-capture-panel{padding:26px!important}
+.forma-v3 .v3-capture-panel label>span{color:#a98d79!important;font:9px 'IBM Plex Mono',monospace!important;letter-spacing:.15em!important}
+.forma-v3 .v3-capture-actions{border-top:1px solid var(--temple-line)!important;padding-top:18px!important}
+.forma-v3 .v3-sidebar-toggle{color:#d7c9bd!important}
+.forma-v3 .v3-sidebar-backdrop{background:#000b!important;backdrop-filter:blur(4px)}
+.forma-v3 :is(.v3-conflict,.v3-undo-toast){background:#241719!important;border:1px solid #a4474b66!important;color:#eadbd0!important}
+.forma-v3 :is(.v3-nav,.v3-top-actions button,.fh-pillar-tile,.fh-week-strip button){-webkit-tap-highlight-color:transparent}
+.forma-v3 .fh-life-field{background:linear-gradient(145deg,#1a1716,#090909)!important;border:1px solid var(--temple-line)!important;border-radius:3px!important}
+.forma-v3 .fh-life-field-visual .fh-life-field-area{fill:#8e303744!important;stroke:#c45a61!important}
+.forma-v3 .fh-life-rating input{accent-color:#a83a43!important}
+.forma-v3 .fh-life-field-stat strong{color:#c66a6c!important}
+.forma-v3 .physique-volume-field,.forma-v3 .student-study-field{
+ background:linear-gradient(145deg,#1a1716,#090909)!important;border:1px solid var(--temple-line)!important;border-radius:3px!important;
+}
+.forma-v3 .physique-volume-bar,.forma-v3 .student-week-track i{background:linear-gradient(180deg,#c56b6d,#6d2028)!important}
+.forma-v3 :is(.ref-planner-banner,.pillar-hero,.sb-hero,.student-hero,.finance-hero,.review-hero){
+ background:radial-gradient(ellipse at 88% 55%,#6d20282a,transparent 42%),linear-gradient(130deg,#1a1716,#090909 78%)!important;
+ border:1px solid var(--temple-line)!important;border-radius:3px!important;
+}
+.forma-v3 :is(.ref-tabs button,.v3-tabs button,.sb-tabs button,.rs-tabs button){border-radius:2px!important}
+.forma-v3 :is(.ref-tabs button.active,.v3-tabs button.active,.sb-tabs button.active,.rs-tabs button.active){
+ background:#6c2028!important;border-color:#a64a50!important;color:#f8eee7!important;
+}
+.forma-v3 :is(.v3-empty,.fh-empty,.sb-empty,.rs-empty){border-color:#bba58d25!important;color:#938a81!important}
+.forma-v3 :is(.v3-task,.fh-task-row,.fh-note-row,.fh-project-row,.fh-schedule-row){border-color:#bba58d24!important}
+.forma-v3 :is(.v3-task b,.fh-task-row b,.fh-note-row b,.fh-project-row b){color:#e8dfd5!important}
+.forma-v3 :is(.v3-task small,.fh-task-row small,.fh-note-row small,.fh-project-row small){color:#9d9389!important}
+.forma-v3 .v3-check,.forma-v3 .fh-task-row>button{border-color:#8f6b5f!important}
+.forma-v3 :is(.v3-check,.fh-task-row>button):hover{background:#6d2028!important}
+.forma-v3 :is(.fh-priority.high,.priority-high){color:#df8582!important}
+.forma-v3 .v3-topbar button:focus-visible,.forma-v3 .v3-nav:focus-visible,.forma-v3 .v3-content button:focus-visible{
+ outline:2px solid #c25a61!important;outline-offset:3px!important;
+}
+@media(max-width:900px){
+ .forma-v3 .v3-sidebar{width:280px!important;transform:translateX(-100%);transition:transform .28s ease!important}
+ .forma-v3.sidebar-open .v3-sidebar{transform:translateX(0)!important}
+ .forma-v3 .v3-main{margin-left:0!important}
+ .forma-v3 .v3-content:before{inset-left:0}
+ .forma-v3 .v3-topbar{padding:0 18px!important}
+ .forma-v3 .v3-top-actions>button:not(.v3-presence-trigger){font-size:0!important;padding:0 9px!important}
+ .forma-v3 .v3-top-actions>button svg{width:17px;height:17px}
+}
+@media(max-width:620px){
+ .forma-v3 .v3-topbar{height:58px!important}
+ .forma-v3 .v3-content{padding:22px 15px 100px!important}
+ .forma-v3 .v3-breadcrumb{font-size:9px!important}
+ .forma-v3 .v3-top-actions{gap:2px!important}
+ .forma-v3 .v3-top-actions .v3-sync{display:none}
+ .forma-v3 .v3-top-actions .v3-presence-trigger{font-size:0!important;padding:0 8px!important}
+ .forma-v3 .v3-top-actions .v3-presence-trigger svg{width:17px;height:17px}
+ .forma-v3 .fh-welcome{min-height:300px!important;padding:28px 22px!important}
+ .forma-v3 .fh-welcome h1{font-size:58px!important}
+ .forma-v3 .fh-welcome:before{width:100%;opacity:.24}
+ .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .forma-v3 .fh-life-field{grid-template-columns:1fr!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .forma-v3 *, .forma-v3 *:before,.forma-v3 *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
