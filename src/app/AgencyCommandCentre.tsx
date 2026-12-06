@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type FormEvent } from 'react'
 import { ArrowUpRight, Building2, Plus, Target, Users, X } from 'lucide-react'
 
 type Client={id:string;name:string;contact:string;service:string;status:'Lead'|'Active'|'Paused'|'Completed';notes:string;created:string}
@@ -23,7 +23,7 @@ export default function AgencyCommandCentre({projects}:{projects:Project[]}){
  const wonValue=opportunities.filter(o=>o.stage==='Won').reduce((sum,o)=>sum+o.value,0)
  const linkedProjects=projects.filter(p=>p.status==='Active').length
  const grouped=useMemo(()=>stages.map(stage=>({stage,items:opportunities.filter(o=>o.stage===stage)})),[opportunities])
- const addClient=(event:React.FormEvent)=>{event.preventDefault();if(!clientDraft.name.trim())return;setClients(items=>[{id:uid(),...clientDraft,name:clientDraft.name.trim(),status:'Lead',created:new Date().toISOString().slice(0,10)},...items]);setClientDraft({name:'',contact:'',service:'',notes:''});setShowClient(false)}
+ const addClient=(event:FormEvent)=>{event.preventDefault();if(!clientDraft.name.trim())return;setClients(items=>[{id:uid(),...clientDraft,name:clientDraft.name.trim(),status:'Lead',created:new Date().toISOString().slice(0,10)},...items]);setClientDraft({name:'',contact:'',service:'',notes:''});setShowClient(false)}
  const addOpportunity=(event:React.FormEvent)=>{event.preventDefault();if(!opportunityDraft.title.trim())return;setOpportunities(items=>[{id:uid(),title:opportunityDraft.title.trim(),client:opportunityDraft.client,value:Math.max(0,Number(opportunityDraft.value)||0),stage:'Discovery',next:opportunityDraft.next},...items]);setOpportunityDraft({title:'',client:'',value:'',next:''});setShowOpportunity(false)}
  return <section className="kn-agency" aria-label="Agency command centre">
   <header className="kn-agency-head"><div><span className="ref-eyebrow">AGENCY OPERATIONS / COMMAND</span><h2>Build the <em>machine.</em></h2><p>Relationships, opportunities and delivery—kept in one operating view.</p></div><div className="kn-agency-actions"><button type="button" onClick={()=>setShowClient(true)}><Users size={14}/> Add client</button><button type="button" className="primary" onClick={()=>setShowOpportunity(true)}><Plus size={14}/> New opportunity</button></div></header>
