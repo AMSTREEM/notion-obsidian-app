@@ -49,6 +49,7 @@ type Props = {
 const destinations = [
   ['Today', 'Home', 'Your daily briefing across the six pillars'],
   ['Plan', 'Planner', 'Time, commitments and execution'],
+  ['Focus Room', 'Focus Room', 'Enter a dedicated session for focused execution'],
   ['Deen', 'Deen', 'Salah, Qur’an, Hifz, Muraja’ah and remembrance'],
   ['Physique', 'Physique', 'Gym training, strength, muscle and recovery'],
   ['Intellect', 'Student', 'University, deliberate learning and study'],
@@ -98,6 +99,15 @@ export default function CommandCentre(props: Props) {
             </Command.Item>
             <Command.Item value="save bookmark website link" onSelect={() => run(props.onCreateBookmark)}>
               <span className="forma-command-icon">↗</span><span><b>Save a bookmark</b><small>Keep a page to return to later</small></span>
+            </Command.Item>
+          </Command.Group>
+
+          <Command.Group heading="Execute">
+            <Command.Item value="focus start deep work concentration timer session" onSelect={() => run(() => props.onNavigate('Focus Room'))}>
+              <span className="forma-command-icon">◉</span><span><b>Enter Focus Room</b><small>Start a dedicated deep-work session</small></span><kbd>F</kbd>
+            </Command.Item>
+            <Command.Item value="today dashboard home daily command centre" onSelect={() => run(() => props.onNavigate('Home'))}>
+              <span className="forma-command-icon">⌂</span><span><b>Return to Today</b><small>See the daily command centre</small></span>
             </Command.Item>
           </Command.Group>
 
