@@ -13,6 +13,13 @@ describe('knowledge graph relationships', () => {
   const graph=buildKnowledgeGraph([{...notes[0],relatedNoteIds:['b']},notes[1]])
   expect(graph.edges[0]?.kind).toBe('explicit')
  })
+ it('includes notes across different spaces and does not truncate large workspaces', () => {
+  const many = Array.from({length:18},(_,i)=>({...notes[i%notes.length],id:'n'+i,space:i%2?'Inbox':'Areas'}))
+  const graph=buildKnowledgeGraph(many)
+  expect(graph.nodes).toHaveLength(18)
+  expect(graph.nodes.some(node=>node.note.space==='Inbox')).toBe(true)
+  expect(graph.nodes.some(node=>node.note.space==='Areas')).toBe(true)
+ })
  it('recognises notes connected through the same saved reference', () => {
   const graph=buildKnowledgeGraph([notes[0],notes[1]])
   expect(graph.edges[0]?.kind).toBe('resource')
