@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { buildKnowledgeGraph, suggestRelatedKnowledge, type GraphNote } from './knowledge-graph'
 
 const notes: GraphNote[] = [
- {id:'a',title:'A',body:'',space:'Areas',area:'Deen',topic:'Quran'},
- {id:'b',title:'B',body:'',space:'Areas',area:'Deen',topic:'Quran'},
+ {id:'a',title:'A',body:'',space:'Areas',area:'Deen',topic:'Quran',resourceIds:['r1']},
+ {id:'b',title:'B',body:'',space:'Areas',area:'Deen',topic:'Quran',resourceIds:['r1']},
  {id:'c',title:'C',body:'',space:'Projects',projectId:'p'},
  {id:'d',title:'D',body:'',space:'Areas',area:'Physique'},
 ]
@@ -12,6 +12,10 @@ describe('knowledge graph relationships', () => {
  it('creates explicit and shared-context edges', () => {
   const graph=buildKnowledgeGraph([{...notes[0],relatedNoteIds:['b']},notes[1]])
   expect(graph.edges[0]?.kind).toBe('explicit')
+ })
+ it('recognises notes connected through the same saved reference', () => {
+  const graph=buildKnowledgeGraph([notes[0],notes[1]])
+  expect(graph.edges[0]?.kind).toBe('resource')
  })
  it('suggests topic and area links without silently creating them', () => {
   const suggestions=suggestRelatedKnowledge(notes,'a')
