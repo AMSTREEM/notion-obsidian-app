@@ -1,13 +1,28 @@
 import { describe, expect, it } from 'vitest'
 import {
   addForceMemory, correctForceMemory, deleteForceMemory, emptyForceMemoryStore,
-  parseForceMemoryStore, searchForceMemory, type ForceMemoryRecord,
+  findRelatedForceMemories, parseForceMemoryStore, retrieveRelatedForceMemories, searchForceMemory, type ForceMemoryRecord,
 } from './force-memory'
 
 const memory = (id: string, content: string): ForceMemoryRecord => ({
   id, content, category: 'principle', source: 'user_explicit', confidence: 1,
   importance: 4, createdAt: '2026-12-06T00:00:00.000Z', updatedAt: '2026-12-06T00:00:00.000Z',
   status: 'active', tags: ['discipline'], relatedIds: [],
+
+  it('finds related memories through shared concepts, tags and explicit links', () => {
+    const first = addForceMemory(emptyForceMemoryStore(), memory('a', 'Discipline compounds through consistent study'))
+    const second = addForceMemory(first, { ...memory('b', 'Consistent study protects long-term focus'), tags: ['discipline'] })
+    const third = addForceMemory(second, { ...memory('c', 'A separate subject'), relatedIds: ['a'] })
+    expect(findRelatedForceMemories(third, 'a').map(item => item.id)).toEqual(['b', 'c'])
+  })
+
+  it('expands a query through one hop of known memory relationships', () => {
+    const first = addForceMemory(emptyForceMemoryStore(), memory('a', 'Discipline compounds through consistent study'))
+    const second = addForceMemory(first, { ...memory('b', 'Protect deep work'), tags: ['focus'] })
+    const third = addForceMemory(second, { ...memory('c', 'A separate focus routine'), tags: ['focus'] })
+    expect(retrieveRelatedForceMemories(third, 'discipline').map(item => item.id)).toContain('b')
+  })
+
 })
 
 describe('Force memory', () => {
