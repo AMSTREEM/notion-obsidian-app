@@ -314,3 +314,136 @@
 @media(prefers-reduced-motion:reduce){
   .forma-v3 .v3-sidebar,.forma-v3 .v3-sidebar-backdrop{transition:none!important}
 }
+
+
+/* KNIGHTFALL / VADER PASS — final layout authority.
+   The navigation is a drawer, never a reserved grid column. The canvas owns
+   the viewport; responsive grids are allowed to shrink before content clips. */
+html body .forma-v3{
+  display:block!important;
+  grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;overflow-x:clip!important;
+  background:#050303!important;color:#f1e9e5!important;
+}
+html body .forma-v3>.v3-main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+html body .forma-v3 .v3-content{
+  display:block!important;width:min(100%,1680px)!important;max-width:1680px!important;
+  min-width:0!important;margin:0 auto!important;
+  padding:clamp(18px,2.3vw,38px) clamp(16px,2.8vw,48px) 72px!important;
+  overflow:visible!important;
+}
+html body .forma-v3 .v3-sidebar{
+  position:fixed!important;inset:0 auto 0 0!important;z-index:81!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:min(300px,calc(100vw - 48px))!important;height:100vh!important;height:100dvh!important;
+  min-height:0!important;max-height:none!important;margin:0!important;
+  padding:26px 17px calc(22px + env(safe-area-inset-bottom))!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  background:#080404!important;border:0!important;border-right:1px solid rgba(211,76,49,.34)!important;
+  box-shadow:none!important;transform:translateX(-105%)!important;
+  visibility:hidden!important;pointer-events:none!important;
+}
+html body .forma-v3.sidebar-open .v3-sidebar{
+  transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important;
+  box-shadow:18px 0 60px rgba(0,0,0,.7)!important;
+}
+html body .forma-v3 .v3-sidebar-backdrop{
+  position:fixed!important;inset:0!important;z-index:80!important;display:block!important;
+  background:rgba(0,0,0,.76)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+html body .forma-v3.sidebar-open .v3-sidebar-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+html body .forma-v3 .v3-navigation{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:100%!important;min-width:0!important;overflow:visible!important}
+html body .forma-v3 .v3-nav{width:100%!important;min-width:0!important;white-space:normal!important;overflow-wrap:anywhere!important}
+html body .forma-v3 .v3-topbar{
+  position:sticky!important;top:0!important;z-index:40!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  flex-wrap:wrap!important;gap:10px!important;width:100%!important;min-width:0!important;
+  min-height:62px!important;height:auto!important;padding:10px clamp(14px,2.8vw,42px)!important;
+  background:rgba(5,3,3,.96)!important;border-bottom:1px solid rgba(211,76,49,.24)!important;
+  box-shadow:none!important;backdrop-filter:blur(14px)!important;
+}
+html body .forma-v3 .v3-topbar-leading{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;flex:0 1 auto!important}
+html body .forma-v3 .v3-top-actions{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  flex:1 1 460px!important;min-width:0!important;max-width:100%!important;
+  gap:7px!important;flex-wrap:wrap!important;overflow:visible!important;
+}
+html body .forma-v3 .v3-top-actions>*{min-width:0!important;max-width:100%!important}
+html body .forma-v3 .v3-top-actions button{
+  min-height:36px!important;padding:8px 11px!important;white-space:nowrap!important;
+  border:1px solid rgba(224,91,55,.32)!important;border-radius:4px!important;
+  background:#100807!important;color:#f3e8e2!important;box-shadow:none!important;
+}
+html body .forma-v3 .v3-top-actions button:hover{border-color:#ef7049!important;background:#1b0c09!important}
+html body .forma-v3 .forma-home-desk{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:1500px!important;min-width:0!important;margin:0 auto!important;gap:clamp(16px,1.8vw,26px)!important}
+html body .forma-v3 .forma-home-desk>*{min-width:0!important;width:100%!important;max-width:100%!important}
+html body .forma-v3 .fh-welcome{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;flex-wrap:wrap!important;
+  width:100%!important;min-width:0!important;min-height:0!important;gap:20px!important;
+  padding:clamp(22px,3vw,42px)!important;overflow:hidden!important;
+  border:1px solid rgba(229,81,48,.38)!important;border-radius:5px!important;
+  background:radial-gradient(ellipse at 88% 10%,rgba(177,37,23,.22),transparent 40%),linear-gradient(120deg,#0d0808,#100806 68%,#160906)!important;
+  box-shadow:inset 0 1px rgba(255,150,100,.035),0 0 28px rgba(161,35,22,.07)!important;
+}
+html body .forma-v3 .fh-welcome-copy{min-width:0;flex:1 1 420px}
+html body .forma-v3 .fh-welcome h1{font-size:clamp(34px,4.4vw,66px)!important;line-height:1.04!important;overflow-wrap:anywhere!important;text-shadow:0 0 24px rgba(221,81,49,.12)!important}
+html body .forma-v3 .fh-welcome h1 em{color:#f0784f!important}
+html body .forma-v3 .fh-welcome-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px!important;min-width:0!important}
+html body .forma-v3 .fh-signal-line{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(130px,1.1fr)!important;
+  width:100%!important;min-width:0!important;overflow:hidden!important;
+  border:1px solid rgba(224,117,78,.24)!important;border-radius:5px!important;background:#0b0807!important;
+}
+html body .forma-v3 .fh-signal-line>*{min-width:0!important;max-width:100%!important}
+html body .forma-v3 .kn-four-c-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;width:100%!important;min-width:0!important;overflow:hidden!important;border:1px solid rgba(224,117,78,.24)!important}
+html body .forma-v3 .kn-four-c-grid>button{min-width:0!important;max-width:100%!important;overflow:hidden!important;overflow-wrap:anywhere!important}
+html body .forma-v3 .kn-four-c-grid>button:last-child{border-right:0!important}
+html body .forma-v3 .kn-telemetry-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;min-width:0!important}
+html body .forma-v3 .fh-pillars-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;width:100%!important;min-width:0!important}
+html body .forma-v3 .fh-today-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;width:100%!important;min-width:0!important}
+html body .forma-v3 .fh-today-grid>*{min-width:0!important;max-width:100%!important}
+html body .forma-v3 .fh-card,html body .forma-v3 .fh-panel,html body .forma-v3 .ref-paper,html body .forma-v3 .v3-panel{
+  min-width:0!important;max-width:100%!important;border-radius:4px!important;
+  box-shadow:none!important;filter:none!important;transform:none!important;
+}
+html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel):hover{transform:none!important;box-shadow:none!important}
+html body .forma-v3 :is(.v3-home-grid,.v3-home-lower,.v3-two-col,.v3-review-grid,.ref-planner-content,.ref-growth-columns,.ref-student-grid,.ref-work-board,.finance-overview-grid,.kn-telemetry-grid,.fh-pillars-grid,.fh-today-grid)>*{min-width:0!important}
+html body .forma-v3 :is(input,select,textarea,button){max-width:100%}
+html body .forma-v3 :is(p,small,b,strong,span,button,a){overflow-wrap:anywhere}
+@media(max-width:1180px){
+  html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .fh-signal-line>button{grid-column:1/-1;border-top:1px solid rgba(224,117,78,.18)!important}
+  html body .forma-v3 .kn-four-c-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .kn-four-c-grid>button:nth-child(2){border-right:0!important}
+  html body .forma-v3 .kn-four-c-grid>button:nth-child(-n+2){border-bottom:1px solid rgba(224,117,78,.18)!important}
+  html body .forma-v3 .kn-telemetry-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .kn-telemetry-grid>*:last-child{grid-column:1/-1}
+  html body .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .fh-today-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+  html body .forma-v3 .v3-topbar{align-items:flex-start!important}
+  html body .forma-v3 .v3-top-actions{flex:1 1 100%!important;justify-content:flex-start!important}
+  html body .forma-v3 .v3-content{padding:16px 14px 56px!important}
+  html body .forma-v3 .fh-welcome{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}
+  html body .forma-v3 .fh-welcome-copy{flex-basis:auto}
+  html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .kn-four-c-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .kn-telemetry-grid,html body .forma-v3 .fh-pillars-grid{grid-template-columns:minmax(0,1fr)!important}
+  html body .forma-v3 .kn-telemetry-grid>*:last-child{grid-column:auto}
+  html body .forma-v3 .fh-today-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:480px){
+  html body .forma-v3 .v3-top-actions button{flex:1 1 calc(50% - 6px)!important;justify-content:center!important}
+  html body .forma-v3 .v3-sync{flex:1 0 100%!important}
+  html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html body .forma-v3 .fh-signal-line>button{grid-column:1/-1!important}
+  html body .forma-v3 .kn-four-c-grid{grid-template-columns:minmax(0,1fr)!important}
+  html body .forma-v3 .kn-four-c-grid>button{border-right:0!important;border-bottom:1px solid rgba(224,117,78,.18)!important}
+  html body .forma-v3 .kn-four-c-grid>button:last-child{border-bottom:0!important}
+  html body .forma-v3 .fh-pillars-grid{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html body .forma-v3 *,html body .forma-v3 *:before,html body .forma-v3 *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
