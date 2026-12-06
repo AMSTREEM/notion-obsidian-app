@@ -54,6 +54,16 @@ describe('Force memory', () => {
     expect(findRelatedForceMemories(third, 'a').map(item => item.id)).toEqual(expect.arrayContaining(['b', 'c']))
   })
 
+  it('resurfaces relevant memories with transparent reasons and no unrelated records', () => {
+    const first = addForceMemory(emptyForceMemoryStore(), { ...memory('a', 'Protect deep work through deliberate focus'), tags: ['focus', 'work'] })
+    const second = addForceMemory(first, { ...memory('b', 'Build physical strength steadily'), tags: ['training'] })
+    const surfaced = resurfaceForceMemories(second, 'I need focus for deep work', 5)
+    expect(surfaced.map(item => item.memory.id)).toEqual(['a'])
+    expect(surfaced[0].reason).toContain('matching tags')
+    expect(resurfaceForceMemories(second, 'unrelated subject')).toEqual([])
+    expect(resurfaceForceMemories(second, '')).toEqual([])
+  })
+
   it('expands a query through one hop of known memory relationships', () => {
     const first = addForceMemory(emptyForceMemoryStore(), memory('a', 'Discipline compounds through consistent study'))
     const second = addForceMemory(first, { ...memory('b', 'Consistent discipline protects deep work'), tags: ['focus'] })
