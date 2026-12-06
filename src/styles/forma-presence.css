@@ -7,3 +7,43 @@
 .forma-presence-evidence small{grid-column:1/-1;color:rgba(230,214,198,.55);font-size:10px;overflow-wrap:anywhere}
 
 .forma-presence-action-summary{margin:7px 0 0;color:rgba(235,219,202,.68);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+
+/* Central Force chamber */
+.forma-presence-layer{justify-content:center;align-items:center;padding:3vh 3vw}
+.forma-presence-backdrop{background:rgba(2,1,1,.88);backdrop-filter:blur(16px)}
+.forma-presence-panel{width:min(1120px,100%);height:min(900px,94vh);border:1px solid rgba(177,91,57,.34);border-radius:22px;overflow:hidden;background:radial-gradient(ellipse at 22% 18%,rgba(116,39,25,.19),transparent 34%),radial-gradient(ellipse at 85% 0%,rgba(83,29,22,.16),transparent 38%),#090706;box-shadow:0 35px 120px #000e;animation:forma-force-arrive .48s cubic-bezier(.2,.8,.2,1) both}
+.forma-presence-header{padding:17px 25px 14px;border-bottom-color:rgba(177,91,57,.19);background:rgba(8,6,5,.8)}
+.forma-presence-mark{width:38px;height:38px;border-radius:50%;border-color:rgba(222,116,72,.5);background:radial-gradient(circle,#a84b2d 0%,#3b1710 56%,#100907 100%);box-shadow:0 0 22px rgba(204,79,43,.25)}
+.forma-presence-context{justify-content:center;background:rgba(48,24,16,.42);border-bottom:1px solid rgba(177,91,57,.13);color:#bca79a}
+.forma-presence-tabs{display:flex;justify-content:center;gap:9px;padding:12px 20px 0}
+.forma-presence-tabs button{padding:8px 19px;border:1px solid transparent;border-radius:999px;background:transparent;color:#8f8178;font-size:11px;letter-spacing:.08em;cursor:pointer}
+.forma-presence-tabs button.active{border-color:rgba(190,99,62,.35);background:rgba(112,45,27,.2);color:#edc5ae}
+.forma-force-stage{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:center;min-height:230px;overflow:hidden;margin:0 24px;border-bottom:1px solid rgba(177,91,57,.13);background:radial-gradient(ellipse at 50% 46%,rgba(130,43,25,.16),transparent 44%)}
+.forma-force-stage:before,.forma-force-stage:after{content:"";position:absolute;left:8%;right:8%;height:1px;background:linear-gradient(90deg,transparent,rgba(179,84,51,.24),transparent)}
+.forma-force-stage:before{top:22%}.forma-force-stage:after{bottom:22%}
+.forma-force-aura{position:absolute;width:174px;height:174px;border-radius:50%;background:radial-gradient(circle,rgba(235,89,48,.2),rgba(132,37,23,.08) 42%,transparent 72%);filter:blur(8px);animation:forma-force-breathe 4.8s ease-in-out infinite}
+.forma-force-orbit{position:absolute;width:146px;height:146px;border:1px solid rgba(222,119,78,.28);border-radius:50%;box-shadow:0 0 28px rgba(179,60,34,.07),inset 0 0 22px rgba(179,60,34,.05)}
+.forma-force-orbit.orbit-one{transform:rotateX(67deg) rotateZ(-24deg);animation:forma-force-orbit 18s linear infinite}
+.forma-force-orbit.orbit-two{width:190px;height:190px;border-color:rgba(185,83,54,.15);transform:rotateY(68deg) rotateZ(28deg);animation:forma-force-orbit 25s linear infinite reverse}
+.forma-force-core{position:relative;display:grid;place-items:center;width:78px;height:78px;border:1px solid rgba(255,160,112,.65);border-radius:50%;background:radial-gradient(circle at 38% 32%,#ffbd8b 0%,#c65c37 12%,#712718 34%,#1c0b08 68%,#080504 100%);box-shadow:0 0 18px rgba(255,103,62,.5),0 0 56px rgba(193,57,32,.34),inset 0 0 18px rgba(255,188,143,.34);animation:forma-force-core 4.8s ease-in-out infinite}
+.forma-force-core:before,.forma-force-core:after{content:"";position:absolute;inset:-12px;border:1px solid rgba(225,116,76,.22);border-radius:50%}
+.forma-force-core:after{inset:-23px;border-color:rgba(225,116,76,.12)}
+.forma-force-core span{width:9px;height:9px;border-radius:50%;background:#ffe0c4;box-shadow:0 0 18px 7px rgba(255,135,88,.7)}
+.forma-force-stage-copy{position:absolute;left:5%;bottom:26px;display:flex;flex-direction:column;gap:4px}
+.forma-force-stage-copy span{font-size:9px;letter-spacing:.22em;color:#c17a5d}
+.forma-force-stage-copy strong{font:400 19px Georgia,serif;color:#f1e2d7}
+.forma-force-stage-copy small{font-size:8px;letter-spacing:.16em;color:#87766c}
+.forma-force-stage-line{position:absolute;right:5%;bottom:31px;width:72px;height:1px;background:linear-gradient(90deg,transparent,#b75a3b)}
+.forma-presence-messages{padding:18px 8%;gap:14px}
+.forma-presence-message{background:rgba(28,17,13,.78);border-color:rgba(120,75,56,.32)}
+.forma-presence-message.user{background:rgba(62,29,20,.55)}
+.forma-presence-composer{padding:14px 7% 12px;border-top-color:rgba(177,91,57,.2);background:rgba(8,6,5,.86)}
+.forma-presence-composer textarea{background:#100b09;border-color:rgba(154,91,67,.42)}
+.forma-presence-composer>button{background:linear-gradient(135deg,#b75c3c,#71301f);box-shadow:0 0 22px rgba(183,75,45,.2)}
+.forma-presence-footer{padding:9px 7% 12px;border-top-color:rgba(177,91,57,.13)}
+@keyframes forma-force-arrive{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes forma-force-breathe{0%,100%{transform:scale(.88);opacity:.58}50%{transform:scale(1.13);opacity:1}}
+@keyframes forma-force-core{0%,100%{transform:scale(.96);filter:saturate(.88)}50%{transform:scale(1.06);filter:saturate(1.25)}}
+@keyframes forma-force-orbit{to{rotate:360deg}}
+@media(max-width:700px){.forma-presence-layer{padding:0}.forma-presence-panel{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.forma-force-stage{min-height:190px;margin:0 12px}.forma-presence-messages{padding:16px 14px}.forma-force-stage-copy{left:4%;bottom:17px}.forma-force-stage-line{right:4%;bottom:22px}}
+@media(prefers-reduced-motion:reduce){.forma-presence-panel,.forma-force-aura,.forma-force-orbit,.forma-force-core{animation:none!important}}
