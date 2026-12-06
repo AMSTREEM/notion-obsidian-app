@@ -154,6 +154,24 @@ describe('buildPersonalInsights',()=>{
   ]})
   expect(result.some(item=>item.id==='recurring-reflection-themes')).toBe(false)
  })
+ it('recognises a growing focus practice from recorded sessions in the last seven days',()=>{
+  const result=buildPersonalInsights({...base,focusSessions:[
+   {id:'f1',startedAt:'2026-12-01T09:00:00.000Z',actualMinutes:25,completed:true,intention:'Study'},
+   {id:'f2',startedAt:'2026-12-02T09:00:00.000Z',actualMinutes:45,completed:true,intention:'Build'},
+   {id:'f3',startedAt:'2026-12-04T09:00:00.000Z',actualMinutes:30,completed:false,intention:'Read'},
+   {id:'old',startedAt:'2026-11-20T09:00:00.000Z',actualMinutes:90,completed:true,intention:'Old'}
+  ]})
+  expect(result.find(item=>item.id==='focus-momentum')).toMatchObject({
+   destination:'Focus Room',priority:38,evidence:'1h 40m recorded across 3 sessions. 2 completed.'
+  })
+ })
+ it('does not infer focus momentum from fewer than three recent sessions',()=>{
+  const result=buildPersonalInsights({...base,focusSessions:[
+   {id:'f1',startedAt:'2026-12-03T09:00:00.000Z',actualMinutes:25,completed:true,intention:'Study'},
+   {id:'f2',startedAt:'2026-12-04T09:00:00.000Z',actualMinutes:45,completed:true,intention:'Build'}
+  ]})
+  expect(result.some(item=>item.id==='focus-momentum')).toBe(false)
+ })
  it('returns no invented recommendations when there is no evidence',()=>{
   expect(buildPersonalInsights(base)).toEqual([])
  })
