@@ -233,7 +233,7 @@ export function detectForceMemoryPatterns(store: ForceMemoryStore, limit = 5): F
   const byTag = new Map<string, ForceMemoryRecord[]>()
   for (const item of active) {
     const day = item.updatedAt.slice(0, 10)
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)) continue
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day)) continue
     for (const tag of item.tags) {
       const key = tag.trim().toLocaleLowerCase()
       if (!key) continue
