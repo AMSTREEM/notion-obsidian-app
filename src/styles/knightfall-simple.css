@@ -108,3 +108,62 @@ html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel,.rs-section,.sb-
  html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(prefers-reduced-motion:reduce){html body .forma-v3 *,html body .forma-v3 *:before,html body .forma-v3 *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+
+/* HOME INFORMATION ARCHITECTURE — one clear scan path */
+html body .forma-v3 .kn-life-intel,
+html body .forma-v3 .kn-intelligence-brief,
+html body .forma-v3 .kn-telemetry{display:none!important}
+html body .forma-v3 .forma-home-desk{gap:16px!important}
+html body .forma-v3 .fh-welcome{padding:clamp(22px,3vw,34px)!important}
+html body .forma-v3 .fh-welcome h1{font-size:clamp(32px,3.5vw,50px)!important}
+html body .forma-v3 .kn-four-c{display:flex!important;align-items:center!important;gap:14px!important;flex-wrap:wrap!important;padding:10px 0!important;border-bottom:1px solid var(--kn-line-soft)!important}
+html body .forma-v3 .kn-four-c-heading{flex:0 0 auto!important}
+html body .forma-v3 .kn-four-c-heading small{display:none!important}
+html body .forma-v3 .kn-four-c-grid{display:flex!important;flex:1 1 500px!important;align-items:center!important;justify-content:flex-end!important;gap:0!important;border:0!important;border-radius:0!important;background:transparent!important;overflow:visible!important}
+html body .forma-v3 .kn-four-c-grid>button{display:flex!important;align-items:center!important;gap:7px!important;min-height:30px!important;padding:5px 10px!important;border:0!important;border-right:1px solid var(--kn-line)!important;background:transparent!important}
+html body .forma-v3 .kn-four-c-grid>button:last-child{border:0!important}
+html body .forma-v3 .kn-four-c-grid>button .kn-four-c-index,
+html body .forma-v3 .kn-four-c-grid>button small,
+html body .forma-v3 .kn-four-c-grid>button svg{display:none!important}
+html body .forma-v3 .kn-four-c-grid>button b{font-size:12px!important;font-weight:550!important}
+html body .forma-v3 .fh-pillars-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important}
+html body .forma-v3 .fh-pillar-tile{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;min-height:76px!important;padding:12px 14px!important;background:var(--kn-surface)!important;border:1px solid var(--kn-line)!important;border-radius:4px!important;box-shadow:none!important;transform:none!important}
+html body .forma-v3 .fh-pillar-tile:hover{background:var(--kn-raised)!important;border-color:#655044!important}
+html body .forma-v3 .fh-pillar-art{display:grid!important;place-items:center!important;width:34px!important;height:34px!important;flex:0 0 34px!important;background:transparent!important;border:1px solid var(--kn-line)!important;border-radius:4px!important}
+html body .forma-v3 .fh-pillar-number{align-self:flex-start!important;min-width:22px!important;color:var(--kn-muted)!important;font:10px ui-monospace,monospace!important}
+html body .forma-v3 .fh-pillar-copy{display:flex!important;flex-direction:column!important;gap:3px!important;min-width:0!important}
+html body .forma-v3 .fh-pillar-copy b{font-size:14px!important}
+html body .forma-v3 .fh-pillar-copy small{font-size:11px!important;color:var(--kn-muted)!important}
+html body .forma-v3 .fh-today-grid{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:12px!important}
+html body .forma-v3 .fh-today-grid>.fh-card{grid-column:span 6!important;padding:16px!important}
+html body .forma-v3 .fh-today-grid>.fh-next-move{grid-column:span 7!important}
+html body .forma-v3 .fh-today-grid>.fh-schedule{grid-column:span 5!important}
+html body .forma-v3 .fh-today-grid>.fh-priorities,
+html body .forma-v3 .fh-today-grid>.fh-habits{grid-column:span 6!important}
+html body .forma-v3 .fh-today-grid>.fh-inbox,
+html body .forma-v3 .fh-today-grid>.fh-projects{grid-column:span 6!important}
+html body .forma-v3 .fh-card h2{font-size:18px!important;letter-spacing:-.02em!important}
+html body .forma-v3 .fh-card header p{font-size:12px!important;color:var(--kn-muted)!important}
+html body .forma-v3 .fh-week-rail{display:grid!important;grid-template-columns:1fr!important;gap:10px!important;padding:16px!important;background:transparent!important;border:1px solid var(--kn-line)!important;border-radius:4px!important;box-shadow:none!important}
+html body .forma-v3 .fh-week-strip{display:grid!important;grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:5px!important}
+html body .forma-v3 .fh-week-strip button{min-width:0!important;padding:9px 5px!important;background:var(--kn-surface)!important;border:1px solid var(--kn-line)!important;border-radius:3px!important;box-shadow:none!important}
+html body .forma-v3 .fh-week-strip button.is-today{border-color:var(--kn-accent)!important;background:var(--kn-accent-soft)!important}
+html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid button){transition:background-color .15s ease,border-color .15s ease!important}
+@media(max-width:900px){
+ html body .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .forma-v3 .fh-today-grid>.fh-card,
+ html body .forma-v3 .fh-today-grid>.fh-next-move,
+ html body .forma-v3 .fh-today-grid>.fh-schedule,
+ html body .forma-v3 .fh-today-grid>.fh-priorities,
+ html body .forma-v3 .fh-today-grid>.fh-habits,
+ html body .forma-v3 .fh-today-grid>.fh-inbox,
+ html body .forma-v3 .fh-today-grid>.fh-projects{grid-column:span 12!important}
+}
+@media(max-width:560px){
+ html body .forma-v3 .fh-pillars-grid{grid-template-columns:minmax(0,1fr)!important}
+ html body .forma-v3 .kn-four-c{align-items:flex-start!important;flex-direction:column!important}
+ html body .forma-v3 .kn-four-c-grid{justify-content:flex-start!important;flex-wrap:wrap!important}
+ html body .forma-v3 .kn-four-c-grid>button{padding:5px 8px!important}
+ html body .forma-v3 .fh-week-strip{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+}
