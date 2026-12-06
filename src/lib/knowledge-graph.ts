@@ -13,14 +13,14 @@ export type GraphNote = {
 export type GraphNode = { note: GraphNote; x: number; y: number }
 export type GraphEdge = { from: GraphNode; to: GraphNode; kind: 'explicit'|'project'|'learning'|'area'|'topic'|'resource' }
 
-const positions: ReadonlyArray<readonly [number,number]> = [
-  [15,25],[50,13],[85,25],[88,66],[68,87],[32,87],
-  [12,65],[29,48],[71,48],[50,32],[50,72],[31,68]
-]
-
-export function buildKnowledgeGraph(notes: GraphNote[], limit = 12): { nodes: GraphNode[]; edges: GraphEdge[] } {
-  const nodes = notes.slice(0, Math.max(0, limit)).map((note,index) => {
-    const [x,y] = positions[index % positions.length]
+export function buildKnowledgeGraph(notes: GraphNote[]): { nodes: GraphNode[]; edges: GraphEdge[] } {
+  const columns = Math.max(1, Math.ceil(Math.sqrt(notes.length * 1.5)))
+  const rows = Math.max(1, Math.ceil(notes.length / columns))
+  const nodes = notes.map((note,index) => {
+    const column = index % columns
+    const row = Math.floor(index / columns)
+    const x = columns === 1 ? 50 : 8 + (column / (columns - 1)) * 84
+    const y = rows === 1 ? 50 : 10 + (row / (rows - 1)) * 80
     return { note, x, y }
   })
   const edges: GraphEdge[] = []
