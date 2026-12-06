@@ -72,6 +72,7 @@ export default function CommandCentre(props: Props) {
     const priority:Record<string,number>={High:0,Normal:1,Low:2}
     return (priority[a.priority]??1)-(priority[b.priority]??1)
   })[0]
+  const activeProject=props.projects.find(project=>project.status==='Active')
   const run = (action: () => void) => { action(); close() }
 
   return (
@@ -120,6 +121,9 @@ export default function CommandCentre(props: Props) {
             </Command.Item>
             {props.tasks.some(task=>!task.done&&task.date<props.today)&&<Command.Item value="overdue late unfinished tasks review reschedule" onSelect={() => run(() => props.onSelectTask(props.tasks.filter(task=>!task.done&&task.date<props.today).sort((a,b)=>a.date.localeCompare(b.date))[0].date))}>
               <span className="forma-command-icon">!</span><span><b>Review overdue work</b><small>{props.tasks.filter(task=>!task.done&&task.date<props.today).length} unfinished items need a decision</small></span>
+            </Command.Item>}
+            {activeProject&&<Command.Item value="resume active project continue workroom agency delivery" onSelect={() => run(() => props.onSelectProject(activeProject.id))}>
+              <span className="forma-command-icon">◇</span><span><b>Resume active project</b><small>{activeProject.title} · {activeProject.nextAction||activeProject.context||'Open project workspace'}</small></span>
             </Command.Item>}
             <Command.Item value="focus start deep work concentration timer session" onSelect={() => run(() => props.onNavigate('Focus Room'))}>
               <span className="forma-command-icon">◉</span><span><b>Enter Focus Room</b><small>Start a dedicated deep-work session</small></span><kbd>⌘⇧F</kbd>
