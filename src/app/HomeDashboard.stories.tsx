@@ -10,7 +10,7 @@ const meta:Meta<typeof HomeDashboard>={title:'FORMA/Workspaces/Home dashboard',c
  projects:[{id:'p1',title:'Personal OS redesign',area:'Income & Work',context:'FORMA',next:'Review the workspace system',status:'Active'}],
  assignments:[{id:'a1',title:'History essay',course:'History',kind:'Assignment',dueDate:'2026-12-06',status:'Upcoming'}],
  courses:[{id:'c1',name:'History',code:'HIS101'}],classes:[{id:'cl1',courseId:'c1',day:'Friday',start:'09:00',end:'10:00',room:'A1',kind:'Lecture'}],studySessions:[{id:'ss1',courseId:'c1',date:'2026-12-04',start:'11:00',end:'12:00',topic:'Research block',done:true}],
- onNavigate:()=>{},onToggleTask:()=>{},onToggleHabit:()=>{},onCapture:()=>{}
+ insights:[],onNavigate:()=>{},onToggleTask:()=>{},onToggleHabit:()=>{},onCapture:()=>{}
 }}
 export default meta
 type Story=StoryObj<typeof HomeDashboard>
