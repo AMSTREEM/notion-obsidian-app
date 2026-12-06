@@ -112,11 +112,25 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
  },[page])
  useEffect(()=>{
   const handleShortcut=(event:KeyboardEvent)=>{
+   const target=event.target
+   const editing=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
    if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
     event.preventDefault()
     setShowCommandCentre(true)
    }
    if((event.metaKey||event.ctrlKey)&&event.shiftKey&&event.key.toLowerCase()==='f'){event.preventDefault();setPage('Focus Room')}
+   if(event.altKey&&event.shiftKey&&!event.metaKey&&!event.ctrlKey&&!editing){
+    const keyName=event.key.toLowerCase()
+    if(['t','n','r'].includes(keyName)){
+     event.preventDefault()
+     const kind=keyName==='t'?'Task':keyName==='n'?'Note':'Resource'
+     setCaptureKind(kind)
+     setCapture('')
+     if(kind!=='Task')setPage('Second Brain')
+     setShowCapture(true)
+    }
+   }
+
    if(event.key==='Escape'&&showCapture)setShowCapture(false)
   }
   window.addEventListener('keydown',handleShortcut)
