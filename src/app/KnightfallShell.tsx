@@ -4,6 +4,7 @@ import { exportWorkspace, loadWorkspace, resetWorkspace, saveWorkspace } from '.
 import '../styles/knightfall-shell.css'
 import CommandBridge from '../components/knightfall/CommandBridge'
 import FocusChamber from '../components/knightfall/FocusChamber'
+import SecondBrainVault from '../components/knightfall/SecondBrainVault'
 
 type CaptureKind = 'TASK'|'INTEL'|'TXN'|'GOAL'
 const today = () => new Date().toISOString().slice(0,10)
@@ -52,7 +53,7 @@ export default function KnightfallShell({onSignOut}:{onSignOut:()=>void}) {
   {drawer&&<button className="kf-scrim" aria-label="Close navigation" onClick={()=>setDrawer(false)}/>}
   <div className="kf-main"><header className="kf-topbar"><button className="kf-menu" onClick={()=>setDrawer(true)} aria-label="Open navigation">☰</button><div><span>KNIGHTFALL <i>//</i> {sector?sectorLabel(sector):view.toUpperCase()}</span><small>PERSONAL OPERATING SYSTEM</small></div><button className="kf-cmd" onClick={()=>openCapture('TASK')}>⌘ K <span>RAPID CAPTURE</span></button></header>
    <main className="kf-content"><div className="kf-page-head"><div><span className="kf-eyebrow">{sector?'SECTOR // '+sector.toUpperCase():'COMMAND INTERFACE'}</span><h1>{sector?sectorLabel(sector):view}</h1><p>One workspace. Clear priorities. Knowledge connected to action.</p></div><div className="kf-date kf-number">{today()}</div></div>
-    {view==='Command Bridge'&&!sector?<CommandBridge workspace={workspace} setWorkspace={setWorkspace} navigate={navigate}/>:view==='Focus Chamber'?null:<section className="kf-panel kf-placeholder"><span className="kf-eyebrow">STEP 03 // MODULE ROUTING</span><h2>{sector?sectorLabel(sector):view}</h2><p>This module is queued for its dedicated build phase. Your workspace data remains available across the system.</p><div className="kf-placeholder-meta"><span>{sector?sectorCounts[sector].tasks+' OPEN TASKS':''}</span><span>{sector?sectorCounts[sector].projects+' ACTIVE PROJECTS':''}</span></div></section>}
+    {view==='Command Bridge'&&!sector?<CommandBridge workspace={workspace} setWorkspace={setWorkspace} navigate={navigate}/>:view==='Focus Chamber'?null:['Intel Inbox','Notes','Resources & Links','Books & Courses','AI Prompts','Resonance','Archive'].includes(view)?<SecondBrainVault workspace={workspace} setWorkspace={setWorkspace} view={view}/>:<section className="kf-panel kf-placeholder"><span className="kf-eyebrow">STEP 04 // MODULE ROUTING</span><h2>{sector?sectorLabel(sector):view}</h2><p>This module is queued for its dedicated build phase. Your workspace data remains available across the system.</p><div className="kf-placeholder-meta"><span>{sector?sectorCounts[sector].tasks+' OPEN TASKS':''}</span><span>{sector?sectorCounts[sector].projects+' ACTIVE PROJECTS':''}</span></div></section>}
    </main><nav className="kf-mobile-actions"><button onClick={()=>openCapture('TASK')}>+ TASK</button><button onClick={()=>openCapture('INTEL')}>+ INTEL</button><button onClick={()=>navigate('Command Bridge')}>HOME</button><button onClick={()=>openCapture('TXN')}>+ TXN</button></nav>
   </div>
   {view==='Focus Chamber'&&<FocusChamber workspace={workspace} setWorkspace={setWorkspace}/>}
