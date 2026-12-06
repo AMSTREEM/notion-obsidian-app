@@ -129,7 +129,7 @@ describe('buildPersonalInsights',()=>{
 
  it('compares equal seven-day windows before calling a practice rhythm change',()=>{
   const result=buildPersonalInsights({...base,
-   habits:[{id:'h',title:'Memorise',days:['2026-11-24','2026-11-25','2026-11-26','2026-11-27','2026-12-01','2026-12-02','2026-12-03']}]
+   habits:[{id:'h',title:'Memorise',days:['2026-11-25','2026-11-26','2026-11-27','2026-12-01','2026-12-02','2026-12-03','2026-12-04']}]
   })
   const rhythm=result.find(item=>item.id==='practice-rhythm-shift')
   expect(rhythm?.title).toContain('becoming more frequent')
