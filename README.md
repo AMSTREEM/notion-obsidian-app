@@ -9,7 +9,7 @@ FORMA is a connected personal operating system built around six systems:
 - **Second Brain** — captured thoughts, pages, collections, saved sources and reading queue.
 - **Intelligence** — operational signals and summaries derived from the records across the system.
 
-## Current implementation
+## Knightfall foundation (new workstream)\n\nThe `src/knightfall` domain layer defines the seven Wheel of Life sectors, goals, projects, tasks, habit matrix and logs, Second Brain resources, daily journal, accounts, and transactions. It includes clearly-labelled demo records, local workspace persistence/export, overdue and habit calculations, and account balance derivation. `src/styles/knightfall-foundation-v2.css` provides the pitch-black / obsidian / Sith crimson / hologram cyan token layer with square geometry and monospace telemetry. This foundation is isolated from the existing FORMA workspace so the next build step can connect it without risking existing user data.\n\n## Current implementation
 
 The application is a React 19 + TypeScript + Vite single-page app. It includes:
 
