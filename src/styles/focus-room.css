@@ -20,3 +20,49 @@
 .forma-focus-context select:disabled{opacity:.62}
 .forma-focus-intention{margin-top:22px}
 @media(max-width:600px){.forma-focus-context{grid-template-columns:1fr;gap:9px;margin-top:18px}.forma-focus-context select{padding:12px}}
+
+/* KNIGHTFALL / PHASE 03 — Sith Mode: obsidian chamber, volcanic ember and restrained motion */
+html[data-forma-theme="mustafar"] .forma-focus-room{background:#030201;color:#f4eee7}
+html[data-forma-theme="mustafar"] .forma-focus-atmosphere{
+ background:radial-gradient(ellipse at 50% 48%,#a8321b24,transparent 38%),radial-gradient(ellipse at 50% 100%,#d45b321b,transparent 46%),linear-gradient(180deg,#030201,#090503 58%,#100704)
+}
+html[data-forma-theme="mustafar"] .forma-focus-atmosphere i{border-color:#d45b322b;box-shadow:0 0 45px #d45b320a,inset 0 0 35px #d45b3208}
+html[data-forma-theme="mustafar"] .forma-focus-atmosphere i:nth-child(2){border-color:#e77b4920}
+html[data-forma-theme="mustafar"] .forma-focus-atmosphere i:nth-child(3){border-color:#f0a07114}
+html[data-forma-theme="mustafar"] .forma-focus-top,html[data-forma-theme="mustafar"] .forma-focus-footer{border-color:#68402d70}
+html[data-forma-theme="mustafar"] .forma-focus-wordmark{color:#f2e8de}
+html[data-forma-theme="mustafar"] .forma-focus-wordmark span{color:#d0784d}
+html[data-forma-theme="mustafar"] .forma-focus-live{color:#c0a28d}
+html[data-forma-theme="mustafar"] .forma-focus-live i{background:#e77b49;box-shadow:0 0 12px #e77b49}
+html[data-forma-theme="mustafar"] .forma-focus-top>div>button{color:#d0b6a2}
+html[data-forma-theme="mustafar"] .forma-focus-top .forma-focus-exit{border-color:#75452f;color:#e9d8ca}
+html[data-forma-theme="mustafar"] .forma-focus-eyebrow{color:#d0784d}
+html[data-forma-theme="mustafar"] .forma-focus-main h1{color:#f5ebe2;text-shadow:0 0 38px #d45b321a}
+html[data-forma-theme="mustafar"] .forma-focus-subtitle{color:#b29a87}
+html[data-forma-theme="mustafar"] .forma-focus-intention span,html[data-forma-theme="mustafar"] .forma-focus-context label span{color:#c1845f}
+html[data-forma-theme="mustafar"] .forma-focus-intention input{border-color:#70432f;color:#f5ebe2}
+html[data-forma-theme="mustafar"] .forma-focus-intention input:focus{border-color:#e77b49}
+html[data-forma-theme="mustafar"] .forma-focus-intention input::placeholder{color:#806e60}
+html[data-forma-theme="mustafar"] .forma-focus-clock.is-running{filter:drop-shadow(0 0 30px #d45b3238)}
+html[data-forma-theme="mustafar"] .forma-focus-clock-ring{background:conic-gradient(#f09a68 var(--focus-progress),#382219 0);box-shadow:0 0 48px #d45b321c}
+html[data-forma-theme="mustafar"] .forma-focus-clock-ring:before{border-color:#75452f;background:radial-gradient(circle at 50% 45%,#1c100a,#080503 72%)}
+html[data-forma-theme="mustafar"] .forma-focus-clock-inner span{color:#f4e8dd;text-shadow:0 0 28px #d45b3228}
+html[data-forma-theme="mustafar"] .forma-focus-clock-inner small{color:#c1845f}
+html[data-forma-theme="mustafar"] .forma-focus-presets button{border-color:#563827;background:#0d0806;color:#c5ad9a}
+html[data-forma-theme="mustafar"] .forma-focus-presets button.active{border-color:#e77b49;background:#35170d;color:#ffe5d3;box-shadow:0 0 18px #d45b3220}
+html[data-forma-theme="mustafar"] .forma-focus-presets small{color:#a58d7b}
+html[data-forma-theme="mustafar"] .forma-focus-primary{border-color:#f09a68;background:linear-gradient(135deg,#ef9461,#a83d21);color:#160804;box-shadow:0 8px 26px #d45b3225}
+html[data-forma-theme="mustafar"] .forma-focus-primary:hover{background:linear-gradient(135deg,#ffb17f,#c14d2a);box-shadow:0 10px 34px #d45b3240}
+html[data-forma-theme="mustafar"] .forma-focus-secondary{border-color:#70432f;background:#0b0705;color:#d4b9a4}
+html[data-forma-theme="mustafar"] .forma-focus-footnote,html[data-forma-theme="mustafar"] .forma-focus-footer{color:#927762}
+html[data-forma-theme="mustafar"] .forma-focus-context select{border-color:#563827;background:#0b0705;color:#f0e5db}
+html[data-forma-theme="mustafar"] .forma-focus-context select:focus{border-color:#e77b49}
+html[data-forma-theme="mustafar"] .forma-focus-history{border-color:#75452f;background:#100a07f5;box-shadow:0 24px 80px #000b}
+html[data-forma-theme="mustafar"] .forma-focus-history>div{color:#f2e8de}
+html[data-forma-theme="mustafar"] .forma-focus-history>div button{color:#e6c9b4}
+html[data-forma-theme="mustafar"] .forma-focus-history article{border-color:#563827}
+html[data-forma-theme="mustafar"] .forma-focus-history article span{color:#e28a5b}
+html[data-forma-theme="mustafar"] .forma-focus-history article b{color:#eee0d4}
+html[data-forma-theme="mustafar"] .forma-focus-history article small,html[data-forma-theme="mustafar"] .forma-focus-history p{color:#a99585}
+html[data-forma-theme="mustafar"] .forma-focus-room :is(button,input,select):focus-visible{outline:2px solid #e77b49;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html[data-forma-theme="mustafar"] .forma-focus-atmosphere i{animation:none}}
