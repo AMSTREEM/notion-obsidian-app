@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Brain, Check, Pencil, Plus, Trash2, X } from 'lucide-react'
 import {
   addForceMemory, correctForceMemory, deleteForceMemory, emptyForceMemoryStore,
-  parseForceMemoryStore, resurfaceForceMemories, type ForceMemoryCategory, type ForceMemoryStore,
+  parseForceMemoryStore, resurfaceForceMemories, detectForceMemoryPatterns, type ForceMemoryCategory, type ForceMemoryStore,
 } from '../lib/force-memory'
 import '../styles/force-memory-panel.css'
 
@@ -17,6 +17,7 @@ export default function ForceMemoryPanel() {
   const [editText,setEditText] = useState('')
   const [context,setContext] = useState('')
   const resurfaced = useMemo(()=>resurfaceForceMemories(store,context,4),[store,context])
+  const patterns = useMemo(()=>detectForceMemoryPatterns(store,5),[store])
 
   useEffect(()=>{
     try {
@@ -68,6 +69,10 @@ export default function ForceMemoryPanel() {
       <div><span>INTELLIGENT RESURFACING</span><h4>What matters to this moment?</h4><p>Describe what you are facing. The Force will bring forward relevant memories and show why they match.</p></div>
       <input value={context} onChange={event=>setContext(event.target.value)} placeholder="e.g. discipline, study, a difficult decision…" aria-label="Current situation for memory resurfacing"/>
       {context.trim() && <div className="forma-force-resurface-results">{resurfaced.length ? resurfaced.map(({memory,reason})=><article key={memory.id}><span>{memory.category} · importance {memory.importance}/5</span><p>{memory.content}</p><small>{reason}</small></article>) : <p className="forma-force-resurface-empty">No clear connection found in your recorded memories. I won't invent one.</p>}</div>}
+    </section>
+    <section className="forma-force-patterns">
+      <div><span>RECURRING THEMES / EVIDENCE</span><h4>What keeps returning?</h4><p>These are themes repeated in separately dated memories, not assumptions about your behaviour.</p></div>
+      {patterns.length ? patterns.map(pattern=><article key={pattern.tag}><div><b>{pattern.tag}</b><span>{pattern.confidence==='repeated'?'REPEATED':'EMERGING'}</span></div><p>{pattern.evidence}</p><small>{pattern.firstSeen} — {pattern.lastSeen}</small></article>) : <div className="forma-force-patterns-empty">Not enough separately dated records to identify recurring themes yet. Keep recording meaningful experiences and reflections.</div>}
     </section>
     <div className="forma-force-memory-count">{active.length} active memories <span>·</span> {history.length} corrected versions</div>
     <div className="forma-force-memory-list">{active.length===0?<div className="forma-force-memory-empty">No durable memories recorded yet. The Force will not invent a history for you.</div>:active.map(item=><article key={item.id}>
