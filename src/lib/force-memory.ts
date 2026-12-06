@@ -1,0 +1,157 @@
+export type ForceMemoryCategory =
+  | 'principle'
+  | 'ambition'
+  | 'decision'
+  | 'experience'
+  | 'preference'
+  | 'pattern'
+  | 'knowledge'
+
+export type ForceMemorySource = 'user_explicit' | 'conversation' | 'workspace_record'
+export type ForceMemoryStatus = 'active' | 'superseded'
+
+export type ForceMemoryRecord = {
+  id: string
+  content: string
+  category: ForceMemoryCategory
+  source: ForceMemorySource
+  sourceRef?: string
+  confidence: number
+  importance: 1 | 2 | 3 | 4 | 5
+  createdAt: string
+  updatedAt: string
+  status: ForceMemoryStatus
+  tags: string[]
+  relatedIds: string[]
+  supersedesId?: string
+}
+
+export type ForceMemoryStore = {
+  version: 1
+  updatedAt: string
+  records: ForceMemoryRecord[]
+}
+
+export const FORCE_MEMORY_STORAGE_KEY = 'forma.force.memory'
+
+const categories = new Set<ForceMemoryCategory>([
+  'principle', 'ambition', 'decision', 'experience', 'preference', 'pattern', 'knowledge',
+])
+const sources = new Set<ForceMemorySource>(['user_explicit', 'conversation', 'workspace_record'])
+
+export function emptyForceMemoryStore(now = new Date().toISOString()): ForceMemoryStore {
+  return { version: 1, updatedAt: now, records: [] }
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value)
+}
+
+function cleanStrings(value: unknown, max = 24): string[] {
+  if (!Array.isArray(value)) return []
+  return [...new Set(value.filter((item): item is string => typeof item === 'string')
+    .map(item => item.trim()).filter(Boolean))].slice(0, max)
+}
+
+export function parseForceMemoryStore(value: unknown): ForceMemoryStore {
+  if (!isRecord(value) || !Array.isArray(value.records)) return emptyForceMemoryStore()
+  const records = value.records.flatMap((raw): ForceMemoryRecord[] => {
+    if (!isRecord(raw) || typeof raw.id !== 'string' || typeof raw.content !== 'string' ||
+        !raw.content.trim() || !categories.has(raw.category as ForceMemoryCategory) ||
+        !sources.has(raw.source as ForceMemorySource)) return []
+    const importance = Number(raw.importance)
+    const confidence = Number(raw.confidence)
+    const status: ForceMemoryStatus = raw.status === 'superseded' ? 'superseded' : 'active'
+    return [{
+      id: raw.id.slice(0, 120),
+      content: raw.content.trim().slice(0, 2000),
+      category: raw.category as ForceMemoryCategory,
+      source: raw.source as ForceMemorySource,
+      ...(typeof raw.sourceRef === 'string' ? { sourceRef: raw.sourceRef.slice(0, 500) } : {}),
+      confidence: Number.isFinite(confidence) ? Math.max(0, Math.min(1, confidence)) : 0.5,
+      importance: (Number.isFinite(importance) ? Math.max(1, Math.min(5, Math.round(importance))) : 3) as ForceMemoryRecord['importance'],
+      createdAt: typeof raw.createdAt === 'string' ? raw.createdAt : new Date(0).toISOString(),
+      updatedAt: typeof raw.updatedAt === 'string' ? raw.updatedAt : new Date(0).toISOString(),
+      status,
+      tags: cleanStrings(raw.tags),
+      relatedIds: cleanStrings(raw.relatedIds),
+      ...(typeof raw.supersedesId === 'string' ? { supersedesId: raw.supersedesId.slice(0, 120) } : {}),
+    }]
+  })
+  return {
+    version: 1,
+    updatedAt: typeof value.updatedAt === 'string' ? value.updatedAt : new Date(0).toISOString(),
+    records,
+  }
+}
+
+export function addForceMemory(
+  store: ForceMemoryStore,
+  record: ForceMemoryRecord,
+  now = new Date().toISOString(),
+): ForceMemoryStore {
+  const contentKey = record.content.trim().toLocaleLowerCase()
+  const duplicate = store.records.find(item =>
+    item.status === 'active' &&
+    item.category === record.category &&
+    item.content.trim().toLocaleLowerCase() === contentKey
+  )
+  if (duplicate) {
+    return {
+      ...store,
+      updatedAt: now,
+      records: store.records.map(item => item.id === duplicate.id
+        ? { ...item, confidence: Math.max(item.confidence, record.confidence),
+            importance: Math.max(item.importance, record.importance) as ForceMemoryRecord['importance'],
+            tags: [...new Set([...item.tags, ...record.tags])].slice(0, 24),
+            sourceRef: record.sourceRef || item.sourceRef, updatedAt: now }
+        : item),
+    }
+  }
+  return { version: 1, updatedAt: now, records: [{ ...record, updatedAt: now }, ...store.records] }
+}
+
+export function correctForceMemory(
+  store: ForceMemoryStore,
+  id: string,
+  correction: ForceMemoryRecord,
+  now = new Date().toISOString(),
+): ForceMemoryStore {
+  const previous = store.records.find(item => item.id === id && item.status === 'active')
+  if (!previous) return store
+  const replacement: ForceMemoryRecord = {
+    ...correction,
+    source: 'user_explicit',
+    confidence: 1,
+    createdAt: correction.createdAt || now,
+    updatedAt: now,
+    status: 'active',
+    supersedesId: previous.id,
+  }
+  return {
+    version: 1,
+    updatedAt: now,
+    records: [replacement, ...store.records.map(item =>
+      item.id === id ? { ...item, status: 'superseded' as const, updatedAt: now } : item
+    )],
+  }
+}
+
+export function deleteForceMemory(store: ForceMemoryStore, id: string, now = new Date().toISOString()): ForceMemoryStore {
+  const records = store.records.filter(item => item.id !== id)
+  return records.length === store.records.length ? store : { version: 1, updatedAt: now, records }
+}
+
+export function searchForceMemory(store: ForceMemoryStore, query: string, limit = 12): ForceMemoryRecord[] {
+  const terms = query.toLocaleLowerCase().split(/\\s+/).filter(Boolean)
+  return store.records.filter(item => item.status === 'active')
+    .map(item => {
+      const haystack = [item.content, item.category, ...item.tags].join(' ').toLocaleLowerCase()
+      const score = terms.reduce((total, term) => total + (haystack.includes(term) ? 1 : 0), 0)
+      return { item, score }
+    })
+    .filter(entry => terms.length === 0 || entry.score > 0)
+    .sort((a, b) => b.score - a.score || b.item.importance - a.item.importance || b.item.updatedAt.localeCompare(a.item.updatedAt))
+    .slice(0, Math.max(0, limit))
+    .map(entry => entry.item)
+}
