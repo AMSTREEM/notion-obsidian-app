@@ -44,6 +44,7 @@ Return ONLY valid JSON with this shape:
 {
   "reply": "natural-language answer",
   "evidence": [{"label":"record or metric","value":"observed value","source":"workspace key / record title"}],
+  "memorySuggestions": [{"content":"durable user-stated information","category":"principle | ambition | decision | experience | preference | pattern | knowledge","confidence":0.7,"importance":3,"tags":[]}],
   "actions": [{
     "type":"create_task | schedule_study_session | add_course | add_class | add_assignment | create_goal | create_project",
     "title":"short human-readable preview",
@@ -51,7 +52,7 @@ Return ONLY valid JSON with this shape:
     "requiresConfirmation": true
   }]
 }
-Use an empty actions array for advice and questions. Action details must be complete and match the user's instruction.
+Propose at most three durable memories only when clearly supported by the user's own messages. Prefer explicit principles, stable preferences, ambitions, consequential decisions and meaningful experiences. Do not propose transient details, sensitive inferences, guesses, assistant-generated ideas, or information the user merely asks you to draft or analyse. Keep content faithful to the user's words. Otherwise return an empty memorySuggestions array. Use an empty actions array for advice and questions. Action details must be complete and match the user's instruction.
 Always set requiresConfirmation=true for generated actions in this initial proposal-only release. Never claim an action
 has been saved; the client will show a confirmation preview and execute it separately.
 Available workspace keys include forma.force.memory, forma.v3.tasks, goals, habits, notes, resources, study,
@@ -70,6 +71,29 @@ function validateEvidence(value: unknown, payload: Record<string, unknown>) {
     const sourceData = JSON.stringify(payload[sourceKey]);
     if (!sourceData.includes(entry.value)) return [];
     return [{ label: entry.label.slice(0, 100), value: entry.value.slice(0, 240), source: sourceKey }];
+  });
+}
+
+function validateMemorySuggestions(value: unknown, conversation: {role:string;content:string}[]) {
+  if (!Array.isArray(value)) return [];
+  const userText = conversation.filter(item => item.role === "user").map(item => item.content).join("\n").toLowerCase();
+  const categories = new Set(["principle","ambition","decision","experience","preference","pattern","knowledge"]);
+  return value.slice(0, 3).flatMap((item) => {
+    if (!item || typeof item !== "object") return [];
+    const record = item as Record<string, unknown>;
+    if (typeof record.content !== "string" || record.content.trim().length < 12 ||
+        record.content.length > 500 || typeof record.category !== "string" ||
+        !categories.has(record.category) || !userText.includes(record.content.trim().toLowerCase())) return [];
+    const confidence = Number(record.confidence);
+    const importance = Number(record.importance);
+    return [{
+      content: record.content.trim(),
+      category: record.category,
+      confidence: Number.isFinite(confidence) ? Math.max(0.5, Math.min(1, confidence)) : 0.7,
+      importance: Number.isFinite(importance) ? Math.max(1, Math.min(5, Math.round(importance))) : 3,
+      tags: Array.isArray(record.tags) ? record.tags.filter((tag): tag is string => typeof tag === "string").map(tag => tag.trim()).filter(Boolean).slice(0, 8) : [],
+      sourceRef: "conversation",
+    }];
   });
 }
 
@@ -234,11 +258,13 @@ Deno.serve(async (request: Request) => {
     const reply = typeof parsed.reply === "string" ? parsed.reply.slice(0, 12000) : "I couldn't form a reliable answer. Please try again.";
     const evidence = validateEvidence(parsed.evidence, state.payload as Record<string, unknown>);
     const actions = validateActions(parsed.actions);
+    const memorySuggestions = validateMemorySuggestions(parsed.memorySuggestions, conversation);
 
     return jsonResponse({
       reply,
       evidence,
       actions,
+      memorySuggestions,
       provider: generated.provider,
       workspaceVersion: Number(state.version),
       executionMode: "proposal-only",
