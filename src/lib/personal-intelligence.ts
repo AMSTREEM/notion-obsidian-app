@@ -10,6 +10,7 @@ export type IntelligenceNote = { id:string; title:string; body:string; space:str
 export type IntelligenceSkill = { id:string; title:string; stage:string; next:string }
 export type IntelligenceTransaction = { id:string; title:string; amount:number; kind:'Income'|'Expense'; date:string; category:string }
 export type IntelligenceBudget = { id:string; category:string; monthlyLimit:number }
+export type IntelligenceReflection = { id:string; period:string; start:string; end:string; wins:string; lessons:string; next:string }
 export type PersonalIntelligenceInput = {
  today:string
  tasks:IntelligenceTask[]
@@ -24,6 +25,7 @@ export type PersonalIntelligenceInput = {
  skills?:IntelligenceSkill[]
  transactions?:IntelligenceTransaction[]
  budgets?:IntelligenceBudget[]
+ reflections?:IntelligenceReflection[]
 }
 export type PersonalInsight = {
  id:string
@@ -50,7 +52,7 @@ const monday=(key:string)=>{
 
 export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalInsight[]{
  const {today,tasks,assignments,projects,goals,habits,studySessions}=input
- const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[],transactions=input.transactions||[],budgets=input.budgets||[]
+ const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[],transactions=input.transactions||[],budgets=input.budgets||[],reflections=input.reflections||[]
  const insights:PersonalInsight[]=[]
  const overdue=tasks.filter(task=>!task.done&&task.date<today).sort((a,b)=>a.date.localeCompare(b.date))
  if(overdue.length){
@@ -125,6 +127,34 @@ export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalI
   insights.push({id:'skill-next-step',kind:'learning',title:stalledSkills.length+' developing skill'+(stalledSkills.length===1?'':'s')+' without a next practice',message:'A skill becomes easier to develop when the next practice is concrete. Define one small application or exercise.',evidence:stalledSkills.map(skill=>skill.title+' · '+skill.stage).join(' / '),action:'Review skills',destination:'Life & Work',priority:42})
  }
 
+
+ // Longitudinal reflection memory: a theme must recur in separate saved reviews.
+ // Reflection text is user-authored evidence, not an AI diagnosis or objective fact.
+ const reflectionStopWords=new Set(['about','after','again','almost','always','because','before','being','could','doing','every','first','from','have','having','just','maybe','might','more','most','much','need','needs','never','next','other','really','should','since','some','still','than','that','their','there','these','they','thing','things','this','those','through','today','very','want','were','what','when','where','which','while','with','would','your','yours','week','month','quarter','review','reviews','lesson','lessons','learned','feel','felt','make','made','keep','kept'])
+ const reflectionTokens=(record:IntelligenceReflection)=>{
+  const text=[record.wins,record.lessons,record.next].join(' ').toLowerCase()
+  return new Set((text.match(/[a-z][a-z'-]{4,}/g)||[]).filter(word=>!reflectionStopWords.has(word)))
+ }
+ const reflectionMatches=new Map<string,IntelligenceReflection[]>()
+ reflections.filter(record=>Boolean(record.wins.trim()||record.lessons.trim()||record.next.trim())).forEach(record=>{
+  reflectionTokens(record).forEach(token=>{
+   const matches=reflectionMatches.get(token)||[]
+   matches.push(record);reflectionMatches.set(token,matches)
+  })
+ })
+ const recurring=[...reflectionMatches.entries()].filter(([,records])=>new Set(records.map(record=>record.id)).size>=2)
+  .sort((a,b)=>new Set(b[1].map(record=>record.id)).size-new Set(a[1].map(record=>record.id)).size||a[0].localeCompare(b[0])).slice(0,3)
+ if(recurring.length){
+  const labels=recurring.map(([word,records])=>word+' ('+new Set(records.map(record=>record.id)).size+' reviews)')
+  const sourceRecords=[...new Map(recurring.flatMap(([,records])=>records).map(record=>[record.id,record])).values()].sort((a,b)=>a.start.localeCompare(b.start))
+  insights.push({
+   id:'recurring-reflection-themes',kind:'direction',
+   title:'A theme keeps returning in your reflections',
+   message:'The same language appears across separate saved reviews: '+recurring.map(([word])=>'“'+word+'”').join(', ')+'. Revisit those entries and decide whether this is a lasting priority, an unresolved friction, or simply recurring vocabulary.',
+   evidence:labels.join(' · ')+'. Review periods: '+sourceRecords.map(record=>record.start+'–'+record.end).join('; ')+'. Based on your own written reflections, not inferred behaviour.',
+   action:'Revisit reflections',destination:'Insights & Review',priority:62
+  })
+ }
  // Compare equal seven-day windows. These are logged practice events, not a complete
  // measure of the user's life; require a minimum evidence volume before naming a pattern.
  const recentStart=shift(today,-6), previousStart=shift(today,-13), previousEnd=shift(today,-7)
