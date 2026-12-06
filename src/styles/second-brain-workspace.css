@@ -113,3 +113,5 @@
 .sb-note-reference button{width:22px;height:22px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-soft);color:var(--sb-muted)}
 .sb-note-references select{width:100%;margin-top:8px;padding:8px;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-ink);font-size:9px}
 .sb-graph-edge.resource{stroke:var(--theme-accent);stroke-dasharray:3 3;stroke-width:2;opacity:.75}
+
+.sb-graph-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 12px}.sb-graph-heading>div{display:grid;gap:4px}.sb-graph-heading b{font-size:12px;letter-spacing:-.02em}.sb-graph-heading>span{font-size:9px;color:var(--sb-muted)}.sb-graph-legend i.resource{background:var(--theme-accent);outline:2px dotted var(--theme-accent);outline-offset:2px}.sb-graph-legend i.topic{background:var(--sb-muted);border-radius:1px}@media(max-width:700px){.sb-graph-heading{align-items:flex-start;flex-direction:column}}
