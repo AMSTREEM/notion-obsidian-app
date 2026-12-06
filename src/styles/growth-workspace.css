@@ -80,3 +80,18 @@ html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-eyebrow{color:#bd80
 @media(max-width:850px){html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-row{grid-template-columns:minmax(0,1fr) 28px}html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-checks{grid-column:1/-1;justify-content:flex-start}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-intro{align-items:flex-start;flex-direction:column}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-number{display:flex;align-items:center;gap:12px;text-align:left}}
 @media(max-width:560px){html[data-forma-theme="mustafar"] .forma-v3 .growth-week-panel,html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-paper{padding:15px}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced>summary{align-items:flex-start;flex-direction:column;gap:5px}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-practice-grid{padding:0 8px 10px}}
 @media(prefers-reduced-motion:reduce){html[data-forma-theme="mustafar"] .forma-v3 .growth-week-bar i,html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-meter i{transition:none}}
+
+
+/* KNIGHTFALL / GOAL ARCHITECTURE — independent, measurable milestones */
+.kn-goal-milestones{display:grid;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid var(--theme-line);min-width:0}
+.kn-goal-milestones-head{display:flex;justify-content:space-between;gap:8px;color:var(--theme-muted);font:8px ui-monospace,monospace;letter-spacing:.1em}
+.kn-goal-milestone{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:8px;align-items:center;min-width:0}
+.kn-goal-milestone>button{width:19px;height:19px;display:grid;place-items:center;padding:0;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-soft);color:var(--theme-accent);cursor:pointer}
+.kn-goal-milestone>button.is-done{background:var(--theme-accent);color:var(--theme-surface);border-color:var(--theme-accent)}
+.kn-goal-milestone>span{min-width:0;color:var(--theme-ink);font-size:10px;overflow-wrap:anywhere}
+.kn-goal-milestone>span.is-done{text-decoration:line-through;color:var(--theme-muted)}
+.kn-goal-milestone>button.remove{border-color:transparent;background:transparent;color:var(--theme-muted)}
+.kn-goal-milestones form{display:flex;gap:6px;margin-top:3px}
+.kn-goal-milestones form input{flex:1;min-width:0;height:31px;padding:0 9px;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-surface);color:var(--theme-ink);font:10px inherit}
+.kn-goal-milestones form button{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-soft);color:var(--theme-accent);cursor:pointer}
+.kn-goal-milestones form button:disabled{opacity:.4;cursor:not-allowed}
