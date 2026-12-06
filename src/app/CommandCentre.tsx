@@ -123,7 +123,7 @@ export default function CommandCentre(props: Props) {
               <span className="forma-command-icon">!</span><span><b>Review overdue work</b><small>{props.tasks.filter(task=>!task.done&&task.date<props.today).length} unfinished items need a decision</small></span>
             </Command.Item>}
             {activeProject&&<Command.Item value="resume active project continue workroom agency delivery" onSelect={() => run(() => props.onSelectProject(activeProject.id))}>
-              <span className="forma-command-icon">◇</span><span><b>Resume active project</b><small>{activeProject.title} · {activeProject.nextAction||activeProject.context||'Open project workspace'}</small></span>
+              <span className="forma-command-icon">◇</span><span><b>Resume active project</b><small>{activeProject.title} · {activeProject.context||'Open project workspace'}</small></span>
             </Command.Item>}
             <Command.Item value="focus start deep work concentration timer session" onSelect={() => run(() => props.onNavigate('Focus Room'))}>
               <span className="forma-command-icon">◉</span><span><b>Enter Focus Room</b><small>Start a dedicated deep-work session</small></span><kbd>⌘⇧F</kbd>
