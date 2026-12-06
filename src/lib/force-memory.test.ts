@@ -66,9 +66,9 @@ describe('Force memory', () => {
 
 
   it('detects recurring themes only across separate dated memories', () => {
-    const a = addForceMemory(emptyForceMemoryStore(), { ...memory('a', 'Focus protects deep work'), tags: ['focus'], updatedAt: '2026-12-01T10:00:00.000Z' })
-    const b = addForceMemory(a, { ...memory('b', 'Focus supports deliberate study'), tags: ['FOCUS'], updatedAt: '2026-12-03T10:00:00.000Z' })
-    const c = addForceMemory(b, { ...memory('c', 'Focus is a daily priority'), tags: ['focus'], updatedAt: '2026-12-05T10:00:00.000Z' })
+    const a = addForceMemory(emptyForceMemoryStore(), { ...memory('a', 'Focus protects deep work'), tags: ['focus'], updatedAt: '2026-12-01T10:00:00.000Z' }, '2026-12-01T10:00:00.000Z')
+    const b = addForceMemory(a, { ...memory('b', 'Focus supports deliberate study'), tags: ['FOCUS'], updatedAt: '2026-12-03T10:00:00.000Z' }, '2026-12-03T10:00:00.000Z')
+    const c = addForceMemory(b, { ...memory('c', 'Focus is a daily priority'), tags: ['focus'], updatedAt: '2026-12-05T10:00:00.000Z' }, '2026-12-05T10:00:00.000Z')
     const patterns = detectForceMemoryPatterns(c)
     expect(patterns[0]).toMatchObject({ tag: 'focus', count: 3, confidence: 'repeated' })
     expect(patterns[0].evidence).toContain('3 separate dates')
