@@ -29,7 +29,6 @@ const pillars=[
 ]
 export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture,onPresence,onCreateTaskFromInsight,insights}:Props){
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
- const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.priority==='High'?-1:b.priority==='High'?1:0)||a.date.localeCompare(b.date)).slice(0,7)
  const inbox=notes.filter(n=>n.space==='Inbox'||!n.processed).slice(0,4)
  const activeProjects=projects.filter(p=>p.status==='Active'||p.status==='Planning').slice(0,3)
  const due=assignments.filter(a=>a.status==='Upcoming').sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,4)
