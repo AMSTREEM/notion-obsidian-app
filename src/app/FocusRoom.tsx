@@ -33,8 +33,9 @@ function readFocusTimer():FocusTimerState{
     const saved=JSON.parse(localStorage.getItem(focusTimerKey)||'null') as Partial<FocusTimerState>|null
     if(!saved)return fallback
     const duration=presets.includes(Number(saved.duration))?Number(saved.duration):45
-    const wasRunning=Boolean(saved.running&&saved.endsAt)
-    const endsAt=wasRunning&&Number.isFinite(Number(saved.endsAt))?Number(saved.endsAt):null
+    const hasValidDeadline=saved.endsAt!==null&&saved.endsAt!==undefined&&Number.isFinite(Number(saved.endsAt))
+    const wasRunning=Boolean(saved.running&&hasValidDeadline)
+    const endsAt=wasRunning?Number(saved.endsAt):null
     const remaining=remainingFocusSeconds(Number(saved.remaining)||0,wasRunning,endsAt)
     return {
       duration,remaining,running:wasRunning,startedAt:typeof saved.startedAt==='string'?saved.startedAt:null,
@@ -59,7 +60,6 @@ export default function FocusRoom({active,onClose,sessions,tasks,projects,onSave
   const [completedPulse,setCompletedPulse]=useState(false)
 
   const selectedTask=tasks.find(task=>task.id===taskId)
-  const selectedProject=projects.find(project=>project.id===projectId)
   const activeProjectId=selectedTask?.projectId||projectId
   const activeProject=projects.find(project=>project.id===activeProjectId)
 
