@@ -93,13 +93,13 @@ export default function CommandCentre(props: Props) {
               <span className="forma-command-icon">↗</span><span><b>Save a resource</b><small>Keep a useful reference for later</small></span><kbd>⌥⇧R</kbd>
             </Command.Item>
             <Command.Item value="create project new project workroom" onSelect={() => run(props.onCreateProject)}>
-              <span className="forma-command-icon">◇</span><span><b>New project</b><small>Start a project with a clear next step</small></span>
+              <span className="forma-command-icon">◇</span><span><b>New project</b><small>Start a project with a clear next step</small></span><kbd>⌥⇧P</kbd>
             </Command.Item>
             <Command.Item value="capture highlight quote passage" onSelect={() => run(props.onCreateHighlight)}>
-              <span className="forma-command-icon">✳</span><span><b>Save a highlight</b><small>Keep a passage or insight in your inbox</small></span>
+              <span className="forma-command-icon">✳</span><span><b>Save a highlight</b><small>Keep a passage or insight in your inbox</small></span><kbd>⌥⇧H</kbd>
             </Command.Item>
             <Command.Item value="save bookmark website link" onSelect={() => run(props.onCreateBookmark)}>
-              <span className="forma-command-icon">↗</span><span><b>Save a bookmark</b><small>Keep a page to return to later</small></span>
+              <span className="forma-command-icon">↗</span><span><b>Save a bookmark</b><small>Keep a page to return to later</small></span><kbd>⌥⇧B</kbd>
             </Command.Item>
           </Command.Group>
 
