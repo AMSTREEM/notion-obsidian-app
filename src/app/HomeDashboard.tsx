@@ -27,7 +27,7 @@ const pillars=[
  {number:'05',name:'Wealth',line:'Enterprise, capital & freedom',page:'Finance',Icon:Wallet},
  {number:'06',name:'Character',line:'Self-command, integrity & presence',page:'Growth',Icon:ShieldCheck},
 ]
-export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture,onPresence,onCreateTaskFromInsight,insights}:Props){
+export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const inbox=notes.filter(n=>n.space==='Inbox'||!n.processed).slice(0,4)
  const activeProjects=projects.filter(p=>p.status==='Active'||p.status==='Planning').slice(0,3)
