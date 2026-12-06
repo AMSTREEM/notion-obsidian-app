@@ -11,6 +11,7 @@ export type IntelligenceSkill = { id:string; title:string; stage:string; next:st
 export type IntelligenceTransaction = { id:string; title:string; amount:number; kind:'Income'|'Expense'; date:string; category:string }
 export type IntelligenceBudget = { id:string; category:string; monthlyLimit:number }
 export type IntelligenceReflection = { id:string; period:string; start:string; end:string; wins:string; lessons:string; next:string }
+export type IntelligenceFocusSession = { id:string; startedAt:string; actualMinutes:number; completed:boolean; intention:string }
 export type PersonalIntelligenceInput = {
  today:string
  tasks:IntelligenceTask[]
@@ -26,6 +27,7 @@ export type PersonalIntelligenceInput = {
  transactions?:IntelligenceTransaction[]
  budgets?:IntelligenceBudget[]
  reflections?:IntelligenceReflection[]
+ focusSessions?:IntelligenceFocusSession[]
 }
 export type PersonalInsight = {
  id:string
@@ -52,8 +54,18 @@ const monday=(key:string)=>{
 
 export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalInsight[]{
  const {today,tasks,assignments,projects,goals,habits,studySessions}=input
- const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[],transactions=input.transactions||[],budgets=input.budgets||[],reflections=input.reflections||[]
+ const notes=input.notes||[],courses=input.courses||[],study=input.study||[],skills=input.skills||[],transactions=input.transactions||[],budgets=input.budgets||[],reflections=input.reflections||[],focusSessions=input.focusSessions||[]
  const insights:PersonalInsight[]=[]
+ const focusWindowStart=shift(today,-6)
+ const recentFocus=focusSessions.filter(session=>{
+  const date=session.startedAt.slice(0,10)
+  return date>=focusWindowStart&&date<=today&&Number.isFinite(session.actualMinutes)&&session.actualMinutes>0
+ })
+ if(recentFocus.length>=3){
+  const minutes=recentFocus.reduce((sum,session)=>sum+Math.max(0,session.actualMinutes),0)
+  const hours=Math.floor(minutes/60),remainder=minutes%60
+  insights.push({id:'focus-momentum',kind:'momentum',title:'Your focus practice is taking shape',message:'You have recorded '+recentFocus.length+' focus sessions in the last seven days. Keep the next session tied to one meaningful piece of work.',evidence:hours+'h '+remainder+'m recorded across '+recentFocus.length+' sessions. '+recentFocus.filter(session=>session.completed).length+' completed.',action:'Enter Sith Mode',destination:'Focus Room',priority:38})
+ }
  const overdue=tasks.filter(task=>!task.done&&task.date<today).sort((a,b)=>a.date.localeCompare(b.date))
  if(overdue.length){
   const oldest=overdue[0]
