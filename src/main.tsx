@@ -39,6 +39,7 @@ import './styles/forma-knightfall-atmosphere.css'
 import './styles/forma-fallen-temple.css'
 import './styles/knightfall-foundation.css'
 import './styles/knightfall-refinement.css'
+import './styles/knightfall-simple.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
