@@ -19,7 +19,7 @@ export function buildProjectPulse(
   const milestones=project.milestones??[]
   const completedMilestones=milestones.filter(item=>item.done).length
   const completedTasks=tasks.filter(item=>item.done).length
-  const overdueTasks=tasks.filter(item=>!item.done&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date)&&item.date<today).length
+  const overdueTasks=tasks.filter(item=>!item.done&&/^\\d{4}-\\d{2}-\\d{2}$/.test(item.date??'')&&(item.date??'')<today).length
   const taskProgress=tasks.length?Math.round(completedTasks/tasks.length*100):null
   const milestoneProgress=milestones.length?Math.round(completedMilestones/milestones.length*100):null
   const evidence=[taskProgress,milestoneProgress].filter((value):value is number=>value!==null)
