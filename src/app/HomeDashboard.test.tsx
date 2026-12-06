@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import HomeDashboard from './HomeDashboard'
 
 const props:ComponentProps<typeof HomeDashboard>={
- insights:[],
+ insights:[{id:'knowledge-to-action',kind:'direction',title:'Saved knowledge needs an action',message:'Connect this note to practical work.',evidence:'Project: Portfolio. Note: References.',action:'Create task from note',destination:'Workroom',priority:72,noteId:'n1',taskDraft:{title:'Review: References',projectId:'p1',area:'Learning'}}],
  today:'2026-12-04',
  tasks:[{id:'t1',title:'Finish research notes',area:'Learning',date:'2026-12-04',done:false,priority:'High'},{id:'t2',title:'Review weekly plan',area:'Personal',date:'2026-12-05',done:false,priority:'Normal'},{id:'t3',title:'Completed action',area:'Personal',date:'2026-12-04',done:true,priority:'Low'}],
  goals:[{id:'g1',title:'Complete semester',area:'Learning',target:'',done:false}],
@@ -37,6 +37,8 @@ describe('HomeDashboard reference composition',()=>{
   expect(html).toContain('EXECUTION / 07 DAYS')
   expect(html).toContain('Your priorities across six pillars.')
   expect(html).toContain('Research project')
+  expect(html).toContain('Saved knowledge needs an action')
+  expect(html).toContain('Create task from note')
  })
  it('derives area summaries from linked records',()=>{
   const html=renderToStaticMarkup(createElement(HomeDashboard,props))
