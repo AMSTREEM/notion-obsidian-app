@@ -47,3 +47,15 @@
 @keyframes forma-force-orbit{to{rotate:360deg}}
 @media(max-width:700px){.forma-presence-layer{padding:0}.forma-presence-panel{width:100%;height:100%;max-height:100%;border:0;border-radius:0}.forma-force-stage{min-height:190px;margin:0 12px}.forma-presence-messages{padding:16px 14px}.forma-force-stage-copy{left:4%;bottom:17px}.forma-force-stage-line{right:4%;bottom:22px}}
 @media(prefers-reduced-motion:reduce){.forma-presence-panel,.forma-force-aura,.forma-force-orbit,.forma-force-core{animation:none!important}}
+
+.forma-presence-voice-controls{align-self:start;display:flex;flex-direction:column;gap:6px}
+.forma-presence-voice-controls button{display:grid;place-items:center;width:42px;height:38px;border:1px solid rgba(154,91,67,.48);border-radius:9px;background:#1b100d;color:#cbb6a8;cursor:pointer;transition:background .18s,border-color .18s,color .18s,box-shadow .18s}
+.forma-presence-voice-controls button:hover,.forma-presence-voice-controls button.voice-active{border-color:#c16b49;background:rgba(137,54,31,.34);color:#ffd1b4;box-shadow:0 0 18px rgba(193,79,48,.15)}
+.forma-presence-voice-controls button.voice-active{animation:forma-voice-pulse 1.8s ease-in-out infinite}
+.forma-presence-voice-controls button:disabled{opacity:.4;cursor:not-allowed}
+.forma-presence-composer{grid-template-columns:minmax(0,1fr) 42px}
+.forma-presence-composer textarea{grid-column:1;grid-row:1 / span 2}
+.forma-presence-composer small{grid-column:1/-1}
+@keyframes forma-voice-pulse{0%,100%{box-shadow:0 0 0 0 rgba(193,79,48,.12)}50%{box-shadow:0 0 0 5px rgba(193,79,48,0)}}
+@media(max-width:700px){.forma-presence-voice-controls{flex-direction:row}.forma-presence-voice-controls button{height:42px}}
+@media(prefers-reduced-motion:reduce){.forma-presence-voice-controls button.voice-active{animation:none}}
