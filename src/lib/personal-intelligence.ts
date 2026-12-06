@@ -124,5 +124,30 @@ export function buildPersonalInsights(input:PersonalIntelligenceInput):PersonalI
  if(stalledSkills.length){
   insights.push({id:'skill-next-step',kind:'learning',title:stalledSkills.length+' developing skill'+(stalledSkills.length===1?'':'s')+' without a next practice',message:'A skill becomes easier to develop when the next practice is concrete. Define one small application or exercise.',evidence:stalledSkills.map(skill=>skill.title+' · '+skill.stage).join(' / '),action:'Review skills',destination:'Life & Work',priority:42})
  }
+
+ // Compare equal seven-day windows. These are logged practice events, not a complete
+ // measure of the user's life; require a minimum evidence volume before naming a pattern.
+ const recentStart=shift(today,-6), previousStart=shift(today,-13), previousEnd=shift(today,-7)
+ const countPractice=(start:string,end:string)=>{
+  const habitChecks=habits.reduce((sum,habit)=>sum+new Set(habit.days.filter(day=>day>=start&&day<=end)).size,0)
+  const completedStudy=studySessions.filter(session=>session.done&&session.date>=start&&session.date<=end).length
+  return habitChecks+completedStudy
+ }
+ const recentPractice=countPractice(recentStart,today)
+ const previousPractice=countPractice(previousStart,previousEnd)
+ const totalCompared=recentPractice+previousPractice
+ if(totalCompared>=6&&Math.abs(recentPractice-previousPractice)>=3){
+  const rising=recentPractice>previousPractice
+  const change=Math.round(Math.abs(recentPractice-previousPractice)/Math.max(1,previousPractice)*100)
+  insights.push({
+   id:'practice-rhythm-shift',kind:'momentum',
+   title:rising?'Recorded practice is becoming more frequent':'Recorded practice has slowed recently',
+   message:rising
+    ? 'Your recent seven-day window contains more logged practice than the seven days before it. Notice what made that possible and protect the conditions.'
+    : 'There are fewer logged practice events in the latest seven days than in the previous week. This may reflect a real change, incomplete logging or a deliberate change in priorities; check before drawing a conclusion.',
+   evidence:`Habit check-ins and completed study sessions: ${recentPractice} from ${recentStart} to ${today}, compared with ${previousPractice} from ${previousStart} to ${previousEnd} (${change}% ${rising?'higher':'lower'}).`,
+   action:'Inspect recent rhythm',destination:'Insights & Review',priority: rising?58:74
+  })
+ }
  return insights.sort((a,b)=>b.priority-a.priority).slice(0,8)
 }
