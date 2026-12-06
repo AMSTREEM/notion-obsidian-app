@@ -229,3 +229,88 @@
 @media(prefers-reduced-motion:reduce){
  .forma-v3 *, .forma-v3 *:before, .forma-v3 *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Shell correction: the sidebar is an on-demand drawer, not a grid column.
+   Keep the canvas full width while preserving the accessible drawer interaction. */
+.forma-v3{
+  display:block!important;
+  grid-template-columns:none!important;
+  width:100%;
+  min-width:0;
+  overflow-x:clip;
+}
+.forma-v3 .v3-main{width:100%;min-width:0}
+.forma-v3 .v3-sidebar{
+  position:fixed!important;
+  inset:0 auto 0 0!important;
+  z-index:81!important;
+  width:min(292px,calc(100vw - 52px))!important;
+  height:100vh!important;
+  height:100dvh!important;
+  min-height:0!important;
+  max-height:none!important;
+  padding:26px 16px calc(20px + env(safe-area-inset-bottom))!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  overflow-y:auto!important;
+  overflow-x:hidden!important;
+  background:#0b0807!important;
+  border-right:1px solid rgba(220,125,82,.24)!important;
+  box-shadow:none!important;
+  transform:translateX(-105%)!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+  transition:transform .24s ease,visibility .24s ease!important;
+}
+.forma-v3.sidebar-open .v3-sidebar{
+  transform:translateX(0)!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+  box-shadow:14px 0 48px rgba(0,0,0,.72)!important;
+}
+.forma-v3 .v3-sidebar-backdrop{
+  position:fixed!important;
+  inset:0!important;
+  z-index:80!important;
+  display:block!important;
+  background:rgba(0,0,0,.72)!important;
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+.forma-v3.sidebar-open .v3-sidebar-backdrop{
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:auto!important;
+}
+.forma-v3 .v3-brand{display:block!important;min-height:0!important}
+.forma-v3 .v3-navigation{display:flex!important;flex-direction:column!important;align-items:stretch!important;overflow:visible!important}
+.forma-v3 .v3-side-label,.forma-v3 .v3-sidebar-bottom{display:flex!important}
+.forma-v3 .v3-nav{width:100%!important;min-width:0!important;justify-content:flex-start!important}
+.forma-v3 .v3-nav.active{
+  color:#fff0e7!important;
+  background:linear-gradient(90deg,rgba(196,67,35,.22),rgba(196,67,35,.035))!important;
+  box-shadow:inset 2px 0 #e36a3d!important;
+}
+.forma-v3 .v3-nav:hover{background:rgba(196,67,35,.11)!important}
+.forma-v3 .fh-welcome{
+  background:radial-gradient(ellipse at 88% 4%,rgba(212,91,50,.19),transparent 38%),#0d0907!important;
+  border-color:rgba(212,91,50,.34)!important;
+}
+.forma-v3 :is(.fh-capture,.fh-presence-launch,.v3-primary,.ref-action-button):focus-visible,
+.forma-v3 .v3-top-actions button:focus-visible{
+  outline:2px solid rgba(237,139,85,.8)!important;
+  outline-offset:3px!important;
+  box-shadow:0 0 0 5px rgba(212,91,50,.12)!important;
+}
+@media(max-width:700px){
+  .forma-v3 .v3-sidebar{
+    width:min(300px,calc(100vw - 44px))!important;
+    padding:24px 15px calc(22px + env(safe-area-inset-bottom))!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .forma-v3 .v3-sidebar,.forma-v3 .v3-sidebar-backdrop{transition:none!important}
+}
