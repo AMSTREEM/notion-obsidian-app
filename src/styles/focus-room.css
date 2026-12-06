@@ -11,3 +11,12 @@
 @keyframes forma-focus-enter{from{opacity:0}to{opacity:1}}@keyframes forma-focus-orbit{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @media(max-width:600px){.forma-focus-top{height:58px;padding:0 13px}.forma-focus-wordmark{font-size:10px}.forma-focus-wordmark span{font-size:7px}.forma-focus-top>div{gap:10px}.forma-focus-live{font-size:7px}.forma-focus-top>div>button{font-size:8px}.forma-focus-main{padding:34px 0}.forma-focus-main h1{font-size:39px}.forma-focus-intention{margin:24px 0 14px}.forma-focus-clock-ring{width:225px}.forma-focus-footer{flex-wrap:wrap;justify-content:center;font-size:7px}.forma-focus-atmosphere i:nth-child(3){width:95vw;height:95vw}}
 @media(prefers-reduced-motion:reduce){.forma-focus-room,.forma-focus-atmosphere i{animation:none}.forma-focus-clock,.forma-focus-clock-ring,.forma-focus-primary{transition:none}}
+
+.forma-focus-context{width:min(440px,100%);display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0 0;text-align:left}
+.forma-focus-context label{min-width:0;display:flex;flex-direction:column;gap:7px}
+.forma-focus-context label span{color:#8d9588;font-size:8px;letter-spacing:.14em}
+.forma-focus-context select{width:100%;min-width:0;padding:10px 28px 10px 11px;border:1px solid rgba(255,255,255,.13);border-radius:8px;outline:0;background:#171d18;color:#e8e7dc;font:11px inherit;color-scheme:dark}
+.forma-focus-context select:focus{border-color:#9aa98b}
+.forma-focus-context select:disabled{opacity:.62}
+.forma-focus-intention{margin-top:22px}
+@media(max-width:600px){.forma-focus-context{grid-template-columns:1fr;gap:9px;margin-top:18px}.forma-focus-context select{padding:12px}}
