@@ -97,6 +97,35 @@ function validateMemorySuggestions(value: unknown, conversation: {role:string;co
   });
 }
 
+
+function buildAssociativeMemoryContext(payload: Record<string, unknown>, query: string) {
+  const raw = payload["forma.force.memory"];
+  if (!raw || typeof raw !== "object" || !Array.isArray((raw as Record<string, unknown>).records)) return "";
+  const records = ((raw as {records: unknown[]}).records).filter((item): item is Record<string, unknown> =>
+    Boolean(item) && typeof item === "object" && (item as Record<string, unknown>).status === "active" &&
+    typeof (item as Record<string, unknown>).id === "string" && typeof (item as Record<string, unknown>).content === "string");
+  const terms = query.toLowerCase().match(/[\p{L}\p{N}]{3,}/gu) ?? [];
+  const byId = new Map(records.map(item => [String(item.id), item]));
+  const ranked = records.map(item => {
+    const content = String(item.content).toLowerCase();
+    const tags = Array.isArray(item.tags) ? item.tags.filter((tag): tag is string => typeof tag === "string") : [];
+    const score = terms.reduce((total, term) => total + (content.includes(term) || tags.some(tag => tag.toLowerCase().includes(term)) ? 1 : 0), 0);
+    return {item,score};
+  }).filter(item => item.score > 0).sort((a,b)=>b.score-a.score || Number(b.item.importance||0)-Number(a.item.importance||0)).slice(0,8);
+  const selected = new Map(ranked.map(entry=>[String(entry.item.id),entry.item]));
+  for (const {item} of ranked) {
+    const relatedIds = Array.isArray(item.relatedIds) ? item.relatedIds : [];
+    for (const id of relatedIds) {
+      const related = byId.get(String(id));
+      if (related && selected.size < 12) selected.set(String(related.id),related);
+    }
+    if (selected.size >= 12) break;
+  }
+  if (!selected.size) return "";
+  return "Relevant personal memories (active records only; preserve their source and confidence):\n" +
+    JSON.stringify([...selected.values()].map(item=>({id:item.id,content:item.content,category:item.category,source:item.source,confidence:item.confidence,importance:item.importance,tags:item.tags,relatedIds:item.relatedIds})));
+}
+
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -247,9 +276,12 @@ Deno.serve(async (request: Request) => {
           .slice(-10).map((item: any) => ({ role: item.role, content: item.content.slice(0, 5000) }))
       : [];
 
+    const associativeMemoryContext = buildAssociativeMemoryContext(state.payload as Record<string, unknown>, message);
+
     const messages = [
       { role: "system", content: systemPrompt },
       { role: "system", content: `Authenticated workspace snapshot (version ${state.version}):\n${workspaceText}` },
+      ...(associativeMemoryContext ? [{ role: "system", content: associativeMemoryContext }] : []),
       ...conversation,
       { role: "user", content: message },
     ];
@@ -258,7 +290,7 @@ Deno.serve(async (request: Request) => {
     const reply = typeof parsed.reply === "string" ? parsed.reply.slice(0, 12000) : "I couldn't form a reliable answer. Please try again.";
     const evidence = validateEvidence(parsed.evidence, state.payload as Record<string, unknown>);
     const actions = validateActions(parsed.actions);
-    const memorySuggestions = validateMemorySuggestions(parsed.memorySuggestions, conversation);
+    const memorySuggestions = validateMemorySuggestions(parsed.memorySuggestions, [...conversation, { role: "user", content: message }]);
 
     return jsonResponse({
       reply,
