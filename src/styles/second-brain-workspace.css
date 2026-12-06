@@ -104,3 +104,12 @@
 .sb-suggestion-open small{font-size:8px;color:var(--sb-muted);text-transform:uppercase;letter-spacing:.06em}
 .sb-suggestion-link{display:grid;place-items:center;width:27px;height:27px;flex:none;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-accent)}
 .sb-suggestion-link:hover{border-color:var(--theme-accent);background:color-mix(in srgb,var(--theme-accent) 9%,var(--sb-surface))}
+
+
+/* References are first-class knowledge connections, not loose bookmarks. */
+.sb-note-reference{display:flex;align-items:center;gap:7px;padding:7px 2px;border-bottom:1px solid var(--sb-line);font-size:9px;color:var(--sb-ink)}
+.sb-note-reference span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-note-reference>svg{color:var(--theme-accent);flex:none}
+.sb-note-reference button{width:22px;height:22px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-soft);color:var(--sb-muted)}
+.sb-note-references select{width:100%;margin-top:8px;padding:8px;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-ink);font-size:9px}
+.sb-graph-edge.resource{stroke:var(--theme-accent);stroke-dasharray:3 3;stroke-width:2;opacity:.75}
