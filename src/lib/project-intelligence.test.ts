@@ -13,7 +13,8 @@ describe('buildProjectPulse',()=>{
     const pulse=buildProjectPulse({status:'Active',next:'Review plan'},[
       {id:'late',done:false,date:'2026-12-01'},
       {id:'done',done:true,date:'2026-12-01'},
-      {id:'future',done:false,date:'2026-12-09'},\n      {id:'undated',done:false,date:''},
+      {id:'future',done:false,date:'2026-12-09'},
+      {id:'undated',done:false},
     ],'2026-12-06')
     expect(pulse.overdueTasks).toBe(1)
     expect(pulse.label).toBe('Needs attention')
