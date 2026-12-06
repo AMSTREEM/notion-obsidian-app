@@ -1,0 +1,110 @@
+/* KNIGHTFALL SIMPLE SYSTEM
+   Quiet structure, warm charcoal, ivory type, restrained ember accent.
+   This file is intentionally the final visual layer; no decorative depth. */
+:root{
+  --kn-bg:#11100f;--kn-surface:#191816;--kn-raised:#201e1b;
+  --kn-line:#34302b;--kn-line-soft:#292622;--kn-ink:#eee8dc;
+  --kn-muted:#a49b8f;--kn-accent:#b85a3b;--kn-accent-soft:rgba(184,90,59,.12);
+  --kn-radius:5px;--kn-space:18px;
+}
+html,body,#root{min-height:100%;background:var(--kn-bg);color:var(--kn-ink)}
+html body .forma-v3{
+  display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:0!important;overflow-x:clip!important;background:var(--kn-bg)!important;color:var(--kn-ink)!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+}
+html body .forma-v3>.v3-main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important}
+html body .forma-v3 .v3-sidebar{
+  position:fixed!important;inset:0 auto 0 0!important;z-index:90!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  width:min(280px,calc(100vw - 44px))!important;height:100vh!important;height:100dvh!important;
+  padding:24px 16px calc(20px + env(safe-area-inset-bottom))!important;overflow:auto!important;
+  background:#151412!important;border:0!important;border-right:1px solid var(--kn-line)!important;
+  box-shadow:none!important;transform:translateX(-105%)!important;visibility:hidden!important;pointer-events:none!important;
+}
+html body .forma-v3.sidebar-open .v3-sidebar{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important;box-shadow:16px 0 40px rgba(0,0,0,.5)!important}
+html body .forma-v3 .v3-sidebar-backdrop{position:fixed!important;inset:0!important;z-index:89!important;background:rgba(0,0,0,.72)!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+html body .forma-v3.sidebar-open .v3-sidebar-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+html body .forma-v3 .v3-brand{padding:4px 10px 24px!important;color:var(--kn-ink)!important}
+html body .forma-v3 .v3-navigation{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:3px!important;width:100%!important;min-width:0!important}
+html body .forma-v3 .v3-side-label{padding:14px 10px 6px!important;color:var(--kn-muted)!important}
+html body .forma-v3 .v3-nav{display:flex!important;align-items:center!important;width:100%!important;min-width:0!important;min-height:40px!important;height:auto!important;padding:9px 10px!important;gap:10px!important;border:0!important;border-radius:4px!important;background:transparent!important;color:#c2b9ad!important;box-shadow:none!important;transform:none!important;white-space:normal!important;text-align:left!important}
+html body .forma-v3 .v3-nav:hover{background:#211e1a!important;color:var(--kn-ink)!important}
+html body .forma-v3 .v3-nav.active{background:#29221d!important;color:#fff1e8!important;box-shadow:inset 2px 0 var(--kn-accent)!important}
+html body .forma-v3 .v3-sidebar-bottom{margin-top:auto!important}
+html body .forma-v3 .v3-topbar{
+  position:sticky!important;top:0!important;z-index:40!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:10px!important;
+  width:100%!important;min-width:0!important;min-height:60px!important;height:auto!important;padding:9px clamp(16px,3vw,42px)!important;
+  background:rgba(17,16,15,.97)!important;border:0!important;border-bottom:1px solid var(--kn-line-soft)!important;box-shadow:none!important;backdrop-filter:blur(10px)!important;
+}
+html body .forma-v3 .v3-topbar-leading{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important}
+html body .forma-v3 .v3-top-actions{display:flex!important;align-items:center!important;justify-content:flex-end!important;flex:1 1 360px!important;min-width:0!important;max-width:100%!important;gap:7px!important;flex-wrap:wrap!important;overflow:visible!important}
+html body .forma-v3 .v3-top-actions>*{min-width:0!important;max-width:100%!important}
+html body .forma-v3 .v3-top-actions button{min-height:35px!important;padding:7px 10px!important;border:1px solid var(--kn-line)!important;border-radius:4px!important;background:var(--kn-surface)!important;color:var(--kn-ink)!important;box-shadow:none!important;white-space:nowrap!important}
+html body .forma-v3 .v3-top-actions button:hover{border-color:#756052!important;background:var(--kn-raised)!important}
+html body .forma-v3 .v3-content{display:block!important;width:min(100%,1500px)!important;max-width:1500px!important;min-width:0!important;margin:0 auto!important;padding:clamp(18px,2.4vw,36px) clamp(16px,3vw,44px) 64px!important;overflow:visible!important}
+html body .forma-v3 .forma-home-desk{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;width:100%!important;max-width:1400px!important;min-width:0!important;margin:0 auto!important}
+html body .forma-v3 .forma-home-desk>*{width:100%!important;max-width:100%!important;min-width:0!important}
+html body .forma-v3 .fh-welcome{
+  display:flex!important;align-items:flex-end!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:20px!important;
+  min-height:0!important;width:100%!important;padding:clamp(22px,3vw,38px)!important;overflow:hidden!important;
+  background:#191715!important;border:1px solid var(--kn-line)!important;border-radius:var(--kn-radius)!important;box-shadow:none!important;
+}
+html body .forma-v3 .fh-welcome:before,html body .forma-v3 .fh-welcome:after{display:none!important;content:none!important}
+html body .forma-v3 .fh-welcome-copy{min-width:0!important;flex:1 1 420px!important}
+html body .forma-v3 .fh-welcome h1{font-size:clamp(34px,4vw,58px)!important;line-height:1.05!important;letter-spacing:-.045em!important;text-shadow:none!important;overflow-wrap:anywhere!important}
+html body .forma-v3 .fh-welcome h1 em{color:#c27a5b!important}
+html body .forma-v3 .fh-welcome-actions{display:flex!important;align-items:center!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:8px!important}
+html body .forma-v3 .fh-capture,html body .forma-v3 .fh-presence-launch{min-height:38px!important;padding:8px 12px!important;border:1px solid var(--kn-line)!important;border-radius:4px!important;background:transparent!important;color:var(--kn-ink)!important;box-shadow:none!important;backdrop-filter:none!important}
+html body .forma-v3 .fh-signal-line{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(130px,1.05fr)!important;gap:0!important;width:100%!important;min-width:0!important;overflow:hidden!important;border:1px solid var(--kn-line)!important;border-radius:var(--kn-radius)!important;background:var(--kn-surface)!important}
+html body .forma-v3 .fh-signal-line>*{min-width:0!important;max-width:100%!important;padding:13px!important;border:0!important;border-right:1px solid var(--kn-line-soft)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important}
+html body .forma-v3 .fh-signal-line>*:last-child{border-right:0!important}
+html body .forma-v3 .kn-four-c-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%!important;min-width:0!important;overflow:hidden!important;border:1px solid var(--kn-line)!important;border-radius:var(--kn-radius)!important;background:var(--kn-surface)!important}
+html body .forma-v3 .kn-four-c-grid>button{min-width:0!important;max-width:100%!important;min-height:96px!important;padding:14px!important;border:0!important;border-right:1px solid var(--kn-line-soft)!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;transform:none!important;text-align:left!important;overflow-wrap:anywhere!important}
+html body .forma-v3 .kn-four-c-grid>button:last-child{border-right:0!important}
+html body .forma-v3 .kn-four-c-grid>button:hover{background:#211e1a!important}
+html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.student-semester,.student-study-desk,.student-study-planning,.finance-month-card,.finance-category-card,.finance-trend-card,.finance-commitments,.ref-calendar-wrap,.ref-task-rail,.ref-work-column,.insight-momentum-panel,.insight-heatmap){
+  min-width:0!important;max-width:100%!important;padding:18px!important;background:var(--kn-surface)!important;background-image:none!important;border:1px solid var(--kn-line)!important;border-radius:var(--kn-radius)!important;box-shadow:none!important;filter:none!important;transform:none!important;
+}
+html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel,.rs-section,.sb-card,.sb-note-card,.sb-book-card):hover{box-shadow:none!important;transform:none!important;border-color:#655044!important}
+html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel):before,html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel):after{box-shadow:none!important}
+html body .forma-v3 :is(.v3-home-grid,.v3-two-col,.v3-review-grid,.ref-planner-content,.ref-growth-columns,.student-semester-layout,.student-study-plan-grid,.finance-overview-grid,.ref-insight-columns,.ref-brain-visual-grid,.ref-work-board,.rs-life-overview-grid,.fh-today-grid,.fh-command-layout){min-width:0!important}
+html body .forma-v3 :is(.v3-home-grid,.v3-two-col,.v3-review-grid,.ref-planner-content,.ref-growth-columns,.student-semester-layout,.student-study-plan-grid,.finance-overview-grid,.ref-insight-columns,.fh-command-layout,.fh-today-grid){gap:16px!important}
+html body .forma-v3 :is(.v3-page-head,.ref-section-head,.fh-panel header,.fh-panel>header){min-width:0!important;gap:12px!important;flex-wrap:wrap!important}
+html body .forma-v3 :is(.v3-page-head h1,.ref-section-head h2,.fh-panel h2){overflow-wrap:anywhere!important}
+html body .forma-v3 :is(input,textarea,select,[contenteditable="true"]){min-width:0!important;max-width:100%!important;background:#100f0e!important;color:var(--kn-ink)!important;border-color:var(--kn-line)!important;box-shadow:none!important}
+html body .forma-v3 :is(button,a){overflow-wrap:anywhere}
+html body .forma-v3 :is(p,small,span){overflow-wrap:anywhere}
+html body .forma-v3 .v3-footer{background:transparent!important;border-top:1px solid var(--kn-line-soft)!important;box-shadow:none!important;color:var(--kn-muted)!important}
+html body .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.v3-panel,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.student-semester,.finance-month-card,.finance-category-card,.ref-calendar-wrap,.ref-task-rail,.ref-work-column){border-radius:4px!important}
+@media(max-width:1100px){
+ html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .forma-v3 .fh-signal-line>*:nth-child(2n){border-right:0!important}
+ html body .forma-v3 .fh-signal-line>*:last-child{grid-column:1/-1;border-top:1px solid var(--kn-line-soft)!important}
+ html body .forma-v3 .kn-four-c-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .forma-v3 .kn-four-c-grid>button:nth-child(2){border-right:0!important}
+ html body .forma-v3 .kn-four-c-grid>button:nth-child(-n+2){border-bottom:1px solid var(--kn-line-soft)!important}
+ html body .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:760px){
+ html body .forma-v3 .v3-topbar{align-items:flex-start!important;padding:9px 14px!important}
+ html body .forma-v3 .v3-top-actions{flex:1 1 100%!important;justify-content:flex-start!important}
+ html body .forma-v3 .v3-content{padding:16px 14px 48px!important}
+ html body .forma-v3 .fh-welcome{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}
+ html body .forma-v3 .fh-welcome-copy{flex-basis:auto!important}
+ html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .forma-v3 .kn-four-c-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ html body .forma-v3 .kn-four-c-grid>button{min-height:90px!important}
+ html body .forma-v3 .kn-four-c-grid>button:nth-child(2){border-right:0!important}
+ html body .forma-v3 .kn-telemetry-grid,html body .forma-v3 .fh-pillars-grid{grid-template-columns:minmax(0,1fr)!important}
+ html body .forma-v3 .fh-context-column{grid-template-columns:minmax(0,1fr)!important}
+ html body .forma-v3 :is(.fh-command-layout,.fh-today-grid,.ref-planner-content,.ref-growth-columns,.student-semester-layout,.finance-overview-grid,.v3-home-grid,.v3-two-col,.v3-review-grid){grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:480px){
+ html body .forma-v3 .v3-top-actions button{flex:1 1 calc(50% - 6px)!important;justify-content:center!important}
+ html body .forma-v3 .kn-four-c-grid{grid-template-columns:minmax(0,1fr)!important}
+ html body .forma-v3 .kn-four-c-grid>button{border-right:0!important;border-bottom:1px solid var(--kn-line-soft)!important}
+ html body .forma-v3 .kn-four-c-grid>button:last-child{border-bottom:0!important}
+ html body .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(prefers-reduced-motion:reduce){html body .forma-v3 *,html body .forma-v3 *:before,html body .forma-v3 *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
