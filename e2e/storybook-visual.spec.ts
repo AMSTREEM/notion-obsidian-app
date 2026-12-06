@@ -265,3 +265,25 @@ test('reduced-motion preference disables workspace motion',async({page})=>{
  expect(motion.animationDuration.split(',').every((value:string)=>parseFloat(value.trim())<=0.01)).toBe(true)
  expect(motion.scrollBehavior).toBe('auto')
 })
+
+
+test('adaptive dashboard layout holds at narrow phone and tablet widths',async({page})=>{
+ for(const width of [320,360,390,768,1024]){
+  await page.setViewportSize({width,height:900})
+  await openStory(page,'forma-workspaces-home-dashboard--daily-desk',width<=390?'sandstone':'dark-knight')
+  await page.locator('.forma-home-desk').waitFor()
+  await noHorizontalOverflow(page)
+  const shellWidth=await page.locator('.forma-v3').evaluate((element:any)=>element.getBoundingClientRect().width)
+  expect(shellWidth).toBeGreaterThanOrEqual(Math.min(width-1,280))
+ }
+ await page.setViewportSize({width:390,height:844})
+ await openStory(page,'forma-shell-workspace-navigation--drawer-navigation','dark-knight')
+ await page.getByRole('button',{name:'Open navigation'}).click()
+ const navButtons=page.locator('#forma-primary-navigation .v3-nav')
+ const count=await navButtons.count()
+ expect(count).toBeGreaterThan(0)
+ for(let index=0;index<count;index++){
+  const box=await navButtons.nth(index).boundingBox()
+  expect(box?.height??0).toBeGreaterThanOrEqual(44)
+ }
+})
