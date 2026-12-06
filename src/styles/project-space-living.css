@@ -3,7 +3,7 @@
 .forma-v3 .forma-project-meta-controls .forma-project-area{margin-top:0}
 .forma-v3 .forma-project-context{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:end;margin:0 0 12px;padding:14px 16px;border:1px solid var(--theme-line);border-radius:10px;background:var(--theme-surface)}
 .forma-v3 .forma-project-context label{grid-column:1/-1;color:var(--theme-accent);font-size:8px;letter-spacing:.16em;font-weight:700}
-.forma-v3 .forma-project-context textarea{width:100%;min-height:54px;resize:vertical;padding:9px 10px;border:1px solid var(--theme-line);border-radius:7px;background:var(--theme-bg);color:var(--theme-ink);font:11px/1.55 inherit}
+.forma-v3 .forma-project-context textarea{width:100%;min-height:54px;resize:vertical;padding:9px 10px;border:1px solid var(--theme-line);border-radius:7px;background:var(--theme-bg);color:var(--theme-ink);font:inherit;font-size:11px;line-height:1.55}
 .forma-v3 .forma-project-context button{align-self:end;padding:9px 11px;border:1px solid var(--theme-accent);border-radius:7px;background:var(--theme-accent);color:var(--theme-bg);font-size:8px;letter-spacing:.08em;font-weight:700;cursor:pointer}
 .forma-v3 .forma-project-context button:disabled{opacity:.38;cursor:not-allowed}
 .forma-v3 .forma-project-pulse{margin:0 0 12px;padding:16px 18px;border:1px solid var(--theme-line);border-radius:11px;background:var(--theme-soft)}
@@ -22,9 +22,9 @@
 .forma-v3 .forma-project-task-list{display:flex;flex-direction:column;gap:2px;max-height:290px;overflow:auto}
 .forma-v3 .forma-project-task-list>label{display:grid;grid-template-columns:16px minmax(0,1fr) auto;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--theme-line)}
 .forma-v3 .forma-project-task-list input{accent-color:var(--theme-accent)}
-.forma-v3 .forma-project-task-list label>span{display:flex;min-width:0;flex-direction:column;gap:3px}
+.forma-v3 .forma-project-task-list label>span{display:flex;min-width:0;flex-direction:column;gap:4px;overflow-wrap:anywhere}
 .forma-v3 .forma-project-task-list label b{overflow-wrap:anywhere;color:var(--theme-ink);font-size:10px;font-weight:550}
-.forma-v3 .forma-project-task-list label small{color:var(--theme-muted);font-size:8px}
+.forma-v3 .forma-project-task-list label small{display:block;color:var(--theme-muted);font-size:8px;line-height:1.4}
 .forma-v3 .forma-project-task-list label i{color:var(--theme-muted);font-size:7px;font-style:normal;letter-spacing:.08em}
 .forma-v3 .forma-project-task-list label.is-done b{text-decoration:line-through;color:var(--theme-muted)}
 .forma-v3 .forma-project-resource-list{display:flex;flex-direction:column;gap:5px;max-height:290px;overflow:auto}
@@ -43,7 +43,7 @@
 @media(max-width:700px){
  .forma-v3 .forma-project-meta-controls{flex-direction:column;gap:8px}
  .forma-v3 .forma-project-context{grid-template-columns:1fr}
- .forma-v3 .forma-project-context label{grid-column:auto}
+ .forma-v3 .forma-project-context label{grid-column:1/-1}
  .forma-v3 .forma-project-context button{width:100%}
  .forma-v3 .forma-project-pulse-head{align-items:flex-start;flex-direction:column}
  .forma-v3 .forma-project-resource-link{flex-direction:column}
