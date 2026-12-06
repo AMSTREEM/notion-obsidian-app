@@ -45,7 +45,6 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
   <header className="fh-welcome fh-welcome-command">
    <div className="fh-welcome-copy"><span className="fh-eyebrow">KNIGHTFALL / PERSONAL COMMAND CENTRE</span><h1>Your life, <em>in command.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}<span>·</span> Deen → Physique → Wealth → University</p><small>DISCIPLINE / PURPOSE / EXECUTION</small></div>
    <div className="fh-welcome-actions"><button className="fh-presence-launch" onClick={()=>onPresence?.()}><Sparkles size={16}/> Speak with Presence <span>↗</span></button><button className="fh-capture" onClick={onCapture}><Plus size={15}/> Capture <kbd>⌘ K</kbd></button></div>
-   <LifeField />
   </header>
   <nav className="kn-four-c" aria-label="The four C workflow">
    <div className="kn-four-c-heading"><span className="fh-eyebrow">THE OPERATING CYCLE / 4C</span><small>FROM RAW INPUT TO MEANINGFUL OUTPUT</small></div>
@@ -63,6 +62,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <div><span>ACTIVE PROJECTS</span><b>{activeProjects.length.toString().padStart(2,'0')}</b></div>
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
   </section>
+  <section className="kn-life-intel" aria-label="Life balance assessment"><LifeField /></section>
   <section className="kn-telemetry" aria-label="Performance telemetry">
    <header className="kn-telemetry-heading"><div><span className="fh-eyebrow">KNIGHTFALL / PERFORMANCE TELEMETRY</span><h2>Progress is built, not announced.</h2></div><button type="button" onClick={()=>onNavigate('Insights & Review')}>Open full intelligence <ArrowUpRight size={14}/></button></header>
    <div className="kn-telemetry-grid">
@@ -73,7 +73,7 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
      <div className="kn-habit-orbit"><div className="kn-orbit-ring"><svg viewBox="0 0 120 120" role="img" aria-label={habits.length?Math.round(habits.filter(x=>x.days.includes(today)).length/habits.length*100)+' percent of habits completed today':'No habits recorded'}><circle cx="60" cy="60" r="48" className="kn-orbit-track"/><circle cx="60" cy="60" r="48" className="kn-orbit-progress" strokeDasharray={String(2*Math.PI*48)} strokeDashoffset={String(2*Math.PI*48*(1-(habits.length?habits.filter(x=>x.days.includes(today)).length/habits.length:0)))} /></svg><div><b>{habits.length?Math.round(habits.filter(x=>x.days.includes(today)).length/habits.length*100):0}%</b><small>COMPLETE</small></div></div><p>{habits.length?habits.filter(x=>x.days.includes(today)).length+' of '+habits.length+' practices checked in':'Add a practice to begin tracking consistency.'}</p></div>
     </article>
     <article className="kn-telemetry-chart kn-project-chart"><div className="kn-chart-top"><div><span>LONG HORIZON / ACTIVE</span><b>Project portfolio</b></div><strong>{activeProjects.length.toString().padStart(2,'0')}<small> IN MOTION</small></strong></div>
-     <div className="kn-project-metrics">{activeProjects.length?activeProjects.map(p=><button type="button" key={p.id} onClick={()=>onNavigate('Workroom')}><span>{p.title}</span><i/><small>{p.status.toUpperCase()}</small></button>):<p>No active projects. Choose one meaningful outcome to build.</p>}</div>
+     <div className="kn-project-metrics">{activeProjects.length?activeProjects.map(p=><button type="button" key={p.id} onClick={()=>onNavigate('Workroom')}><span>{p.title}</span><small>{p.status.toUpperCase()} · {p.next||p.context||"NEXT STEP NOT SET"}</small></button>):<p>No active projects. Choose one meaningful outcome to build.</p>}</div>
     </article>
    </div>
   </section>
