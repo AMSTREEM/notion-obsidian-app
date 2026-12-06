@@ -187,3 +187,29 @@ export function retrieveRelatedForceMemories(store: ForceMemoryStore, query: str
   }
   return [...selected.values()].slice(0,Math.max(0,limit))
 }
+
+
+export type ResurfacedForceMemory = { memory: ForceMemoryRecord; reason: string; relevance: number }
+
+/** Bring forward only active memories that match the user's present context.
+ * Scores are explainable: explicit tags weigh more than shared language.
+ * No behavioural inference or silent mutation is performed.
+ */
+export function resurfaceForceMemories(store: ForceMemoryStore, context: string, limit = 5): ResurfacedForceMemory[] {
+  const terms = [...memoryTerms(context)]
+  if (!terms.length) return []
+  return store.records.filter(item => item.status === 'active').map(memory => {
+    const contentTerms = memoryTerms(memory.content)
+    const tagTerms = new Set(memory.tags.flatMap(tag => [...memoryTerms(tag)]))
+    const matchedTags = terms.filter(term => tagTerms.has(term))
+    const matchedTerms = terms.filter(term => contentTerms.has(term))
+    const relevance = matchedTags.length * 4 + matchedTerms.length
+    const reasons = [
+      ...(matchedTags.length ? ['matching tags: ' + matchedTags.join(', ')] : []),
+      ...(matchedTerms.length ? ['shared ideas: ' + matchedTerms.join(', ')] : []),
+    ]
+    return { memory, reason: reasons.join(' · '), relevance }
+  }).filter(item => item.relevance > 0)
+    .sort((a, b) => b.relevance - a.relevance || b.memory.importance - a.memory.importance || b.memory.updatedAt.localeCompare(a.memory.updatedAt))
+    .slice(0, Math.max(0, limit))
+}
