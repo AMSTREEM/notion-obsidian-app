@@ -74,7 +74,7 @@ export default function FormaPresence({accessToken,open,onOpenChange,courses,onC
    if(!endpoint)throw new Error('FORMA cloud endpoint is not configured.')
    const response=await fetch(endpoint.replace(/\/$/,'')+'/functions/v1/forma-assistant',{
     method:'POST',headers:{'Content-Type':'application/json',apikey:import.meta.env.VITE_SUPABASE_ANON_KEY,Authorization:'Bearer '+accessToken},
-    body:JSON.stringify({message:prompt,history:next.slice(-10)})
+    body:JSON.stringify({message:prompt,history:next.slice(-10),forceMemory:(()=>{try{const raw=localStorage.getItem('forma.force.memory');return raw?parseForceMemoryStore(JSON.parse(raw)):emptyForceMemoryStore()}catch{return emptyForceMemoryStore()}})()})
    })
    const result=await response.json()
    if(!response.ok)throw new Error(result.error||'FORMA could not respond.')
