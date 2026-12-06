@@ -126,6 +126,47 @@ function buildAssociativeMemoryContext(payload: Record<string, unknown>, query: 
     JSON.stringify([...selected.values()].map(item=>({id:item.id,content:item.content,category:item.category,source:item.source,confidence:item.confidence,importance:item.importance,tags:item.tags,relatedIds:item.relatedIds})));
 }
 
+
+function buildSituationalAwarenessContext(payload: Record<string, unknown>, now = new Date()) {
+  const today = now.toISOString().slice(0, 10);
+  const date14 = new Date(now.getTime() - 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const arrayAt = (key: string) => Array.isArray(payload[key])
+    ? (payload[key] as unknown[]).filter((item): item is Record<string, unknown> => Boolean(item) && typeof item === "object" && !Array.isArray(item))
+    : [];
+  const tasks = arrayAt("forma.v3.tasks");
+  const openTasks = tasks.filter(item => item.done !== true);
+  const overdue = openTasks.filter(item => typeof item.date === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.date) && item.date < today);
+  const dueToday = openTasks.filter(item => item.date === today);
+  const highPriority = openTasks.filter(item => item.priority === "High");
+  const goals = arrayAt("forma.v3.goals");
+  const projects = arrayAt("forma.v3.projects");
+  const studySessions = arrayAt("forma.v3.study-sessions");
+  const recentStudy = studySessions.filter(item =>
+    typeof item.date === "string" && item.date >= date14 && item.date <= today && item.done === true
+  );
+  const upcomingAssignments = arrayAt("forma.v3.assignments").filter(item =>
+    item.status !== "Completed" && typeof item.dueDate === "string" &&
+    /^\\d{4}-\\d{2}-\\d{2}$/.test(item.dueDate) && item.dueDate >= today
+  ).sort((a,b) => String(a.dueDate).localeCompare(String(b.dueDate))).slice(0,5);
+  const signals: string[] = [];
+  if (tasks.length) {
+    signals.push(`Tasks: ${openTasks.length} open of ${tasks.length}; ${overdue.length} overdue; ${dueToday.length} due today; ${highPriority.length} high-priority open.`);
+    if (overdue.length >= 3) signals.push("Attention signal: several tasks are past their dates. Consider reviewing scope and resetting realistic dates rather than assuming the user has failed.");
+  }
+  if (goals.length) signals.push(`Goals: ${goals.filter(item=>item.done===true).length} marked complete of ${goals.length}.`);
+  if (projects.length) {
+    const active = projects.filter(item=>item.status==="Active").length;
+    const paused = projects.filter(item=>item.status==="Paused").length;
+    signals.push(`Projects: ${active} active, ${paused} paused, ${projects.length} total recorded.`);
+  }
+  if (studySessions.length) signals.push(`Study sessions: ${recentStudy.length} marked done in the 14-day window ending ${today}; this is a logged count, not proof of all study activity.`);
+  if (upcomingAssignments.length) signals.push("Nearest upcoming assessments: " + upcomingAssignments.map(item=>`${String(item.title||"Untitled")} (${String(item.dueDate)})`).join("; ") + ".");
+  if (!signals.length) return "";
+  return "Deterministic situational awareness (calculated from the authenticated snapshot; not independent evidence):\n" +
+    signals.join("\n") +
+    "\nUse these signals to notice pressure, conflicts and possible neglected commitments. State the date/window when relevant. Do not call a single snapshot a trend, infer motivation or personal worth, or treat missing logs as proof of inactivity. Ask before changing dates or records. If the snapshot has no usable records for a domain, say you cannot assess it yet.";
+}
+
 function jsonResponse(body: unknown, status = 200) {
   return new Response(JSON.stringify(body), {
     status,
@@ -277,11 +318,13 @@ Deno.serve(async (request: Request) => {
       : [];
 
     const associativeMemoryContext = buildAssociativeMemoryContext(state.payload as Record<string, unknown>, message);
+    const situationalAwarenessContext = buildSituationalAwarenessContext(state.payload as Record<string, unknown>);
 
     const messages = [
       { role: "system", content: systemPrompt },
       { role: "system", content: `Authenticated workspace snapshot (version ${state.version}):\n${workspaceText}` },
       ...(associativeMemoryContext ? [{ role: "system", content: associativeMemoryContext }] : []),
+      ...(situationalAwarenessContext ? [{ role: "system", content: situationalAwarenessContext }] : []),
       ...conversation,
       { role: "user", content: message },
     ];
