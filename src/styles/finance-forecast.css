@@ -1,0 +1,24 @@
+
+.finance-forecast{grid-column:1/-1;min-width:0;border:1px solid var(--theme-line);border-radius:10px;background:var(--theme-surface);padding:18px}
+.finance-forecast-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:16px}
+.finance-forecast-heading h2{margin:5px 0 4px;font-size:clamp(19px,2.2vw,25px);letter-spacing:-.04em}
+.finance-forecast-heading p,.finance-forecast-empty p{margin:0;color:var(--theme-muted);font-size:12px;line-height:1.6}
+.finance-forecast-period{white-space:nowrap;color:var(--theme-accent);font-size:10px;letter-spacing:.1em;text-transform:uppercase}
+.finance-forecast-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.finance-forecast-stats article{display:flex;flex-direction:column;gap:7px;padding:14px;background:var(--theme-soft);border:1px solid var(--theme-line);border-radius:8px;min-width:0}
+.finance-forecast-stats small,.finance-forecast-budgets .ref-section-head>span{font-size:9px;letter-spacing:.1em;color:var(--theme-muted)}
+.finance-forecast-stats b{font-size:clamp(17px,2vw,23px);letter-spacing:-.04em;overflow-wrap:anywhere}
+.finance-forecast-stats article>span{font-size:10px;color:var(--theme-muted)}
+.finance-forecast-stats .is-positive b{color:var(--theme-accent)}.finance-forecast-stats .is-negative b{color:#c66b78}
+.finance-forecast-evidence{display:flex;gap:12px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:1px solid var(--theme-line)}
+.finance-forecast-evidence>span{flex:none;color:var(--theme-accent);font-size:9px;letter-spacing:.1em}
+.finance-forecast-evidence p{margin:0;color:var(--theme-muted);font-size:11px;line-height:1.6}
+.finance-forecast-empty{padding:18px;border:1px dashed var(--theme-line);border-radius:8px}
+.finance-forecast-empty>b{font-size:13px}.finance-forecast-empty small{display:block;margin-top:10px;color:var(--theme-accent);font-size:10px}
+.finance-forecast-budgets{margin-top:18px;padding-top:14px;border-top:1px solid var(--theme-line)}
+.finance-forecast-budgets h3{margin:4px 0;font-size:16px}
+.finance-forecast-budget{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,1.2fr) auto;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--theme-line)}
+.finance-forecast-budget>div{display:flex;flex-direction:column;gap:3px}.finance-forecast-budget b{font-size:11px}.finance-forecast-budget span,.finance-forecast-budget small{font-size:10px;color:var(--theme-muted)}
+.finance-forecast-budget>i{height:5px;background:var(--theme-soft);border-radius:8px;overflow:hidden}.finance-forecast-budget>i em{display:block;height:100%;background:var(--theme-accent);border-radius:8px}
+.finance-forecast-budget small.is-over{color:#c66b78}
+@media(max-width:700px){.finance-forecast-heading{flex-direction:column}.finance-forecast-stats{grid-template-columns:1fr}.finance-forecast-budget{grid-template-columns:1fr auto}.finance-forecast-budget>i{grid-column:1/-1;grid-row:2}.finance-forecast-budget small{grid-column:2;grid-row:1}}
