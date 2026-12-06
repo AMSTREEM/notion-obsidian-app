@@ -1,7 +1,6 @@
 import { useMemo } from 'react'
-import LifeField from './LifeField'
 import type { PersonalInsight } from '../lib/personal-intelligence'
-import { motion, useReducedMotion } from 'motion/react'
+import { motion } from 'motion/react'
 import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles, BookOpen, Dumbbell, Brain, BriefcaseBusiness, Wallet, ShieldCheck } from 'lucide-react'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High' }
@@ -29,10 +28,8 @@ const pillars=[
  {number:'06',name:'Character',line:'Self-command, integrity & presence',page:'Growth',Icon:ShieldCheck},
 ]
 export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture,onPresence,onCreateTaskFromInsight,insights}:Props){
- const reduceMotion=useReducedMotion()
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
  const openTasks=tasks.filter(t=>!t.done&&t.date<=shift(today,7)).sort((a,b)=>(a.priority==='High'?-1:b.priority==='High'?1:0)||a.date.localeCompare(b.date)).slice(0,7)
- const leadTask=openTasks[0], remainingTasks=leadTask?openTasks.slice(1):[]
  const inbox=notes.filter(n=>n.space==='Inbox'||!n.processed).slice(0,4)
  const activeProjects=projects.filter(p=>p.status==='Active'||p.status==='Planning').slice(0,3)
  const due=assignments.filter(a=>a.status==='Upcoming').sort((a,b)=>a.dueDate.localeCompare(b.dueDate)).slice(0,4)
