@@ -1,0 +1,572 @@
+@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&display=swap");
+
+/* FORMA — Architectural Knowledge Instrument
+   Phase 02 visual identity foundation.
+   Page layouts remain specialised; this layer defines their shared visual grammar. */
+
+.forma-v3 {
+  --fi-font-ui: "Manrope", "DM Sans", Inter, sans-serif;
+  --fi-font-display: "Newsreader", "Playfair Display", Georgia, serif;
+  --fi-font-mono: "IBM Plex Mono", "DM Mono", ui-monospace, monospace;
+  --fi-rule: var(--theme-line);
+  --fi-paper: var(--theme-bg);
+  --fi-surface: var(--theme-surface);
+  --fi-ink: var(--theme-ink);
+  --fi-muted: var(--theme-muted);
+  --fi-signal: var(--theme-accent);
+  --fi-edge: 3px;
+  --fi-tight: 5px;
+  --fi-space: clamp(18px, 2.2vw, 32px);
+  font-family: var(--fi-font-ui);
+  background: var(--fi-paper);
+  color: var(--fi-ink);
+  letter-spacing: -0.018em;
+  font-feature-settings: "ss01" on, "cv11" on;
+}
+
+.forma-v3,
+.forma-v3 * {
+  scrollbar-color: color-mix(in srgb, var(--fi-muted) 40%, transparent) transparent;
+}
+
+.forma-v3 :is(h1,h2,h3,h4,.v3-brand,.sb-header h1) {
+  font-family: var(--fi-font-ui);
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.forma-v3 :is(.ref-eyebrow,.ref-section-head>span,.v3-side-label,.v3-kicker,
+  .sb-kicker,.sb-label,.fh-eyebrow,.rs-eyebrow,.v3-sync,.v3-breadcrumb) {
+  font-family: var(--fi-font-mono);
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .105em;
+  text-transform: uppercase;
+}
+
+.forma-v3 :is(.ref-eyebrow,.ref-section-head>span,.v3-side-label,.v3-kicker,
+  .sb-kicker,.sb-label,.fh-eyebrow,.rs-eyebrow) {
+  color: var(--fi-muted);
+}
+
+/* Main frame: a quiet instrument rail, not a floating app shell. */
+.forma-v3 {
+  grid-template-columns: 224px minmax(0,1fr);
+}
+
+.forma-v3 .v3-sidebar {
+  padding: 26px 13px 16px;
+  gap: 7px;
+  border-right: 1px solid var(--fi-rule);
+  box-shadow: none;
+}
+
+.forma-v3 .v3-brand {
+  padding: 4px 12px 32px;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: -.085em;
+}
+
+.forma-v3 .v3-brand span {
+  margin-top: 7px;
+  font: 8px var(--fi-font-mono);
+  letter-spacing: .16em;
+  opacity: .72;
+}
+
+.forma-v3 .v3-side-label {
+  padding: 0 12px 11px;
+  letter-spacing: .16em;
+}
+
+.forma-v3 .v3-navigation { gap: 3px; }
+
+.forma-v3 .v3-nav {
+  position: relative;
+  min-height: 39px;
+  height: 39px;
+  padding: 0 12px;
+  gap: 11px;
+  border: 0;
+  border-radius: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  transition: background .16s ease, color .16s ease;
+}
+
+.forma-v3 .v3-nav>span {
+  width: 17px;
+  color: currentColor;
+  opacity: .72;
+}
+
+.forma-v3 .v3-nav:hover {
+  background: color-mix(in srgb, var(--theme-sidebar-ink) 7%, transparent);
+  transform: none;
+}
+
+.forma-v3 .v3-nav.active {
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fi-signal) 12%, transparent);
+  color: var(--theme-sidebar-ink);
+  box-shadow: inset 2px 0 var(--fi-signal);
+  font-weight: 750;
+}
+
+.forma-v3 .v3-nav.active>span { opacity: 1; }
+
+.forma-v3 .v3-more-links {
+  margin: 3px 0 7px 14px;
+  padding-left: 8px;
+  border-left: 1px solid color-mix(in srgb, var(--theme-sidebar-ink) 20%, transparent);
+}
+
+.forma-v3 .v3-nav-secondary {
+  min-height: 34px;
+  height: 34px;
+  font-size: 10px;
+}
+
+.forma-v3 .v3-sidebar-bottom {
+  margin-top: auto;
+  padding: 15px 5px 0;
+  border-top: 1px solid color-mix(in srgb, var(--theme-sidebar-ink) 18%, transparent);
+}
+
+.forma-v3 .v3-user-dot {
+  width: 29px;
+  height: 29px;
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--fi-signal) 18%, transparent);
+  color: var(--theme-sidebar-ink);
+}
+
+.forma-v3 .v3-topbar {
+  min-height: 58px;
+  height: 58px;
+  padding-inline: clamp(20px, 3.2vw, 48px);
+  background: var(--fi-paper);
+  border-bottom: 1px solid var(--fi-rule);
+  backdrop-filter: none;
+}
+
+.forma-v3 .v3-breadcrumb {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .01em;
+}
+
+.forma-v3 .v3-top-actions { gap: 9px; }
+
+.forma-v3 .v3-top-actions button {
+  min-height: 33px;
+  padding: 0 11px;
+  border: 1px solid var(--fi-rule);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fi-ink);
+  font-size: 10px;
+  font-weight: 700;
+  box-shadow: none;
+}
+
+.forma-v3 .v3-top-actions button:hover {
+  border-color: var(--fi-signal);
+  background: color-mix(in srgb, var(--fi-signal) 8%, transparent);
+  filter: none;
+  transform: none;
+}
+
+.forma-v3 .v3-content {
+  max-width: 1660px;
+  padding: 32px clamp(20px, 3.2vw, 48px) 72px;
+}
+
+.forma-v3 .v3-page-head {
+  align-items: flex-end;
+  gap: 28px;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--fi-rule);
+}
+
+.forma-v3 .v3-page-head h1 {
+  margin: 8px 0 6px;
+  font-size: clamp(32px, 4vw, 54px);
+  line-height: .98;
+  letter-spacing: -.075em;
+  font-weight: 750;
+}
+
+.forma-v3 .v3-page-head p {
+  max-width: 560px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--fi-muted);
+}
+
+/* Geometry: square corners, hairline rules, almost no elevation. */
+.forma-v3 :is(.v3-panel,.v3-note,.v3-record,.ref-paper,.ref-task-rail,
+  .ref-work-column,.ref-project-card,.ref-home-week,.ref-home-upcoming,
+  .finance-month-card,.finance-category-card,.v3-stats,.v3-focus-panel,
+  .ref-home-command,.ref-agenda,.ref-mini-calendar,.ref-life-areas,
+  .sb-sidebar,.sb-content,.sb-detail,.rs-hero,.rs-section,
+  .rs-record-list article,.rs-book-grid article,.rs-account-grid article) {
+  border-radius: var(--fi-edge);
+  box-shadow: none;
+}
+
+.forma-v3 :is(.v3-panel,.ref-paper,.ref-task-rail,.ref-work-column,.ref-project-card) {
+  padding: 19px;
+}
+
+.forma-v3 :is(.v3-panel-head,.ref-section-head) {
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fi-rule);
+}
+
+.forma-v3 :is(.v3-panel-head h2,.ref-section-head h2) {
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -.045em;
+}
+
+.forma-v3 :is(.v3-primary,.ref-action-button,.sb-header-actions button.primary,
+  .rs-primary) {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--fi-signal);
+  border-radius: 2px;
+  background: var(--fi-signal);
+  color: var(--theme-bg);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .015em;
+  box-shadow: none;
+}
+
+.forma-v3 :is(.v3-primary,.ref-action-button,.sb-header-actions button.primary,
+  .rs-primary):hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+  box-shadow: none;
+}
+
+.forma-v3 :is(input,textarea,select,.v3-field input,.v3-field select,.v3-field textarea,
+  .sb-search,.rs-field input,.rs-field select,.rs-field textarea) {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.forma-v3 :is(button,input,textarea,select):focus-visible {
+  outline: 2px solid var(--fi-signal);
+  outline-offset: 3px;
+}
+
+.forma-v3 :is(.ref-tabs button,.ref-planner-controls button,.filter-row button,
+  .rs-tabs button,.sb-sidebar>button) {
+  border-radius: 2px;
+}
+
+.forma-v3 .v3-footer {
+  padding-top: 13px;
+  border-top: 1px solid var(--fi-rule);
+  font: 8px var(--fi-font-mono);
+  letter-spacing: .12em;
+}
+
+/* HOME: editorial briefing with a clear lead item and a quieter supporting rail. */
+.forma-v3.page-home .fh-welcome {
+  padding: 4px 0 25px;
+  border-bottom: 1px solid var(--fi-rule);
+}
+
+.forma-v3.page-home .fh-welcome h1 {
+  max-width: 760px;
+  font-size: clamp(38px, 5vw, 66px);
+  line-height: .96;
+  letter-spacing: -.085em;
+}
+
+.forma-v3.page-home .fh-overview {
+  grid-template-columns: minmax(0,1.8fr) minmax(210px,.62fr);
+  gap: 0;
+  border-top: 1px solid var(--fi-rule);
+  border-bottom: 1px solid var(--fi-rule);
+}
+
+.forma-v3.page-home :is(.fh-overview-main,.fh-overview-side) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 22px 24px 22px 0;
+}
+
+.forma-v3.page-home .fh-overview-side {
+  padding: 22px 0 22px 22px;
+  border-left: 1px solid var(--fi-rule);
+}
+
+.forma-v3.page-home .fh-week-strip button {
+  border-radius: 2px;
+}
+
+/* SECOND BRAIN: knowledge workbench, not a generic analytics dashboard. */
+.forma-v3.page-second-brain .sb-header {
+  align-items: center;
+  padding: 4px 0 18px;
+  border-bottom: 1px solid var(--fi-rule);
+}
+
+.forma-v3.page-second-brain .sb-header h1 {
+  font-size: clamp(34px, 4.5vw, 58px);
+  letter-spacing: -.085em;
+}
+
+.forma-v3.page-second-brain .sb-layout {
+  grid-template-columns: 174px minmax(0,1fr);
+  gap: 0;
+  border-top: 1px solid var(--fi-rule);
+  border-bottom: 1px solid var(--fi-rule);
+}
+
+.forma-v3.page-second-brain :is(.sb-sidebar,.sb-content,.sb-detail) {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.forma-v3.page-second-brain .sb-sidebar {
+  padding: 17px 10px 17px 0;
+  border-right: 1px solid var(--fi-rule);
+}
+
+.forma-v3.page-second-brain .sb-content { padding: 17px 0 17px 20px; }
+
+.forma-v3.page-second-brain .sb-sidebar>button {
+  border-radius: 2px;
+  padding-block: 8px;
+}
+
+.forma-v3.page-second-brain .sb-sidebar>button.active {
+  background: color-mix(in srgb, var(--fi-signal) 10%, transparent);
+}
+
+.forma-v3.page-second-brain :is(.sb-metrics>div,.sb-table-row) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.forma-v3.page-second-brain .sb-metrics>div {
+  border: 0;
+  border-top: 1px solid var(--fi-rule);
+  background: transparent;
+  padding: 12px 8px;
+}
+
+/* STUDENT: academic command desk, with a strong assessment runway. */
+.forma-v3.page-student .ref-student {
+  grid-template-columns: repeat(12,minmax(0,1fr));
+  gap: 0 18px;
+}
+
+.forma-v3.page-student .ref-student>.ref-student-banner {
+  border: 0;
+  border-bottom: 1px solid var(--fi-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 7px 0 22px;
+  margin-bottom: 8px;
+}
+
+.forma-v3.page-student .ref-student :is(.student-semester,.student-study-desk,
+  .student-study-planning,.student-workload-intelligence,.student-overview,
+  .ref-student-grid) {
+  border-radius: 0;
+}
+
+.forma-v3.page-student .ref-student :is(.student-stage-board,.student-deadline-board,
+  .student-study-queue,.student-deadline-week) {
+  border-radius: 2px;
+}
+
+/* LIFE: planning surfaces use rails and timelines rather than card collections. */
+.forma-v3.page-planner :is(.ref-planner-banner,.ref-planner-grid,.ref-week-board),
+.forma-v3.page-life-work .reference-systems {
+  border-radius: 0;
+}
+
+.forma-v3.page-planner .ref-planner-banner {
+  border-radius: 0;
+  border-width: 0 0 1px;
+  padding-inline: 0;
+  background: transparent;
+}
+
+.forma-v3.page-life-work .rs-hero {
+  border-width: 0 0 1px;
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 0 20px;
+}
+
+.forma-v3.page-life-work .rs-section {
+  border-radius: 2px;
+}
+
+/* FINANCE: ledger-first, with aligned figures and clear accounting structure. */
+.forma-v3.page-finance .ref-finance-banner {
+  border: 0;
+  border-bottom: 1px solid var(--fi-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 6px 0 20px;
+}
+
+.forma-v3.page-finance .ref-money-stats {
+  border-bottom: 1px solid var(--fi-rule);
+  padding: 10px 0 16px;
+}
+
+.forma-v3.page-finance .ref-money-stats>div {
+  border: 0;
+  border-right: 1px solid var(--fi-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 5px 18px;
+}
+
+.forma-v3.page-finance .ref-money-stats>div:first-child { padding-left: 0; }
+.forma-v3.page-finance .ref-money-stats>div:last-child { border-right: 0; }
+
+.forma-v3.page-finance :is(.finance-month-card,.finance-category-card,
+  .finance-trend-card,.finance-income-card,.ref-paper,.forma-finance-budgets) {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.forma-v3.page-finance .ref-ledger-row {
+  font-variant-numeric: tabular-nums;
+}
+
+/* PROGRESS: report-like hierarchy, clear time periods and evidence. */
+.forma-v3.page-insights-review .ref-insight-banner {
+  border: 0;
+  border-bottom: 1px solid var(--fi-rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 7px 0 22px;
+}
+
+.forma-v3.page-insights-review :is(.ref-insight-stats>div,.ref-insight-card,
+  .ref-review-card) {
+  border-radius: 2px;
+  box-shadow: none;
+}
+
+.forma-v3 :is(.sb-table-head,.sb-table-row,.ref-ledger-row,
+  .student-queue-row,.ref-plain-row) {
+  font-variant-numeric: tabular-nums;
+}
+
+@media(max-width:1000px) {
+  .forma-v3 { grid-template-columns: 204px minmax(0,1fr); }
+  .forma-v3 .v3-sidebar { padding-inline: 10px; }
+  .forma-v3.page-second-brain .sb-layout { grid-template-columns: 150px minmax(0,1fr); }
+}
+
+@media(max-width:700px) {
+  .forma-v3 { display:flex; flex-direction:column; }
+  .forma-v3 .v3-sidebar {
+    padding: 7px 10px calc(7px + env(safe-area-inset-top));
+    border-right: 0;
+    border-bottom: 1px solid var(--fi-rule);
+  }
+  .forma-v3 .v3-brand { padding: 0 10px 0 2px; font-size: 17px; }
+  .forma-v3 .v3-nav { min-height: 38px; height: 38px; padding-inline: 9px; }
+  .forma-v3 .v3-nav.active { border-left: 0; border-bottom: 2px solid var(--fi-signal); }
+  .forma-v3 .v3-topbar { top: 52px; min-height: 52px; height: 52px; padding-inline: 13px; }
+  .forma-v3 .v3-top-actions { gap: 6px; }
+  .forma-v3 .v3-top-actions button { min-height: 31px; padding-inline: 8px; font-size: 9px; }
+  .forma-v3 .v3-content { padding: 21px 14px 44px; }
+  .forma-v3 .v3-page-head { align-items: flex-start; flex-direction: column; gap: 12px; margin-bottom: 20px; }
+  .forma-v3 .v3-page-head h1 { font-size: 37px; }
+  .forma-v3.page-home .fh-overview { grid-template-columns: 1fr; }
+  .forma-v3.page-home .fh-overview-side { border-left: 0; border-top: 1px solid var(--fi-rule); padding: 17px 0; }
+  .forma-v3.page-second-brain .sb-layout { grid-template-columns: 1fr; }
+  .forma-v3.page-second-brain .sb-sidebar {
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--fi-rule);
+    padding: 8px 0;
+  }
+  .forma-v3.page-second-brain .sb-content { padding: 14px 0; }
+  .forma-v3.page-finance .ref-money-stats>div { padding-inline: 8px; }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  .forma-v3 *, .forma-v3 *::before, .forma-v3 *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+
+/* Phase 03 — six stable life domains, with specialist tools one level deeper. */
+.forma-v3 .v3-navigation {
+  gap: 4px;
+}
+
+.forma-v3 .v3-side-label {
+  margin-bottom: 5px;
+}
+
+.forma-v3 .v3-nav {
+  min-height: 42px;
+  height: 42px;
+  font-size: 11px;
+}
+
+.forma-v3 .v3-nav-more {
+  margin-top: 13px;
+  border-top: 1px solid var(--fi-rule);
+  padding-top: 12px;
+  height: 48px;
+  min-height: 48px;
+  border-radius: 0;
+  color: var(--fi-muted);
+}
+
+.forma-v3 .v3-nav-more.active {
+  box-shadow: none;
+  background: transparent;
+  color: var(--fi-ink);
+}
+
+.forma-v3 .v3-nav-more small {
+  margin-left: auto;
+  font: 11px var(--fi-font-mono);
+  opacity: .65;
+}
+
+.forma-v3 .v3-more-links {
+  margin-top: 0;
+  padding-top: 4px;
+  padding-bottom: 5px;
+}
+
+.forma-v3 .v3-nav-secondary {
+  min-height: 35px;
+  height: 35px;
+  font-size: 10px;
+}
+
+@media(max-width:700px) {
+  .forma-v3 .v3-nav { min-height: 38px; height: 38px; }
+  .forma-v3 .v3-nav-more { margin-top: 0; padding-top: 0; height: 38px; min-height: 38px; border-top: 0; }
+}

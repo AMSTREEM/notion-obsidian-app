@@ -3,9 +3,9 @@ name: FORMA quality checks
 on:
   workflow_dispatch:
   push:
-    branches: [forma-rebuild]
+    branches: [forma-rebuild, forma-motion-layer, forma-structural-redesign, forma-today-knowledge-sections, forma-consolidated-life-sections]
   pull_request:
-    branches: [main]
+    branches: [main, forma-rebuild, forma-motion-layer]
 
 permissions:
   contents: read
@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   verify:
-    name: Typecheck, tests and production build
+    name: Typecheck, unit tests, browser tests and production build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v4
@@ -29,9 +29,34 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Capture dependency audit report
+        run: npm audit --json > npm-audit.json || true
+      - name: Enforce production dependency audit
+        run: npm audit --omit=dev
+      - name: Upload dependency audit report
+        uses: actions/upload-artifact@v4
+        with:
+          name: forma-dependency-audit
+          path: npm-audit.json
+          retention-days: 7
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
       - name: TypeScript check
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+      - name: Browser smoke and accessibility tests
+        run: npm run test:e2e
       - name: Production build
         run: npm run build
+      - name: Build component workbench
+        run: npm run build-storybook
+      - name: Browser visual checks for rebuilt workspaces
+        run: npx playwright test --config=playwright.storybook.config.ts
+      - name: Upload visual QA screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: forma-workspace-visual-qa
+          path: test-results/
+          retention-days: 7

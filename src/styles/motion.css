@@ -1,0 +1,710 @@
+/* FORMA / MOTION ART DIRECTION — cinematic, responsive, restrained by intent */
+@keyframes formaCurtainIn {0%{opacity:0;clip-path:inset(0 0 8% 0);transform:translateY(14px) scale(.996)}100%{opacity:1;clip-path:inset(0);transform:translateY(0) scale(1)}}
+@keyframes formaRise {0%{opacity:0;transform:translate3d(0,22px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+@keyframes formaFloat {0%,100%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(0,-11px,0) rotate(1deg)}}
+@keyframes formaOrbit {from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes formaGlow {0%,100%{opacity:.35;transform:scale(.88)}50%{opacity:.75;transform:scale(1.12)}}
+@keyframes formaShimmer {0%{background-position:180% 0}100%{background-position:-180% 0}}
+@keyframes formaUnderline {from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes formaPulseDot {0%,100%{box-shadow:0 0 0 0 rgba(116,133,106,.28)}50%{box-shadow:0 0 0 7px rgba(116,133,106,0)}}
+@keyframes formaCountIn {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* Page transitions — page-* changes with navigation, so every module gets a fresh entrance. */
+.forma-v3 .v3-content {position:relative;isolation:isolate;animation:formaCurtainIn .72s cubic-bezier(.2,.8,.2,1) both}
+.forma-v3 .v3-page-head {animation:formaRise .7s .08s cubic-bezier(.2,.8,.2,1) both}
+.forma-v3 .v3-page-head h1 {animation:formaCountIn .8s .12s cubic-bezier(.16,1,.3,1) both}
+.forma-v3 .v3-page-head p {animation:formaRise .65s .2s both}
+.forma-v3 .v3-content > [class^="ref-"],
+.forma-v3 .v3-content > [class*=" ref-"],
+.forma-v3 .v3-content > .home-command,
+.forma-v3 .v3-content > .finance-overview-grid,
+.forma-v3 .v3-content > .insight-visual-grid {
+  animation:formaRise .72s cubic-bezier(.16,1,.3,1) both;
+}
+.forma-v3 .v3-content > :nth-child(2){animation-delay:.08s}
+.forma-v3 .v3-content > :nth-child(3){animation-delay:.14s}
+.forma-v3 .v3-content > :nth-child(4){animation-delay:.2s}
+.forma-v3 .v3-content > :nth-child(5){animation-delay:.26s}
+.forma-v3 .v3-content > :nth-child(6){animation-delay:.32s}
+
+/* Atmosphere behind the workspace, without changing its layout or palette. */
+.forma-v3 .v3-main {position:relative;isolation:isolate}
+.forma-v3 .v3-main:before {content:"";position:fixed;z-index:-1;pointer-events:none;inset:0 0 0 250px;background:radial-gradient(ellipse at 84% 5%,rgba(174,143,104,.10),transparent 34%),radial-gradient(ellipse at 12% 76%,rgba(112,130,105,.07),transparent 38%);opacity:.9}
+.forma-v3 .v3-sidebar {position:sticky;top:0;align-self:start;height:100vh;max-height:100vh;min-height:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(213,161,124,.28) transparent;isolation:isolate;z-index:30}
+.forma-v3 .v3-sidebar:after {content:"";position:absolute;z-index:-1;pointer-events:none;width:240px;height:240px;left:-150px;bottom:5%;border-radius:50%;background:radial-gradient(circle,rgba(174,143,104,.14),transparent 68%);animation:formaGlow 10s ease-in-out infinite}
+.forma-v3 .v3-brand {transition:letter-spacing .4s ease,color .3s ease}
+.forma-v3 .v3-brand:hover {letter-spacing:.07em}
+.forma-v3 .v3-nav {position:relative;overflow:hidden;transition:color .28s ease,background .32s ease,transform .32s cubic-bezier(.2,.8,.2,1),padding .32s ease}
+.forma-v3 .v3-nav:before {content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-120%);transition:transform .6s ease}
+.forma-v3 .v3-nav:hover:before {transform:translateX(120%)}
+.forma-v3 .v3-nav:hover {transform:translateX(4px);padding-left:17px}
+.forma-v3 .v3-nav > span {display:inline-grid;place-items:center;transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease}
+.forma-v3 .v3-nav:hover > span,.forma-v3 .v3-nav.active > span {transform:translateY(-2px) scale(1.13);filter:drop-shadow(0 3px 5px rgba(120,100,70,.18))}
+.forma-v3 .v3-nav.active:after {content:"";position:absolute;left:0;top:20%;bottom:20%;width:2px;background:var(--v3-accent,#b28b60);transform-origin:center;animation:formaUnderline .35s ease both}
+.forma-v3 .v3-topbar {backdrop-filter:blur(18px);transition:background .3s ease,border-color .3s ease}
+.forma-v3 .v3-sync.saved {animation:formaPulseDot 3.2s ease-in-out infinite}
+
+/* Hero artwork gets real depth: orbit, ambient glow and slow parallax-like drift. */
+.forma-v3 .ref-cover {position:relative;isolation:isolate;overflow:hidden}
+.forma-v3 .ref-cover:after {content:"";position:absolute;z-index:0;pointer-events:none;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.10) 50%,transparent 65%);background-size:220% 100%;animation:formaShimmer 9s ease-in-out infinite}
+.forma-v3 .ref-cover-copy,.forma-v3 .ref-cover-top,.forma-v3 .ref-cover-bottom {position:relative;z-index:1}
+.forma-v3 .ref-cover-art {transform-origin:50% 55%;animation:formaFloat 9s ease-in-out 1s infinite}
+.forma-v3 .ref-art-sun {position:relative;animation:formaGlow 7s ease-in-out infinite}
+.forma-v3 .ref-art-arch {transform-origin:50% 100%;animation:formaRise 1.3s .25s cubic-bezier(.16,1,.3,1) both}
+.forma-v3 .ref-cover-copy h2 {animation:formaRise .95s .12s cubic-bezier(.16,1,.3,1) both}
+.forma-v3 .ref-cover-copy p {animation:formaRise .8s .24s both}
+.forma-v3 .ref-cover-copy button {position:relative;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),letter-spacing .35s ease,box-shadow .35s ease}
+.forma-v3 .ref-cover-copy button:after,.forma-v3 .v3-primary:after {content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 20%,rgba(255,255,255,.28) 50%,transparent 80%);transform:translateX(-130%);transition:transform .65s ease}
+.forma-v3 .ref-cover-copy button:hover:after,.forma-v3 .v3-primary:hover:after {transform:translateX(130%)}
+.forma-v3 .ref-cover-copy button:hover {transform:translateY(-3px);letter-spacing:.08em;box-shadow:0 12px 28px rgba(40,35,25,.18)}
+
+/* Data surfaces lift, illuminate and respond to pointer input. */
+.forma-v3 .ref-paper,.forma-v3 .ref-today-signals>button,.forma-v3 .home-command-grid>section,.forma-v3 .ref-project-card,.forma-v3 .ref-area-grid>button,.forma-v3 .brain-related-grid>button,.forma-v3 .finance-month-card,.forma-v3 .finance-category-card,.forma-v3 .insight-momentum-week {
+  position:relative;transition:transform .38s cubic-bezier(.2,.8,.2,1),box-shadow .38s ease,border-color .32s ease,background-color .32s ease;
+}
+@media (hover:hover) and (pointer:fine) {
+ .forma-v3 .ref-paper:hover,.forma-v3 .home-command-grid>section:hover,.forma-v3 .finance-month-card:hover,.forma-v3 .finance-category-card:hover {transform:translateY(-4px);box-shadow:0 20px 48px rgba(42,43,34,.09)}
+ .forma-v3 .ref-today-signals>button:hover,.forma-v3 .ref-project-card:hover,.forma-v3 .ref-area-grid>button:hover,.forma-v3 .brain-related-grid>button:hover {transform:translateY(-6px) scale(1.008);box-shadow:0 18px 36px rgba(42,43,34,.11);z-index:2}
+ .forma-v3 .ref-area-grid>button:hover .ref-area-meters em>i,.forma-v3 .project-progress-track>i {filter:brightness(1.12)}
+}
+.forma-v3 .ref-today-signals>button b,.forma-v3 .ref-agenda-stats b,.forma-v3 .ref-growth-number b,.forma-v3 .ref-work-count b,.forma-v3 .ref-net-number b {display:inline-block;animation:formaCountIn .75s cubic-bezier(.16,1,.3,1) both}
+.forma-v3 .ref-today-signals>button:nth-child(2) b {animation-delay:.08s}
+.forma-v3 .ref-today-signals>button:nth-child(3) b {animation-delay:.16s}
+.forma-v3 .ref-today-signals>button:nth-child(4) b {animation-delay:.24s}
+.forma-v3 .ref-today-signals>button:nth-child(5) b {animation-delay:.32s}
+.forma-v3 .ref-area-meters em,.forma-v3 .project-progress-track,.forma-v3 .workroom-pulse-track,.forma-v3 .insight-stat-line {overflow:hidden}
+.forma-v3 .ref-area-meters em>i,.forma-v3 .project-progress-track>i,.forma-v3 .workroom-pulse-track>i,.forma-v3 .insight-stat-line>i {transform-origin:left;animation:formaUnderline .9s .25s cubic-bezier(.16,1,.3,1) both}
+.forma-v3 .ref-today-ring {animation:formaRingPop .95s cubic-bezier(.16,1,.3,1) both;filter:drop-shadow(0 8px 18px rgba(100,110,85,.12))}
+@keyframes formaRingPop {from{opacity:0;transform:scale(.78) rotate(-35deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.forma-v3 .ref-mini-bars i,.forma-v3 .ref-home-spark i,.forma-v3 .growth-week-bar>i,.forma-v3 .insight-momentum-bar>i,.forma-v3 .insight-momentum-bar>em {transform-origin:bottom;animation:formaBarRise .8s cubic-bezier(.16,1,.3,1) both}
+@keyframes formaBarRise {from{transform:scaleY(.08);opacity:.25}to{transform:scaleY(1);opacity:1}}
+.forma-v3 .ref-mini-bars i:nth-child(2n),.forma-v3 .ref-home-spark i:nth-child(2n),.forma-v3 .growth-week-bar>i:nth-child(2n) {animation-delay:.08s}
+.forma-v3 .ref-mini-bars i:nth-child(3n),.forma-v3 .ref-home-spark i:nth-child(3n),.forma-v3 .growth-week-bar>i:nth-child(3n) {animation-delay:.16s}
+
+/* Micro-interactions: every control has tactile feedback, but no layout jitter. */
+.forma-v3 button,.forma-v3 a { -webkit-tap-highlight-color:transparent; }
+.forma-v3 button {transition:color .22s ease,background-color .25s ease,border-color .25s ease,box-shadow .3s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.forma-v3 button:active {transform:scale(.975)}
+.forma-v3 .v3-primary,.forma-v3 .ref-action-button,.forma-v3 .v3-top-actions>button {position:relative;overflow:hidden;transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .3s ease,background .3s ease}
+.forma-v3 .v3-primary:hover,.forma-v3 .ref-action-button:hover,.forma-v3 .v3-top-actions>button:hover {transform:translateY(-2px);box-shadow:0 10px 24px rgba(70,60,45,.16)}
+.forma-v3 input,.forma-v3 select,.forma-v3 textarea {transition:border-color .25s ease,box-shadow .25s ease,background-color .25s ease}
+.forma-v3 input:focus,.forma-v3 select:focus,.forma-v3 textarea:focus {box-shadow:0 0 0 4px rgba(166,139,103,.12);border-color:var(--v3-accent,#a68b67)}
+.forma-v3 .v3-task,.forma-v3 .v3-list>div,.forma-v3 .ref-plain-row,.forma-v3 .home-focus-row,.forma-v3 .home-habit-row,.forma-v3 .home-schedule-row {transition:background .25s ease,transform .25s ease,border-color .25s ease}
+.forma-v3 .v3-task:hover,.forma-v3 .home-focus-row:hover,.forma-v3 .home-habit-row:hover {transform:translateX(4px)}
+.forma-v3 .v3-check,.forma-v3 .home-focus-check {transition:transform .3s cubic-bezier(.16,1,.3,1),background .25s ease,box-shadow .25s ease}
+.forma-v3 .v3-check:hover,.forma-v3 .home-focus-check:hover {transform:scale(1.15) rotate(-7deg);box-shadow:0 0 0 5px rgba(166,139,103,.1)}
+.forma-v3 .v3-capture-panel {transform-origin:top center;animation:formaRise .4s cubic-bezier(.16,1,.3,1) both}
+.forma-v3 .v3-conflict {animation:formaRise .4s ease both}
+.forma-v3 :focus-visible {outline-offset:4px;outline-color:var(--v3-accent,#a68b67)}
+.forma-v3 .ref-week-columns>button:hover,.forma-v3 .ref-month-days>button:hover {transform:translateY(-3px);box-shadow:0 9px 22px rgba(45,45,35,.08)}
+.forma-v3 .ref-week-columns>button.selected,.forma-v3 .ref-month-days>button.selected {transition:background .3s ease,box-shadow .3s ease,transform .3s ease}
+
+/* Mobile: motion stays fluid and light; hover effects become tap feedback. */
+@media(max-width:760px) {
+ .forma-v3 .v3-content {animation-duration:.52s}
+ .forma-v3 .v3-content > :nth-child(n+5) {animation-delay:.06s}
+ .forma-v3 .ref-cover-art {animation-duration:12s}
+ .forma-v3 .ref-paper:hover,.forma-v3 .ref-area-grid>button:hover,.forma-v3 .ref-today-signals>button:hover {transform:none}
+ .forma-v3 .v3-nav:hover {transform:none;padding-left:inherit}
+}
+@media(prefers-reduced-motion:reduce) {
+ .forma-v3 *, .forma-v3 *:before, .forma-v3 *:after {animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+
+/* ROUTE-AWARE MOTION — changing the page-* root class restarts the scene. */
+.forma-v3.page-home .v3-content,
+.forma-v3.page-planner .v3-content,
+.forma-v3.page-growth .v3-content,
+.forma-v3.page-student .v3-content,
+.forma-v3.page-second-brain .v3-content,
+.forma-v3.page-workroom .v3-content,
+.forma-v3.page-finance .v3-content,
+.forma-v3.page-insights-review .v3-content {animation:formaCurtainIn .68s cubic-bezier(.16,1,.3,1) both}
+
+/* Editorial depth: nested surfaces feel layered rather than like a grid of cards. */
+.forma-v3 .v3-content {perspective:1400px}
+.forma-v3 .ref-paper,
+.forma-v3 .home-command-grid>section,
+.forma-v3 .finance-month-card,
+.forma-v3 .finance-category-card,
+.forma-v3 .ref-project-card {
+  transform-style:preserve-3d;
+  backface-visibility:hidden;
+}
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 .ref-paper:hover,
+  .forma-v3 .home-command-grid>section:hover,
+  .forma-v3 .finance-month-card:hover,
+  .forma-v3 .finance-category-card:hover {
+    transform:translateY(-5px) rotateX(.35deg);
+  }
+  .forma-v3 .ref-project-card:hover {
+    transform:translateY(-6px) scale(1.012);
+  }
+  .forma-v3 .v3-nav.active {
+    box-shadow:inset 0 0 0 1px rgba(166,139,103,.14),0 6px 20px rgba(40,35,25,.035);
+  }
+}
+
+/* Focus and selection states are designed as part of the interface, not browser leftovers. */
+.forma-v3 ::selection {background:rgba(166,139,103,.22);color:inherit}
+.forma-v3 button:focus-visible,
+.forma-v3 a:focus-visible,
+.forma-v3 [role="button"]:focus-visible {
+  outline:1px solid var(--v3-accent,#a68b67);
+  box-shadow:0 0 0 5px rgba(166,139,103,.13);
+  border-radius:8px;
+}
+.forma-v3 .v3-content :is(input,textarea,select):focus {
+  transform:translateY(-1px);
+}
+.forma-v3 .v3-content :is(.ref-paper,.ref-project-card,.finance-month-card,.finance-category-card) {
+  transition:
+    transform .48s cubic-bezier(.16,1,.3,1),
+    box-shadow .48s cubic-bezier(.16,1,.3,1),
+    border-color .35s ease,
+    background-color .35s ease;
+}
+
+/* Ambient accents react to the user's pointer without adding new UI chrome. */
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 .v3-main:after {
+    content:"";
+    position:fixed;
+    z-index:-1;
+    pointer-events:none;
+    inset:0 0 0 250px;
+    opacity:0;
+    background:radial-gradient(520px circle at var(--forma-pointer-x,50%) var(--forma-pointer-y,40%),rgba(177,145,104,.055),transparent 68%);
+    transition:opacity .35s ease;
+  }
+  .forma-v3 .v3-main:has(.v3-content:hover):after {opacity:1}
+}
+
+/* Avoid motion stacking on compact screens and keep the interface calm when requested. */
+@media(max-width:760px) {
+  .forma-v3 .v3-content {perspective:none}
+  .forma-v3 .ref-paper:hover,
+  .forma-v3 .home-command-grid>section:hover,
+  .forma-v3 .finance-month-card:hover,
+  .forma-v3 .finance-category-card:hover {transform:none;box-shadow:none}
+}
+
+
+/* GLOBAL CONSISTENCY PASS — shared rules for every FORMA workspace and page. */
+/* Desktop navigation is anchored to the viewport; it never travels with document scroll. */
+@media (min-width:701px) {
+  .forma-v3 {grid-template-columns:205px minmax(0,1fr);align-items:start}
+  .forma-v3 .v3-sidebar {
+    position:sticky;
+    inset-block-start:0;
+    align-self:start;
+    width:205px;
+    height:100vh;
+    height:100dvh;
+    max-height:100vh;
+    max-height:100dvh;
+    overflow-x:hidden;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+  }
+  .forma-v3 .v3-sidebar::-webkit-scrollbar {width:5px}
+  .forma-v3 .v3-sidebar::-webkit-scrollbar-thumb {background:rgba(213,161,124,.25);border-radius:99px}
+}
+@media (max-width:700px) {
+  .forma-v3 .v3-sidebar {
+    position:sticky;
+    inset-block-start:0;
+    z-index:40;
+    width:100%;
+    height:auto;
+    min-height:54px;
+    max-height:none;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+  }
+  .forma-v3 .v3-main {min-width:0}
+}
+
+/* Predictable typography, readable line lengths, and consistent text wrapping. */
+.forma-v3 {
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  font-kerning:normal;
+  --forma-motion-ease:cubic-bezier(.16,1,.3,1);
+}
+.forma-v3 :is(h1,h2,h3,h4,h5,h6,p,small,strong,b,span,a,label,li,button,figcaption,time) {
+  overflow-wrap:anywhere;
+}
+.forma-v3 :is(p,.v3-description,.v3-empty,.v3-muted) {
+  text-wrap:pretty;
+}
+.forma-v3 :is(h1,h2,h3,h4) {
+  text-wrap:balance;
+}
+.forma-v3 .v3-content > * {min-width:0}
+.forma-v3 :is(.v3-panel,.v3-record,.v3-note,.v3-card,.v3-empty,.v3-capture-panel) {min-width:0}
+.forma-v3 :is(.v3-panel p,.v3-record p,.v3-note p,.v3-empty p) {
+  line-height:1.65;
+}
+.forma-v3 :is(.v3-kicker,.v3-side-label,.v3-field>span,.v3-panel-label) {
+  line-height:1.45;
+}
+
+/* Controls share one tactile language without flattening module-specific colour. */
+.forma-v3 :is(button,a,[role="button"],input,select,textarea) {
+  -webkit-tap-highlight-color:transparent;
+}
+.forma-v3 :is(input,select,textarea) {
+  min-width:0;
+  max-width:100%;
+}
+.forma-v3 :is(button,a,[role="button"]) {touch-action:manipulation}
+.forma-v3 :is(button,a,[role="button"]):disabled {
+  cursor:not-allowed;
+  opacity:.55;
+  transform:none;
+  box-shadow:none;
+}
+.forma-v3 :is(input,select,textarea):disabled {
+  cursor:not-allowed;
+  opacity:.65;
+}
+.forma-v3 :is(button,a):focus-visible,
+.forma-v3 :is(input,select,textarea):focus-visible {
+  outline:2px solid var(--v3-accent,#a45c3c);
+  outline-offset:3px;
+}
+.forma-v3 :is(input,select,textarea)::placeholder {color:var(--v3-muted,#817d72);opacity:.78}
+.forma-v3 :is(.v3-primary,.v3-top-actions>button) {min-height:40px}
+.forma-v3 .v3-task-main,.forma-v3 .v3-record>div,.forma-v3 .v3-note {overflow-wrap:anywhere}
+.forma-v3 :is(.v3-task,.v3-record,.v3-panel-head,.v3-toolbar,.v3-page-head) {min-width:0}
+.forma-v3 .v3-topbar {min-width:0}
+.forma-v3 .v3-breadcrumb {min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forma-v3 .v3-top-actions {display:flex;align-items:center;gap:10px;min-width:0}
+.forma-v3 .v3-sync {white-space:nowrap}
+
+/* Shared motion cadence across every module; reduced-motion users keep stable states. */
+.forma-v3 :is(.v3-panel,.v3-record,.v3-note,.v3-toolbar,.v3-week-strip,.v3-form-row) {
+  transition:border-color .28s ease,background-color .28s ease,box-shadow .32s ease;
+}
+.forma-v3 :is(.v3-panel-head>button,.v3-text-link,.v3-quiet) {
+  transition:color .22s ease,opacity .22s ease,transform .25s var(--forma-motion-ease);
+}
+.forma-v3 :is(.v3-panel-head>button,.v3-text-link,.v3-quiet):hover {opacity:.82}
+.forma-v3 :is(.v3-empty,.v3-empty-state,.student-prep-empty,.home-command-empty) {text-wrap:pretty}
+.forma-v3 ::selection {background:rgba(190,145,105,.28);color:inherit}
+
+@media (max-width:1000px) {
+  .forma-v3 .v3-content {padding-inline:clamp(14px,2.5vw,24px)}
+  .forma-v3 :is(.v3-home-grid,.v3-home-lower,.v3-two-col,.v3-review-grid) {min-width:0}
+}
+@media (max-width:700px) {
+  .forma-v3 .v3-content {padding-inline:12px}
+  .forma-v3 .v3-topbar {padding-inline:12px}
+  .forma-v3 .v3-top-actions {gap:7px}
+  .forma-v3 .v3-page-head {gap:12px}
+  .forma-v3 :is(.v3-panel,.v3-note,.v3-record) {max-width:100%}
+  .forma-v3 :is(.v3-form-row,.v3-stack-form,.v3-capture-panel) {grid-template-columns:minmax(0,1fr)}
+  .forma-v3 :is(.v3-task,.v3-record) {overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce) {
+  .forma-v3 *, .forma-v3 *::before, .forma-v3 *::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+    scroll-behavior:auto!important;
+  }
+}
+
+
+/* Scroll choreography: visible content gently rises into place — no blur or hidden-content state. */
+.forma-v3.forma-scroll-reveal-enabled .forma-scroll-reveal {
+  opacity:1;
+  transform:translate3d(0,18px,0);
+  transition:transform .56s cubic-bezier(.16,1,.3,1);
+  transition-delay:calc(var(--forma-reveal-order,0) * 52ms);
+  will-change:transform;
+}
+.forma-v3.forma-scroll-reveal-enabled .forma-scroll-reveal.is-in-view {
+  opacity:1;
+  transform:translate3d(0,0,0);
+}
+@media (max-width:700px) {
+  .forma-v3.forma-scroll-reveal-enabled .forma-scroll-reveal {
+    transform:translate3d(0,12px,0);
+    transition-duration:.46s;
+    transition-delay:calc(var(--forma-reveal-order,0) * 36ms);
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  .forma-v3.forma-scroll-reveal-enabled .forma-scroll-reveal,
+  .forma-v3.forma-scroll-reveal-enabled .forma-scroll-reveal.is-in-view {
+    opacity:1!important;
+    transform:none!important;
+    transition:none!important;
+    will-change:auto!important;
+  }
+}
+
+
+/* INTERACTION DESIGN SYSTEM — tactile feedback, useful rails, and quiet progress. */
+.forma-reading-progress {
+  position:fixed;
+  z-index:9999;
+  inset:0 auto auto 0;
+  width:100%;
+  height:2px;
+  pointer-events:none;
+  transform:scaleX(0);
+  transform-origin:left center;
+  background:linear-gradient(90deg,var(--v3-accent,#a45c3c),#c8a879 58%,#8b9a7b);
+  box-shadow:0 0 10px rgba(164,92,60,.18);
+  will-change:transform;
+}
+
+.forma-v3 :is(button,[role="button"]) {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+}
+.forma-v3 .forma-control-ripple {
+  position:absolute;
+  z-index:0;
+  display:block;
+  border-radius:50%;
+  pointer-events:none;
+  background:radial-gradient(circle,rgba(255,255,255,.34) 0%,rgba(255,255,255,.14) 38%,transparent 72%);
+  transform:scale(.08);
+  opacity:0;
+  animation:formaControlRipple .68s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes formaControlRipple {
+  0% {opacity:.72;transform:scale(.08)}
+  70% {opacity:.32}
+  100% {opacity:0;transform:scale(1)}
+}
+.forma-v3 :is(button,[role="button"]):active {
+  transition-duration:.08s;
+}
+
+.forma-v3 .forma-scroll-rail {
+  max-width:100%;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:12px;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(164,92,60,.3) transparent;
+  -webkit-overflow-scrolling:touch;
+}
+.forma-v3 .forma-scroll-rail::-webkit-scrollbar {height:5px}
+.forma-v3 .forma-scroll-rail::-webkit-scrollbar-thumb {
+  border-radius:99px;
+  background:rgba(164,92,60,.28);
+}
+.forma-v3 .forma-scroll-rail > * {scroll-snap-align:start}
+.forma-v3 .forma-scroll-rail:focus-visible {
+  outline:2px solid var(--v3-accent,#a45c3c);
+  outline-offset:4px;
+  border-radius:8px;
+}
+
+@media (hover:hover) and (pointer:fine) {
+  .forma-v3 :is(button,[role="button"]):not(:disabled):hover {
+    filter:brightness(1.025);
+  }
+  .forma-v3 .forma-scroll-rail {
+    scrollbar-color:rgba(164,92,60,.48) transparent;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .forma-reading-progress {box-shadow:none}
+  .forma-v3 .forma-control-ripple {display:none}
+  .forma-v3 .forma-scroll-rail {scroll-behavior:auto;scroll-snap-type:none}
+}
+
+
+/* STRUCTURAL INTERACTIONS — opening, selecting, sorting and filtering feel intentional. */
+@keyframes formaPanelEnter {
+  from {opacity:0;transform:translateY(9px) scale(.992)}
+  to {opacity:1;transform:translateY(0) scale(1)}
+}
+
+/* Command centre uses its own panel entrance; cmdk content must never be blurred. */
+.forma-command-dialog [cmdk-root] {
+  animation:none!important;
+  filter:none!important;
+  transform:none!important;
+}
+@keyframes formaPanelExit {
+  from {opacity:1;transform:translateY(0) scale(1)}
+  to {opacity:0;transform:translateY(5px) scale(.995)}
+}
+[data-radix-dialog-content],
+[data-radix-popover-content],
+[data-radix-dropdown-menu-content],
+[data-radix-select-content],
+[cmdk-root] {
+  transform-origin:var(--radix-popper-transform-origin,center);
+  animation:formaPanelEnter .28s cubic-bezier(.16,1,.3,1) both;
+}
+[data-radix-dialog-overlay] {
+  animation:formaOverlayIn .24s ease both;
+}
+@keyframes formaOverlayIn {
+  from {opacity:0}
+  to {opacity:1}
+}
+/* Radix portals render outside the app root; target their semantic roles as well as primitive markers. */
+[role="dialog"][data-state="open"],
+[role="menu"][data-state="open"],
+[role="listbox"][data-state="open"],
+[data-radix-popper-content-wrapper] > [data-state="open"] {
+  transform-origin:var(--radix-popper-transform-origin,center);
+  animation:formaPanelEnter .28s cubic-bezier(.16,1,.3,1) both;
+}
+[cmdk-item] {
+  transition:background-color .2s ease,color .2s ease,transform .2s var(--forma-motion-ease);
+}
+[cmdk-item][aria-selected="true"] {
+  transform:translateX(3px);
+}
+.forma-v3 :is(button,[role="tab"],[role="option"])[aria-pressed="true"],
+.forma-v3 :is(button,[role="tab"],[role="option"])[aria-selected="true"] {
+  box-shadow:inset 0 0 0 1px rgba(166,139,103,.18);
+}
+.forma-v3 :is(button,[aria-expanded="true"]) {
+  transition:background-color .24s ease,color .24s ease,transform .24s var(--forma-motion-ease);
+}
+.forma-v3 input[type="checkbox"],
+.forma-v3 input[type="radio"] {
+  accent-color:var(--v3-accent,#a45c3c);
+  transition:accent-color .2s ease,transform .2s var(--forma-motion-ease);
+}
+.forma-v3 input[type="checkbox"]:checked,
+.forma-v3 input[type="radio"]:checked {
+  animation:formaCheckPop .24s cubic-bezier(.16,1,.3,1);
+}
+@keyframes formaCheckPop {
+  0% {transform:scale(.82)}
+  65% {transform:scale(1.14)}
+  100% {transform:scale(1)}
+}
+.forma-v3 :is(.v3-task,.v3-record,.v3-note,[draggable="true"]) {
+  transition:transform .28s var(--forma-motion-ease),box-shadow .28s ease,background-color .25s ease,border-color .25s ease;
+}
+.forma-v3 [draggable="true"] {cursor:grab}
+.forma-v3 [draggable="true"]:active {cursor:grabbing}
+.forma-v3 [aria-grabbed="true"],
+.forma-v3 .is-dragging {
+  transform:scale(1.018) rotate(.35deg);
+  box-shadow:0 18px 40px rgba(35,34,28,.13);
+  z-index:5;
+}
+[data-sonner-toast] {
+  animation:formaPanelEnter .32s cubic-bezier(.16,1,.3,1) both;
+}
+.forma-v3 :is(.v3-task,.v3-record,.v3-note,.v3-list > *) + * {
+  transition:margin .25s ease,transform .25s ease;
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-radix-dialog-content],
+  [data-radix-popover-content],
+  [data-radix-dropdown-menu-content],
+  [data-radix-select-content],
+  [cmdk-root],
+  [data-sonner-toast],
+  .forma-v3 input[type="checkbox"]:checked,
+  .forma-v3 input[type="radio"]:checked {
+    animation:none!important;
+  }
+}
+
+/* Planner drag-and-drop: make dates read as calm, obvious drop surfaces. */
+.forma-v3 .ref-week-task-stack i[draggable="true"] {
+  cursor:grab;
+  user-select:none;
+  -webkit-user-drag:element;
+}
+.forma-v3 .ref-week-task-stack i[draggable="true"]:active {cursor:grabbing}
+.forma-v3 :is(.ref-week-columns>button,.ref-month-days>button,.ref-home-week-grid>button)[data-drag-over="true"] {
+  background:color-mix(in srgb,var(--v3-accent,#9a805f) 12%,var(--v3-paper,#fff));
+  border-color:var(--v3-accent,#9a805f);
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--v3-accent,#9a805f) 45%,transparent),0 12px 30px rgba(40,35,25,.08);
+  transform:translateY(-2px);
+}
+@media (prefers-reduced-motion:reduce) {
+  .forma-v3 :is(.ref-week-columns>button,.ref-month-days>button,.ref-home-week-grid>button)[data-drag-over="true"] {transform:none}
+}
+
+/* Project board stage changes: tactile cards and clearly lit destination columns. */
+.forma-v3 .ref-work-column {
+  transition:background-color .28s ease,box-shadow .28s ease,border-color .28s ease;
+  border-radius:10px;
+}
+.forma-v3 .ref-work-column[data-drag-over="true"] {
+  background:color-mix(in srgb,var(--v3-accent,#9a805f) 8%,transparent);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--v3-accent,#9a805f) 45%,transparent);
+}
+.forma-v3 .ref-project-card h3[draggable="true"] {cursor:grab;user-select:none;-webkit-user-drag:element}
+.forma-v3 .ref-project-card h3[draggable="true"]:active {cursor:grabbing}
+
+/* Touch users can long-press a task or project title, then release over a destination. */
+ .forma-v3 [data-forma-task-drag] {touch-action:none}
+.forma-v3 [data-forma-project-drag] {touch-action:pan-y}
+.forma-v3 .ref-week-task-stack i[data-forma-task-drag]::before {content:'⠿';display:inline-block;margin-right:6px;opacity:.5;font-style:normal}
+.forma-v3 .ref-project-card h3[data-forma-project-drag]::before {content:'⠿';display:inline-block;margin-right:8px;opacity:.45;font-size:.72em}
+.forma-has-touch-drag {user-select:none!important}
+.forma-v3 .forma-touch-dragging {
+  opacity:.48;
+  transform:scale(.97);
+  filter:saturate(.7);
+  outline:1px dashed var(--v3-accent,#9a805f);
+  outline-offset:4px;
+}
+.forma-v3 .forma-drop-preview {
+  background:color-mix(in srgb,var(--v3-accent,#9a805f) 14%,var(--v3-paper,#fff))!important;
+  box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--v3-accent,#9a805f) 55%,transparent),0 14px 32px rgba(40,35,25,.10)!important;
+  transform:translateY(-2px);
+}
+@media (prefers-reduced-motion:reduce) {
+  .forma-v3 .forma-touch-dragging,.forma-v3 .forma-drop-preview {transform:none;filter:none}
+}
+
+.forma-v3 .v3-task-date {
+  width:132px;
+  min-width:0;
+  border:1px solid var(--v3-line,#deded8);
+  border-radius:7px;
+  background:var(--v3-paper,#fff);
+  color:inherit;
+  padding:6px 7px;
+  font:10px 'DM Mono',monospace;
+}
+.forma-v3 .v3-task-date:focus-visible {
+  outline:2px solid var(--v3-accent,#9a805f);
+  outline-offset:2px;
+}
+@media(max-width:700px) {
+  .forma-v3 .v3-task-date {width:118px;font-size:9px}
+}
+
+
+/* FORMA interaction refinement — expressive, quiet confidence, and responsive restraint. */
+.forma-v3{
+  --forma-radius:12px;
+  --forma-shadow:0 16px 44px rgba(25,24,21,.09);
+  font-family:'DM Sans',Inter,system-ui,sans-serif;
+}
+.forma-v3 .v3-sidebar{
+  border-right:1px solid var(--theme-line)!important;
+  box-shadow:8px 0 32px rgba(20,18,16,.035)!important;
+}
+.forma-v3 .v3-brand{transition:letter-spacing .35s ease,color .25s ease}
+.forma-v3 .v3-brand:hover{letter-spacing:.19em!important}
+.forma-v3 .v3-nav{
+  border-radius:9px!important;
+  transition:color .22s ease,background .28s ease,transform .3s cubic-bezier(.2,.8,.2,1),padding .3s ease!important;
+}
+.forma-v3 .v3-nav:before{display:block!important}
+.forma-v3 .v3-nav:hover{transform:translateX(3px)!important;padding-left:15px!important}
+.forma-v3 .v3-nav:hover>span,.forma-v3 .v3-nav.active>span{transform:translateY(-1px) scale(1.08)!important}
+.forma-v3 .v3-nav.active{box-shadow:inset 2px 0 var(--theme-accent)!important}
+.forma-v3 .v3-topbar{
+  backdrop-filter:blur(16px)!important;
+  -webkit-backdrop-filter:blur(16px)!important;
+  box-shadow:0 8px 28px rgba(20,18,16,.035)!important;
+}
+.forma-v3 .v3-top-actions{gap:8px!important}
+.forma-v3 .v3-top-actions>button{
+  border:1px solid var(--theme-line)!important;
+  border-radius:9px!important;
+  background:color-mix(in srgb,var(--theme-surface) 82%,transparent)!important;
+  transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+.forma-v3 .v3-top-actions>button:hover{transform:translateY(-2px)!important;background:var(--theme-soft)!important;box-shadow:0 8px 18px rgba(20,18,16,.07)!important}
+.forma-v3 .v3-primary,.forma-v3 .ref-action-button,.forma-v3 .ref-cover-copy button{
+  border-radius:10px!important;
+  transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,filter .2s ease!important;
+}
+.forma-v3 .v3-primary:after,.forma-v3 .ref-action-button:after,.forma-v3 .ref-cover-copy button:after{display:block!important}
+.forma-v3 .v3-primary:hover,.forma-v3 .ref-action-button:hover,.forma-v3 .ref-cover-copy button:hover{
+  transform:translateY(-2px)!important;
+  box-shadow:0 10px 24px rgba(30,27,22,.14)!important;
+  filter:brightness(1.04);
+}
+.forma-v3 .v3-panel,.forma-v3 .v3-record,.forma-v3 .v3-note,.forma-v3 .ref-paper,
+.forma-v3 .ref-project-card,.forma-v3 .finance-month-card,.forma-v3 .finance-category-card,
+.forma-v3 .home-command-grid>section{
+  border-radius:12px!important;
+  transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s ease,border-color .25s ease,background-color .25s ease!important;
+}
+@media(hover:hover) and (pointer:fine){
+  .forma-v3 .ref-paper:hover,.forma-v3 .home-command-grid>section:hover,
+  .forma-v3 .finance-month-card:hover,.forma-v3 .finance-category-card:hover,
+  .forma-v3 .ref-project-card:hover,.forma-v3 .ref-area-grid>button:hover,
+  .forma-v3 .ref-today-signals>button:hover{
+    transform:translateY(-4px)!important;
+    box-shadow:0 18px 42px rgba(25,24,21,.10)!important;
+    border-color:color-mix(in srgb,var(--theme-accent) 38%,var(--theme-line))!important;
+  }
+}
+.forma-v3 .ref-cover{
+  min-height:320px!important;
+  border-radius:16px!important;
+  background:var(--theme-surface)!important;
+  border:1px solid var(--theme-line)!important;
+  box-shadow:0 20px 52px rgba(20,18,16,.08)!important;
+}
+.forma-v3 .ref-cover-art{display:block!important}
+.forma-v3 .ref-art-sun,.forma-v3 .ref-art-arch,.forma-v3 .ref-brain-orbit{display:block!important}
+.forma-v3 .ref-cover:after{display:block!important}
+.forma-v3 .ref-cover-copy{max-width:720px!important;padding:32px 0 38px!important}
+.forma-v3 .ref-cover-copy h2{
+  font:500 clamp(38px,5vw,64px)/1.02 'DM Sans',Inter,system-ui,sans-serif!important;
+  letter-spacing:-.06em!important;
+  margin:14px 0 12px!important;
+}
+.forma-v3 .ref-cover-copy h2 em{color:var(--theme-accent)!important;font-style:normal!important;font-weight:500!important}
+.forma-v3 .ref-cover-copy p{max-width:480px!important;font-size:13px!important;line-height:1.7!important;color:var(--theme-muted)!important}
+.forma-v3 .ref-eyebrow,.forma-v3 .ref-cover-top,.forma-v3 .ref-cover-bottom,.forma-v3 .ref-home-meta,.forma-v3 .ref-para-head{letter-spacing:.12em!important}
+.forma-v3 .ref-section-head h2,.forma-v3 .ref-planner-banner h2,.forma-v3 .ref-growth-intro h2,
+.forma-v3 .ref-student-banner h2,.forma-v3 .ref-brain-cover h2,.forma-v3 .ref-work-banner h2,
+.forma-v3 .ref-finance-banner h2,.forma-v3 .ref-insight-banner h2,.forma-v3 .ref-dark-note p,
+.forma-v3 .ref-quick-links>button,.forma-v3 .ref-note-database h3,.forma-v3 .ref-project-card h3{
+  font-family:'DM Sans',Inter,system-ui,sans-serif!important;letter-spacing:-.035em!important;
+}
+.forma-v3 .ref-section-head h2{font-size:20px!important;font-weight:600!important}
+.forma-v3 .ref-planner-banner,.forma-v3 .ref-growth-intro,.forma-v3 .ref-student-banner,
+.forma-v3 .ref-work-banner,.forma-v3 .ref-finance-banner,.forma-v3 .ref-insight-banner{border-radius:14px!important}
+.forma-v3 .ref-area-grid button,.forma-v3 .ref-money-stats>div,.forma-v3 .ref-insight-stats>div{border-radius:10px!important}
+.forma-v3 .ref-area-grid button{min-height:112px!important}
+.forma-v3 .v3-check:hover,.forma-v3 .home-focus-check:hover{transform:scale(1.06)!important}
+.forma-v3 .v3-task:hover,.forma-v3 .home-focus-row:hover,.forma-v3 .home-habit-row:hover{transform:translateX(2px)!important}
+.forma-v3 .v3-content{perspective:900px!important}
+.forma-v3 .v3-content>*{animation:formaRise .52s cubic-bezier(.16,1,.3,1) both!important}
+.forma-v3 .v3-content>:nth-child(2){animation-delay:.06s!important}
+.forma-v3 .v3-content>:nth-child(3){animation-delay:.11s!important}
+.forma-v3 .v3-content>:nth-child(4){animation-delay:.16s!important}
+.forma-v3 .v3-content>:nth-child(5){animation-delay:.21s!important}
+.forma-v3 .v3-content>:nth-child(n+6){animation-delay:.24s!important}
+.forma-v3 button{transition:background-color .2s ease,border-color .2s ease,color .2s ease,transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s ease!important}
+.forma-v3 :is(input,select,textarea){border-radius:8px!important;box-shadow:none!important;transition:border-color .2s ease,box-shadow .2s ease!important}
+.forma-v3 :is(input,select,textarea):focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 20%,transparent)!important}
+.forma-v3 :focus-visible{outline:2px solid var(--theme-accent)!important;outline-offset:3px!important}
+@media(max-width:700px){
+  .forma-v3 .v3-nav{border-radius:8px!important}
+  .forma-v3 .v3-nav.active{box-shadow:inset 0 -2px var(--theme-accent)!important}
+  .forma-v3 .ref-cover{min-height:250px!important;padding:18px!important;border-radius:12px!important}
+  .forma-v3 .ref-cover-copy{max-width:100%!important;padding:18px 0!important}
+  .forma-v3 .ref-cover-copy h2{font-size:clamp(34px,9vw,46px)!important}
+  .forma-v3 .v3-top-actions>button{padding:7px 8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .forma-v3 .v3-content>*{animation:none!important}
+  .forma-v3 .ref-cover-art,.forma-v3 .ref-art-sun,.forma-v3 .ref-art-arch{animation:none!important}
+  .forma-v3 :is(button,a,[role="button"]){transition:none!important}
+}

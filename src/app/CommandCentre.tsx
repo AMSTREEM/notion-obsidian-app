@@ -1,0 +1,176 @@
+import { Command } from 'cmdk'
+import * as Dialog from '@radix-ui/react-dialog'
+
+type Task = { id: string; title: string; area: string; date: string; done: boolean; priority: string }
+type Note = { id: string; title: string; body: string; space: string }
+type Project = { id: string; title: string; context: string; status: string }
+type Resource = { id: string; title: string; kind: string; note: string }
+type Goal = { id: string; title: string; area: string; done: boolean }
+type Study = { id: string; title: string; course: string; status: string }
+
+type PersonalRecord={id:string;title:string;detail:string;type:string}
+function readPersonalRecords():PersonalRecord[]{
+ try{
+  const d=JSON.parse(localStorage.getItem('forma.v3.reference-systems')||'{}')
+  const t=JSON.parse(localStorage.getItem('forma.v3.travel-cycles')||'{}')
+  const rows:PersonalRecord[]=[]
+  for(const [type,key] of [['Contact','contacts'],['Journal','journal'],['Book','books'],['Content','content'],['Account','accounts'],['Subscription','subscriptions'],['Debt','debts'],['Investment','investments'],['Workout','workouts'],['Routine','routines'],['Vision','visions']] as const){
+   for(const item of (Array.isArray(d[key])?d[key]:[]))rows.push({id:type+'-'+item.id,title:item.name||item.title||item.provider||item.exercise||'Untitled',detail:item.relationship||item.category||item.status||item.type||item.area||item.date||'',type})
+  }
+  for(const item of (Array.isArray(t.trips)?t.trips:[]))rows.push({id:'Trip-'+item.id,title:item.title||'Untitled trip',detail:item.destination||'Travel plan',type:'Trip'})
+  for(const item of (Array.isArray(t.cycles)?t.cycles:[]))rows.push({id:'12-week-'+item.id,title:item.title||'12-week plan',detail:item.outcome||'Execution cycle',type:'12-week plan'})
+  for(const item of (Array.isArray(t.countdowns)?t.countdowns:[]))rows.push({id:'Countdown-'+item.id,title:item.title||'Countdown',detail:item.date||'Important date',type:'Countdown'})
+  return rows.filter(x=>x.title)
+ }catch{return []}
+}
+
+type Props = {
+  open: boolean
+  onOpenChange: (open: boolean) => void
+  onNavigate: (page: string) => void
+  tasks: Task[]
+  notes: Note[]
+  projects: Project[]
+  resources: Resource[]
+  goals: Goal[]
+  study: Study[]
+  onCreateTask: () => void
+  onCreateNote: () => void
+  onCreateResource: () => void
+  onCreateProject: () => void
+  onCreateHighlight: () => void
+  onCreateBookmark: () => void
+  onSelectNote: (noteId: string) => void
+  onSelectTask: (date:string) => void
+  onSelectProject: (projectId:string) => void
+  onSelectResource: (title:string) => void
+}
+
+const destinations = [
+  ['Today', 'Home', 'Your daily briefing across the six pillars'],
+  ['Plan', 'Planner', 'Time, commitments and execution'],
+  ['Deen', 'Deen', 'Salah, Qur’an, Hifz, Muraja’ah and remembrance'],
+  ['Physique', 'Physique', 'Gym training, strength, muscle and recovery'],
+  ['Intellect', 'Student', 'University, deliberate learning and study'],
+  ['Knowledge', 'Second Brain', 'Your private library of notes, ideas and resources'],
+  ['Agency', 'Workroom', 'Skills, portfolio, clients and work in progress'],
+  ['Wealth', 'Finance', 'Income, spending, accounts and financial decisions'],
+  ['Character', 'Growth', 'Habits, self-command, reflection and personal standards'],
+  ['Review', 'Insights & Review', 'Evidence, patterns and honest reflection']
+] as const
+
+export default function CommandCentre(props: Props) {
+  const close = () => props.onOpenChange(false)
+  const personalRecords=readPersonalRecords()
+  const run = (action: () => void) => { action(); close() }
+
+  return (
+    <Dialog.Root open={props.open} onOpenChange={props.onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="forma-command-overlay" />
+        <Dialog.Content className="forma-command-dialog" aria-label="FORMA command centre">
+          <Command shouldFilter className="forma-command-root">
+            <div className="forma-command-shell">
+        <div className="forma-command-topline">
+          <span className="forma-command-mark">FORMA</span>
+          <span>COMMAND CENTRE</span>
+          <kbd>ESC</kbd>
+        </div>
+        <Command.Input autoFocus placeholder="Search your workspace, jump anywhere, or create…" />
+        <Command.List>
+          <Command.Empty>No matching destinations or records. Try another search.</Command.Empty>
+
+          <Command.Group heading="Create something">
+            <Command.Item value="create task new task planner" onSelect={() => run(props.onCreateTask)}>
+              <span className="forma-command-icon">＋</span><span><b>New task</b><small>Add a commitment to your planner</small></span><kbd>T</kbd>
+            </Command.Item>
+            <Command.Item value="create note idea thought second brain" onSelect={() => run(props.onCreateNote)}>
+              <span className="forma-command-icon">✳</span><span><b>New note</b><small>Capture an idea in your knowledge library</small></span><kbd>N</kbd>
+            </Command.Item>
+            <Command.Item value="save resource link article book" onSelect={() => run(props.onCreateResource)}>
+              <span className="forma-command-icon">↗</span><span><b>Save a resource</b><small>Keep a useful reference for later</small></span><kbd>R</kbd>
+            </Command.Item>
+            <Command.Item value="create project new project workroom" onSelect={() => run(props.onCreateProject)}>
+              <span className="forma-command-icon">◇</span><span><b>New project</b><small>Start a project with a clear next step</small></span>
+            </Command.Item>
+            <Command.Item value="capture highlight quote passage" onSelect={() => run(props.onCreateHighlight)}>
+              <span className="forma-command-icon">✳</span><span><b>Save a highlight</b><small>Keep a passage or insight in your inbox</small></span>
+            </Command.Item>
+            <Command.Item value="save bookmark website link" onSelect={() => run(props.onCreateBookmark)}>
+              <span className="forma-command-icon">↗</span><span><b>Save a bookmark</b><small>Keep a page to return to later</small></span>
+            </Command.Item>
+          </Command.Group>
+
+          <Command.Group heading="Go to">
+            {destinations.map(([label, target, description]) => (
+              <Command.Item key={target} value={label + ' ' + description} onSelect={() => run(() => props.onNavigate(target))}>
+                <span className="forma-command-icon">↗</span><span><b>{label}</b><small>{description}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>
+
+          {props.tasks.length > 0 && <Command.Group heading="Tasks">
+            {props.tasks.map(task => (
+              <Command.Item key={task.id} value={'task ' + task.title + ' ' + task.area + ' ' + task.date} onSelect={() => run(() => props.onSelectTask(task.date))}>
+                <span className={'forma-command-status ' + (task.done ? 'is-done' : '')}>{task.done ? '✓' : '○'}</span>
+                <span><b>{task.title}</b><small>{task.area} · {task.date} · {task.done ? 'Completed' : task.priority}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.notes.length > 0 && <Command.Group heading="Notes">
+            {props.notes.map(note => (
+              <Command.Item key={note.id} value={'note ' + note.title + ' ' + note.body + ' ' + note.space} onSelect={() => run(() => { props.onSelectNote(note.id); props.onNavigate('Second Brain') })}>
+                <span className="forma-command-icon">✳</span><span><b>{note.title || 'Untitled note'}</b><small>{note.space} · {note.body.slice(0, 72)}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.projects.length > 0 && <Command.Group heading="Projects">
+            {props.projects.map(project => (
+              <Command.Item key={project.id} value={'project ' + project.title + ' ' + project.context + ' ' + project.status} onSelect={() => run(() => props.onSelectProject(project.id))}>
+                <span className="forma-command-icon">◇</span><span><b>{project.title}</b><small>{project.context || 'Personal project'} · {project.status}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.goals.length > 0 && <Command.Group heading="Goals">
+            {props.goals.map(goal => (
+              <Command.Item key={goal.id} value={'goal ' + goal.title + ' ' + goal.area} onSelect={() => run(() => props.onNavigate('Growth'))}>
+                <span className="forma-command-icon">◎</span><span><b>{goal.title}</b><small>{goal.area} · {goal.done ? 'Reached' : 'In progress'}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.study.length > 0 && <Command.Group heading="Learning">
+            {props.study.map(item => (
+              <Command.Item key={item.id} value={'learning study subject ' + item.title + ' ' + item.course} onSelect={() => run(() => props.onNavigate('Student'))}>
+                <span className="forma-command-icon">⌁</span><span><b>{item.title}</b><small>{item.course || 'Independent learning'} · {item.status}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {personalRecords.length > 0 && <Command.Group heading="Life & Work records">
+            {personalRecords.map(record => (
+              <Command.Item key={record.id} value={record.type+' '+record.title+' '+record.detail} onSelect={() => run(() => props.onNavigate('Life & Work'))}>
+                <span className="forma-command-icon">◇</span><span><b>{record.title}</b><small>{record.type} · {record.detail}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.resources.length > 0 && <Command.Group heading="Saved resources">
+            {props.resources.map(resource => (
+              <Command.Item key={resource.id} value={'resource ' + resource.title + ' ' + resource.kind + ' ' + resource.note} onSelect={() => run(() => props.onSelectResource(resource.title))}>
+                <span className="forma-command-icon">↗</span><span><b>{resource.title}</b><small>{resource.kind} · Saved reference</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+        </Command.List>
+        <div className="forma-command-footer"><span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span><span><kbd>↵</kbd> Open</span><span><kbd>ESC</kbd> Close</span></div>
+            </div>
+          </Command>
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  )
+}

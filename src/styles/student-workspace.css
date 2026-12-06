@@ -1,0 +1,44 @@
+/* Student Life OS — editorial main workspace with a contextual right rail */
+.ref-student{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;align-items:start}
+.ref-student>.ref-student-banner{grid-column:1/-1}
+.ref-student>.student-semester{grid-column:span 8;min-width:0}
+.ref-student>.student-study-desk{grid-column:span 4;display:grid;grid-template-columns:1fr;gap:12px;min-width:0}
+.ref-student>.student-study-planning{grid-column:span 8;min-width:0}
+.ref-student>.student-workload-intelligence{grid-column:span 4;min-width:0}
+.ref-student>.student-overview{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:13px;min-width:0}
+.ref-student>.ref-student-grid{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:13px;min-width:0}
+.ref-student .student-semester-layout{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:14px}
+.ref-student .student-study-plan-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.ref-student .student-study-plan-head,.ref-student .student-workload-head{align-items:flex-start}
+.ref-student .student-workload-chart{gap:5px}
+.ref-student .student-workload-day{min-width:0}
+.ref-student .student-workload-day-meta{font-size:8px}
+.ref-student .student-workload-notes{font-size:9px;line-height:1.5}
+.ref-student .student-board-head{gap:10px}
+.ref-student .student-stage-board,.ref-student .student-deadline-board{min-width:0}
+.ref-student .student-course-list article,.ref-student .student-session-list article{min-width:0}
+@media(max-width:1120px){.ref-student{grid-template-columns:repeat(2,minmax(0,1fr))}.ref-student>.ref-student-banner,.ref-student>.student-semester,.ref-student>.student-study-desk,.ref-student>.student-study-planning,.ref-student>.student-workload-intelligence,.ref-student>.student-overview,.ref-student>.ref-student-grid{grid-column:1/-1}.ref-student>.student-study-desk{grid-template-columns:1fr 1fr}.ref-student>.student-workload-intelligence{display:block}}
+@media(max-width:700px){.ref-student{display:flex;flex-direction:column;gap:11px}.ref-student>*{width:100%;min-width:0}.ref-student>.student-study-desk,.ref-student>.student-overview,.ref-student>.ref-student-grid{display:grid;grid-template-columns:1fr}.ref-student .student-semester-layout,.ref-student .student-study-plan-grid{grid-template-columns:1fr}.ref-student .student-study-desk{gap:10px}.ref-student .student-workload-chart{overflow-x:auto;grid-template-columns:repeat(7,minmax(32px,1fr))}.ref-student .student-workload-day-meta{display:none}}
+
+
+/* Student Life OS — theme-aware academic surfaces and status signals */
+.ref-student-banner{background:var(--theme-surface);border-color:var(--theme-line)}
+.ref-student-banner h2 em{color:var(--theme-accent)}
+.student-stage-board,.student-deadline-board,.student-study-queue,.student-deadline-week{background:var(--theme-surface);border-color:var(--theme-line)}
+.student-board-head h3{color:var(--theme-ink)}
+.student-stage>div span,.student-subject-total,.student-deadline-bars>div>b,.student-deadline-bars>div>small{color:var(--theme-muted)}
+.student-stage>div b{color:var(--theme-accent)}
+.student-stage>i,.student-deadline-bars>div>i{background:var(--theme-soft)}
+.student-stage>i em,.student-deadline-bars>div>i>em{background:var(--theme-accent)}
+.student-queue-row{border-color:var(--theme-line)}
+.student-queue-row>div b,.student-queue-row>div small{color:var(--theme-ink)}
+.student-queue-row>button{border-color:var(--theme-line);color:var(--theme-accent)}
+.student-queue-row>button:hover{background:var(--theme-soft)}
+.student-queue-empty{color:var(--theme-muted);border-color:var(--theme-line)}
+.student-deadline-week .student-board-head> b{color:var(--theme-accent)}
+.student-deadline-caption{color:var(--theme-muted)}
+.student-deadline-panel{background:var(--theme-soft);border-color:var(--theme-line);border-left-color:var(--theme-accent)}
+.student-deadline-heading,.student-deadline-panel>button{color:var(--theme-ink);border-color:var(--theme-line)}
+.student-deadline-heading b,.student-deadline-kind{color:var(--theme-accent)}
+.student-deadline-panel>button>small{color:var(--theme-muted)}
+.student-stage-track,.student-study-plan-grid,.student-course-list,.student-session-list{min-width:0}

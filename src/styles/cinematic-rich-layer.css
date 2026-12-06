@@ -1,0 +1,448 @@
+/* FORMA — cinematic visual layer
+   Decorative presentation only: preserves existing records, interactions and routes. */
+.forma-v3{
+  --cinema-void:#07080c;
+  --cinema-panel:#101116;
+  --cinema-panel-2:#17141a;
+  --cinema-red:#8f1737;
+  --cinema-red-hot:#c52e52;
+  --cinema-ember:#e06a48;
+  --cinema-line:rgba(221,205,207,.13);
+  --cinema-glow:rgba(151,24,58,.28);
+  background:
+    radial-gradient(ellipse at 78% 0%,rgba(103,18,43,.15),transparent 34%),
+    linear-gradient(145deg,#08090d 0%,#0c0b10 48%,#100b10 100%);
+  color:#f3edf0;
+  --theme-accent:#b72b4e;
+  --theme-line:var(--cinema-line);
+}
+.forma-v3 .v3-main{
+  background:
+    radial-gradient(ellipse at 92% 4%,rgba(117,22,48,.12),transparent 30%),
+    linear-gradient(180deg,rgba(8,9,13,.98),rgba(9,9,13,.99));
+}
+.forma-v3 .v3-topbar{
+  background:rgba(8,9,13,.82)!important;
+  border-bottom:1px solid rgba(206,174,183,.14)!important;
+  backdrop-filter:blur(18px) saturate(130%);
+  box-shadow:0 10px 35px rgba(0,0,0,.2);
+}
+.forma-v3 .v3-sidebar{
+  background:linear-gradient(180deg,#090a0f 0%,#100b11 55%,#0a090e 100%)!important;
+  border-right:1px solid rgba(190,132,148,.16)!important;
+}
+.forma-v3 .v3-brand{color:#fff!important;text-shadow:0 0 28px rgba(191,35,75,.2)}
+.forma-v3 .v3-brand:after{
+  content:"POWER UNDER CONTROL";
+  display:block;margin:7px 0 0;
+  color:#a96b7b;font:8px var(--fi-font-mono,monospace);
+  letter-spacing:.19em;
+}
+.forma-v3 .v3-nav{transition:background .22s ease,color .22s ease,transform .22s ease!important}
+.forma-v3 .v3-nav:hover{background:rgba(174,35,72,.12)!important;transform:translateX(3px)!important}
+.forma-v3 .v3-nav.active{
+  background:linear-gradient(90deg,rgba(153,25,59,.27),rgba(153,25,59,.04))!important;
+  box-shadow:inset 2px 0 #d13a60,0 0 26px rgba(145,21,55,.10)!important;
+}
+.forma-v3 .v3-content{position:relative;isolation:isolate}
+.forma-v3 .v3-content:before{
+  content:"";position:fixed;inset:58px 0 0 auto;width:38vw;max-width:620px;
+  pointer-events:none;z-index:-1;opacity:.42;
+  background:radial-gradient(ellipse at 80% 8%,rgba(120,22,48,.14),transparent 58%);
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,
+  .pillar-practice,.deen-hifz,.physique-log,.physique-principles>div){
+  background:linear-gradient(145deg,rgba(24,23,29,.96),rgba(13,14,19,.98))!important;
+  border:1px solid rgba(211,178,187,.13)!important;
+  box-shadow:0 16px 42px rgba(0,0,0,.20),inset 0 1px rgba(255,255,255,.025);
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card){
+  border-radius:10px!important;overflow:hidden;
+  transition:border-color .24s ease,transform .24s ease,box-shadow .24s ease;
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card):hover{
+  border-color:rgba(190,56,88,.34)!important;
+  box-shadow:0 20px 52px rgba(0,0,0,.28),0 0 30px rgba(137,19,53,.07);
+}
+.forma-v3 .forma-home-desk{gap:clamp(22px,2.3vw,34px)}
+.forma-v3 .fh-welcome{
+  position:relative;isolation:isolate;overflow:hidden;min-height:290px;
+  align-items:flex-end!important;padding:clamp(30px,4vw,58px)!important;
+  border:1px solid rgba(216,175,186,.17)!important;border-radius:14px;
+  background:
+    linear-gradient(90deg,rgba(7,8,12,.98) 0%,rgba(8,8,13,.88) 42%,rgba(9,8,13,.18) 100%),
+    radial-gradient(ellipse at 78% 55%,rgba(178,29,65,.36),transparent 39%),
+    linear-gradient(130deg,#171018,#090a0f 66%,#230d17)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.30),inset 0 1px rgba(255,255,255,.04);
+}
+.forma-v3 .fh-welcome:before{
+  content:"";position:absolute;z-index:-1;right:7%;top:-42%;width:min(39vw,470px);aspect-ratio:1;
+  border-radius:50%;
+  border:1px solid rgba(231,147,165,.26);
+  box-shadow:0 0 0 24px rgba(180,42,77,.035),0 0 0 58px rgba(180,42,77,.025),0 0 95px rgba(179,35,74,.17);
+  background:radial-gradient(circle at 34% 32%,rgba(255,189,177,.16),rgba(128,20,52,.10) 30%,rgba(10,9,14,.04) 67%,transparent 69%);
+}
+.forma-v3 .fh-welcome:after{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:.17;pointer-events:none;
+  background:repeating-linear-gradient(120deg,transparent 0 54px,rgba(238,205,213,.12) 55px,transparent 56px 110px);
+  mask-image:linear-gradient(90deg,transparent 20%,#000 100%);
+}
+.forma-v3 .fh-welcome>div{max-width:760px}
+.forma-v3 .fh-welcome h1{
+  max-width:780px!important;font-size:clamp(42px,6.4vw,88px)!important;
+  line-height:.94!important;letter-spacing:-.075em!important;color:#fff;
+  text-shadow:0 8px 34px rgba(0,0,0,.35);
+}
+.forma-v3 .fh-welcome h1 em{color:#e7a0ad;font-family:var(--fi-font-display,Georgia,serif);font-weight:400}
+.forma-v3 .fh-welcome p{color:#c1afb5!important;font-size:13px!important}
+.forma-v3 .fh-eyebrow{color:#c47b8d!important}
+.forma-v3 .fh-capture{
+  position:relative;z-index:1;border:1px solid rgba(233,177,190,.3)!important;
+  border-radius:6px!important;background:rgba(19,13,19,.68)!important;color:#fff!important;
+  backdrop-filter:blur(12px);box-shadow:0 8px 28px rgba(0,0,0,.24);
+}
+.forma-v3 .fh-signal-line{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(190px,1.2fr);
+  gap:1px!important;padding:1px!important;overflow:hidden;
+  border:1px solid rgba(208,165,177,.17)!important;border-radius:10px;
+  background:rgba(198,153,166,.15)!important;
+}
+.forma-v3 .fh-signal-line>div,.forma-v3 .fh-signal-line>button{
+  min-height:82px;padding:16px 19px!important;
+  background:linear-gradient(145deg,#17151b,#0f1015)!important;
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;
+  color:#e9e0e3!important;border:0!important;
+}
+.forma-v3 .fh-signal-line>div span{font:9px var(--fi-font-mono,monospace);letter-spacing:.11em;color:#a98e97}
+.forma-v3 .fh-signal-line>div b{font-size:25px;line-height:1;color:#f6edf0;letter-spacing:-.05em}
+.forma-v3 .fh-signal-line>div i{font-size:12px;color:#a98e97;font-style:normal}
+.forma-v3 .fh-signal-line>button{align-items:flex-start!important;gap:4px!important;color:#cbaab4!important;font-size:10px}
+.forma-v3 .fh-signal-line>button strong{font-size:26px;color:#f4c1cb}
+.forma-v3 .fh-today-grid{gap:14px!important}
+.forma-v3 .fh-next-move{
+  position:relative;isolation:isolate;min-height:220px;padding:clamp(22px,2.5vw,34px)!important;
+  background:
+    radial-gradient(ellipse at 93% 10%,rgba(190,37,79,.23),transparent 38%),
+    linear-gradient(135deg,#21131b,#121117 62%,#0d0e13)!important;
+}
+.forma-v3 .fh-next-move:after{
+  content:"";position:absolute;z-index:-1;right:-35px;bottom:-115px;width:260px;height:260px;
+  border:1px solid rgba(225,131,153,.2);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(180,40,75,.04),0 0 0 48px rgba(180,40,75,.025);
+}
+.forma-v3 .fh-next-content h2{font-size:clamp(28px,3.4vw,46px)!important;line-height:1.02;max-width:720px}
+.forma-v3 .fh-next-content>button,.forma-v3 .fh-next-content button{
+  border-radius:5px!important;background:linear-gradient(135deg,#a92349,#64132e)!important;
+  border:1px solid rgba(255,190,205,.22)!important;color:#fff!important;
+  box-shadow:0 8px 25px rgba(114,15,47,.28);
+}
+.forma-v3 .fh-week-rail{
+  padding:24px!important;border:1px solid rgba(211,178,187,.15)!important;border-radius:12px;
+  background:linear-gradient(110deg,rgba(35,18,27,.88),rgba(15,15,21,.96))!important;
+}
+.forma-v3 .fh-week-strip button{
+  border:1px solid rgba(206,169,180,.12)!important;border-radius:7px!important;
+  background:rgba(255,255,255,.025)!important;min-height:86px;
+}
+.forma-v3 .fh-week-strip button.is-today{
+  border-color:rgba(221,91,124,.55)!important;
+  background:linear-gradient(160deg,rgba(165,30,68,.28),rgba(35,16,27,.65))!important;
+  box-shadow:inset 0 0 24px rgba(180,35,74,.12),0 0 20px rgba(159,27,65,.10);
+}
+.forma-v3 .fh-footer{border-top-color:rgba(212,171,183,.16)!important;color:#9c8790}
+.forma-v3 .pillar-workspace{max-width:none!important;gap:clamp(26px,3vw,44px)!important}
+.forma-v3 .pillar-hero{
+  position:relative;isolation:isolate;overflow:hidden;min-height:270px;
+  padding:clamp(30px,4vw,60px)!important;border:1px solid rgba(218,170,184,.16);
+  border-radius:14px;background:
+    linear-gradient(90deg,rgba(8,9,13,.98),rgba(8,9,13,.82) 58%,rgba(8,9,13,.28)),
+    radial-gradient(ellipse at 82% 48%,rgba(174,29,65,.34),transparent 42%),
+    linear-gradient(135deg,#21111a,#0b0c11 70%)!important;
+  box-shadow:0 22px 60px rgba(0,0,0,.28);
+}
+.forma-v3 .pillar-hero:after{
+  content:"";position:absolute;z-index:-1;right:8%;top:-50%;width:min(34vw,410px);aspect-ratio:1;
+  border-radius:50%;border:1px solid rgba(230,155,173,.25);
+  box-shadow:0 0 0 22px rgba(174,31,69,.04),0 0 0 52px rgba(174,31,69,.025),0 0 90px rgba(174,31,69,.16);
+  background:radial-gradient(circle at 36% 34%,rgba(244,184,190,.15),rgba(113,18,48,.09) 36%,transparent 68%);
+}
+.forma-v3 .pillar-hero h1{color:#fff!important;font-size:clamp(48px,7vw,100px)!important}
+.forma-v3 .pillar-hero h1 em{color:#e6a0b0!important}
+.forma-v3 .pillar-hero p{color:#c3b3b9!important}
+.forma-v3 .pillar-hero-mark b{color:rgba(245,215,224,.19)!important}
+.forma-v3 .pillar-practice,.forma-v3 .deen-hifz,.forma-v3 .physique-log{
+  border-radius:12px!important;padding:clamp(20px,2.5vw,34px)!important;
+}
+.forma-v3 .deen-prayer-list{border:0!important;gap:8px}
+.forma-v3 .deen-prayer-list label{
+  min-height:86px;border:1px solid rgba(209,174,184,.15)!important;border-radius:8px;
+  background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+}
+.forma-v3 .deen-prayer-list label.is-checked{
+  border-color:rgba(193,62,96,.55)!important;
+  background:linear-gradient(145deg,rgba(159,30,67,.22),rgba(255,255,255,.015));
+}
+.forma-v3 .deen-foundation-grid{gap:8px;border:0}
+.forma-v3 .deen-foundation-grid article{
+  border:1px solid rgba(210,174,185,.14)!important;border-radius:8px;
+  background:linear-gradient(150deg,rgba(255,255,255,.045),rgba(255,255,255,.012));
+  padding:22px!important;
+}
+.forma-v3 .deen-surah-row{border-bottom-color:rgba(211,176,186,.13)!important}
+.forma-v3 .deen-hifz-log{border-left-color:rgba(211,176,186,.17)!important}
+.forma-v3 .physique-principles{gap:9px;border:0}
+.forma-v3 .physique-principles>div{
+  position:relative;overflow:hidden;border:1px solid rgba(211,178,187,.15)!important;
+  border-radius:9px;padding:25px!important;
+}
+.forma-v3 .physique-principles>div:after{
+  content:"";position:absolute;right:-28px;bottom:-50px;width:120px;height:120px;
+  border:1px solid rgba(210,69,104,.2);border-radius:50%;
+  box-shadow:0 0 0 14px rgba(179,35,75,.035);
+}
+.forma-v3 .physique-principles span{color:#c47b8d!important}
+.forma-v3 .physique-entry-form{gap:14px}
+.forma-v3 .physique-entry-form input,.forma-v3 .deen-hifz-log input,.forma-v3 .deen-hifz-log select{
+  background:rgba(255,255,255,.035)!important;border-color:rgba(210,174,185,.18)!important;color:#f3eaf0!important;
+}
+.forma-v3 .physique-entry-form button,.forma-v3 .deen-hifz-log button{
+  border-radius:5px!important;background:linear-gradient(135deg,#ae244b,#65132f)!important;
+  box-shadow:0 8px 22px rgba(113,13,43,.25);
+}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-work-banner,.ref-finance-banner,.ref-insight-banner,.rs-hero){
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid rgba(213,174,185,.16)!important;border-radius:12px!important;
+  background:
+    radial-gradient(ellipse at 88% 25%,rgba(165,30,65,.25),transparent 40%),
+    linear-gradient(120deg,#21131b,#111117 70%)!important;
+  box-shadow:0 18px 48px rgba(0,0,0,.24);
+}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-work-banner,.ref-finance-banner,.ref-insight-banner,.rs-hero):after{
+  content:"";position:absolute;z-index:-1;right:5%;top:-95%;width:250px;aspect-ratio:1;
+  border:1px solid rgba(226,150,168,.2);border-radius:50%;
+  box-shadow:0 0 0 22px rgba(175,33,72,.04),0 0 0 48px rgba(175,33,72,.025);
+}
+.forma-v3 :is(.ref-calendar-wrap,.ref-task-rail,.ref-growth .growth-week-panel,.ref-student .student-semester,
+  .ref-student .student-study-desk,.ref-student .student-study-planning,.ref-student .student-workload-intelligence,
+  .finance-month-card,.finance-category-card,.finance-income-card,.finance-trend-card,.forma-finance-budgets,
+  .ref-insights .ref-paper,.insight-momentum-panel){
+  background:linear-gradient(145deg,#17161c,#101116)!important;
+  border:1px solid rgba(211,178,187,.13)!important;border-radius:10px!important;
+}
+.forma-v3 :is(.insight-heatmap,.insight-growth-strip,.insight-visual-grid){
+  filter:drop-shadow(0 10px 24px rgba(0,0,0,.18));
+}
+.forma-v3 :is(.fh-task-row,.fh-schedule-row,.fh-habit-row,.fh-note-row,.fh-project-row,.fh-deadline){
+  border-color:rgba(211,178,187,.13)!important;
+}
+.forma-v3 :is(.fh-task-row,.fh-habit-row,.fh-note-row,.fh-project-row){transition:background .18s ease}
+.forma-v3 :is(.fh-task-row,.fh-habit-row,.fh-note-row,.fh-project-row):hover{background:rgba(167,32,69,.08)!important}
+.forma-v3 :is(button,a){-webkit-tap-highlight-color:transparent}
+@media(max-width:1000px){
+ .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .fh-signal-line>button{grid-column:1/-1}
+}
+@media(max-width:760px){
+ .forma-v3 .fh-welcome{min-height:250px;padding:24px!important;align-items:flex-start!important;flex-direction:column}
+ .forma-v3 .fh-welcome:before{right:-24%;top:5%;width:70vw}
+ .forma-v3 .fh-welcome h1{font-size:clamp(38px,11vw,58px)!important}
+ .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .fh-signal-line>div,.forma-v3 .fh-signal-line>button{min-height:72px;padding:13px!important}
+ .forma-v3 .pillar-hero{min-height:230px;padding:24px!important}
+ .forma-v3 .pillar-hero:after{right:-24%;top:0;width:65vw}
+ .forma-v3 .deen-prayer-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .deen-foundation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .physique-principles{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.v3-nav){transition:none!important}
+}
+
+
+/* Six-pillar navigation — each discipline has its own visual temperature. */
+.forma-v3 .fh-pillars{display:grid;gap:14px;margin:2px 0 4px}
+.forma-v3 .fh-pillars-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.forma-v3 .fh-pillars-heading p{margin:0;color:#9e8c93;font-size:12px}
+.forma-v3 .fh-pillars-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.forma-v3 .fh-pillar-tile{
+  --pillar-glow:rgba(170,42,75,.24);
+  --pillar-edge:rgba(208,161,174,.2);
+  position:relative;isolation:isolate;display:flex;min-width:0;min-height:178px;
+  flex-direction:column;align-items:flex-start;justify-content:space-between;
+  overflow:hidden;padding:17px 16px!important;text-align:left;
+  color:#f4edf0!important;border:1px solid var(--pillar-edge)!important;border-radius:9px!important;
+  background:linear-gradient(150deg,rgba(30,23,29,.98),rgba(13,14,19,.98))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 12px 32px rgba(0,0,0,.16);
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease;
+}
+.forma-v3 .fh-pillar-tile:before{
+  content:"";position:absolute;z-index:-1;right:-34px;top:17px;width:126px;height:126px;
+  border:1px solid var(--pillar-edge);border-radius:50%;
+  box-shadow:0 0 0 15px color-mix(in srgb,var(--pillar-glow) 24%,transparent),0 0 48px var(--pillar-glow);
+  opacity:.8;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .25s ease;
+}
+.forma-v3 .fh-pillar-tile:after{
+  content:"";position:absolute;z-index:-1;inset:0;
+  background:linear-gradient(135deg,var(--pillar-glow),transparent 58%);
+  opacity:.52;pointer-events:none;
+}
+.forma-v3 .fh-pillar-tile:hover{
+  transform:translateY(-4px);border-color:color-mix(in srgb,var(--pillar-edge),white 28%)!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.05),0 18px 42px rgba(0,0,0,.28),0 0 24px var(--pillar-glow);
+}
+.forma-v3 .fh-pillar-tile:hover:before{transform:scale(1.2) translate(-5px,4px);opacity:1}
+.forma-v3 .fh-pillar-number{display:flex;width:100%;align-items:center;justify-content:space-between;color:#a9949d;font:9px var(--fi-font-mono,monospace);letter-spacing:.12em}
+.forma-v3 .fh-pillar-number svg{opacity:.65;transition:transform .2s ease}
+.forma-v3 .fh-pillar-tile:hover .fh-pillar-number svg{transform:translate(2px,-2px)}
+.forma-v3 .fh-pillar-art{
+  display:grid;place-items:center;width:48px;height:48px;border:1px solid var(--pillar-edge);
+  border-radius:50%;background:rgba(8,8,13,.34);color:var(--pillar-ink,#e4a2b2);
+  box-shadow:0 0 26px var(--pillar-glow);
+}
+.forma-v3 .fh-pillar-copy{display:grid;gap:5px}
+.forma-v3 .fh-pillar-copy b{font-size:18px;letter-spacing:-.035em;color:#f4edf0}
+.forma-v3 .fh-pillar-copy small{max-width:170px;color:#ad9da4;font-size:10px;line-height:1.45}
+.forma-v3 .fh-pillar-tile[data-pillar="deen"]{--pillar-glow:rgba(181,49,83,.24);--pillar-edge:rgba(216,133,155,.25);--pillar-ink:#e6a1b4}
+.forma-v3 .fh-pillar-tile[data-pillar="physique"]{--pillar-glow:rgba(185,104,65,.2);--pillar-edge:rgba(212,151,117,.23);--pillar-ink:#e0a47f}
+.forma-v3 .fh-pillar-tile[data-pillar="intellect"]{--pillar-glow:rgba(76,119,165,.22);--pillar-edge:rgba(132,169,207,.22);--pillar-ink:#9fc2e7}
+.forma-v3 .fh-pillar-tile[data-pillar="agency"]{--pillar-glow:rgba(155,119,75,.2);--pillar-edge:rgba(199,166,120,.23);--pillar-ink:#d7b98d}
+.forma-v3 .fh-pillar-tile[data-pillar="wealth"]{--pillar-glow:rgba(87,132,105,.2);--pillar-edge:rgba(142,181,153,.22);--pillar-ink:#a7d0b1}
+.forma-v3 .fh-pillar-tile[data-pillar="character"]{--pillar-glow:rgba(127,111,158,.2);--pillar-edge:rgba(173,157,202,.22);--pillar-ink:#c3b2e2}
+@media(max-width:1180px){.forma-v3 .fh-pillars-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.forma-v3 .fh-pillar-tile{min-height:156px}}
+@media(max-width:760px){
+ .forma-v3 .fh-pillars-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .forma-v3 .fh-pillar-tile{min-height:145px;padding:14px!important}
+ .forma-v3 .fh-pillar-art{width:40px;height:40px}
+ .forma-v3 .fh-pillar-copy b{font-size:16px}
+ .forma-v3 .fh-pillar-copy small{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.forma-v3 .fh-pillar-tile,.forma-v3 .fh-pillar-tile:before,.forma-v3 .fh-pillar-number svg{transition:none!important}}
+
+
+/* Pillar-specific atmospheres: one visual language, six distinct identities. */
+.forma-v3.page-deen .pillar-hero{
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.22)),
+ radial-gradient(ellipse at 82% 48%,rgba(174,29,65,.38),transparent 43%),linear-gradient(135deg,#25101b,#0b0c11 72%)!important;
+}
+.forma-v3.page-physique .pillar-hero{
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(188,101,54,.31),transparent 43%),linear-gradient(135deg,#21150f,#0b0c11 72%)!important;
+}
+.forma-v3.page-student :is(.ref-student-banner,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(60,110,165,.32),transparent 43%),linear-gradient(135deg,#101a28,#0b0c11 72%)!important;
+}
+.forma-v3.page-workroom :is(.ref-work-banner,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(168,126,67,.28),transparent 43%),linear-gradient(135deg,#211a10,#0b0c11 72%)!important;
+}
+.forma-v3.page-finance :is(.ref-finance-banner,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(75,139,103,.29),transparent 43%),linear-gradient(135deg,#102019,#0b0c11 72%)!important;
+}
+.forma-v3.page-growth :is(.ref-growth-intro,.pillar-hero){
+ background:linear-gradient(90deg,rgba(8,9,13,.97),rgba(8,9,13,.78) 58%,rgba(8,9,13,.2)),
+ radial-gradient(ellipse at 82% 48%,rgba(127,104,166,.3),transparent 43%),linear-gradient(135deg,#1b1426,#0b0c11 72%)!important;
+}
+.forma-v3.page-deen .pillar-hero:after{border-color:rgba(230,145,170,.3);box-shadow:0 0 0 22px rgba(174,31,69,.05),0 0 0 52px rgba(174,31,69,.03),0 0 90px rgba(174,31,69,.19)}
+.forma-v3.page-physique .pillar-hero:after{border-color:rgba(224,163,122,.28);box-shadow:0 0 0 22px rgba(188,101,54,.05),0 0 0 52px rgba(188,101,54,.03),0 0 90px rgba(188,101,54,.16)}
+.forma-v3.page-student .ref-student-banner:after{border-color:rgba(147,183,221,.28);box-shadow:0 0 0 22px rgba(60,110,165,.05),0 0 0 52px rgba(60,110,165,.03)}
+.forma-v3.page-workroom .ref-work-banner:after{border-color:rgba(219,187,133,.28);box-shadow:0 0 0 22px rgba(168,126,67,.05),0 0 0 52px rgba(168,126,67,.03)}
+.forma-v3.page-finance .ref-finance-banner:after{border-color:rgba(151,199,165,.28);box-shadow:0 0 0 22px rgba(75,139,103,.05),0 0 0 52px rgba(75,139,103,.03)}
+.forma-v3.page-growth .ref-growth-intro:after{border-color:rgba(189,174,220,.28);box-shadow:0 0 0 22px rgba(127,104,166,.05),0 0 0 52px rgba(127,104,166,.03)}
+
+
+/* Physique: turn the training ledger into a live instrument panel. */
+.forma-v3 .physique-overview{
+  position:relative;overflow:hidden;padding:clamp(20px,2.4vw,32px);
+  border:1px solid rgba(219,157,119,.19);border-radius:12px;
+  background:linear-gradient(125deg,rgba(42,27,20,.92),rgba(17,16,17,.98) 62%,rgba(13,14,18,.98));
+  box-shadow:inset 0 1px rgba(255,255,255,.035),0 18px 46px rgba(0,0,0,.2);
+}
+.forma-v3 .physique-overview:after{
+  content:"";position:absolute;right:-100px;top:-150px;width:330px;height:330px;border-radius:50%;
+  border:1px solid rgba(219,157,119,.15);box-shadow:0 0 0 22px rgba(219,157,119,.025),0 0 0 52px rgba(219,157,119,.018);
+  pointer-events:none;
+}
+.forma-v3 .physique-overview-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}
+.forma-v3 .physique-overview-heading>span{font:10px var(--fi-font-mono,monospace);letter-spacing:.16em;color:#d59a78}
+.forma-v3 .physique-overview-heading small{color:#9f8e85;font-size:11px}
+.forma-v3 .physique-metric-grid{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.forma-v3 .physique-metric-grid article{min-width:0;padding:17px;border:1px solid rgba(219,157,119,.13);border-radius:8px;background:linear-gradient(145deg,rgba(255,255,255,.045),rgba(255,255,255,.012))}
+.forma-v3 .physique-metric-grid article>span{display:block;min-height:26px;color:#b79b8b;font:9px var(--fi-font-mono,monospace);letter-spacing:.1em;line-height:1.5}
+.forma-v3 .physique-metric-grid strong{display:block;margin:8px 0 5px;color:#f3e8e0;font-size:clamp(25px,3vw,39px);font-weight:550;letter-spacing:-.055em;font-variant-numeric:tabular-nums}
+.forma-v3 .physique-metric-grid strong small{font-size:.42em;color:#c79b80;letter-spacing:0}
+.forma-v3 .physique-metric-grid p{margin:0;color:#9e8c83;font-size:10px;line-height:1.5}
+@media(max-width:900px){.forma-v3 .physique-metric-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){
+ .forma-v3 .physique-overview-heading{align-items:flex-start;flex-direction:column;gap:5px}
+ .forma-v3 .physique-metric-grid article{padding:14px}
+ .forma-v3 .physique-metric-grid article>span{font-size:8px}
+}
+
+
+/* Deen: a quiet journal ledger that honours both memorisation and revision. */
+.forma-v3 .deen-hifz-ledger{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:22px 0 26px}
+.forma-v3 .deen-hifz-ledger article{min-width:0;padding:18px;border:1px solid rgba(216,150,171,.15);border-radius:8px;background:linear-gradient(145deg,rgba(91,34,56,.2),rgba(255,255,255,.012))}
+.forma-v3 .deen-hifz-ledger article>span{display:block;min-height:25px;color:#c18b9e;font:9px var(--fi-font-mono,monospace);letter-spacing:.1em;line-height:1.5}
+.forma-v3 .deen-hifz-ledger strong{display:block;margin:8px 0 5px;color:#f2e7ec;font-size:clamp(23px,2.7vw,34px);font-weight:550;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.forma-v3 .deen-hifz-ledger strong small{font-size:10px;color:#bd9ba8;letter-spacing:0;font-weight:400}
+.forma-v3 .deen-hifz-ledger p{margin:0;color:#a9949e;font-size:10px;line-height:1.5}
+.forma-v3 .deen-hifz-ledger .deen-ledger-latest{font-size:clamp(17px,1.8vw,23px);line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:900px){.forma-v3 .deen-hifz-ledger{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.forma-v3 .deen-hifz-ledger article{padding:14px}.forma-v3 .deen-hifz-ledger article>span{font-size:8px}}
+
+
+/* Physique: exercise-level records create a usable progression reference. */
+.forma-v3 .physique-records{padding:clamp(20px,2.4vw,32px);border:1px solid rgba(219,157,119,.16);border-radius:12px;background:linear-gradient(135deg,rgba(31,23,19,.88),rgba(15,16,19,.98))}
+.forma-v3 .physique-records-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.forma-v3 .physique-records-heading span{color:#d59a78;font:10px var(--fi-font-mono,monospace);letter-spacing:.15em}
+.forma-v3 .physique-records-heading h2{margin:8px 0 5px;color:#f0e6df;font-size:clamp(24px,3vw,36px);letter-spacing:-.045em}
+.forma-v3 .physique-records-heading p{margin:0;color:#a9978c;font-size:11px}
+.forma-v3 .physique-records-heading>small{color:#b9947e;font:9px var(--fi-font-mono,monospace);letter-spacing:.1em;white-space:nowrap}
+.forma-v3 .physique-record-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.forma-v3 .physique-record-list article{display:grid;grid-template-columns:28px minmax(0,1fr) auto;align-items:center;gap:12px;min-width:0;padding:14px;border:1px solid rgba(219,157,119,.12);border-radius:7px;background:rgba(255,255,255,.025)}
+.forma-v3 .physique-record-list article>span{color:#b8866b;font:10px var(--fi-font-mono,monospace)}
+.forma-v3 .physique-record-list article>div{display:grid;gap:4px;min-width:0}
+.forma-v3 .physique-record-list b{color:#eee2d9;font-size:13px;overflow-wrap:anywhere}
+.forma-v3 .physique-record-list small{color:#9f8e83;font-size:10px}
+.forma-v3 .physique-record-list strong{color:#e1ae8d;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.forma-v3 .physique-record-empty{margin:0;padding:20px;border:1px dashed rgba(219,157,119,.18);border-radius:8px;color:#a9978c;font-size:12px}
+@media(max-width:700px){.forma-v3 .physique-record-list{grid-template-columns:1fr}.forma-v3 .physique-records-heading{align-items:flex-start;flex-direction:column;gap:8px}}
+
+
+/* Agency: a capability pipeline beside project delivery. */
+.forma-v3 .agency-skills{margin:18px 0;border:1px solid rgba(199,166,120,.17);background:linear-gradient(145deg,rgba(42,32,20,.58),rgba(16,16,17,.96))!important}
+.forma-v3 .agency-skills .ref-section-head h2{color:#eadcc7}
+.forma-v3 .agency-skills .ref-section-head p{max-width:560px;color:#b5a58f}
+.forma-v3 .agency-skills .ref-skill-row{border-color:rgba(199,166,120,.15)}
+.forma-v3 .agency-skills .ref-skill-row b{color:#eadcc7}
+.forma-v3 .agency-skills .ref-skill-row small{color:#b5a58f}
+
+/* Physique: recovery and food notes support training without rigid targets. */
+.forma-v3 .physique-recovery{padding:clamp(20px,2.4vw,32px);border:1px solid rgba(219,157,119,.16);border-radius:12px;background:linear-gradient(135deg,rgba(32,24,20,.9),rgba(15,16,19,.98))}
+.forma-v3 .physique-recovery .physique-records-heading{margin-bottom:20px}
+.forma-v3 .physique-wellness-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.forma-v3 .physique-wellness-panel{min-width:0;padding:20px;border:1px solid rgba(219,157,119,.14);border-radius:9px;background:rgba(255,255,255,.025)}
+.forma-v3 .physique-wellness-panel>div:first-child>span{color:#d59a78;font:9px var(--fi-font-mono,monospace);letter-spacing:.13em}
+.forma-v3 .physique-wellness-panel h3{margin:8px 0 5px;color:#f0e6df;font-size:21px;letter-spacing:-.035em}
+.forma-v3 .physique-wellness-panel>div:first-child p{margin:0 0 16px;color:#a9978c;font-size:11px;line-height:1.55}
+.forma-v3 .physique-wellness-panel form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.forma-v3 .physique-wellness-panel form label{display:grid;gap:6px;color:#c0a99a;font-size:10px}
+.forma-v3 .physique-wellness-panel form input,.forma-v3 .physique-wellness-panel form select{width:100%;min-width:0;min-height:39px;padding:9px 10px;border:1px solid rgba(219,157,119,.17);border-radius:5px;background:rgba(0,0,0,.2);color:#f1e8e2;font:12px 'DM Sans',sans-serif}
+.forma-v3 .physique-wellness-panel form input:focus,.forma-v3 .physique-wellness-panel form select:focus{outline:2px solid rgba(219,157,119,.42);outline-offset:1px}
+.forma-v3 .physique-wellness-panel form .physique-wellness-notes{grid-column:1/-1}
+.forma-v3 .physique-wellness-panel form button{grid-column:1/-1;min-height:40px;border:1px solid rgba(219,157,119,.26);border-radius:5px;background:linear-gradient(135deg,#8c4e32,#58301f);color:#fff1e7;font-size:11px;cursor:pointer}
+.forma-v3 .physique-protein-today{display:flex;align-items:baseline;gap:10px;margin:2px 0 15px;padding:12px 14px;border:1px solid rgba(219,157,119,.13);border-radius:7px;background:rgba(190,111,71,.08)}
+.forma-v3 .physique-protein-today strong{color:#f0d4c0;font-size:28px;font-weight:550;font-variant-numeric:tabular-nums}
+.forma-v3 .physique-protein-today strong small{font-size:13px;color:#c79b80}
+.forma-v3 .physique-protein-today span{color:#b99a87;font:9px var(--fi-font-mono,monospace);letter-spacing:.1em}
+.forma-v3 .physique-wellness-history{display:grid;gap:8px;margin-top:18px;padding-top:14px;border-top:1px solid rgba(219,157,119,.12)}
+.forma-v3 .physique-wellness-history>b{color:#c69b82;font:9px var(--fi-font-mono,monospace);letter-spacing:.12em}
+.forma-v3 .physique-wellness-history article{display:grid;gap:4px;padding:9px 0;border-bottom:1px solid rgba(219,157,119,.09)}
+.forma-v3 .physique-wellness-history time{color:#b98e75;font:9px var(--fi-font-mono,monospace)}
+.forma-v3 .physique-wellness-history article span{color:#e2d5cb;font-size:11px;line-height:1.45}
+.forma-v3 .physique-wellness-history article small,.forma-v3 .physique-wellness-history>p{margin:0;color:#a9978c;font-size:10px;line-height:1.5}
+@media(max-width:760px){.forma-v3 .physique-wellness-grid{grid-template-columns:1fr}.forma-v3 .physique-wellness-panel{padding:15px}}
+@media(max-width:420px){.forma-v3 .physique-wellness-panel form{grid-template-columns:1fr}.forma-v3 .physique-wellness-panel form .physique-wellness-notes,.forma-v3 .physique-wellness-panel form button{grid-column:auto}}

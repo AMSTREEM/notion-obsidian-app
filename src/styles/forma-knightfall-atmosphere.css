@@ -1,0 +1,557 @@
+/* FORMA / Knightfall atmosphere — organic heat, ash and ember; no mechanical orbit motif. */
+.forma-v3{
+  --force-void:#030201;--force-deep:#090604;--force-panel:#120d0a;--force-panel-2:#1b110d;
+  --force-ink:#f4eee7;--force-muted:#b9a99b;--force-dim:#83766b;
+  --force-red:#9d251d;--force-red-hot:#e65a32;--force-red-dark:#4d1712;
+  --force-ember:#d78a45;--force-bronze:#806044;--force-ash:#b6a99c;
+  --force-steel:var(--force-ash);--force-line:rgba(214,174,137,.15);
+  --theme-accent:var(--force-red-hot);--theme-line:var(--force-line);
+}
+.forma-v3 .v3-main,.forma-v3 .v3-content{background:#030201!important}
+.forma-v3 .v3-sidebar{background:linear-gradient(180deg,#080503,#100906 58%,#080503)!important}
+.forma-v3 .v3-brand:after{color:#b68a69!important}
+.forma-v3 .v3-nav:hover{background:#c34a2519!important}
+.forma-v3 .v3-nav.active{background:linear-gradient(90deg,#9d251d38,#6b24120a)!important;box-shadow:inset 2px 0 #dc6940!important}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log){
+ background:linear-gradient(145deg,#1a110c,#0c0806 76%)!important;border-color:var(--force-line)!important;
+ box-shadow:0 20px 55px #0009,inset 0 1px #f7d9b208!important
+}
+.forma-v3 .fh-welcome{
+ background:radial-gradient(ellipse at 76% 100%,#b84b262c,transparent 43%),radial-gradient(ellipse at 88% 18%,#6d211d24,transparent 36%),linear-gradient(112deg,#090604 0%,#170b08 58%,#21100b 100%)!important;
+ border-color:#b66a4145!important
+}
+.forma-v3 .fh-welcome:before{
+ content:"";position:absolute;z-index:-1;right:5%;bottom:-48%;width:min(48vw,570px);height:min(55vw,520px);
+ border-radius:48% 52% 61% 39% / 57% 38% 62% 43%;
+ background:radial-gradient(ellipse at 42% 38%,#e9a05a35 0%,#b7432928 24%,#651b1820 48%,transparent 72%);
+ filter:blur(5px);transform:rotate(-21deg);animation:forma-heat-breath 11s ease-in-out infinite
+}
+.forma-v3 .fh-welcome:after{opacity:.1;background-image:radial-gradient(#f5d9bc .55px,transparent .85px);background-size:53px 53px}
+.forma-v3 .fh-welcome h1 em,.forma-v3 .pillar-hero h1 em{color:#e17a4c!important}
+.forma-v3 .fh-eyebrow{color:#c58d69!important}
+.forma-v3 .fh-capture{background:#21100bcc!important;border-color:#c06b4a55!important}
+.forma-v3 .fh-pillar-tile{background:linear-gradient(125deg,#1c120d,#0c0806)!important;border-color:#d8b79a1c!important}
+.forma-v3 .fh-pillar-tile:before{background:radial-gradient(ellipse at 0% 50%,#bd4a2c30,transparent 68%)!important}
+.forma-v3 .fh-pillar-tile:after{background:linear-gradient(180deg,transparent,#d76b3d,transparent)!important}
+.forma-v3 .fh-pillar-art{background:#100906!important;border-color:#b96b4948!important;color:#e1a77c!important;box-shadow:0 0 28px #a6402420!important}
+.forma-v3 .fh-pillar-tile:hover{border-color:#d078505c!important;background:linear-gradient(125deg,#25150f,#100906)!important}
+.forma-v3 .fh-next-move,.forma-v3 .pillar-hero{background:radial-gradient(ellipse at 100% 100%,#b34b292d,transparent 46%),linear-gradient(130deg,#21120d,#0c0806 76%)!important}
+.forma-v3 .fh-next-content>button,.forma-v3 .fh-next-content button{background:linear-gradient(135deg,#a93b26,#642016)!important;border-color:#e18a5a55!important}
+.forma-v3 .fh-week-strip button.is-today{border-color:#cf704d88!important;background:linear-gradient(160deg,#9c3b282c,#17100c)!important}
+.forma-v3 .pillar-hero:after{border-color:#d6a47d35!important;background:radial-gradient(ellipse,#b74a2b2b,transparent 70%)!important;box-shadow:0 0 85px #a8442520!important}
+.forma-v3 .fh-life-field{display:grid;grid-template-columns:minmax(210px,1fr) minmax(190px,.9fr) minmax(250px,1.15fr);align-items:center;gap:clamp(20px,3vw,42px);padding:clamp(22px,3vw,38px);margin:clamp(24px,3vw,42px) 0;border:1px solid var(--force-line);border-radius:16px;background:radial-gradient(ellipse at 50% 55%,#9c3b241c,transparent 55%),linear-gradient(125deg,#17100c,#090604 82%);box-shadow:0 24px 65px #0008,inset 0 1px #fff1}
+.forma-v3 .fh-life-field-intro h2{font:clamp(28px,3vw,40px)/1.05 var(--fi-font-display,Georgia,serif);margin:10px 0;color:#f2e8de}
+.forma-v3 .fh-life-field-intro p{color:#b7a99b;line-height:1.65;max-width:330px;margin:0}
+.forma-v3 .fh-life-field-stat{display:flex;align-items:baseline;gap:10px;margin-top:20px}
+.forma-v3 .fh-life-field-stat strong{font:36px/1 var(--fi-font-display,Georgia,serif);color:#e78b57}
+.forma-v3 .fh-life-field-stat span,.forma-v3 .fh-life-field-note{font:9px var(--fi-font-mono,monospace);letter-spacing:.12em;color:#9b8574}
+.forma-v3 .fh-life-field-note{display:block;margin-top:12px;line-height:1.6;letter-spacing:.04em}
+.forma-v3 .fh-life-field-visual{position:relative;width:min(100%,250px);justify-self:center}
+.forma-v3 .fh-life-field-visual svg{display:block;width:100%;overflow:visible}
+.forma-v3 .fh-life-field-visual polygon{fill:none;stroke:#a98b713d;stroke-width:1}
+.forma-v3 .fh-life-field-visual line{stroke:#b28a6a55;stroke-width:1}
+.forma-v3 .fh-life-field-visual .fh-life-field-area{fill:#c75a3633;stroke:#ed8b5b;stroke-width:2;filter:drop-shadow(0 0 7px #d45a3444)}
+.forma-v3 .fh-life-field-visual circle{fill:#e8a06b;stroke:#160b07;stroke-width:2}
+.forma-v3 .fh-life-field-visual circle.is-unrated{fill:#574337}
+.forma-v3 .fh-life-field-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.forma-v3 .fh-life-field-center b{font:24px var(--fi-font-display,Georgia,serif);color:#f0d8c2}
+.forma-v3 .fh-life-field-center small{font:8px var(--fi-font-mono,monospace);letter-spacing:.14em;color:#a88d78}
+.forma-v3 .fh-life-field-controls{display:grid;gap:11px}
+.forma-v3 .fh-life-rating{display:grid;grid-template-columns:78px minmax(60px,1fr) 20px;align-items:center;gap:10px;color:#d8c8b8;font-size:11px}
+.forma-v3 .fh-life-rating input{width:100%;accent-color:#d66b42;padding:0!important}
+.forma-v3 .fh-life-rating output{text-align:right;color:#e8a071;font:12px var(--fi-font-mono,monospace)}
+.forma-v3 .fh-life-reset{justify-self:start;border:0;background:none;color:#aa8a74;font-size:10px;padding:5px 0;text-decoration:underline;text-underline-offset:3px}
+@keyframes forma-heat-breath{0%,100%{transform:rotate(-21deg) scale(.96);opacity:.75}50%{transform:rotate(-15deg) scale(1.05);opacity:1}}
+@media(max-width:900px){.forma-v3 .fh-life-field{grid-template-columns:1fr 190px}.forma-v3 .fh-life-field-controls{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.forma-v3 .fh-life-field{grid-template-columns:1fr;padding:20px}.forma-v3 .fh-life-field-visual{width:210px}.forma-v3 .fh-life-field-controls{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.forma-v3 .fh-welcome:before{animation:none}}
+
+.forma-v3 .physique-volume-field{margin:clamp(22px,3vw,38px) 0;padding:clamp(22px,3vw,34px);border:1px solid rgba(214,174,137,.16);border-radius:16px;background:radial-gradient(ellipse at 85% 10%,#a8472520,transparent 42%),linear-gradient(135deg,#17100c,#090604 82%);box-shadow:0 22px 55px #0007,inset 0 1px #fff1}
+.forma-v3 .physique-volume-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:26px}
+.forma-v3 .physique-volume-heading span{font:9px var(--fi-font-mono,monospace);letter-spacing:.14em;color:#c58d69}
+.forma-v3 .physique-volume-heading h2{font:clamp(25px,2.5vw,34px)/1.1 var(--fi-font-display,Georgia,serif);color:#f2e8de;margin:9px 0}
+.forma-v3 .physique-volume-heading p{max-width:560px;color:#b7a99b;line-height:1.6;margin:0;font-size:12px}
+.forma-v3 .physique-volume-heading>strong{white-space:nowrap;font:clamp(23px,3vw,34px) var(--fi-font-display,Georgia,serif);color:#e78b57;text-align:right}
+.forma-v3 .physique-volume-heading>strong small{display:block;margin-top:5px;font:8px var(--fi-font-mono,monospace);letter-spacing:.13em;color:#9b8574}
+.forma-v3 .physique-volume-chart{height:190px;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:clamp(8px,2vw,20px);align-items:end;border-bottom:1px solid #b28a6a44;padding:0 4px 0}
+.forma-v3 .physique-volume-column{height:100%;min-width:0;display:grid;grid-template-rows:1fr auto auto;gap:7px;text-align:center;align-items:end}
+.forma-v3 .physique-volume-bar-track{height:100%;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(180deg,#fff0,#c58d6908);border-radius:5px 5px 0 0;overflow:hidden}
+.forma-v3 .physique-volume-bar{width:min(100%,34px);min-height:0;background:linear-gradient(180deg,#e49a61,#a73c27 85%);border-radius:5px 5px 0 0;box-shadow:0 0 22px #c35b3330;transition:height .7s cubic-bezier(.2,.7,.2,1)}
+.forma-v3 .physique-volume-column>b{font:10px var(--fi-font-mono,monospace);color:#d9b394;white-space:nowrap}
+.forma-v3 .physique-volume-column>small{font-size:9px;color:#9b897a;white-space:nowrap}
+.forma-v3 .physique-volume-empty{font-size:11px;color:#a99686;margin:15px 0 0}
+@media(max-width:560px){.forma-v3 .physique-volume-field{padding:18px}.forma-v3 .physique-volume-heading{align-items:flex-start;flex-direction:column;gap:12px}.forma-v3 .physique-volume-heading>strong{text-align:left}.forma-v3 .physique-volume-chart{height:150px;gap:5px}.forma-v3 .physique-volume-column>b{font-size:8px}.forma-v3 .physique-volume-column>small{font-size:8px}}
+
+.forma-v3 .student-intelligence-field{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;margin-top:20px}
+.forma-v3 .student-study-field{padding:clamp(20px,2.5vw,30px);min-width:0;background:radial-gradient(ellipse at 90% 0%,#a8472519,transparent 42%),linear-gradient(145deg,#17100c,#090604)!important;border:1px solid rgba(214,174,137,.15);border-radius:15px}
+.forma-v3 .student-study-field .student-panel-head{margin-bottom:24px}
+.forma-v3 .student-study-field .student-panel-head h3{font:25px var(--fi-font-display,Georgia,serif);color:#f2e8de;margin:8px 0 0}
+.forma-v3 .student-study-field .student-panel-head>small{font:8px var(--fi-font-mono,monospace);letter-spacing:.12em;color:#a98b76}
+.forma-v3 .student-distribution-list{display:grid;gap:17px}
+.forma-v3 .student-distribution-row{display:grid;grid-template-columns:minmax(100px,1fr) minmax(70px,1.4fr) 54px;gap:12px;align-items:center}
+.forma-v3 .student-distribution-label{display:flex;align-items:center;gap:8px;min-width:0}
+.forma-v3 .student-distribution-label i{width:7px;height:7px;border-radius:50%;flex:none;box-shadow:0 0 10px currentColor}
+.forma-v3 .student-distribution-label b{font:10px var(--fi-font-mono,monospace);color:#e3d4c6;overflow:hidden;text-overflow:ellipsis}
+.forma-v3 .student-distribution-label span{font:9px var(--fi-font-mono,monospace);color:#a98b76;margin-left:auto}
+.forma-v3 .student-distribution-track{height:5px;border-radius:9px;background:#ffffff0c;overflow:hidden}
+.forma-v3 .student-distribution-track i{display:block;height:100%;border-radius:9px;box-shadow:0 0 12px #d87b4b35}
+.forma-v3 .student-distribution-row>small{font:9px var(--fi-font-mono,monospace);color:#a99788;text-align:right;white-space:nowrap}
+.forma-v3 .student-week-bars{height:156px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(7px,1.5vw,16px);align-items:end;border-bottom:1px solid #b28a6a44;padding:0 3px}
+.forma-v3 .student-week-day{height:100%;display:grid;grid-template-rows:1fr auto auto;gap:8px;align-items:end;text-align:center;min-width:0}
+.forma-v3 .student-week-track{height:100%;display:flex;align-items:flex-end;justify-content:center;background:#ffffff06;border-radius:5px 5px 0 0;overflow:hidden}
+.forma-v3 .student-week-track i{display:block;width:min(65%,24px);background:linear-gradient(180deg,#e9a36d,#a83e28);border-radius:5px 5px 0 0;box-shadow:0 0 20px #c65a3433;transition:height .5s ease}
+.forma-v3 .student-week-day b{font:9px var(--fi-font-mono,monospace);color:#d9b394}
+.forma-v3 .student-week-day small{font-size:9px;color:#a99788}
+.forma-v3 .student-chart-caption{font-size:10px;line-height:1.5;color:#a99788;margin:14px 0 0}
+@media(max-width:760px){.forma-v3 .student-intelligence-field{grid-template-columns:1fr}}
+@media(max-width:480px){.forma-v3 .student-distribution-row{grid-template-columns:minmax(82px,1fr) minmax(45px,1fr) 45px;gap:8px}.forma-v3 .student-distribution-label{gap:5px}.forma-v3 .student-distribution-label b{font-size:9px}}
+
+/* Presence is a primary instrument, not a hidden utility. */
+.forma-v3 .v3-top-actions .v3-presence-trigger{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border:1px solid rgba(224,112,72,.48)!important;border-radius:7px;background:linear-gradient(135deg,#64251a,#2a110d)!important;color:#f7e9dd!important;box-shadow:0 5px 24px rgba(143,43,25,.2);}
+.forma-v3 .v3-top-actions .v3-presence-trigger svg{color:#f0a06c}
+.forma-v3 .fh-welcome{min-height:350px!important;padding:clamp(34px,5vw,68px)!important;background:radial-gradient(ellipse at 78% 82%,rgba(201,78,40,.24),transparent 36%),radial-gradient(ellipse at 93% 15%,rgba(119,34,24,.22),transparent 35%),linear-gradient(112deg,#050302 0%,#140906 55%,#28100a 100%)!important;border-color:rgba(217,130,83,.27)!important;}
+.forma-v3 .fh-welcome h1{font-size:clamp(54px,7vw,100px)!important;line-height:.94!important;letter-spacing:-.065em!important;max-width:820px!important;}
+.forma-v3 .fh-welcome h1 em{color:#e78350!important;font-weight:400!important;}
+.forma-v3 .fh-welcome-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;position:relative;z-index:2;}
+.forma-v3 .fh-presence-launch{display:inline-flex;align-items:center;gap:11px;min-height:46px;padding:0 18px;border:1px solid rgba(236,150,101,.58);border-radius:7px;background:linear-gradient(135deg,#a43d25,#5a1c13);color:#fff2e8;font-size:12px;font-weight:650;letter-spacing:.025em;box-shadow:0 9px 34px rgba(139,43,23,.28);cursor:pointer;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;}
+.forma-v3 .fh-presence-launch:hover{transform:translateY(-2px);border-color:#f0a06c;box-shadow:0 13px 40px rgba(174,57,30,.35);}
+.forma-v3 .fh-presence-launch svg{color:#ffd0a4}
+.forma-v3 .fh-presence-launch span{font-size:16px;margin-left:8px;color:#ffd1ae}
+.forma-v3 .fh-welcome .fh-capture{min-height:46px;}
+@media(max-width:650px){.forma-v3 .fh-welcome{min-height:310px!important}.forma-v3 .fh-welcome-actions{width:100%}.forma-v3 .fh-presence-launch{flex:1;justify-content:center}}
+
+
+
+/* ==========================================================================
+   FORMA VOID / VOLCANIC ARCHITECTURE
+   Application-wide visual foundation. Presentation only: no data or behaviour.
+   ========================================================================== */
+.forma-v3{
+  --bg-0:#000000;
+  --surface-1:#08080a;
+  --surface-2:#101014;
+  --surface-3:#17171d;
+  --ink-0:#f5f3ef;
+  --ink-1:#c9c5bf;
+  --ink-2:#9ca3af;
+  --ember:#ea580c;
+  --ember-hot:#f97316;
+  --crimson:#991b1b;
+  --crimson-hot:#dc2626;
+  --bronze:#8c6a43;
+  --hairline:rgba(245,243,239,.105);
+  --hairline-hot:rgba(234,88,12,.30);
+  --force-void:var(--bg-0);
+  --force-deep:var(--surface-1);
+  --force-panel:var(--surface-2);
+  --force-panel-2:var(--surface-3);
+  --force-ink:var(--ink-0);
+  --force-muted:var(--ink-1);
+  --force-dim:var(--ink-2);
+  --force-red:var(--crimson);
+  --force-red-hot:var(--crimson-hot);
+  --force-red-dark:#450a0a;
+  --force-ember:var(--ember-hot);
+  --force-bronze:var(--bronze);
+  --force-ash:var(--ink-2);
+  --force-line:var(--hairline);
+  --theme-accent:var(--ember);
+  --theme-line:var(--hairline);
+  color:var(--ink-0);
+  background:var(--bg-0)!important;
+  color-scheme:dark;
+  font-variant-numeric:tabular-nums;
+}
+.forma-v3 :is(.v3-main,.v3-content){background:var(--bg-0)!important}
+.forma-v3 .v3-main{min-width:0}
+.forma-v3 .v3-sidebar{
+  width:244px!important;min-width:244px!important;
+  background:#050507!important;
+  border-right:1px solid rgba(220,38,38,.18)!important;
+  box-shadow:16px 0 50px #0008;
+}
+.forma-v3 .v3-brand{
+  min-height:88px!important;padding:23px 22px 19px!important;
+  color:var(--ink-0)!important;font-size:24px!important;letter-spacing:.19em!important;
+  border-bottom:1px solid var(--hairline)!important;
+  position:relative;isolation:isolate;
+}
+.forma-v3 .v3-brand:before{
+  content:"";display:inline-block;width:9px;height:25px;margin-right:12px;vertical-align:-5px;
+  background:linear-gradient(180deg,var(--ember-hot),var(--crimson));
+  clip-path:polygon(50% 0,100% 22%,76% 100%,24% 100%,0 22%);
+  filter:drop-shadow(0 0 9px #ea580c99);
+}
+.forma-v3 .v3-brand span{
+  display:block!important;margin:8px 0 0 22px!important;
+  color:#a78b70!important;font:8px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace!important;
+  letter-spacing:.19em!important;
+}
+.forma-v3 .v3-navigation{padding:18px 13px!important;gap:5px!important}
+.forma-v3 .v3-side-label{
+  padding:15px 11px 8px!important;color:#77747a!important;
+  font:8px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace!important;
+  letter-spacing:.2em!important;
+}
+.forma-v3 .v3-nav{
+  min-height:43px!important;padding:10px 13px!important;margin:1px 0!important;
+  border:1px solid transparent!important;border-radius:10px!important;
+  color:#aaa8ad!important;font-size:12px!important;letter-spacing:.015em;
+  gap:12px!important;transition:background .2s,border-color .2s,color .2s,transform .2s!important;
+}
+.forma-v3 .v3-nav>span{
+  width:23px!important;height:23px!important;display:grid!important;place-items:center;
+  color:#88858b!important;border-radius:7px;background:#ffffff05;
+}
+.forma-v3 .v3-nav:hover{
+  background:linear-gradient(90deg,#ea580c16,#991b1b0a)!important;
+  border-color:#ea580c20!important;color:var(--ink-0)!important;transform:translateX(2px);
+}
+.forma-v3 .v3-nav.active{
+  color:#fff5ed!important;
+  background:linear-gradient(100deg,#ea580c24,#991b1b16 72%,transparent)!important;
+  border-color:#ea580c35!important;
+  box-shadow:inset 2px 0 var(--ember-hot),0 7px 24px #0008!important;
+}
+.forma-v3 .v3-nav.active>span{color:#ff9b58!important;background:#ea580c18;box-shadow:0 0 18px #ea580c18}
+.forma-v3 .v3-sidebar-bottom{
+  margin:12px!important;padding:14px 10px!important;
+  border:1px solid var(--hairline)!important;border-radius:12px!important;background:#0b0b0e!important;
+}
+.forma-v3 .v3-user-dot{background:linear-gradient(145deg,#9b341d,#42100e)!important;color:#fff!important}
+.forma-v3 .v3-topbar{
+  min-height:66px!important;padding:10px 28px!important;
+  background:#030305eF!important;border-bottom:1px solid var(--hairline)!important;
+  backdrop-filter:blur(18px);
+}
+.forma-v3 .v3-breadcrumb{color:#aaa6a0!important;font-size:11px!important;letter-spacing:.04em}
+.forma-v3 .v3-breadcrumb span{color:var(--ember)!important;margin:0 9px}
+.forma-v3 .v3-top-actions{gap:9px!important}
+.forma-v3 .v3-top-actions button{
+  min-height:40px!important;padding:9px 14px!important;border-radius:10px!important;
+  border:1px solid var(--hairline)!important;background:#0d0d11!important;
+  color:#d6d2cc!important;font-size:11px!important;transition:all .18s ease;
+}
+.forma-v3 .v3-top-actions button:hover{
+  border-color:var(--hairline-hot)!important;background:#17100d!important;color:#fff!important;
+  box-shadow:0 0 22px #ea580c18;transform:translateY(-1px);
+}
+.forma-v3 .v3-top-actions .v3-presence-trigger{
+  border-color:#ea580c70!important;background:linear-gradient(135deg,#76250f,#32100c)!important;
+  color:#fff2e8!important;box-shadow:0 5px 24px #ea580c20;
+}
+.forma-v3 .v3-sync{
+  border:1px solid var(--hairline)!important;border-radius:999px!important;
+  padding:7px 11px!important;background:#101014!important;font:9px ui-monospace,monospace!important;
+  letter-spacing:.1em;
+}
+.forma-v3 .v3-content{
+  padding:clamp(22px,3vw,38px)!important;
+  min-height:calc(100vh - 120px);
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.student-study-field,.finance-category-card,.finance-month-card,.finance-trend-card,.insight-momentum-panel,.review-studio-overview,.review-reflection,.review-history,.forma-focus-main){
+  background:linear-gradient(145deg,#111115 0%,#09090c 74%,#08080a 100%)!important;
+  border:1px solid var(--hairline)!important;border-radius:16px!important;
+  box-shadow:0 22px 65px #0009,inset 0 1px #ffffff08!important;
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.student-study-field,.finance-category-card,.finance-month-card,.finance-trend-card,.insight-momentum-panel,.review-studio-overview,.review-reflection,.review-history){
+  padding:24px!important;
+}
+.forma-v3 :is(.fh-panel>header,.ref-section-head,.rs-section>header,.student-panel-head,.review-reflection-title,.review-studio-heading){
+  gap:18px!important;margin-bottom:22px!important;
+}
+.forma-v3 :is(.fh-panel h2,.ref-paper h2,.rs-section h2,.student-study-field h3,.review-studio h2){
+  color:var(--ink-0)!important;
+}
+.forma-v3 :is(.fh-panel p,.ref-paper p,.rs-section p,.student-study-field p,.review-studio p){color:var(--ink-2)}
+.forma-v3 :is(.fh-welcome,.ref-planner-banner,.ref-student-banner,.ref-insight-banner,.pillar-hero,.rs-life-overview-head){
+  position:relative;isolation:isolate;overflow:hidden;
+  border:1px solid #ea580c45!important;border-radius:18px!important;
+  background:
+    radial-gradient(ellipse at 83% 92%,#ea580c26,transparent 38%),
+    radial-gradient(ellipse at 98% 0%,#991b1b24,transparent 34%),
+    linear-gradient(112deg,#050507 0%,#100b0b 58%,#1a0907 100%)!important;
+  box-shadow:0 28px 80px #000b,inset 0 1px #ffffff0b!important;
+}
+.forma-v3 :is(.fh-welcome,.ref-planner-banner,.ref-student-banner,.ref-insight-banner,.pillar-hero):after{
+  content:"";position:absolute;z-index:-1;inset:auto -4% -52% 36%;height:120%;pointer-events:none;
+  opacity:.7;background:
+   radial-gradient(ellipse at 55% 48%,transparent 35%,#ea580c12 36%,transparent 37%),
+   radial-gradient(ellipse at 55% 48%,transparent 53%,#991b1b18 54%,transparent 55%),
+   linear-gradient(168deg,transparent 47%,#ea580c12 47.2%,transparent 47.6%),
+   linear-gradient(174deg,transparent 63%,#dc262612 63.2%,transparent 63.6%);
+  mask-image:linear-gradient(90deg,transparent,#000 30%,#000);
+}
+.forma-v3 .fh-welcome{min-height:330px!important;padding:clamp(30px,4vw,54px)!important}
+.forma-v3 .fh-welcome h1{color:var(--ink-0)!important;text-shadow:0 4px 32px #000}
+.forma-v3 .fh-welcome h1 em,.forma-v3 :is(.ref-planner-banner,.ref-student-banner,.ref-insight-banner) h2 em{color:var(--ember-hot)!important}
+.forma-v3 .fh-eyebrow,.forma-v3 .ref-eyebrow{color:#d28a5c!important;letter-spacing:.17em!important}
+.forma-v3 .fh-pillar-tile,.forma-v3 .fh-next-move,.forma-v3 .pillar-hero{
+  background:linear-gradient(145deg,#151519,#09090c 78%)!important;border:1px solid var(--hairline)!important;
+}
+.forma-v3 .fh-pillar-tile:hover,.forma-v3 .fh-panel:hover{
+  border-color:#ea580c42!important;box-shadow:0 24px 65px #000b,0 0 34px #ea580c0b!important;
+}
+.forma-v3 .fh-life-field,.forma-v3 .physique-volume-field{
+  background:radial-gradient(ellipse at 50% 55%,#ea580c12,transparent 58%),linear-gradient(145deg,#111115,#08080a 82%)!important;
+  border-color:var(--hairline)!important;border-radius:16px!important;
+}
+.forma-v3 .fh-life-field-visual .fh-life-field-area{fill:#ea580c26!important;stroke:#f97316!important}
+.forma-v3 .fh-life-field-visual circle{fill:#f97316!important}
+.forma-v3 .fh-life-rating output,.forma-v3 .fh-life-field-stat strong{color:#fb923c!important}
+.forma-v3 :is(.fh-task-row,.fh-schedule-row,.fh-note-row,.fh-project-row,.fh-habit-row,.fh-deadline,.rs-overview-row,.student-queue-row,.ref-ledger-row,.review-history article){
+  border-color:#ffffff12!important;
+}
+.forma-v3 :is(.fh-task-row,.fh-schedule-row,.fh-note-row,.fh-project-row,.fh-habit-row,.fh-deadline,.rs-overview-row,.student-queue-row,.ref-ledger-row):hover{
+  background:#ffffff06!important;
+}
+.forma-v3 :is(button,.v3-primary,.ref-action-button,.fh-presence-launch,.review-carry-forward){
+  min-height:40px;border-radius:10px;
+}
+.forma-v3 button{transition:background-color .18s,border-color .18s,color .18s,box-shadow .18s,transform .18s}
+.forma-v3 button:active{transform:scale(.98)}
+.forma-v3 :is(.v3-primary,.ref-action-button,.fh-presence-launch){
+  padding:10px 18px!important;border:1px solid #f9731680!important;
+  background:linear-gradient(135deg,#a83a16,#64180f)!important;color:#fff5ee!important;
+  box-shadow:0 8px 28px #ea580c20;
+}
+.forma-v3 :is(.v3-quiet,.review-carry-forward){
+  padding:10px 16px!important;border:1px solid var(--hairline)!important;
+  background:#111115!important;color:#ddd7d0!important;
+}
+.forma-v3 :is(input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),select,textarea){
+  min-height:42px;padding:10px 14px!important;border:1px solid rgba(255,255,255,.12)!important;
+  border-radius:10px!important;background:#0c0c10!important;color:var(--ink-0)!important;
+  box-shadow:inset 0 1px #ffffff05!important;
+}
+.forma-v3 textarea{min-height:110px;line-height:1.6}
+.forma-v3 :is(input,select,textarea):focus-visible{
+  outline:none!important;border-color:#ea580c!important;
+  box-shadow:0 0 0 2px rgba(234,88,12,.35),0 0 22px #ea580c14!important;
+}
+.forma-v3 input[type="checkbox"],.forma-v3 input[type="radio"],.forma-v3 input[type="range"]{accent-color:var(--ember-hot)}
+.forma-v3 :is(.v3-capture-panel,.v3-theme-studio,.command-centre,.forma-presence-panel,.forma-presence){
+  background:#08080a!important;border:1px solid #ea580c35!important;border-radius:18px!important;
+  box-shadow:0 30px 100px #000e!important;
+}
+.forma-v3 :is(.v3-capture-panel,.v3-theme-studio){padding:24px!important}
+.forma-v3 :is(.v3-capture-panel label,.v3-theme-studio button){min-width:0}
+.forma-v3 :is(.ref-tabs,.ref-review-workspace-tabs,.ref-life-workspace-tabs,.ref-finance-workspace-tabs,.rs-tabs,.rs-subtabs){
+  gap:7px!important;padding:6px!important;border:1px solid var(--hairline)!important;
+  border-radius:12px!important;background:#08080a!important;
+}
+.forma-v3 :is(.ref-tabs button,.ref-review-workspace-tabs button,.ref-life-workspace-tabs button,.ref-finance-workspace-tabs button,.rs-tabs button,.rs-subtabs button){
+  min-height:38px!important;padding:9px 14px!important;border-radius:8px!important;color:#aaa6a0!important;
+}
+.forma-v3 :is(.ref-tabs button.active,.ref-review-workspace-tabs button.active,.ref-life-workspace-tabs button.active,.ref-finance-workspace-tabs button.active,.rs-tabs button.active,.rs-subtabs button.active){
+  color:#fff4eb!important;background:linear-gradient(135deg,#6f2818,#2b1210)!important;
+  border:1px solid #ea580c48!important;box-shadow:0 4px 20px #ea580c12!important;
+}
+.forma-v3 :is(.v3-icon-btn,.v3-check,.v3-sidebar-toggle,.forma-focus-exit){
+  min-width:40px;min-height:40px;padding:9px!important;border:1px solid var(--hairline)!important;
+  border-radius:10px!important;background:#111115!important;color:#ddd!important;
+}
+.forma-v3 :is(.finance-trend-bar,.insight-momentum-bar i,.student-week-track i,.physique-volume-bar){
+  background:linear-gradient(180deg,#fb923c,#991b1b)!important;
+}
+.forma-v3 :is(.insight-stat-line,.student-distribution-track,.finance-budget-track){background:#ffffff12!important}
+.forma-v3 :is(.insight-stat-line i,.student-distribution-track i,.finance-budget-track i){background:linear-gradient(90deg,#991b1b,#f97316)!important}
+.forma-v3 :is(.fh-empty,.ref-empty,.rs-empty,.finance-category-empty,.review-history-empty){
+  border:1px dashed #ffffff20!important;border-radius:12px!important;padding:20px!important;
+  color:#9ca3af!important;background:#ffffff03!important;
+}
+.forma-v3 .v3-footer,.forma-v3 .fh-footer{
+  border-color:var(--hairline)!important;color:#77747a!important;
+  font:9px ui-monospace,SFMono-Regular,Menlo,monospace!important;letter-spacing:.12em;
+}
+.forma-v3 .forma-focus-room{background:#000!important}
+.forma-v3 .forma-focus-atmosphere{opacity:.75}
+.forma-v3 .forma-focus-live{color:#fb923c!important}
+.forma-v3 .v3-conflict{border:1px solid #dc262655!important;border-radius:12px!important;background:#260b0b!important;padding:16px 20px!important}
+.forma-v3 :is(.v3-undo-toast,.toast){border:1px solid #ea580c55!important;background:#101014!important;border-radius:12px!important;padding:14px 18px!important}
+.forma-v3 :focus-visible{outline:2px solid #f97316!important;outline-offset:3px}
+@media(max-width:767px){
+  .forma-v3 .v3-content{padding:18px 14px calc(100px + env(safe-area-inset-bottom))!important}
+  .forma-v3 .v3-topbar{min-height:56px!important;padding:7px 12px!important}
+  .forma-v3 .v3-top-actions{gap:5px!important}
+  .forma-v3 .v3-top-actions button{min-height:40px!important;padding:8px 10px!important}
+  .forma-v3 .v3-top-actions .v3-sync,.forma-v3 .v3-top-actions button[title="Appearance"],.forma-v3 .v3-top-actions button[title^="Search"]{display:none!important}
+  .forma-v3 .v3-sidebar{
+    position:fixed!important;z-index:1000!important;left:12px!important;right:12px!important;
+    top:auto!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;
+    width:auto!important;min-width:0!important;height:66px!important;min-height:66px!important;
+    padding:0 7px!important;display:flex!important;align-items:center!important;
+    border:1px solid #ea580c45!important;border-radius:18px!important;
+    background:rgba(7,7,10,.94)!important;backdrop-filter:blur(24px);
+    box-shadow:0 16px 55px #000d,0 0 30px #ea580c12!important;
+  }
+  .forma-v3 .v3-brand,.forma-v3 .v3-sidebar-bottom{display:none!important}
+  .forma-v3 .v3-navigation{
+    width:100%!important;height:100%!important;padding:5px 0!important;
+    display:flex!important;align-items:center!important;justify-content:space-around!important;
+    gap:2px!important;overflow:visible!important;
+  }
+  .forma-v3 .v3-side-label{display:none!important}
+  .forma-v3 .v3-nav{
+    display:flex!important;flex:1 1 20%!important;min-width:0!important;min-height:48px!important;
+    padding:5px 2px!important;margin:0!important;gap:3px!important;
+    flex-direction:column!important;justify-content:center!important;align-items:center!important;
+    border-radius:11px!important;font-size:8px!important;white-space:nowrap;
+  }
+  .forma-v3 .v3-nav:nth-of-type(1),.forma-v3 .v3-nav:nth-of-type(2),
+  .forma-v3 .v3-nav:nth-of-type(3),.forma-v3 .v3-nav:nth-of-type(9),
+  .forma-v3 .v3-nav:nth-of-type(10){display:flex!important}
+  .forma-v3 .v3-nav:nth-of-type(4),.forma-v3 .v3-nav:nth-of-type(5),
+  .forma-v3 .v3-nav:nth-of-type(6),.forma-v3 .v3-nav:nth-of-type(7),
+  .forma-v3 .v3-nav:nth-of-type(8),.forma-v3 .v3-nav:nth-of-type(11){display:none!important}
+  .forma-v3 .v3-nav>span{width:22px!important;height:22px!important}
+  .forma-v3 .v3-nav svg{width:17px;height:17px}
+  .forma-v3 .v3-sidebar-backdrop{display:none!important}
+  .forma-v3 .fh-welcome{min-height:280px!important;padding:25px 21px!important}
+  .forma-v3 .fh-welcome h1{font-size:clamp(43px,12vw,68px)!important}
+  .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.student-study-field,.finance-category-card,.finance-month-card,.finance-trend-card,.insight-momentum-panel,.review-studio-overview,.review-reflection,.review-history){padding:20px!important;border-radius:14px!important}
+  .forma-v3 :is(.fh-home-grid,.fh-dashboard-grid,.student-intelligence-field,.insight-visual-grid,.rs-life-overview-grid){grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .forma-v3 :is(.fh-panel,.fh-card,.ref-paper,.rs-section){min-width:0}
+}
+@media(prefers-reduced-motion:no-preference){
+  .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.student-study-field,.review-studio-overview,.review-reflection,.review-history){
+    transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+  }
+  .forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card):hover{
+    border-color:#ea580c2e!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .forma-v3 *, .forma-v3 *:before, .forma-v3 *:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
+
+
+/* Workspace-specific finishing: same volcanic system, distinct working surfaces. */
+.forma-v3 .pillar-workspace{gap:24px!important}
+.forma-v3 .pillar-hero{padding:clamp(26px,3vw,42px)!important;min-height:230px}
+.forma-v3 .pillar-hero h1{color:#f5f3ef!important}
+.forma-v3 .pillar-practice{padding:24px!important}
+.forma-v3 .deen-prayer-list,.forma-v3 .deen-voluntary-list,.forma-v3 .deen-foundation-grid,
+.forma-v3 .deen-hifz,.forma-v3 .deen-hifz-ledger,.forma-v3 .deen-retention,
+.forma-v3 .physique-overview,.forma-v3 .physique-records,.forma-v3 .physique-principles,
+.forma-v3 .physique-recovery,.forma-v3 .physique-wellness-panel,.forma-v3 .physique-log{
+  background:linear-gradient(145deg,#111115,#08080a)!important;border:1px solid var(--hairline)!important;
+  border-radius:16px!important;box-shadow:0 18px 55px #0008!important;
+}
+.forma-v3 :is(.deen-hifz,.deen-hifz-ledger,.physique-overview,.physique-records,.physique-log){padding:24px!important}
+.forma-v3 .student-os-view{color:var(--ink-0)}
+.forma-v3 :is(.student-os-masthead,.student-primary,.student-panel,.student-section,.student-semester-overview,.student-study-desk){
+  background:linear-gradient(145deg,#111115,#08080a)!important;border:1px solid var(--hairline)!important;
+  border-radius:16px!important;box-shadow:0 18px 55px #0008!important;
+}
+.forma-v3 :is(.student-panel,.student-section,.student-semester-overview,.student-study-desk){padding:24px!important}
+.forma-v3 .student-os-masthead{padding:clamp(24px,3vw,40px)!important}
+.forma-v3 .student-os-masthead h1,.forma-v3 .student-primary h2{color:var(--ink-0)!important}
+.forma-v3 .student-tabs{display:flex;flex-wrap:wrap;gap:7px!important;padding:7px!important;background:#08080a!important;border:1px solid var(--hairline)!important;border-radius:12px!important}
+.forma-v3 .student-tabs button{min-height:38px!important;padding:9px 14px!important;border-radius:8px!important}
+.forma-v3 .sb-workspace{gap:22px!important;color:var(--ink-0)}
+.forma-v3 .sb-header{padding:clamp(24px,3vw,38px)!important;border:1px solid #ea580c38!important;border-radius:18px!important;background:radial-gradient(ellipse at 90% 95%,#ea580c20,transparent 42%),linear-gradient(115deg,#050507,#100b0b 70%,#1a0907)!important}
+.forma-v3 .sb-header h1,.forma-v3 .sb-header h2{color:var(--ink-0)!important}
+.forma-v3 :is(.sb-sidebar,.sb-content,.sb-overview-card,.sb-detail,.sb-modal){
+  background:#0b0b0f!important;border-color:var(--hairline)!important;border-radius:14px!important;
+}
+.forma-v3 :is(.sb-overview-card,.sb-detail,.sb-modal){padding:22px!important}
+.forma-v3 .sb-sidebar{padding:18px!important}
+.forma-v3 .sb-graph-canvas{background:radial-gradient(ellipse at center,#ea580c0b,transparent 65%),#08080a!important;border:1px solid var(--hairline)!important;border-radius:14px!important}
+.forma-v3 .rs-hero{padding:clamp(24px,3vw,40px)!important;border:1px solid #ea580c38!important;border-radius:18px!important;background:radial-gradient(ellipse at 88% 90%,#ea580c1c,transparent 42%),linear-gradient(115deg,#050507,#100b0b 75%)!important}
+.forma-v3 :is(.rs-life-overview-card,.rs-section,.rs-life-wheel,.rs-account-grid,.rs-training-grid,.rs-template-grid){
+  background:linear-gradient(145deg,#111115,#08080a)!important;border:1px solid var(--hairline)!important;border-radius:15px!important;
+}
+.forma-v3 :is(.rs-life-overview-card,.rs-section){padding:22px!important}
+.forma-v3 .rs-radar-grid{stroke:#ffffff1c!important}
+.forma-v3 .rs-radar-value{fill:#ea580c20!important;stroke:#f97316!important}
+.forma-v3 .review-studio{gap:22px!important}
+.forma-v3 .review-signal-grid>div{background:#0c0c10!important;border:1px solid var(--hairline)!important;border-radius:12px!important;padding:18px!important}
+.forma-v3 .review-evidence{border-color:#ea580c30!important;background:#0b0b0e!important;border-radius:12px!important;padding:18px!important}
+.forma-v3 .review-reflection{padding:24px!important}
+.forma-v3 .review-prompts{gap:18px!important}
+.forma-v3 .review-prompts label{gap:10px!important}
+.forma-v3 .forma-presence-layer{z-index:1200!important}
+.forma-v3 .forma-presence-backdrop{background:#000d!important;backdrop-filter:blur(10px)}
+.forma-v3 .forma-presence-panel{
+  width:min(780px,100vw)!important;max-width:780px!important;height:100dvh!important;
+  border-radius:0!important;border-left:1px solid #ea580c48!important;
+  background:radial-gradient(ellipse at 90% 0%,#991b1b20,transparent 35%),linear-gradient(180deg,#08080a,#030305 72%)!important;
+  box-shadow:-30px 0 100px #000d!important;
+}
+.forma-v3 .forma-presence-header{padding:24px 28px!important;border-bottom:1px solid var(--hairline)!important}
+.forma-v3 .forma-presence-mark{color:#f97316!important}
+.forma-v3 .forma-presence-context{padding:14px 28px!important}
+.forma-v3 .forma-presence-messages{padding:24px 28px!important;gap:20px!important}
+.forma-v3 .forma-presence-evidence,.forma-v3 .forma-presence-action{
+  background:#101014!important;border:1px solid var(--hairline)!important;border-radius:12px!important;padding:16px!important;
+}
+.forma-v3 .forma-presence-composer{padding:18px 24px calc(18px + env(safe-area-inset-bottom))!important;border-top:1px solid var(--hairline)!important;background:#070709!important}
+.forma-v3 .forma-presence-footer{padding:10px 24px!important;color:#85818a!important}
+.forma-v3 .ref-planner{gap:22px!important}
+.forma-v3 .ref-planner-board,.forma-v3 .ref-task-rail,.forma-v3 .planner-publishing-schedule{padding:24px!important}
+.forma-v3 .ref-calendar-wrap{gap:18px!important}
+.forma-v3 .ref-planner-calendar button,.forma-v3 .ref-planner-kanban-column{border-color:var(--hairline)!important;background:#0b0b0f!important;border-radius:12px!important}
+.forma-v3 .finance-trend-chart,.forma-v3 .insight-money-chart,.forma-v3 .insight-momentum-chart{border-color:var(--hairline)!important}
+.forma-v3 :is(.ref-ledger-header,.ref-ledger-row){padding:13px 12px!important}
+.forma-v3 .ref-ledger-row button{min-width:38px;min-height:38px;border-radius:9px!important}
+.forma-v3 .fh-today-grid{gap:20px!important}
+.forma-v3 .fh-week-rail{margin-top:24px!important;padding:22px 24px!important;border:1px solid var(--hairline)!important;border-radius:16px!important;background:#09090c!important}
+.forma-v3 .fh-signal-line{border-color:var(--hairline)!important;background:#08080a!important}
+.forma-v3 .fh-pillars-heading p{color:#9ca3af!important}
+.forma-v3 .fh-life-field{margin:22px 0 28px!important}
+@media(max-width:767px){
+ .forma-v3 :is(.pillar-practice,.deen-hifz,.deen-hifz-ledger,.physique-overview,.physique-records,.physique-log,.student-panel,.student-section,.student-semester-overview,.student-study-desk,.sb-overview-card,.sb-detail,.rs-life-overview-card,.rs-section,.review-reflection){padding:20px!important}
+ .forma-v3 .forma-presence-panel{width:100vw!important;max-width:100vw!important}
+ .forma-v3 .forma-presence-header{padding:18px 18px!important}
+ .forma-v3 .forma-presence-context,.forma-v3 .forma-presence-messages{padding-left:18px!important;padding-right:18px!important}
+ .forma-v3 .forma-presence-composer{padding-left:14px!important;padding-right:14px!important}
+ .forma-v3 .fh-week-rail{padding:18px!important}
+}
+
+
+
+/* Today command hero: identity and live six-pillar self-assessment in one split stage. */
+.forma-v3 .fh-welcome-command{
+  display:grid!important;grid-template-columns:minmax(0,1.05fr) minmax(370px,.95fr);
+  grid-template-rows:auto 1fr;align-items:center;column-gap:clamp(22px,3vw,42px);
+  row-gap:16px;min-height:390px!important;
+}
+.forma-v3 .fh-welcome-command .fh-welcome-copy{grid-column:1;grid-row:1}
+.forma-v3 .fh-welcome-command .fh-welcome-actions{grid-column:1;grid-row:2;align-self:start}
+.forma-v3 .fh-welcome-command>.fh-life-field{
+  grid-column:2;grid-row:1/span 2;align-self:stretch;min-width:0;
+  display:grid!important;grid-template-columns:minmax(0,1fr) 160px!important;
+  grid-template-rows:auto auto;align-content:center;align-items:center;
+  gap:12px 18px!important;margin:0!important;padding:12px!important;
+  border:0!important;border-left:1px solid #ffffff16!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;
+}
+.forma-v3 .fh-welcome-command .fh-life-field-intro{grid-column:1;grid-row:1}
+.forma-v3 .fh-welcome-command .fh-life-field-intro h2{font-size:25px!important;margin:7px 0!important}
+.forma-v3 .fh-welcome-command .fh-life-field-intro p{font-size:10px!important;line-height:1.5!important}
+.forma-v3 .fh-welcome-command .fh-life-field-stat{margin-top:10px!important}
+.forma-v3 .fh-welcome-command .fh-life-field-stat strong{font-size:28px!important}
+.forma-v3 .fh-welcome-command .fh-life-field-note{font-size:8px!important;margin-top:7px!important}
+.forma-v3 .fh-welcome-command .fh-life-field-visual{grid-column:2;grid-row:1;width:160px!important;max-width:100%;justify-self:center}
+.forma-v3 .fh-welcome-command .fh-life-field-controls{
+  grid-column:1/span 2;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:7px 14px!important;padding-top:12px;border-top:1px solid #ffffff12;
+}
+.forma-v3 .fh-welcome-command .fh-life-rating{grid-template-columns:65px minmax(30px,1fr) 18px!important;gap:6px!important;font-size:9px!important}
+.forma-v3 .fh-welcome-command .fh-life-reset{grid-column:1/-1}
+.forma-v3 .fh-welcome-command .fh-welcome-copy>small{display:block;margin-top:23px;color:#9ca3af;font:8px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.17em}
+@media(max-width:1050px){
+ .forma-v3 .fh-welcome-command{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto auto!important}
+ .forma-v3 .fh-welcome-command .fh-welcome-copy,.forma-v3 .fh-welcome-command .fh-welcome-actions,
+ .forma-v3 .fh-welcome-command>.fh-life-field{grid-column:1!important;grid-row:auto!important}
+ .forma-v3 .fh-welcome-command>.fh-life-field{border-left:0!important;border-top:1px solid #ffffff16!important;padding:18px 0 0!important}
+}
+@media(max-width:767px){
+ .forma-v3 .fh-welcome-command{min-height:0!important;row-gap:15px!important}
+ .forma-v3 .fh-welcome-command>.fh-life-field{grid-template-columns:minmax(0,1fr) 145px!important;padding-top:14px!important}
+ .forma-v3 .fh-welcome-command .fh-life-field-visual{width:145px!important}
+ .forma-v3 .fh-welcome-command .fh-life-field-controls{grid-template-columns:1fr!important}
+ .forma-v3 .fh-welcome-command .fh-welcome-copy>small{margin-top:14px}
+}

@@ -1,0 +1,13 @@
+import {useEffect,useMemo,useState} from 'react'
+import {summarizeMoneySystems,type MoneySystemSnapshot} from '../lib/finance-commitments'
+const STORAGE_KEY='forma.v3.reference-systems'
+const empty:MoneySystemSnapshot={accounts:[],accountEntries:[],subscriptions:[],debts:[],investments:[]}
+function read():MoneySystemSnapshot{try{const raw=localStorage.getItem(STORAGE_KEY);return raw?{...empty,...JSON.parse(raw)}:empty}catch{return empty}}
+const money=(amount:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(amount)
+const dateLabel=(date:string)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'})
+export default function FinanceCommitments({today}:{today:string}){
+ const [source,setSource]=useState<MoneySystemSnapshot>(read)
+ useEffect(()=>{const refresh=()=>setSource(read());window.addEventListener('forma:local-change',refresh);window.addEventListener('storage',refresh);return()=>{window.removeEventListener('forma:local-change',refresh);window.removeEventListener('storage',refresh)}},[])
+ const summary=useMemo(()=>summarizeMoneySystems(source,today),[source,today])
+ return <section className="finance-commitments"><div className="ref-section-head"><div><span className="ref-eyebrow">CONNECTED MONEY SYSTEMS / EXISTING RECORDS</span><h2>What your money is already committed to.</h2></div><span>{summary.activeSubscriptionCount} ACTIVE RECURRING ITEMS</span></div><div className="finance-commitment-grid"><article><small>MONTHLY RECURRING COST</small><b>{money(summary.monthlyCommitment)}</b><span>Weekly, monthly, quarterly and yearly subscriptions normalized to a monthly estimate</span></article><article><small>TRACKED ACCOUNTS</small><b>{money(summary.accountBalance)}</b><span>Opening balances plus recorded account entries and transfers</span></article><article><small>DEBTS / LIABILITIES</small><b>{money(summary.debtBalance)}</b><span>Current manually recorded outstanding balances</span></article><article><small>TRACKED NET POSITION</small><b>{money(summary.netPosition)}</b><span>Accounts plus investment cost less listed debts; not a live valuation</span></article></div><div className="finance-renewals"><b>Renewals in the next 30 days</b>{summary.upcomingRenewals.length?summary.upcomingRenewals.map(item=><span key={item.id}><strong>{item.provider}</strong><small>{dateLabel(item.renewal)} · {money(item.amount)} / {item.cycle.toLowerCase()}</small></span>):<p>No active subscription renewals are recorded in the next 30 days.</p>}</div><p className="finance-commitment-note">Pulled from Money → Accounts & obligations. These figures stay separate from your transaction ledger to avoid counting the same money twice.</p></section>
+}
