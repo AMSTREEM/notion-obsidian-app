@@ -1,4 +1,5 @@
 /* Living project spaces: evidence, execution, knowledge and references share one workspace. */
+.forma-v3 .forma-project-space-body{flex-shrink:0}
 .forma-v3 .forma-project-meta-controls{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px}
 .forma-v3 .forma-project-meta-controls .forma-project-area{margin-top:0}
 .forma-v3 .forma-project-context{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:end;margin:0 0 12px;padding:14px 16px;border:1px solid var(--theme-line);border-radius:10px;background:var(--theme-surface)}
