@@ -224,7 +224,7 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
  const growthWeekTotal=growthWeekActivity.reduce((sum,day)=>sum+day.count,0)
  const growthWeekMax=Math.max(1,...growthWeekActivity.map(day=>day.count))
  const growthHabitWeek=habits.map(h=>({id:h.id,...habitWeekSummary(h.days,growthWeekDays,h.targetPerWeek||5)}))
- const homeInsights=useMemo(()=>buildPersonalInsights({today,tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,reflections:reviewRecords}),[tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,reviewRecords])
+ const homeInsights=useMemo(()=>buildPersonalInsights({today,tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,reflections:reviewRecords,focusSessions}),[tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,reviewRecords,focusSessions])
  const updateNote=(id:string,patch:Partial<Note>)=>setNotes(v=>v.map(n=>n.id===id?{...n,...patch}:n))
   const connectNote=(id:string,otherId:string)=>setNotes(v=>{const connected=(v.find(n=>n.id===id)?.relatedNoteIds||[]).includes(otherId);return v.map(n=>n.id===id?{...n,relatedNoteIds:connected?(n.relatedNoteIds||[]).filter(x=>x!==otherId):[...(n.relatedNoteIds||[]),otherId]}:n.id===otherId?{...n,relatedNoteIds:connected?(n.relatedNoteIds||[]).filter(x=>x!==id):[...(n.relatedNoteIds||[]),id]}:n)})
  const monthLabel=new Date(plannerDate+'T12:00:00').toLocaleDateString(undefined,{month:'long',year:'numeric'})
