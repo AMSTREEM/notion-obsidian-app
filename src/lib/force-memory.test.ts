@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   addForceMemory, correctForceMemory, deleteForceMemory, emptyForceMemoryStore,
-  findRelatedForceMemories, parseForceMemoryStore, retrieveRelatedForceMemories, searchForceMemory, type ForceMemoryRecord,
+  findRelatedForceMemories, parseForceMemoryStore, retrieveRelatedForceMemories, searchForceMemory, detectForceMemoryPatterns, type ForceMemoryRecord,
 } from './force-memory'
 
 const memory = (id: string, content: string): ForceMemoryRecord => ({
@@ -62,6 +62,18 @@ describe('Force memory', () => {
     expect(surfaced[0].reason).toContain('matching tags')
     expect(resurfaceForceMemories(second, 'unrelated subject')).toEqual([])
     expect(resurfaceForceMemories(second, '')).toEqual([])
+  })
+
+
+  it('detects recurring themes only across separate dated memories', () => {
+    const a = addForceMemory(emptyForceMemoryStore(), { ...memory('a', 'Focus protects deep work'), tags: ['focus'], updatedAt: '2026-12-01T10:00:00.000Z' })
+    const b = addForceMemory(a, { ...memory('b', 'Focus supports deliberate study'), tags: ['FOCUS'], updatedAt: '2026-12-03T10:00:00.000Z' })
+    const c = addForceMemory(b, { ...memory('c', 'Focus is a daily priority'), tags: ['focus'], updatedAt: '2026-12-05T10:00:00.000Z' })
+    const patterns = detectForceMemoryPatterns(c)
+    expect(patterns[0]).toMatchObject({ tag: 'focus', count: 3, confidence: 'repeated' })
+    expect(patterns[0].evidence).toContain('3 separate dates')
+    const sameDay = { ...c, records: c.records.map(item => ({ ...item, updatedAt: '2026-12-05T12:00:00.000Z' })) }
+    expect(detectForceMemoryPatterns(sameDay)).toEqual([])
   })
 
   it('expands a query through one hop of known memory relationships', () => {
