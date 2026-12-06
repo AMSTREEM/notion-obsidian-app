@@ -9,7 +9,7 @@ import { moveProjectToStatus } from '../lib/planner-dnd'
 import { timetableConflict } from '../lib/timetable-conflicts'
 import { challengeSummary, habitStreak, habitWeekSummary } from '../lib/life-progress'
 import CommandCentre from './CommandCentre'
-import FocusRoom, { type FocusSession } from './FocusRoom'
+import FocusRoom, { type FocusProject, type FocusSession, type FocusTask } from './FocusRoom'
 import FinanceBudgets from './FinanceBudgets'
 import FinanceCommitments from './FinanceCommitments'
 import FinanceDonut from './FinanceDonut'
@@ -335,7 +335,7 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
     onCreateGoal={draft=>{if(goals.some(g=>g.title.toLowerCase()===draft.title.toLowerCase()))return false;setGoals(v=>[{id:uid(),...draft,done:false},...v]);return true}}
     onCreateProject={draft=>{if(projects.some(p=>p.title.toLowerCase()===draft.title.toLowerCase()))return false;setProjects(v=>[{id:uid(),...draft},...v]);return true}}/>
 <CommandCentre open={showCommandCentre} onOpenChange={setShowCommandCentre} onNavigate={setPage} tasks={tasks} notes={notes} projects={projects} resources={resources} goals={goals} study={study} onCreateTask={()=>{setCaptureKind('Task');setCapture('');setShowCapture(true)}} onCreateNote={()=>{setCaptureKind('Note');setCapture('');setPage('Second Brain');setShowCapture(true)}} onCreateResource={()=>{setCaptureKind('Resource');setCapture('');setPage('Second Brain');setShowCapture(true)}} onCreateProject={()=>{setCaptureKind('Project');setCapture('');setShowCapture(true)}} onCreateHighlight={()=>{setCaptureKind('Highlight');setCapture('');setPage('Second Brain');setShowCapture(true)}} onCreateBookmark={()=>{setCaptureKind('Bookmark');setCapture('');setPage('Second Brain');setShowCapture(true)}} onSelectNote={setSelectedNoteId} onSelectTask={date=>{setPlannerDate(date);setPage('Planner')}} onSelectProject={id=>setSelectedProjectId(id)} onSelectResource={title=>{setBrainQuery(title);setPage('Second Brain')}}/>
-  <FocusRoom active={page==='Focus Room'} onClose={()=>setPage('Home')} sessions={focusSessions} onSaveSession={session=>setFocusSessions(v=>[session,...v])}/>
+  <FocusRoom active={page==='Focus Room'} onClose={()=>setPage('Home')} sessions={focusSessions} tasks={tasks.filter(task=>!task.done) as FocusTask[]} projects={projects.filter(project=>project.status!=='Done') as FocusProject[]} onSaveSession={session=>setFocusSessions(v=>[session,...v])}/>
   <ProjectSpace areas={areas} active={Boolean(selectedProjectId)} project={projects.find(item=>item.id===selectedProjectId)||null} notes={notes.filter(note=>note.projectId===selectedProjectId).sort((x,y)=>y.updated.localeCompare(x.updated))} onClose={()=>setSelectedProjectId('')} onUpdate={patch=>setProjects(v=>v.map(item=>item.id===selectedProjectId?{...item,...patch}:item))} onToggleMilestone={id=>setProjects(v=>v.map(item=>item.id===selectedProjectId?{...item,milestones:(item.milestones||[]).map(m=>m.id===id?{...m,done:!m.done}:m)}:item))} onAddMilestone={title=>setProjects(v=>v.map(item=>item.id===selectedProjectId?{...item,milestones:[...(item.milestones||[]),{id:uid(),title,done:false}]}:item))} onAddNote={(title,body)=>setNotes(v=>[{id:uid(),title,body,space:'Projects',updated:today,projectId:selectedProjectId,relatedNoteIds:[],processed:true},...v])} onOpenNote={id=>{setSelectedProjectId('');setSelectedNoteId(id);setPage('Second Brain')}}/>
 </div>
 }
