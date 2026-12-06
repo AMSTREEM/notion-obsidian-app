@@ -120,13 +120,16 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
    }
    if((event.metaKey||event.ctrlKey)&&event.shiftKey&&event.key.toLowerCase()==='f'){event.preventDefault();setPage('Focus Room')}
    if(event.altKey&&event.shiftKey&&!event.metaKey&&!event.ctrlKey&&!editing){
-    const keyName=event.key.toLowerCase()
-    if(['t','n','r'].includes(keyName)){
+    const captureShortcuts:Record<string,'Task'|'Note'|'Resource'|'Project'|'Highlight'|'Bookmark'>={t:'Task',n:'Note',r:'Resource',p:'Project',h:'Highlight',b:'Bookmark'}
+    const kind=captureShortcuts[event.key.toLowerCase()]
+    if(kind){
      event.preventDefault()
-     const kind=keyName==='t'?'Task':keyName==='n'?'Note':'Resource'
      setCaptureKind(kind)
      setCapture('')
-     if(kind!=='Task')setPage('Second Brain')
+     setCaptureBody('')
+     setCaptureUrl('')
+     if(['Note','Resource','Highlight','Bookmark'].includes(kind))setPage('Second Brain')
+     if(kind==='Project')setPage('Workroom')
      setShowCapture(true)
     }
    }
