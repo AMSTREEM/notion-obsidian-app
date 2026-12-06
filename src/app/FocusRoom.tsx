@@ -97,17 +97,28 @@ export default function FocusRoom({active,onClose,sessions,tasks,projects,onSave
   },[remaining,running,startedAt,duration,intention,taskId,activeProjectId,selectedTask,activeProject,onSaveSession])
 
   const start=()=>{
-    const nextRemaining=remaining===0?duration*60:remaining
+    const isFreshSession=remaining===0
+    const nextRemaining=isFreshSession?duration*60:remaining
     setRemaining(nextRemaining)
-    setStartedAt(value=>value||new Date().toISOString())
+    setStartedAt(value=>isFreshSession||!value?new Date().toISOString():value)
     setEndsAt(Date.now()+nextRemaining*1000)
     setCompletedPulse(false)
     setRunning(true)
   }
   const pause=()=>{
-    setRemaining(remainingFocusSeconds(remaining,true,endsAt))
+    const nextRemaining=remainingFocusSeconds(remaining,true,endsAt)
+    setRemaining(nextRemaining)
     setEndsAt(null)
     setRunning(false)
+    if(nextRemaining===0&&startedAt){
+      onSaveSession({
+        id:crypto.randomUUID(),startedAt,completedAt:new Date().toISOString(),plannedMinutes:duration,
+        actualMinutes:duration,completed:true,intention:intention.trim(),taskId:taskId||undefined,
+        projectId:activeProjectId||undefined,area:selectedTask?.area||activeProject?.area,
+      })
+      setStartedAt(null)
+      setCompletedPulse(true)
+    }
   }
   const reset=()=>{
     setRunning(false);setEndsAt(null);setStartedAt(null);setRemaining(duration*60);setCompletedPulse(false)
