@@ -135,7 +135,7 @@ function buildSituationalAwarenessContext(payload: Record<string, unknown>, now 
     : [];
   const tasks = arrayAt("forma.v3.tasks");
   const openTasks = tasks.filter(item => item.done !== true);
-  const overdue = openTasks.filter(item => typeof item.date === "string" && /^\\d{4}-\\d{2}-\\d{2}$/.test(item.date) && item.date < today);
+  const overdue = openTasks.filter(item => typeof item.date === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date < today);
   const dueToday = openTasks.filter(item => item.date === today);
   const highPriority = openTasks.filter(item => item.priority === "High");
   const goals = arrayAt("forma.v3.goals");
@@ -146,7 +146,7 @@ function buildSituationalAwarenessContext(payload: Record<string, unknown>, now 
   );
   const upcomingAssignments = arrayAt("forma.v3.assignments").filter(item =>
     item.status !== "Completed" && typeof item.dueDate === "string" &&
-    /^\\d{4}-\\d{2}-\\d{2}$/.test(item.dueDate) && item.dueDate >= today
+    /^\d{4}-\d{2}-\d{2}$/.test(item.dueDate) && item.dueDate >= today
   ).sort((a,b) => String(a.dueDate).localeCompare(String(b.dueDate))).slice(0,5);
   const signals: string[] = [];
   if (tasks.length) {
