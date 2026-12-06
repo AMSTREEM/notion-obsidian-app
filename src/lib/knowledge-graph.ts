@@ -7,10 +7,11 @@ export type GraphNote = {
   projectId?: string
   studyId?: string
   topic?: string
+  resourceIds?: string[]
   relatedNoteIds?: string[]
 }
 export type GraphNode = { note: GraphNote; x: number; y: number }
-export type GraphEdge = { from: GraphNode; to: GraphNode; kind: 'explicit'|'project'|'learning'|'area'|'topic' }
+export type GraphEdge = { from: GraphNode; to: GraphNode; kind: 'explicit'|'project'|'learning'|'area'|'topic'|'resource' }
 
 const positions: ReadonlyArray<readonly [number,number]> = [
   [15,25],[50,13],[85,25],[88,66],[68,87],[32,87],
@@ -30,8 +31,9 @@ export function buildKnowledgeGraph(notes: GraphNote[], limit = 12): { nodes: Gr
       const sharedProject = Boolean(from.note.projectId && from.note.projectId === to.note.projectId)
       const sharedLearning = Boolean(from.note.studyId && from.note.studyId === to.note.studyId)
       const sharedArea = Boolean(from.note.area && from.note.area === to.note.area)
+      const sharedResource = Boolean((from.note.resourceIds ?? []).some(id => (to.note.resourceIds ?? []).includes(id)))
       const sharedTopic = Boolean(from.note.topic && to.note.topic && from.note.topic.trim().toLocaleLowerCase() === to.note.topic.trim().toLocaleLowerCase())
-      const kind = explicit ? 'explicit' : sharedProject ? 'project' : sharedLearning ? 'learning' : sharedTopic ? 'topic' : sharedArea ? 'area' : null
+      const kind = explicit ? 'explicit' : sharedProject ? 'project' : sharedLearning ? 'learning' : sharedResource ? 'resource' : sharedTopic ? 'topic' : sharedArea ? 'area' : null
       if (kind) edges.push({ from, to, kind })
     }
   }
