@@ -86,3 +86,11 @@
 .sb-form-grid label:last-child{grid-column:span 1}
 .sb-form-grid select{min-width:0;width:100%}
 @media(max-width:560px){.sb-form-grid label:last-child{grid-column:1/-1}}
+
+
+/* Inbox clarification — turn capture into organised knowledge in one deliberate step. */
+.sb-process-card{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid color-mix(in srgb,var(--theme-accent) 38%,var(--sb-line));background:color-mix(in srgb,var(--theme-accent) 5%,var(--sb-surface))}
+.sb-process-card>p{margin:0;color:var(--sb-muted);font-size:9px;line-height:1.6}
+.sb-process-card>label{display:grid;gap:5px;color:var(--sb-muted);font-size:8px;font-weight:750;letter-spacing:.08em}
+.sb-process-card>label select{width:100%;padding:8px;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-ink);font:10px inherit}
+.sb-process-card>button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;border:1px solid var(--theme-accent);background:var(--theme-accent);color:white;font-size:9px;font-weight:700}
