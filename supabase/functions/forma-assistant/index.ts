@@ -138,7 +138,7 @@ function buildRecurringMemoryContext(payload: Record<string, unknown>) {
   const themes = new Map<string, {ids: string[]; days: Set<string>}>();
   for (const item of records) {
     const day = String(item.updatedAt).slice(0,10);
-    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day) || !Array.isArray(item.tags)) continue;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(day) || !Array.isArray(item.tags)) continue;
     for (const tag of item.tags) {
       if (typeof tag !== "string" || !tag.trim()) continue;
       const key = tag.trim().toLocaleLowerCase();
@@ -152,9 +152,9 @@ function buildRecurringMemoryContext(payload: Record<string, unknown>) {
     .map(([tag,value]) => ({tag,recordCount:value.ids.length,dateCount:value.days.size,firstSeen:[...value.days].sort()[0],lastSeen:[...value.days].sort().at(-1)}))
     .sort((a,b)=>b.recordCount-a.recordCount).slice(0,8);
   if (!recurring.length) return "";
-  return "Recurring themes from separately dated active personal memories (recorded themes, not proof of behaviour):\\n" +
+  return "Recurring themes from separately dated active personal memories (recorded themes, not proof of behaviour):\n" +
     JSON.stringify(recurring) +
-    "\\nUse cautious language such as 'you have recorded this theme repeatedly'. Do not infer success, failure, motivation or personality from tag frequency.";
+    "\nUse cautious language such as 'you have recorded this theme repeatedly'. Do not infer success, failure, motivation or personality from tag frequency.";
 }
 \nfunction buildSituationalAwarenessContext(payload: Record<string, unknown>, now = new Date()) {
   const today = now.toISOString().slice(0, 10);
