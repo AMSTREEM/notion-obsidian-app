@@ -17,7 +17,7 @@ export interface Project { id:string; title:string; sectorId:SectorId; goalId?:s
 export interface Task { id:string; title:string; sectorId:SectorId; projectId?:string; goalId?:string; dueDate:string; priority:TaskPriority; completed:boolean; createdAt:string }
 export interface Habit { id:string; title:string; category:string; sectorId:SectorId; active:boolean; targetPerWeek:number }
 export interface HabitLog { id:string; habitId:string; date:string; completed:boolean; note?:string }
-export interface NoteResource { id:string; title:string; content:string; type:NoteType; tags:string[]; sourceUrl?:string; sectorId?:SectorId; createdAt:string; updatedAt:string; distilled?:string }
+export interface NoteResource { id:string; title:string; content:string; type:NoteType; tags:string[]; sourceUrl?:string; sectorId?:SectorId; createdAt:string; updatedAt:string; distilled?:string; archived?:boolean }
 export interface DailyJournal { id:string; date:string; highlight:string; lesson:string; adjustment:string; gratitude?:string }
 export interface Account { id:string; name:string; kind:'CASH'|'BANK'|'CARD'; openingBalance:number; currency:'NGN' }
 export interface Transaction { id:string; accountId:string; title:string; amount:number; type:TransactionType; category:string; date:string; recurring?:boolean }
