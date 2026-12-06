@@ -213,3 +213,46 @@ export function resurfaceForceMemories(store: ForceMemoryStore, context: string,
     .sort((a, b) => b.relevance - a.relevance || b.memory.importance - a.memory.importance || b.memory.updatedAt.localeCompare(a.memory.updatedAt))
     .slice(0, Math.max(0, limit))
 }
+
+
+export type ForceMemoryPattern = {
+  tag: string
+  count: number
+  firstSeen: string
+  lastSeen: string
+  memoryIds: string[]
+  confidence: 'emerging' | 'repeated'
+  evidence: string
+}
+
+/** Reports recurring tags only when they appear in distinct dated records.
+ * This is evidence of a recurring recorded theme, not proof of behaviour.
+ */
+export function detectForceMemoryPatterns(store: ForceMemoryStore, limit = 5): ForceMemoryPattern[] {
+  const active = store.records.filter(item => item.status === 'active')
+  const byTag = new Map<string, ForceMemoryRecord[]>()
+  for (const item of active) {
+    const day = item.updatedAt.slice(0, 10)
+    if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(day)) continue
+    for (const tag of item.tags) {
+      const key = tag.trim().toLocaleLowerCase()
+      if (!key) continue
+      const list = byTag.get(key) ?? []
+      if (!list.some(existing => existing.id === item.id)) list.push(item)
+      byTag.set(key, list)
+    }
+  }
+  return [...byTag.entries()].flatMap(([tag, records]) => {
+    const days = [...new Set(records.map(item => item.updatedAt.slice(0, 10)))].sort()
+    if (records.length < 2 || days.length < 2) return []
+    return [{
+      tag,
+      count: records.length,
+      firstSeen: days[0],
+      lastSeen: days[days.length - 1],
+      memoryIds: records.map(item => item.id),
+      confidence: records.length >= 3 && days.length >= 3 ? 'repeated' as const : 'emerging' as const,
+      evidence: `Recorded in ${records.length} active memories across ${days.length} separate dates`,
+    }]
+  }).sort((a,b) => b.count-a.count || b.lastSeen.localeCompare(a.lastSeen)).slice(0, Math.max(0, limit))
+}
