@@ -3,7 +3,7 @@ import { buildProjectPulse } from '../lib/project-intelligence'
 
 type Project={id:string;title:string;area?:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done';goalId?:string;resourceIds?:string[];milestones?:{id:string;title:string;done:boolean}[]}
 type Note={id:string;title:string;body:string;updated:string;space:string}
-type Task={id:string;title:string;date:string;done:boolean;priority:'Low'|'Normal'|'High'}
+type Task={id:string;title:string;date:string;done:boolean;priority:'Low'|'Normal'|'High';projectId?:string}
 type Resource={id:string;title:string;url:string;kind:'Article'|'Book'|'Video'|'Course'|'Website'|'Bookmark'|'Other';note:string;saved:string;archived?:boolean}
 type Goal={id:string;title:string;area:string;done:boolean}
 type Props={
