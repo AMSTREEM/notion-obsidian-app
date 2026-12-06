@@ -45,11 +45,11 @@ export function isOverdue(task: Task, today = new Date().toISOString().slice(0, 
 export function withTaskState(tasks: Task[], today?: string): TaskWithState[] {
   return tasks.map(task => ({ ...task, overdue: isOverdue(task, today) }))
 }
-export function habitStreak(habitId: string, logs: HabitLog[], from = new Date()): number {
+function localDateKey(date: Date): string {\n  const year = date.getFullYear()\n  const month = String(date.getMonth() + 1).padStart(2, '0')\n  const day = String(date.getDate()).padStart(2, '0')\n  return \`${'${year}'}-${'${month}'}-${'${day}'}\`\n}\nexport function habitStreak(habitId: string, logs: HabitLog[], from = new Date()): number {
   const completed = new Set(logs.filter(log => log.habitId === habitId && log.completed).map(log => log.date))
   let streak = 0
   const cursor = new Date(from.getFullYear(), from.getMonth(), from.getDate())
-  if (!completed.has(cursor.toISOString().slice(0, 10))) cursor.setDate(cursor.getDate() - 1)
+  if (!completed.has(localDateKey(cursor))) cursor.setDate(cursor.getDate() - 1)
   while (completed.has(cursor.toISOString().slice(0, 10))) { streak++; cursor.setDate(cursor.getDate() - 1) }
   return streak
 }
