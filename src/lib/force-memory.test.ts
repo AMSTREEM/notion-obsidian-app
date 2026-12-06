@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
   addForceMemory, correctForceMemory, deleteForceMemory, emptyForceMemoryStore,
-  findRelatedForceMemories, parseForceMemoryStore, retrieveRelatedForceMemories, searchForceMemory, detectForceMemoryPatterns, type ForceMemoryRecord,
+  findRelatedForceMemories, parseForceMemoryStore, retrieveRelatedForceMemories, searchForceMemory, resurfaceForceMemories, detectForceMemoryPatterns, type ForceMemoryRecord,
 } from './force-memory'
 
 const memory = (id: string, content: string): ForceMemoryRecord => ({
