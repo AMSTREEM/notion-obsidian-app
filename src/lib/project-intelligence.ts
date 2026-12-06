@@ -1,4 +1,4 @@
-export type ProjectPulseTask = { id:string; done:boolean; date:string }
+export type ProjectPulseTask = { id:string; done:boolean; date?:string }
 export type ProjectPulse = {
   taskCount:number
   completedTasks:number
