@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Brain, Check, Pencil, Plus, Trash2, X } from 'lucide-react'
 import {
   addForceMemory, correctForceMemory, deleteForceMemory, emptyForceMemoryStore,
-  parseForceMemoryStore, type ForceMemoryCategory, type ForceMemoryStore,
+  parseForceMemoryStore, resurfaceForceMemories, type ForceMemoryCategory, type ForceMemoryStore,
 } from '../lib/force-memory'
 import '../styles/force-memory-panel.css'
 
@@ -15,6 +15,8 @@ export default function ForceMemoryPanel() {
   const [category,setCategory] = useState<ForceMemoryCategory>('principle')
   const [editing,setEditing] = useState<string|null>(null)
   const [editText,setEditText] = useState('')
+  const [context,setContext] = useState('')
+  const resurfaced = useMemo(()=>resurfaceForceMemories(store,context,4),[store,context])
 
   useEffect(()=>{
     try {
@@ -62,6 +64,11 @@ export default function ForceMemoryPanel() {
       <textarea value={draft} onChange={e=>setDraft(e.target.value)} placeholder="Record a principle, ambition, experience or knowledge you want remembered…" rows={3}/>
       <div><select value={category} onChange={e=>setCategory(e.target.value as ForceMemoryCategory)}>{categories.map(item=><option key={item} value={item}>{item[0].toUpperCase()+item.slice(1)}</option>)}</select><button disabled={!draft.trim()}><Plus size={14}/> Remember</button></div>
     </form>
+    <section className="forma-force-resurface">
+      <div><span>INTELLIGENT RESURFACING</span><h4>What matters to this moment?</h4><p>Describe what you are facing. The Force will bring forward relevant memories and show why they match.</p></div>
+      <input value={context} onChange={event=>setContext(event.target.value)} placeholder="e.g. discipline, study, a difficult decision…" aria-label="Current situation for memory resurfacing"/>
+      {context.trim() && <div className="forma-force-resurface-results">{resurfaced.length ? resurfaced.map(({memory,reason})=><article key={memory.id}><span>{memory.category} · importance {memory.importance}/5</span><p>{memory.content}</p><small>{reason}</small></article>) : <p className="forma-force-resurface-empty">No clear connection found in your recorded memories. I won't invent one.</p>}</div>}
+    </section>
     <div className="forma-force-memory-count">{active.length} active memories <span>·</span> {history.length} corrected versions</div>
     <div className="forma-force-memory-list">{active.length===0?<div className="forma-force-memory-empty">No durable memories recorded yet. The Force will not invent a history for you.</div>:active.map(item=><article key={item.id}>
       {editing===item.id?<><textarea value={editText} onChange={e=>setEditText(e.target.value)} rows={3}/><div className="forma-force-memory-actions"><button onClick={()=>correct(item.id)}><Check size={13}/> Save correction</button><button className="quiet" onClick={()=>setEditing(null)}><X size={13}/> Cancel</button></div></>:<>
