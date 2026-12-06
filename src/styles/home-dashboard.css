@@ -112,6 +112,7 @@
 @media(prefers-reduced-motion:reduce){.fh-force-entry:before,.fh-force-ring,.fh-force-core{animation:none!important}}
 
 /* PHASE 02 — Command Centre telemetry and visual analytics */
+.forma-v3[data-theme="mustafar"] .kn-life-intel { margin:22px 0 28px; }
 .forma-v3[data-theme="mustafar"] .kn-telemetry {
   display:grid;gap:16px;margin:28px 0 8px;
 }
@@ -156,7 +157,7 @@
 .forma-v3[data-theme="mustafar"] .kn-project-metrics button {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;padding:0;border:0;background:none;text-align:left}
 .forma-v3[data-theme="mustafar"] .kn-project-metrics button span {overflow:hidden;color:#eee4da;font-size:10px;text-overflow:ellipsis;white-space:nowrap}
 .forma-v3[data-theme="mustafar"] .kn-project-metrics button small {color:#b47a58;font:7px var(--fi-font-mono,monospace);letter-spacing:.1em}
-.forma-v3[data-theme="mustafar"] .kn-project-metrics button i {grid-column:1/-1;height:3px;background:linear-gradient(90deg,#a94628 0 22%,#38251b 22%);border-radius:3px}
+.forma-v3[data-theme="mustafar"] .kn-project-metrics button small {grid-column:1/-1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.5}
 .forma-v3[data-theme="mustafar"] .fh-life-field {display:grid;grid-template-columns:minmax(180px,.85fr) minmax(210px,1fr) minmax(220px,1fr);align-items:center;gap:clamp(16px,2.4vw,34px)}
 .forma-v3[data-theme="mustafar"] .fh-life-field-visual {position:relative;max-width:280px;width:100%;justify-self:center}
 .forma-v3[data-theme="mustafar"] .fh-life-field-visual svg {overflow:visible}
