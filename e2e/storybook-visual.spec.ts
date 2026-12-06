@@ -251,3 +251,17 @@ test('Deen and Physique workspaces render their new ledgers on desktop and mobil
  await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('physique-ledger-mobile.png'),fullPage:true})
 })
+
+
+test('reduced-motion preference disables workspace motion',async({page})=>{
+ await page.emulateMedia({reducedMotion:'reduce'})
+ await openStory(page,'forma-shell-workspace-navigation--drawer-navigation','dark-knight')
+ const sidebar=page.locator('.v3-sidebar')
+ const motion=await sidebar.evaluate((element:any)=>{
+  const style=getComputedStyle(element)
+  return {transitionDuration:style.transitionDuration,animationDuration:style.animationDuration,scrollBehavior:getComputedStyle(document.documentElement).scrollBehavior}
+ })
+ expect(motion.transitionDuration.split(',').every((value:string)=>parseFloat(value.trim())===0)).toBe(true)
+ expect(motion.animationDuration.split(',').every((value:string)=>parseFloat(value.trim())<=0.01)).toBe(true)
+ expect(motion.scrollBehavior).toBe('auto')
+})
