@@ -105,6 +105,11 @@ test('Project detail remains readable in dark and light themes on desktop and mo
  await noHorizontalOverflow(page)
  await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('project-detail-dark-desktop.png'),fullPage:true})
+ const projectPanel=page.locator('.forma-project-space')
+ await projectPanel.evaluate((element:any)=>{element.scrollTop=element.scrollHeight})
+ await expect(page.locator('.forma-project-resource-list')).toBeVisible()
+ await settleWorkspaceForScreenshot(page)
+ await page.screenshot({path:testInfo.outputPath('project-detail-dark-desktop-lower.png'),fullPage:true})
  await openStory(page,'forma-workspaces-project-detail--active-project','sandstone')
  await page.locator('.forma-project-space').waitFor()
  await expectWorkspaceWidth(page,1200)
@@ -120,6 +125,10 @@ test('Project detail remains readable in dark and light themes on desktop and mo
  await noHorizontalOverflow(page)
  await settleWorkspaceForScreenshot(page)
  await page.screenshot({path:testInfo.outputPath('project-detail-sandstone-mobile.png'),fullPage:true})
+ await page.locator('.forma-project-space').evaluate((element:any)=>{element.scrollTop=element.scrollHeight})
+ await expect(page.locator('.forma-project-resource-list')).toBeVisible()
+ await settleWorkspaceForScreenshot(page)
+ await page.screenshot({path:testInfo.outputPath('project-detail-sandstone-mobile-lower.png'),fullPage:true})
 })
 
 test('Primary navigation stays out of the canvas until requested',async({page},testInfo)=>{
