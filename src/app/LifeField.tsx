@@ -27,7 +27,8 @@ export default function LifeField() {
     const radius = 88 * ((ratings[pillar.key] ?? 0) / 10)
     return { x: 112 + Math.cos(angle) * radius, y: 112 + Math.sin(angle) * radius }
   }), [ratings])
-  const complete = pillars.every(p => ratings[p.key] !== null)
+  const assessed = pillars.filter(p => ratings[p.key] !== null).length
+  const complete = assessed === pillars.length
   const average = complete ? (pillars.reduce((sum, p) => sum + (ratings[p.key] || 0), 0) / 6).toFixed(1) : null
 
   return <section className="fh-life-field" aria-labelledby="fh-life-field-title">
@@ -36,16 +37,16 @@ export default function LifeField() {
       <h2 id="fh-life-field-title">The Life Field</h2>
       <p>A private self-assessment. Set each dimension honestly; this is a reflection tool, not a score of your worth.</p>
       <div className="fh-life-field-stat"><strong>{average ?? '—'}</strong><span>{complete ? 'MEAN SELF-RATING / 10' : 'ASSESS EACH DIMENSION'}</span></div>
-      <small className="fh-life-field-note">Your ratings stay in this browser. They are not measured activity or AI-generated conclusions.</small>
+      <small className="fh-life-field-note">Your ratings stay in this browser. They are reflection prompts, not measured activity or a judgement of your worth.</small>
     </div>
     <div className="fh-life-field-visual" aria-label={complete ? 'Six-dimension self-assessment radar chart' : 'Radar chart awaiting all six self-assessments'}>
       <svg viewBox="0 0 224 224" role="img" aria-hidden="true">
         {[.25,.5,.75,1].map(scale => <polygon key={scale} points={pillars.map((_,i) => { const a=Math.PI*2*i/6-Math.PI/2; return `${112+Math.cos(a)*88*scale},${112+Math.sin(a)*88*scale}` }).join(' ')} />)}
         {pillars.map((p,i) => { const a=Math.PI*2*i/6-Math.PI/2; return <line key={p.key} x1="112" y1="112" x2={112+Math.cos(a)*88} y2={112+Math.sin(a)*88} /> })}
-        {complete && <polygon className="fh-life-field-area" points={points.map(p=>`${p.x},${p.y}`).join(' ')} />}
-        {points.map((p,i) => <circle key={pillars[i].key} cx={p.x} cy={p.y} r="3.5" className={ratings[pillars[i].key] === null ? 'is-unrated' : 'is-rated'} />)}
+        {assessed > 0 && <polygon className="fh-life-field-area" points={points.map(p=>`${p.x},${p.y}`).join(' ')} />}
+        {points.map((p,i) => <g key={pillars[i].key}><circle cx={p.x} cy={p.y} r="7" className="fh-life-field-point-halo"/><circle cx={p.x} cy={p.y} r="3.5" className={ratings[pillars[i].key] === null ? 'is-unrated' : 'is-rated'} /></g>)}
       </svg>
-      <div className="fh-life-field-center"><b>{complete ? '6 / 6' : `${pillars.filter(p=>ratings[p.key] !== null).length} / 6`}</b><small>ASSESSED</small></div>
+      <div className="fh-life-field-center"><b>{complete ? '6 / 6' : `${assessed} / 6`}</b><small>ASSESSED</small></div>
     </div>
     <div className="fh-life-field-controls">
       {pillars.map(p => <label key={p.key} className="fh-life-rating">
