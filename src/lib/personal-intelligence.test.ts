@@ -126,6 +126,34 @@ describe('buildPersonalInsights',()=>{
   })
   expect(result.some(item=>item.id==='budget-pressure')).toBe(false)
  })
+
+ it('compares equal seven-day windows before calling a practice rhythm change',()=>{
+  const result=buildPersonalInsights({...base,
+   habits:[{id:'h',title:'Memorise',days:['2026-11-27','2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']}]
+  })
+  const rhythm=result.find(item=>item.id==='practice-rhythm-shift')
+  expect(rhythm?.title).toContain('becoming more frequent')
+  expect(rhythm?.evidence).toContain('5 from 2026-11-28 to 2026-12-04')
+  expect(rhythm?.evidence).toContain('1 from 2026-11-21 to 2026-11-27')
+ })
+ it('does not infer a practice trend from sparse records',()=>{
+  const result=buildPersonalInsights({...base,habits:[{id:'h',title:'Read',days:['2026-12-03']}]})
+  expect(result.some(item=>item.id==='practice-rhythm-shift')).toBe(false)
+ })
+
+ it('recognises themes repeated across separate saved reflections',()=>{
+  const result=buildPersonalInsights({...base,reflections:[
+   {id:'r1',period:'Month',start:'2026-10-01',end:'2026-10-31',wins:'Built discipline through daily practice',lessons:'Discipline needs structure',next:'Protect discipline',},
+   {id:'r2',period:'Month',start:'2026-11-01',end:'2026-11-30',wins:'Practised discipline again',lessons:'Discipline matters',next:'Build a better system'}
+  ]})
+  expect(result.find(item=>item.id==='recurring-reflection-themes')?.evidence).toContain('discipline (2 reviews)')
+ })
+ it('does not infer a lasting theme from a single reflection',()=>{
+  const result=buildPersonalInsights({...base,reflections:[
+   {id:'r1',period:'Month',start:'2026-11-01',end:'2026-11-30',wins:'Built discipline',lessons:'Need structure',next:'Protect time'}
+  ]})
+  expect(result.some(item=>item.id==='recurring-reflection-themes')).toBe(false)
+ })
  it('returns no invented recommendations when there is no evidence',()=>{
   expect(buildPersonalInsights(base)).toEqual([])
  })

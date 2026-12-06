@@ -54,6 +54,11 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <div><span>ACTIVE PROJECTS</span><b>{activeProjects.length.toString().padStart(2,'0')}</b></div>
    <button onClick={()=>onNavigate('Insights & Review')}>Today's completion <strong>{completion}%</strong><ArrowUpRight size={13}/></button>
   </section>
+  <section className="fh-force-entry" aria-label="The Force intelligence presence">
+   <div className="fh-force-orbit" aria-hidden="true"><span className="fh-force-ring fh-force-ring-one"/><span className="fh-force-ring fh-force-ring-two"/><span className="fh-force-core"><i/></span><span className="fh-force-spark fh-force-spark-one"/><span className="fh-force-spark fh-force-spark-two"/></div>
+   <div className="fh-force-copy"><span className="fh-eyebrow">THE FORCE / PERSONAL INTELLIGENCE</span><h2>Not another assistant.<br/><em>A presence within your system.</em></h2><p>Your memories, commitments and direction belong together. Open the Force to think, question, plan and act across FORMA.</p><div className="fh-force-capabilities"><span>REMEMBERS</span><i/><span>CONNECTS</span><i/><span>GUIDES</span></div></div>
+   <button type="button" className="fh-force-open" onClick={()=>onPresence?.()}><Sparkles size={15}/> Enter the Force <ArrowUpRight size={14}/></button>
+  </section>
   <nav className="fh-pillars" aria-label="Your six life pillars">
    <div className="fh-pillars-heading"><span className="fh-eyebrow">THE SIX PILLARS / YOUR LIFE IN FULL</span><p>Your priorities across six pillars.</p></div>
    <div className="fh-pillars-grid">{pillars.map(({number,name,line,page:target,Icon})=><button type="button" key={name} className="fh-pillar-tile" data-pillar={name.toLowerCase()} onClick={()=>onNavigate(target)} aria-label={`Open ${name}`}>

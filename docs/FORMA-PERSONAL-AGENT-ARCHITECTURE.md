@@ -90,7 +90,7 @@ Use a strict action allow-list and schema validation. The model never receives r
 
 ## Memory
 
-The durable memory source is the user's existing FORMA workspace. Conversation summaries may be stored in a dedicated per-user assistant-memory record only after a future storage design is reviewed. The agent must not silently turn every conversation into permanent memory. Users need controls to inspect, correct, and clear assistant-specific memory.
+The durable Force memory is stored under `forma.force.memory` inside the user's existing private `workspace_state.payload` snapshot and mirrored in the existing local workspace cache. This avoids a parallel personal-data database and requires no schema migration. Records retain category, source, source reference, confidence, importance, timestamps, tags and relationships. Corrections preserve the superseded record as history; deletion removes the selected record. The Force must not silently promote every conversational detail into permanent memory: only durable, relevant information should be proposed for retention, with provenance and a clear user control to inspect, correct or remove it.
 
 ## Provider routing
 

@@ -16,6 +16,11 @@ describe('focus timer helpers',()=>{
     expect(elapsedFocusMinutes(45,30*60)).toBe(15)
     expect(elapsedFocusMinutes(45,0)).toBe(45)
   })
+  it('counts only complete minutes when a session ends early',()=>{
+    expect(elapsedFocusMinutes(45,44*60+59)).toBe(0)
+    expect(elapsedFocusMinutes(45,44*60)).toBe(1)
+    expect(elapsedFocusMinutes(45,44*60-30)).toBe(1)
+  })
   it('never reports more than the planned duration',()=>{
     expect(elapsedFocusMinutes(25,-300)).toBe(25)
     expect(elapsedFocusMinutes(25,99999)).toBe(0)
@@ -34,6 +39,10 @@ describe('persistent focus timer recovery',()=>{
   })
   it('falls back to saved remaining time when a stored deadline is invalid',()=>{
     expect(remainingFocusSeconds(45,true,Number.NaN,0)).toBe(45)
+  })
+  it('ignores missing and infinite deadlines instead of expiring a session',()=>{
+    expect(remainingFocusSeconds(90,true,null,1000)).toBe(90)
+    expect(remainingFocusSeconds(90,true,Number.POSITIVE_INFINITY,1000)).toBe(90)
   })
   it('clamps malformed paused values to zero',()=>{
     expect(remainingFocusSeconds(-5,false,null,0)).toBe(0)

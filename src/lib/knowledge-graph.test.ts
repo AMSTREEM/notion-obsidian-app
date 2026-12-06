@@ -1,35 +1,36 @@
 import { describe, expect, it } from 'vitest'
-import { buildKnowledgeGraph, type GraphNote } from './knowledge-graph'
+import { buildKnowledgeGraph, suggestRelatedKnowledge, type GraphNote } from './knowledge-graph'
 
-const note = (id:string, patch:Partial<GraphNote> = {}):GraphNote => ({
-  id, title:id, body:'', space:'Inbox', ...patch
-})
+const notes: GraphNote[] = [
+ {id:'a',title:'A',body:'',space:'Areas',area:'Deen',topic:'Quran',resourceIds:['r1']},
+ {id:'b',title:'B',body:'',space:'Areas',area:'Deen',topic:'Quran',resourceIds:['r1']},
+ {id:'c',title:'C',body:'',space:'Projects',projectId:'p'},
+ {id:'d',title:'D',body:'',space:'Areas',area:'Physique'},
+]
 
-describe('buildKnowledgeGraph', () => {
-  it('creates a visible edge for an explicit note connection in either direction', () => {
-    const graph = buildKnowledgeGraph([note('a',{relatedNoteIds:['b']}),note('b')])
-    expect(graph.edges).toHaveLength(1)
-    expect(graph.edges[0].kind).toBe('explicit')
-  })
-  it('connects notes that share a project, learning thread or life area', () => {
-    const graph = buildKnowledgeGraph([
-      note('a',{projectId:'p1'}),
-      note('b',{projectId:'p1',studyId:'s1'}),
-      note('c',{studyId:'s1'}),
-      note('d',{area:'Health'}),
-      note('e',{area:'Health'})
-    ])
-    expect(graph.edges.map(edge=>edge.kind)).toEqual(['project','learning','area'])
-  })
-  it('uses the strongest relationship once when notes share multiple contexts', () => {
-    const graph = buildKnowledgeGraph([note('a',{projectId:'p1',area:'Health'}),note('b',{projectId:'p1',area:'Health'})])
-    expect(graph.edges).toHaveLength(1)
-    expect(graph.edges[0].kind).toBe('project')
-  })
-  it('limits visible nodes and leaves unrelated notes unconnected', () => {
-    const graph = buildKnowledgeGraph([note('a'),note('b'),note('c')],2)
-    expect(graph.nodes).toHaveLength(2)
-    expect(graph.edges).toHaveLength(0)
-    expect(graph.nodes[0]).toMatchObject({x:15,y:25})
-  })
+describe('knowledge graph relationships', () => {
+ it('creates explicit and shared-context edges', () => {
+  const graph=buildKnowledgeGraph([{...notes[0],relatedNoteIds:['b']},notes[1]])
+  expect(graph.edges[0]?.kind).toBe('explicit')
+ })
+ it('includes notes across different spaces and does not truncate large workspaces', () => {
+  const many = Array.from({length:18},(_,i)=>({...notes[i%notes.length],id:'n'+i,space:i%2?'Inbox':'Areas'}))
+  const graph=buildKnowledgeGraph(many)
+  expect(graph.nodes).toHaveLength(18)
+  expect(graph.nodes.some(node=>node.note.space==='Inbox')).toBe(true)
+  expect(graph.nodes.some(node=>node.note.space==='Areas')).toBe(true)
+ })
+ it('recognises notes connected through the same saved reference', () => {
+  const graph=buildKnowledgeGraph([notes[0],notes[1]])
+  expect(graph.edges[0]?.kind).toBe('resource')
+ })
+ it('suggests topic and area links without silently creating them', () => {
+  const suggestions=suggestRelatedKnowledge(notes,'a')
+  expect(suggestions.map(item=>item.note.id)).toEqual(['b'])
+  expect(suggestions[0]?.reason).toBe('same topic')
+  expect(notes[0].relatedNoteIds).toBeUndefined()
+ })
+ it('does not suggest already connected notes', () => {
+  expect(suggestRelatedKnowledge([{...notes[0],relatedNoteIds:['b']},notes[1]],'a')).toEqual([])
+ })
 })

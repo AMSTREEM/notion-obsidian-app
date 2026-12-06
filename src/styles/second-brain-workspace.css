@@ -86,3 +86,34 @@
 .sb-form-grid label:last-child{grid-column:span 1}
 .sb-form-grid select{min-width:0;width:100%}
 @media(max-width:560px){.sb-form-grid label:last-child{grid-column:1/-1}}
+
+
+/* Inbox clarification — turn capture into organised knowledge in one deliberate step. */
+.sb-process-card{display:grid;gap:8px;margin:14px 0;padding:12px;border:1px solid color-mix(in srgb,var(--theme-accent) 38%,var(--sb-line));background:color-mix(in srgb,var(--theme-accent) 5%,var(--sb-surface))}
+.sb-process-card>p{margin:0;color:var(--sb-muted);font-size:9px;line-height:1.6}
+.sb-process-card>label{display:grid;gap:5px;color:var(--sb-muted);font-size:8px;font-weight:750;letter-spacing:.08em}
+.sb-process-card>label select{width:100%;padding:8px;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-ink);font:10px inherit}
+.sb-process-card>button{display:flex;align-items:center;justify-content:center;gap:7px;padding:9px 10px;border:1px solid var(--theme-accent);background:var(--theme-accent);color:white;font-size:9px;font-weight:700}
+
+
+/* Evidence-led suggestions: these are prompts, never automatic links. */
+.sb-suggestions{margin-top:12px;padding-top:12px;border-top:1px solid var(--sb-line)}
+.sb-suggestion{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--sb-line)}
+.sb-suggestion-open{display:grid;gap:3px;flex:1;min-width:0;padding:0;border:0;background:none;text-align:left;color:var(--sb-ink)}
+.sb-suggestion-open span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:9px}
+.sb-suggestion-open small{font-size:8px;color:var(--sb-muted);text-transform:uppercase;letter-spacing:.06em}
+.sb-suggestion-link{display:grid;place-items:center;width:27px;height:27px;flex:none;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-accent)}
+.sb-suggestion-link:hover{border-color:var(--theme-accent);background:color-mix(in srgb,var(--theme-accent) 9%,var(--sb-surface))}
+
+
+/* References are first-class knowledge connections, not loose bookmarks. */
+.sb-note-reference{display:flex;align-items:center;gap:7px;padding:7px 2px;border-bottom:1px solid var(--sb-line);font-size:9px;color:var(--sb-ink)}
+.sb-note-reference span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sb-note-reference>svg{color:var(--theme-accent);flex:none}
+.sb-note-reference button{width:22px;height:22px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-soft);color:var(--sb-muted)}
+.sb-note-references select{width:100%;margin-top:8px;padding:8px;border:1px solid var(--sb-line);border-radius:5px;background:var(--sb-soft);color:var(--theme-ink);font-size:9px}
+.sb-graph-edge.resource{stroke:var(--theme-accent);stroke-dasharray:3 3;stroke-width:2;opacity:.75}
+
+.sb-graph-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 2px 12px}.sb-graph-heading>div{display:grid;gap:4px}.sb-graph-heading b{font-size:12px;letter-spacing:-.02em}.sb-graph-heading>span{font-size:9px;color:var(--sb-muted)}.sb-graph-legend i.resource{background:var(--theme-accent);outline:2px dotted var(--theme-accent);outline-offset:2px}.sb-graph-legend i.topic{background:var(--sb-muted);border-radius:1px}@media(max-width:700px){.sb-graph-heading{align-items:flex-start;flex-direction:column}}
+
+.sb-graph-heading{flex-wrap:wrap}.sb-graph-controls{display:flex;align-items:center;gap:5px;margin-left:auto}.sb-graph-controls button{min-width:27px;height:25px;padding:0 8px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-soft);color:var(--sb-ink);font-size:10px}.sb-graph-controls button:hover{border-color:var(--theme-accent);color:var(--theme-accent)}.sb-graph-canvas{cursor:grab;touch-action:none}.sb-graph-canvas:active{cursor:grabbing}.sb-graph-world{position:absolute;inset:0;transform-origin:center center;transition:transform .12s ease-out}.sb-graph-node.is-focused{background:var(--theme-accent);color:#fff;z-index:2;box-shadow:0 0 0 3px color-mix(in srgb,var(--theme-accent) 25%,transparent),0 0 22px color-mix(in srgb,var(--theme-accent) 35%,transparent)}.sb-graph-node.is-dim{opacity:.28}.sb-graph-edge.is-dim{opacity:.08}.sb-graph-edge.is-related{opacity:1;stroke-width:3}

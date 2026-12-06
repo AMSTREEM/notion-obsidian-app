@@ -10,8 +10,8 @@ type Props = Omit<PersonalIntelligenceInput,'today'> & {
 
 const icons = { attention:CircleAlert, deadline:Flag, momentum:Sparkles, direction:Target, learning:BookOpen, finance:Wallet }
 
-export default function PersonalIntelligence({today,tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,onNavigate,onOpenNote,onCreateTask}:Props) {
- const insights=buildPersonalInsights({today,tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets})
+export default function PersonalIntelligence({today,tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,reflections,onNavigate,onOpenNote,onCreateTask}:Props) {
+ const insights=buildPersonalInsights({today,tasks,assignments,projects,goals,habits,studySessions,courses,study,notes,skills,transactions,budgets,reflections})
  return <section className="forma-personal-intelligence" aria-label="Personal intelligence signals">
   <header className="fpi-heading">
    <div><span className="ref-eyebrow">FORMA INTELLIGENCE / LIVE SIGNALS</span><h2>What deserves your attention.</h2><p>Connections across your real work, learning, knowledge and personal goals. Every signal shows the records behind it.</p></div>
