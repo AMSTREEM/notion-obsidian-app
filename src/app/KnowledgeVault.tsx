@@ -3,7 +3,7 @@ import { Archive, BookOpen, Link2, Search, SplitSquareHorizontal } from 'lucide-
 import { buildKnowledgeGraph } from '../lib/knowledge-graph'
 
 type Level='Raw'|'Highlighted'|'Synthesized'|'Applied'
-type Note={id:string;title:string;body:string;space:string;updated:string;capturedAt?:string;area?:string;projectId?:string;topic?:string;relatedNoteIds?:string[];tags?:string[];sourceAttribution?:string;parentId?:string;executiveThesis?:string;keySignals?:string[];distillationLevel?:Level;archivedFromSpace?:string;archivedAt?:string}
+type Note={id:string;title:string;body:string;space:string;updated:string;capturedAt?:string;lastOpenedAt?:string;area?:string;projectId?:string;topic?:string;relatedNoteIds?:string[];tags?:string[];sourceAttribution?:string;parentId?:string;executiveThesis?:string;keySignals?:string[];distillationLevel?:Level;archivedFromSpace?:string;archivedAt?:string}
 type Resource={id:string;title:string;url:string;kind:string;note:string;saved:string;archived?:boolean}
 type Project={id:string;title:string;area?:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done';targetDate?:string}
 type Props={notes:Note[];resources:Resource[];projects:Project[];today:string;onUpdateNote:(id:string,patch:Partial<Note>)=>void;onUpdateProject:(id:string,patch:Partial<Project>)=>void;onConnect:(id:string,otherId:string)=>void;onOpenProject:(id:string)=>void;onArchiveResource:(id:string,archived:boolean)=>void}
