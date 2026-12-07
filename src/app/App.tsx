@@ -31,7 +31,7 @@ import { buildPersonalInsights } from '../lib/personal-intelligence'
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High'; repeat?:'None'|'Daily'|'Weekly'|'Monthly'; seriesId?:string; goalId?:string; projectId?:string }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean; milestones?:{id:string;title:string;done:boolean}[] }
 type Habit = { id:string; title:string; area:string; days:string[]; targetPerWeek?:number; goalId?:string }
-type Note = { id:string; title:string; body:string; space:string; updated:string; kind?:'Note'|'Highlight'; area?:string; projectId?:string; studyId?:string; topic?:string; bookId?:string; relatedNoteIds?:string[]; processed?:boolean; archivedFromSpace?:string; archivedAt?:string }
+type Note = { id:string; title:string; body:string; space:string; updated:string; kind?:'Note'|'Highlight'; area?:string; projectId?:string; studyId?:string; topic?:string; bookId?:string; relatedNoteIds?:string[]; processed?:boolean; capturedAt?:string; archivedFromSpace?:string; archivedAt?:string }
 type Resource = { id:string; title:string; url:string; kind:'Article'|'Book'|'Video'|'Course'|'Website'|'Bookmark'|'Other'; note:string; saved:string; archived?:boolean; archivedAt?:string }
 type Study = { id:string; title:string; course:string; next:string; status:'To learn'|'Learning'|'Practising'|'Completed' }
 type Course = { id:string; name:string; code:string; lecturer:string; credits:string; colour:string }
