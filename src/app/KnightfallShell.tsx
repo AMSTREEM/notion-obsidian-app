@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { Command } from 'cmdk'
-import { Activity, ArrowDownRight, ArrowUpRight, BookOpen, Check, ChevronDown, Command as CommandIcon, Compass, CreditCard, Flame, Goal, House, Layers3, Library, Plus, Search, Settings, Shield, Sparkles, Target, Wallet, X } from 'lucide-react'
+import { Check, Command as CommandIcon, House, Layers3, Library, Search, Settings, Target, Wallet, X } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, PolarAngleAxis, PolarGrid, Radar, RadarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { SECTORS, type SectorId, type TaskPriority, type NoteType, type TransactionType, type KnightfallWorkspace } from '../knightfall'
 import { createBlankWorkspace, exportWorkspace, loadWorkspace, resetWorkspace, saveWorkspace } from '../knightfall'
