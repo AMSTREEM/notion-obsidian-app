@@ -49,3 +49,4 @@ if(import.meta.env.PROD&&'serviceWorker' in navigator){window.addEventListener('
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><CloudApp /></React.StrictMode>,
 )
+import './styles/knightfall-authority.css'
