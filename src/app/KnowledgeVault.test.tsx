@@ -3,7 +3,6 @@ import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import KnowledgeVault from './KnowledgeVault'
 
-const noop=()=>{}
 const baseProps={
   notes:[{id:'n1',title:'Market thesis',body:'A differentiated market insight.',space:'Resources',updated:'2026-12-07',capturedAt:'2026-12-06',topic:'Strategy',relatedNoteIds:['n2'],executiveThesis:'Focus on durable customer value.',distillationLevel:'Synthesized' as const}],
   resources:[{id:'r1',title:'Industry report',url:'https://example.com/report',kind:'Article',note:'Reference source',saved:'2026-12-07'}],
