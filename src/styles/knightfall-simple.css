@@ -373,3 +373,11 @@ html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid but
 .ei-mix-donut:before{inset:7px}
 .ei-mix-donut span{font-size:11px}
 .ei-mix-label{display:block}
+
+.ei-waveform{height:34px;display:flex;align-items:center;justify-content:center;gap:3px;padding:5px 10px;border:1px solid var(--kn-line);background:var(--kn-raised);overflow:hidden}
+.ei-waveform i{display:block;width:3px;height:var(--wave-height,12px);border-radius:2px;background:#8aa6bd;animation:ei-wave 850ms ease-in-out infinite alternate}
+.ei-waveform i:nth-child(3n){--wave-height:22px;animation-delay:-180ms}
+.ei-waveform i:nth-child(4n){--wave-height:15px;animation-delay:-420ms}
+.ei-waveform i:nth-child(5n){--wave-height:26px;animation-delay:-610ms}
+.ei-waveform i:nth-child(7n){--wave-height:9px;animation-delay:-300ms}
+@keyframes ei-wave{from{transform:scaleY(.35);opacity:.55}to{transform:scaleY(1);opacity:1}}
