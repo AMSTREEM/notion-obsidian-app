@@ -21,11 +21,13 @@ const props:ComponentProps<typeof HomeDashboard>={
 describe('HomeDashboard reference composition',()=>{
  it('renders the daily desk and real record sections',()=>{
   const html=renderToStaticMarkup(createElement(HomeDashboard,props))
-  expect(html).toContain('THE 4C METHOD')
-  expect(html).toContain('Capture')
-  expect(html).toContain('Clarify')
-  expect(html).toContain('Connect')
-  expect(html).toContain('Create')
+  expect(html).toContain('Your life,')
+  expect(html).toContain('CORE WORKSPACES')
+  expect(html).toContain('Plan')
+  expect(html).toContain('Study')
+  expect(html).toContain('Knowledge')
+  expect(html).toContain('Grow')
+  expect(html).toContain('Quick capture')
   expect(html).toContain('priorities')
   expect(html).toContain('timetable')
   expect(html).toContain('Daily practices')
