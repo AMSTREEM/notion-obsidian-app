@@ -43,12 +43,13 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
    <div className="kf-home-actions"><button type="button" className="kf-primary-action" onClick={onCapture}><Plus size={15}/> Quick capture</button><button type="button" onClick={()=>onNavigate('Planner')}>Plan the week <ArrowUpRight size={14}/></button></div>
   </header>
 
-  <section className="kf-quick-cycle" aria-label="Capture clarify connect create">
-   <span className="kf-eyebrow">CONNECTED WORKSPACES</span>
-   <button onClick={onCapture}><b>01</b> Personal OS</button><i/>
-   <button onClick={()=>onNavigate('Second Brain')}><b>02</b> Plan</button><i/>
-   <button onClick={()=>onNavigate('Growth')}><b>03</b> Study</button><i/>
-   <button onClick={()=>onNavigate('Workroom')}><b>04</b> Knowledge</button>
+  <section className="kf-quick-cycle" aria-label="Core workspaces">
+   <span className="kf-eyebrow">CORE WORKSPACES</span>
+   <button onClick={()=>onNavigate('Planner')}><b>01</b> Plan</button><i/>
+   <button onClick={()=>onNavigate('Student')}><b>02</b> Study</button><i/>
+   <button onClick={()=>onNavigate('Second Brain')}><b>03</b> Knowledge</button><i/>
+   <button onClick={()=>onNavigate('Growth')}><b>04</b> Grow</button><i/>
+   <button onClick={onCapture}><b>＋</b> Capture</button>
   </section>
 
   <section className="kf-status-row" aria-label="Current status">
