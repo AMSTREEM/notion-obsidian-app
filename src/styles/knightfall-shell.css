@@ -100,3 +100,8 @@
 .kf-debrief-form .kf-stage-next{grid-column:1/-1}
 @media(max-width:850px){.kf-sector-hero{flex-direction:column}.kf-sector-chip-wrap{max-width:100%;justify-content:flex-start}.kf-account-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-debrief-form{grid-template-columns:1fr}}
 @media(max-width:620px){.kf-op-grid{grid-template-columns:1fr}.kf-debrief-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.kf-debrief-steps button span{font-size:7px}.kf-account-grid{grid-template-columns:1fr 1fr}.kf-op-heading{align-items:flex-start;flex-direction:column}.kf-debrief-head{align-items:flex-start;flex-direction:column}.kf-inline-form{display:grid;grid-template-columns:1fr}.kf-inline-add{display:grid;grid-template-columns:1fr}.kf-op-line{align-items:flex-start;flex-wrap:wrap}}
+
+/* Clear demo data control */
+.kf-rail-tools{justify-content:flex-start;gap:8px;flex-wrap:wrap}
+.kf-rail-tools .kf-clear-demo{flex:1 0 100%;text-align:left;padding:7px 8px;border:1px solid #512b34;color:#e38b92;background:#160d12;font-size:9px;letter-spacing:.04em}
+.kf-rail-tools .kf-clear-demo:hover{border-color:#dc626c;color:#fff;background:#211116}
