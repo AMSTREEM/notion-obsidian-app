@@ -31,7 +31,7 @@ import { buildPersonalInsights } from '../lib/personal-intelligence'
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High'; repeat?:'None'|'Daily'|'Weekly'|'Monthly'; seriesId?:string; goalId?:string; projectId?:string }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean; milestones?:{id:string;title:string;done:boolean}[] }
 type Habit = { id:string; title:string; area:string; days:string[]; targetPerWeek?:number; goalId?:string }
-type Note = { id:string; title:string; body:string; space:string; updated:string; kind?:'Note'|'Highlight'; area?:string; projectId?:string; studyId?:string; topic?:string; bookId?:string; relatedNoteIds?:string[]; processed?:boolean; capturedAt?:string; processedAt?:string; archivedFromSpace?:string; archivedAt?:string }
+type Note = { id:string; title:string; body:string; space:string; updated:string; kind?:'Note'|'Highlight'; area?:string; projectId?:string; studyId?:string; topic?:string; bookId?:string; relatedNoteIds?:string[]; processed?:boolean; capturedAt?:string; processedAt?:string; tags?:string[]; sourceAttribution?:string; parentId?:string; executiveThesis?:string; keySignals?:string[]; distillationLevel?:'Raw'|'Highlighted'|'Synthesized'|'Applied'; archivedFromSpace?:string; archivedAt?:string }
 type Resource = { id:string; title:string; url:string; kind:'Article'|'Book'|'Video'|'Course'|'Website'|'Bookmark'|'Other'; note:string; saved:string; archived?:boolean; archivedAt?:string }
 type Study = { id:string; title:string; course:string; next:string; status:'To learn'|'Learning'|'Practising'|'Completed' }
 type Course = { id:string; name:string; code:string; lecturer:string; credits:string; colour:string }
@@ -40,7 +40,7 @@ type StudySession = { id:string; courseId:string; date:string; start:string; end
 type CourseTarget = { courseId:string; hours:number }
 type PrepItem = { id:string; assessmentId:string; title:string; done:boolean }
 type Assignment = { id:string; title:string; course:string; kind:'Assignment'|'Exam'; dueDate:string; dueTime?:string; venue?:string; details?:string; weight?:string; marksEarned?:number; marksPossible?:number; priority:'Low'|'Normal'|'High'; status:'Upcoming'|'Completed'; taskId:string }
-type Project = { id:string; title:string; area?:string; context:string; next:string; status:'Planning'|'Active'|'Paused'|'Done'; goalId?:string; resourceIds?:string[]; milestones?:{id:string;title:string;done:boolean}[] }
+type Project = { id:string; title:string; area?:string; context:string; next:string; status:'Planning'|'Active'|'Paused'|'Done'; targetDate?:string; goalId?:string; resourceIds?:string[]; milestones?:{id:string;title:string;done:boolean}[] }
 type Transaction = { id:string; title:string; amount:number; kind:'Income'|'Expense'; date:string; category:string }
 type Review = { wins:string; lessons:string; next:string }
 type BadHabit = { id:string; title:string; trigger:string; replacement:string; loggedAt:string; note:string }
