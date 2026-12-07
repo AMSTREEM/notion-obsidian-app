@@ -7,6 +7,8 @@ type Project = { id: string; title: string; context: string; status: string }
 type Resource = { id: string; title: string; kind: string; note: string }
 type Goal = { id: string; title: string; area: string; done: boolean }
 type Study = { id: string; title: string; course: string; status: string }
+type Habit = { id: string; title: string; area: string; days: string[]; targetPerWeek?: number }
+type Skill = { id: string; title: string; stage: string; next: string }
 
 type PersonalRecord={id:string;title:string;detail:string;type:string}
 function readPersonalRecords():PersonalRecord[]{
@@ -34,6 +36,8 @@ type Props = {
   resources: Resource[]
   goals: Goal[]
   study: Study[]
+  habits: Habit[]
+  skills: Skill[]
   today: string
   onCreateTask: () => void
   onCreateNote: () => void
@@ -170,6 +174,22 @@ export default function CommandCentre(props: Props) {
             {props.goals.map(goal => (
               <Command.Item key={goal.id} value={'goal ' + goal.title + ' ' + goal.area} onSelect={() => run(() => props.onNavigate('Growth'))}>
                 <span className="forma-command-icon">◎</span><span><b>{goal.title}</b><small>{goal.area} · {goal.done ? 'Reached' : 'In progress'}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.habits.length > 0 && <Command.Group heading="Habits & practices">
+            {props.habits.map(habit => (
+              <Command.Item key={habit.id} value={'habit practice routine ' + habit.title + ' ' + habit.area} onSelect={() => run(() => props.onNavigate('Growth'))}>
+                <span className="forma-command-icon">◌</span><span><b>{habit.title}</b><small>{habit.area} · {habit.days.length} recorded check-ins{habit.targetPerWeek ? ' · target ' + habit.targetPerWeek + '/week' : ''}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.skills.length > 0 && <Command.Group heading="Skills & capabilities">
+            {props.skills.map(skill => (
+              <Command.Item key={skill.id} value={'skill capability learning ' + skill.title + ' ' + skill.stage + ' ' + skill.next} onSelect={() => run(() => props.onNavigate('Growth'))}>
+                <span className="forma-command-icon">◇</span><span><b>{skill.title}</b><small>{skill.stage} · {skill.next || 'Next step not defined'}</small></span>
               </Command.Item>
             ))}
           </Command.Group>}
