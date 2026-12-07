@@ -33,7 +33,7 @@ export default function RetrievalOutputStudio({notes,resources,projects,study,to
   return searchIndex.map(({note,title,hay,courseLabel})=>{let score=0
    for(const t of terms)if(hay.includes(t))score+=title.includes(t)?7:note.executiveThesis?.toLowerCase().includes(t)?5:(note.tags||[]).some(x=>x.toLowerCase().includes(t))?4:1
    if((note.relatedNoteIds||[]).some(id=>{const linked=noteById.get(id);return linked&&terms.some(t=>(linked.title+' '+(linked.executiveThesis||'')).toLowerCase().includes(t))}))score+=2
-   return {note,score,snippet:excerpt([note.executiveThesis||'',(note.keySignals||[]).join('\n'),note.body].filter(Boolean).join('\n\n'),query)}
+   return {note,score,courseLabel,snippet:excerpt([note.executiveThesis||'',(note.keySignals||[]).join('\n'),note.body].filter(Boolean).join('\n\n'),query)}
   }).filter(x=>(!query.trim()||x.score>0)&&(para==='Archive'?x.note.space==='Archive':x.note.space!=='Archive'&&(para==='All'||x.note.space===para))&&(depth==='All'||(x.note.distillationLevel||'Raw')===depth)&&(tag==='All'||[...(x.note.tags||[]),x.note.topic,x.note.area].includes(tag))&&(projectSearch==='All'||x.note.projectId===projectSearch)&&(courseSearch==='All'||x.note.studyId===courseSearch||x.note.courseCode===courseSearch)&&(range==='all'||new Date((x.note.capturedAt||x.note.updated||today).slice(0,10)+'T12:00:00').getTime()>=cutoff)).sort((a,b)=>b.score-a.score||b.note.updated.localeCompare(a.note.updated)).slice(0,50)
  },[searchIndex,noteById,query,para,depth,range,tag,projectSearch,courseSearch,today])
  const resourceMatches=resources.filter(r=>!r.archived&&[r.title,r.kind,r.note,r.url].join(' ').toLowerCase().includes(query.toLowerCase())).slice(0,query.trim()?20:6)
