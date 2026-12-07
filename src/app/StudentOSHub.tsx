@@ -12,12 +12,12 @@ type Props={accountEmail:string;today:string;courses:Course[];assignments:Assign
 const uid=()=>crypto.randomUUID(),shift=(s:string,n:number)=>{const d=new Date(s+'T12:00:00');d.setDate(d.getDate()+n);return d.toISOString().slice(0,10)}
 const load=(k:string):Card[]=>{try{return JSON.parse(localStorage.getItem(k)||'[]')}catch{return []}}
 export default function StudentOSHub(p:Props){
- const key='knightfall.studentos.recall.v1.'+p.accountEmail.trim().toLowerCase()
- const [cards,setCards]=useState<Card[]>(()=>load(key)),[tab,setTab]=useState<'Overview'|'Courses'|'Notes'|'Recall'>('Overview'),[courseId,setCourseId]=useState(''),[filter,setFilter]=useState('Due Today'),[index,setIndex]=useState(0),[revealed,setRevealed]=useState(false),[target,setTarget]=useState('85'),[sessionStats,setSessionStats]=useState({tested:0,accurate:0}),[noteSort,setNoteSort]=useState('Topic')
+ const key='knightfall.studentos.recall.v1',legacyKey=key+'.'+p.accountEmail.trim().toLowerCase()
+ const [cards,setCards]=useState<Card[]>(()=>{const current=localStorage.getItem(key);if(current!==null)return load(key);const legacy=load(legacyKey);if(legacy.length)localStorage.setItem(key,JSON.stringify(legacy));return legacy}),[tab,setTab]=useState<'Overview'|'Courses'|'Notes'|'Recall'>('Overview'),[courseId,setCourseId]=useState(''),[filter,setFilter]=useState('Due Today'),[index,setIndex]=useState(0),[revealed,setRevealed]=useState(false),[target,setTarget]=useState('85'),[sessionStats,setSessionStats]=useState({tested:0,accurate:0}),[noteSort,setNoteSort]=useState('Topic')
  const [courseDraft,setCourseDraft]=useState({name:'',code:'',lecturer:'',credits:'',colour:'#d45b32'})
  const [assessment,setAssessment]=useState({title:'',kind:'Assignment' as Assignment['kind'],dueDate:p.today,weight:'',max:'100',score:''})
  const [note,setNote]=useState({courseCode:'',title:'',week:'',question:'',answer:'',thesis:'',source:''})
- useEffect(()=>{localStorage.setItem(key,JSON.stringify(cards))},[cards,key])
+ useEffect(()=>{localStorage.setItem(key,JSON.stringify(cards));window.dispatchEvent(new Event('forma:local-change'))},[cards,key])
  useEffect(()=>{setCards(load(key));setIndex(0)},[key])
  const course=p.courses.find(c=>c.id===courseId),code=course?.code||''
  const forCourse=(c:string)=>cards.filter(x=>x.courseCode===c)
