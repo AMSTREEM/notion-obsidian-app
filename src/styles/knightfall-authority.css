@@ -1,0 +1,303 @@
+/* KNIGHTFALL / VADER — authoritative application shell.
+   Owns global shell geometry and shared surfaces. Workspace modules retain their
+   own component styling. Keep this import last in main.tsx. */
+:root {
+  color-scheme: dark;
+  --kf-void: #050505;
+  --kf-sidebar: #08090b;
+  --kf-panel: #0d0f12;
+  --kf-panel-raised: #121519;
+  --kf-line: #24282e;
+  --kf-line-strong: #343a42;
+  --kf-ink: #f0f2f4;
+  --kf-muted: #929aa4;
+  --kf-dim: #626b76;
+  --kf-accent: #b62b36;
+  --kf-accent-hot: #e0444f;
+  --kf-accent-wash: rgba(182,43,54,.13);
+  --kf-radius: 5px;
+  --kf-gutter: clamp(18px, 2.8vw, 44px);
+}
+html, body, #root {
+  min-height: 100%;
+  background: var(--kf-void);
+  color: var(--kf-ink);
+}
+html body .forma-v3 {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip !important;
+  background: var(--kf-void) !important;
+  color: var(--kf-ink) !important;
+  font-family: 'DM Sans', Inter, ui-sans-serif, system-ui, sans-serif !important;
+  font-variant-numeric: tabular-nums;
+}
+html body .forma-v3,
+html body .forma-v3 * { box-sizing: border-box; }
+html body .forma-v3 > .v3-main {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  background: var(--kf-void) !important;
+}
+html body .forma-v3 .v3-content {
+  display: block !important;
+  width: min(100%, 1720px) !important;
+  max-width: 1720px !important;
+  min-width: 0 !important;
+  margin: 0 auto !important;
+  padding: clamp(20px, 2.5vw, 40px) var(--kf-gutter) 76px !important;
+  overflow: visible !important;
+  background: transparent !important;
+}
+/* Navigation is a drawer; the workspace canvas always receives full width. */
+html body .forma-v3 .v3-sidebar {
+  position: fixed !important;
+  inset: 0 auto 0 0 !important;
+  z-index: 91 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: min(292px, calc(100vw - 48px)) !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 24px 15px calc(20px + env(safe-area-inset-bottom)) !important;
+  overflow: auto !important;
+  background: var(--kf-sidebar) !important;
+  border: 0 !important;
+  border-right: 1px solid var(--kf-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transform: translateX(-105%) !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: transform .2s ease, visibility .2s ease !important;
+}
+html body .forma-v3.sidebar-open .v3-sidebar {
+  transform: translateX(0) !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  box-shadow: 20px 0 60px rgba(0,0,0,.62) !important;
+}
+html body .forma-v3 .v3-sidebar-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 90 !important;
+  display: block !important;
+  background: rgba(0,0,0,.76) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity .2s ease, visibility .2s ease !important;
+}
+html body .forma-v3.sidebar-open .v3-sidebar-backdrop {
+  opacity: 1 !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+}
+html body .forma-v3 .v3-brand {
+  min-width: 0 !important;
+  padding: 6px 10px 22px !important;
+  color: var(--kf-ink) !important;
+  text-shadow: none !important;
+}
+html body .forma-v3 .v3-brand-word {
+  color: var(--kf-ink) !important;
+  font-family: Manrope, 'DM Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 800 !important;
+  letter-spacing: .2em !important;
+}
+html body .forma-v3 .v3-brand-motto,
+html body .forma-v3 .v3-brand-subline { color: var(--kf-muted) !important; }
+html body .forma-v3 .v3-navigation {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 3px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  overflow: visible !important;
+}
+html body .forma-v3 .v3-side-label {
+  padding: 17px 10px 7px !important;
+  color: var(--kf-dim) !important;
+  font: 500 9px/1.4 'DM Mono', monospace !important;
+  letter-spacing: .14em !important;
+}
+html body .forma-v3 .v3-nav {
+  display: flex !important;
+  align-items: center !important;
+  gap: 11px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 39px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 9px 11px !important;
+  overflow-wrap: anywhere !important;
+  border: 1px solid transparent !important;
+  border-radius: 4px !important;
+  background: transparent !important;
+  color: #a7afb8 !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  text-align: left !important;
+  box-shadow: none !important;
+  transform: none !important;
+  transition: color .14s ease, background .14s ease, border-color .14s ease !important;
+}
+html body .forma-v3 .v3-nav:hover {
+  background: #111418 !important;
+  color: var(--kf-ink) !important;
+}
+html body .forma-v3 .v3-nav.active {
+  border-color: rgba(224,68,79,.18) !important;
+  background: linear-gradient(90deg, rgba(182,43,54,.17), rgba(182,43,54,.035)) !important;
+  color: #fff !important;
+  box-shadow: inset 2px 0 var(--kf-accent-hot) !important;
+}
+html body .forma-v3 .v3-nav > span {
+  display: inline-flex;
+  flex: 0 0 17px;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+html body .forma-v3 .v3-sidebar-bottom {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  margin-top: auto !important;
+  padding: 16px 8px 4px !important;
+  border-top: 1px solid var(--kf-line) !important;
+}
+html body .forma-v3 .v3-user-copy { min-width: 0; overflow: hidden; }
+html body .forma-v3 .v3-user-copy small { overflow-wrap: anywhere; color: var(--kf-muted); }
+/* Persistent top bar: compact, calm, and allowed to wrap on narrow screens. */
+html body .forma-v3 .v3-topbar {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 45 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-wrap: wrap !important;
+  gap: 9px 16px !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 60px !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 9px var(--kf-gutter) !important;
+  border: 0 !important;
+  border-bottom: 1px solid var(--kf-line) !important;
+  border-radius: 0 !important;
+  background: rgba(5,5,5,.94) !important;
+  box-shadow: none !important;
+  backdrop-filter: blur(16px);
+}
+html body .forma-v3 .v3-topbar-leading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+html body .forma-v3 .v3-breadcrumb {
+  min-width: 0;
+  color: #c2c8cf;
+  font-size: 12px;
+}
+html body .forma-v3 .v3-breadcrumb-root {
+  color: var(--kf-muted);
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: .12em;
+}
+html body .forma-v3 .v3-top-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex: 1 1 440px !important;
+  flex-wrap: wrap !important;
+  gap: 6px !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  overflow: visible !important;
+}
+html body .forma-v3 .v3-top-actions button,
+html body .forma-v3 .v3-sidebar-toggle {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  min-width: 36px !important;
+  min-height: 35px !important;
+  padding: 7px 10px !important;
+  border: 1px solid var(--kf-line) !important;
+  border-radius: 4px !important;
+  background: #0b0d10 !important;
+  color: #c8cdd3 !important;
+  box-shadow: none !important;
+  font-size: 11px !important;
+  white-space: nowrap !important;
+  transition: background .14s ease, border-color .14s ease, color .14s ease !important;
+}
+html body .forma-v3 .v3-top-actions button:hover,
+html body .forma-v3 .v3-sidebar-toggle:hover {
+  border-color: #4a3034 !important;
+  background: #151013 !important;
+  color: #fff !important;
+}
+html body .forma-v3 .v3-sync {
+  color: var(--kf-muted) !important;
+  font: 9px 'DM Mono', monospace !important;
+  letter-spacing: .08em;
+}
+html body .forma-v3 :is(button, input, textarea, select):focus-visible {
+  outline: 2px solid rgba(224,68,79,.78) !important;
+  outline-offset: 2px !important;
+}
+html body .forma-v3 :is(.v3-content, .v3-main, .v3-topbar, .v3-top-actions, .v3-navigation) > * {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  html body .forma-v3 .v3-topbar { align-items: flex-start !important; }
+  html body .forma-v3 .v3-topbar-leading { flex: 1 1 100%; }
+  html body .forma-v3 .v3-top-actions {
+    justify-content: flex-start !important;
+    flex: 1 1 100% !important;
+  }
+  html body .forma-v3 .v3-content {
+    padding: 18px 15px 56px !important;
+  }
+}
+@media (max-width: 420px) {
+  html body .forma-v3 .v3-top-actions button {
+    min-height: 33px !important;
+    padding: 6px 8px !important;
+    font-size: 10px !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body .forma-v3 *,
+  html body .forma-v3 *::before,
+  html body .forma-v3 *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
