@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useState } from 'react'
+import type { FormEvent } from 'react'
 import '../styles/lifeos.css'
 import { Activity, ArrowRight, Check, ChevronRight, Circle, LockKeyhole, Plus, ShieldCheck, Target, Users, Wallet, X } from 'lucide-react'
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar, BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
@@ -63,7 +64,7 @@ export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSes
  const discretionary=monthly.filter(x=>x.kind==='Discretionary').reduce((n,x)=>n+x.amount,0)
  const savingsRate=inflow?Math.round((inflow-fixed-reinvest-discretionary)/inflow*100):0
  const followups=privateData.contacts.filter(c=>{const d=new Date(c.lastContact+'T12:00:00');d.setDate(d.getDate()+c.cadence);return d.toISOString().slice(0,10)<=today})
- const addObjective=(event:React.FormEvent)=>{event.preventDefault();if(!objectiveTitle.trim())return;savePrivate({...privateData,objectives:[...privateData.objectives,{id:uid(),title:objectiveTitle.trim(),quarter:Math.floor(new Date(today+'T12:00:00').getMonth()/3)+1+' / '+new Date(today+'T12:00:00').getFullYear(),pillar:objectivePillar}]});setObjectiveTitle('')}
+ const addObjective=(event:FormEvent)=>{event.preventDefault();if(!objectiveTitle.trim())return;savePrivate({...privateData,objectives:[...privateData.objectives,{id:uid(),title:objectiveTitle.trim(),quarter:Math.floor(new Date(today+'T12:00:00').getMonth()/3)+1+' / '+new Date(today+'T12:00:00').getFullYear(),pillar:objectivePillar}]});setObjectiveTitle('')}
  const addContact=(event:React.FormEvent)=>{event.preventDefault();if(!contactDraft.name.trim())return;savePrivate({...privateData,contacts:[...privateData.contacts,{id:uid(),...contactDraft,cadence:Number(contactDraft.cadence)}]});setContactDraft({name:'',role:'',domain:'',lastContact:today,cadence:'30',brief:'',noteId:''})}
  const addDecision=(event:React.FormEvent)=>{event.preventDefault();if(!decisionDraft.title.trim())return;savePrivate({...privateData,decisions:[{id:uid(),...decisionDraft,createdAt:today},...privateData.decisions]});setDecisionDraft({title:'',hypothesis:'',assumptions:'',reviewDate:shift(today,90)})}
  const addLedger=(event:React.FormEvent)=>{event.preventDefault();if(!ledgerDraft.label.trim()||!Number(ledgerDraft.amount))return;savePrivate({...privateData,ledger:[{id:uid(),...ledgerDraft,amount:Number(ledgerDraft.amount)},...privateData.ledger]});setLedgerDraft({label:'',amount:'',kind:'Income',date:today})}
