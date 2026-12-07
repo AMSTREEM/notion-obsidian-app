@@ -357,3 +357,9 @@ html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid but
 .ei-queue{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media(max-width:1100px){.ei-queue{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.ei-queue{grid-template-columns:1fr}}
+
+.ei-route-form{display:flex;flex-direction:column;gap:7px;padding:10px;border:1px solid var(--kn-line);background:var(--kn-bg);border-radius:3px}
+.ei-route-form label{display:flex;flex-direction:column;gap:5px;color:var(--kn-muted);font-size:9px;letter-spacing:.08em}
+.ei-route-form input,.ei-route-form select{width:100%;background:var(--kn-surface);color:var(--kn-ink);border:1px solid var(--kn-line);padding:8px;border-radius:3px;font:inherit;font-size:11px}
+.ei-route-form button{justify-content:center;background:var(--kn-ink);color:var(--kn-bg)}
+.ei-route>label input{width:100%;background:var(--kn-bg);color:var(--kn-ink);border:1px solid var(--kn-line);padding:8px;border-radius:3px;font:inherit;font-size:11px}
