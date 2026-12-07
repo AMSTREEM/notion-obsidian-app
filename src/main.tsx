@@ -40,6 +40,7 @@ import './styles/forma-fallen-temple.css'
 import './styles/knightfall-foundation.css'
 import './styles/knightfall-refinement.css'
 import './styles/knightfall-simple.css'
+import './styles/knightfall-executive.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 

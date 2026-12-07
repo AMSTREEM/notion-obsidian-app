@@ -1,0 +1,53 @@
+/* Founder OS executive visual layer: flat graphite surfaces, hairline rules, semantic color only. */
+:root{
+  --kn-bg:#0b1017;--kn-surface:#111923;--kn-raised:#172230;
+  --kn-line:#263342;--kn-line-soft:#1c2936;--kn-ink:#e7edf3;
+  --kn-muted:#94a2b1;--kn-accent:#8da8c2;--kn-accent-soft:rgba(141,168,194,.12);
+}
+html,body,#root{background:var(--kn-bg);color:var(--kn-ink)}
+.forma-v3{
+  --theme-bg:#0b1017!important;--theme-surface:#111923!important;--theme-soft:#172230!important;
+  --theme-ink:#e7edf3!important;--theme-muted:#94a2b1!important;--theme-line:#263342!important;
+  --theme-accent:#8da8c2!important;--force-void:#0b1017;--force-deep:#0e151e;
+  --force-panel:#111923;--force-panel-2:#172230;--force-ink:#e7edf3;
+  --force-muted:#94a2b1;--force-dim:#718194;--force-line:#263342;
+  --force-red:#a0aebb;--force-red-hot:#b8c7d5;--force-red-dark:#718194;
+  background:#0b1017!important;color:#e7edf3!important;
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.forma-v3 .v3-main,.forma-v3 .v3-content{background:#0b1017!important}
+.forma-v3 .v3-topbar{background:rgba(11,16,23,.96)!important;border-bottom:1px solid #263342!important;box-shadow:none!important;backdrop-filter:blur(12px)}
+.forma-v3 .v3-sidebar{background:#0e151e!important;border-right:1px solid #263342!important;box-shadow:none!important}
+.forma-v3 .v3-brand{color:#e7edf3!important;text-shadow:none!important;letter-spacing:.08em}
+.forma-v3 .v3-brand:after{color:#718194!important;text-shadow:none!important}
+.forma-v3 .v3-nav{border-radius:2px!important;transition:background .12s ease,color .12s ease!important}
+.forma-v3 .v3-nav:hover{background:#172230!important;transform:none!important}
+.forma-v3 .v3-nav.active{background:#172230!important;box-shadow:inset 2px 0 #8da8c2!important;color:#f3f6f9!important}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.kv-shell,.ei-shell,.ros-shell,.studentos-hub,.soh-panel,.fh-welcome,.fh-pillar-tile){
+  background:#111923!important;border:1px solid #263342!important;border-radius:3px!important;
+  box-shadow:none!important;backdrop-filter:none!important;
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log):hover{
+  transform:none!important;box-shadow:none!important;border-color:#3a4b5e!important;
+}
+.forma-v3 .fh-welcome{min-height:0!important;background:#111923!important;border-color:#263342!important;overflow:hidden}
+.forma-v3 .fh-welcome:before,.forma-v3 .fh-welcome:after,
+.forma-v3 .fh-pillar-tile:before,.forma-v3 .fh-pillar-tile:after{display:none!important;animation:none!important}
+.forma-v3 .fh-welcome h1 em,.forma-v3 .pillar-hero h1 em,.forma-v3 .fh-eyebrow{color:#aebdcb!important}
+.forma-v3 .fh-pillar-tile{background:#111923!important;border-color:#263342!important}
+.forma-v3 :is(button,input,textarea,select){border-radius:2px!important;box-shadow:none!important}
+.forma-v3 :is(input,textarea,select){background:#0d141d!important;border-color:#2a3948!important;color:#e7edf3!important}
+.forma-v3 :is(button:hover,input:focus,textarea:focus,select:focus){border-color:#718ba4!important;box-shadow:none!important}
+.forma-v3 :is(.fh-metric strong,.fh-stat b,.ei-metrics strong,.kv-heading-meta b,.soh-kpis b,.ros-result-count,.ref-metric-value,.tabular-nums,time,.v3-nav kbd){
+  font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"tnum" 1,"lnum" 1;
+}
+.forma-v3 :is(.ei-metrics article,.kv-telemetry article,.soh-panel,.ros-retrieval,.ros-studio,.ros-output-library){
+  border-radius:2px!important;box-shadow:none!important;
+}
+.forma-v3 :is(.ei-route>button,.ei-route-form button,.soh-tabs button,.kv-controls button){
+  border-radius:2px!important;
+}
+@media(prefers-reduced-motion:reduce){
+ .forma-v3 *{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
