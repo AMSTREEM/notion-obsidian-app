@@ -9,6 +9,7 @@ const supabaseUrl = import.meta.env.VITE_SUPABASE_URL
 const supabaseKey = import.meta.env.VITE_SUPABASE_ANON_KEY
 const supabase = supabaseUrl && supabaseKey ? createClient(supabaseUrl, supabaseKey) : null
 const STORAGE_KEYS = [
+  'knightfall.workspace.v1',
   'forma.profile','forma.tasks','forma.projects','forma.goals','forma.habits','forma.notes','forma.v2.entries','forma.v2.notes','forma.v2.review','forma.v2.learning','forma.v2.projects',
   'forma.pages','forma.databases','forma.student','forma.money.entries','forma.money.budget',
   'forma.v3.tasks','forma.v3.goals','forma.v3.habits','forma.v3.notes','forma.v3.resources','forma.v3.study','forma.v3.courses','forma.v3.classes','forma.v3.study-sessions','forma.v3.course-targets','forma.v3.exam-prep','forma.v3.semester','forma.v3.assignments','forma.v3.projects','forma.v3.money','forma.v3.review','forma.v3.review-records',
@@ -19,7 +20,7 @@ const STORAGE_KEYS = [
 // These records were introduced after the first cloud-sync version. Preserve existing
 // browser copies once when upgrading an older cloud snapshot that has no matching key.
 const LEGACY_LOCAL_KEYS = [
-  'forma.v3.review-records','forma.v3.deen',
+  'knightfall.workspace.v1','forma.v3.review-records','forma.v3.deen',
   'forma.money.entries','forma.money.budget','forma.work.clients','forma.work.deliverables',
   'forma.v3.bad-habits','forma.v3.challenges','forma.v3.skills','forma.v3.focus-sessions','forma.v3.focus-timer','forma.v3.budgets','forma.v3.reference-systems','forma.v3.travel-cycles','forma.v3.brain-views',
   'forma.work.content','forma.knowledge.sources','forma.appearance.preset','forma.appearance.dark','forma.appearance.density','forma.force.memory',
@@ -70,6 +71,8 @@ export default function CloudApp() {
   const [mode, setMode] = useState<'signin'|'signup'>('signin')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
+  const [, setSyncState] = useState<'saved'|'saving'|'offline'|'error'|'conflict'>('saved')
+  const [, setHasConflict] = useState(false)
   const cloudVersion = useRef<number | null>(null)
   const conflictRef = useRef(false)
   const syncInFlight = useRef(false)
