@@ -1,10 +1,10 @@
 import { useEffect,useState } from 'react'
-import { BookOpen,Check,ChevronRight,GraduationCap,Plus,RotateCcw } from 'lucide-react'
+import { BookOpen,Check,GraduationCap,Plus,RotateCcw } from 'lucide-react'
 import { Bar,BarChart,CartesianGrid,Line,LineChart,ResponsiveContainer,Tooltip,XAxis,YAxis } from 'recharts'
 import '../styles/student-os-hub.css'
 type Course={id:string;name:string;code:string;lecturer:string;credits:string;colour:string}
 type Assignment={id:string;title:string;course:string;kind:'Assignment'|'Exam';dueDate:string;weight?:string;marksEarned?:number;marksPossible?:number;priority:'Low'|'Normal'|'High';status:'Upcoming'|'Completed';taskId:string}
-type Note={id:string;title:string;body:string;space:string;updated:string;area?:string;courseCode?:string;week?:string;mastery?:'Unmastered'|'Developing'|'Mastered';nextReviewAt?:string;tags?:string[];executiveThesis?:string}
+type Note={id:string;title:string;body:string;space:string;updated:string;area?:string;courseCode?:string;week?:string;mastery?:'Unmastered'|'Developing'|'Mastered';nextReviewAt?:string;lastReviewedAt?:string;tags?:string[];executiveThesis?:string}
 type Focus={id:string;date:string;durationMinutes:number}
 type Task={id:string;title:string;date:string;done:boolean;area:string}
 type Card={id:string;courseCode:string;topic:string;question:string;answer:string;noteId?:string;mastery:'Unmastered'|'Developing'|'Mastered';nextReviewAt:string;lastReviewedAt?:string;interval:number}
