@@ -491,3 +491,10 @@ html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid but
 .kv-project-list>div input,.kv-project-list>div select{grid-column:1;width:100%;min-width:0;background:var(--kn-bg);border:1px solid var(--kn-line);color:var(--kn-ink);padding:5px;font-size:8px}
 .kv-project-list>div input{grid-row:3}.kv-project-list>div select{grid-row:4}
 .kv-project-list>div .kv-archive-project{grid-column:2;grid-row:1/5;align-self:center}
+
+
+.kv-resource-card{display:flex;flex-direction:column;gap:6px;padding:11px;margin-top:7px;border:1px solid var(--kn-line);background:var(--kn-surface);min-width:0}
+.kv-resource-card>span{font:8px ui-monospace,monospace;letter-spacing:.1em;color:var(--kn-muted)}
+.kv-resource-card>b{font-size:11px}.kv-resource-card p{margin:0;font-size:10px;color:var(--kn-muted);line-height:1.5}
+.kv-resource-card a{font-size:9px;color:var(--kn-muted);overflow-wrap:anywhere}
+.kv-resource-card button{align-self:flex-start;display:flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--kn-line);color:var(--kn-ink);padding:6px 9px;font-size:9px}
