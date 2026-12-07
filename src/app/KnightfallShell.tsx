@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { SECTORS, type SectorId, type TaskPriority, type NoteType, type TransactionType, type KnightfallWorkspace } from '../knightfall'
-import { exportWorkspace, loadWorkspace, resetWorkspace, saveWorkspace } from '../knightfall'
+import { createBlankWorkspace, exportWorkspace, loadWorkspace, resetWorkspace, saveWorkspace } from '../knightfall'
 import '../styles/knightfall-shell.css'
 import CommandBridge from '../components/knightfall/CommandBridge'
 import FocusChamber from '../components/knightfall/FocusChamber'
@@ -41,12 +41,13 @@ export default function KnightfallShell({onSignOut}:{onSignOut:()=>void}) {
  const createGoal=()=>{if(!goalTitle.trim())return;setWorkspace(w=>({...w,goals:[{id:uid(),title:goalTitle.trim(),sectorId:task.sectorId,progress:0,targetDate:today(),why:''},...w.goals]}));setGoalTitle('');setCapture(null);setToast('GOAL CREATED')}
  const exportData=()=>{const blob=new Blob([exportWorkspace(workspace)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='knightfall-workspace.json';a.click();URL.revokeObjectURL(url);setToast('WORKSPACE EXPORTED')}
  const reset=()=>{if(!window.confirm('Reset Knightfall to its demonstration workspace? This replaces this browser’s Knightfall data.'))return;setWorkspace(resetWorkspace());setToast('DEMO WORKSPACE RESTORED')}
+ const clearDemoData=()=>{if(!window.confirm('Clear all Knightfall records and start with an empty workspace? This cannot be undone. The blank workspace will sync to your account.'))return;setWorkspace(createBlankWorkspace());setToast('WORKSPACE CLEARED — READY FOR YOUR DATA')}
  const navButton=(item:string,count?:number,sectorId?:SectorId)=><button key={item} className={'kf-nav-item'+(view===item&&sector===sectorId?' active':'')} onClick={()=>navigate(item,sectorId)}><span>{item}</span>{count!==undefined&&<b className="kf-number">{count}</b>}</button>
  const sectorLabel=(id:SectorId)=>SECTORS.find(s=>s.id===id)?.name||id
  return <div className="knightfall-root kf-shell">
   <aside className={'kf-rail'+(drawer?' open':'')}>
    <div className="kf-brand"><div><b>KNIGHTFALL <i>// OS</i></b><span><em/> SYSTEM ONLINE</span></div><button className="kf-mobile-close" onClick={()=>setDrawer(false)} aria-label="Close navigation">×</button></div>
-   <div className="kf-rail-tools"><button onClick={exportData}>EXPORT JSON ↗</button><button onClick={reset}>RESET</button></div>
+   <div className="kf-rail-tools"><button onClick={exportData}>EXPORT JSON ↗</button><button onClick={reset}>RESET DEMO</button><button className="kf-clear-demo" onClick={clearDemoData}>CLEAR DEMO DATA · START BLANK</button></div>
    <div className="kf-quick-grid">{quick.map(([label,kind])=><button key={label} onClick={()=>kind==='CHAMBER'?navigate('Focus Chamber'):kind==='BOOK'?(setNote(v=>({...v,type:'BOOK'})),openCapture('INTEL')):openCapture(kind as CaptureKind)}>{label}</button>)}</div>
    {groups.map(group=><section className="kf-nav-group" key={group.title}><h3>{group.title}</h3>{group.items.map(item=>navButton(item,item==='Intel Inbox'?inboxCount:undefined))}</section>)}
    <section className="kf-nav-group"><h3>LIFE SECTORS</h3>{SECTORS.map((s,i)=><button key={s.id} className={'kf-nav-item kf-sector-link'+(sector===s.id?' active':'')} onClick={()=>navigate(s.name,s.id)}><span><small>{String(i+1).padStart(2,'0')}</small>{s.name}</span><b className="kf-number">{sectorCounts[s.id].tasks+sectorCounts[s.id].projects}</b></button>)}</section>
