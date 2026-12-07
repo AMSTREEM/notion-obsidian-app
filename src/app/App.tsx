@@ -110,9 +110,13 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
   }
  },[])
  useEffect(()=>{
-  window.scrollTo({top:0,behavior:'smooth'})
+  // Any route change closes the navigation drawer, including navigation from
+  // dashboard cards, command search, and cross-workspace links.
+  setSidebarOpen(false)
+  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  window.scrollTo({top:0,behavior:reduceMotion?'auto':'smooth'})
   if(window.matchMedia('(max-width: 700px)').matches){
-   document.querySelector<HTMLElement>('.v3-nav.active')?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'})
+   document.querySelector<HTMLElement>('.v3-nav.active')?.scrollIntoView({behavior:reduceMotion?'auto':'smooth',block:'nearest',inline:'center'})
   }
  },[page])
  useEffect(()=>{
