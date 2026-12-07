@@ -24,16 +24,16 @@ export default function KnowledgeVault({notes,resources,projects,today,onUpdateN
  const orphanIds=new Set(graph.nodes.filter(node=>!graph.edges.some(e=>e.from.note.id===node.note.id||e.to.note.id===node.note.id)).map(node=>node.note.id))
  const visible=filtered.filter(n=>!orphansOnly||orphanIds.has(n.id))
  const distribution=spaces.map(s=>({name:s,count:active.filter(n=>n.space===s).length+(s==='Resources'?activeResources.length:s==='Archive'?archivedResources.length:0)}))
- const total=Math.max(1,active.length)
+ const total=Math.max(1,distribution.reduce((sum,item)=>sum+item.count,0))
  const stages=levels.map((level,i)=>({level,count:active.filter(n=>levels.indexOf(n.distillationLevel||'Raw')===i).length}))
- const days=Array.from({length:30},(_,i)=>{const d=new Date(Date.now()-(29-i)*86400000),key=stamp(d);return {key,created:notes.filter(n=>(n.capturedAt||n.updated||'').slice(0,10)===key).length,refined:notes.filter(n=>n.updated?.slice(0,10)===key&&(n.relatedNoteIds||[]).length>0).length}})
+ const days=Array.from({length:30},(_,i)=>{const d=new Date(Date.now()-(29-i)*86400000),key=stamp(d);return {key,created:notes.filter(n=>(n.capturedAt||n.updated||'').slice(0,10)===key).length,refined:notes.filter(n=>n.updated?.slice(0,10)===key&&(n.capturedAt?n.capturedAt.slice(0,10)!==key:true)).length}})
  const dayMax=Math.max(1,...days.flatMap(d=>[d.created,d.refined]))
  const clusters=Object.entries(active.flatMap(tagsOf).reduce<Record<string,number>>((acc,t)=>{const k=t.trim();if(k)acc[k]=(acc[k]||0)+1;return acc},{})).sort((a,b)=>b[1]-a[1]).slice(0,8)
  const clusterLinks=Object.fromEntries(clusters.map(([name])=>[name,active.filter(n=>tagsOf(n).includes(name)&&(n.relatedNoteIds||[]).length>0).length]))
  const linkMatches=selected&&linkSearch!==''?active.filter(n=>n.id!==selected.id&&n.title.toLowerCase().includes(linkSearch.trim().toLowerCase())).slice(0,6):[]
  const patch=(p:Partial<Note>)=>{if(selected)onUpdateNote(selected.id,{...p,updated:today})}
  const writeLink=(other:Note)=>{if(!selected)return;onConnect(selected.id,other.id);patch({body:selected.body.replace(/\[\[[^\]]*$/,'[['+other.title+']]')});setLinkSearch('')}
- const archiveProject=(project:Project)=>{onUpdateProject(project.id,{status:'Done'});notes.filter(n=>n.projectId===project.id).forEach(n=>onUpdateNote(n.id,{space:'Archive',archivedFromSpace:n.space,archivedAt:today,updated:today}))}
+ const archiveProject=(project:Project)=>{onUpdateProject(project.id,{status:'Done'});notes.filter(n=>n.projectId===project.id||n.parentId===project.id).forEach(n=>onUpdateNote(n.id,{space:'Archive',archivedFromSpace:n.space,archivedAt:today,updated:today}))}
  const graphNodes=graph.nodes.filter(n=>!orphansOnly||orphanIds.has(n.note.id))
  return <section className="kv-shell">
   <header className="kv-heading"><div><span>SECOND BRAIN / EXECUTIVE KNOWLEDGE SYSTEM</span><h2>Knowledge Vault</h2><p>Institutional memory, progressively distilled and connected to execution.</p></div><div className="kv-heading-meta"><b>{active.length.toString().padStart(2,'0')}</b><small>KNOWLEDGE ASSETS</small></div></header>
