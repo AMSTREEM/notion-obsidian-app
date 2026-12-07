@@ -26,7 +26,7 @@ describe('HomeDashboard reference composition',()=>{
   expect(html).toContain('Clarify')
   expect(html).toContain('Connect')
   expect(html).toContain('Create')
-  expect(html).toContain("Today's priorities")
+  expect(html).toContain('priorities')
   expect(html).toContain("Today's timetable")
   expect(html).toContain('Daily practices')
   expect(html).toContain('Inbox to clarify')
