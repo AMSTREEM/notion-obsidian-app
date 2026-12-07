@@ -1,4 +1,4 @@
-import {useMemo,useState} from 'react'
+import {useState} from 'react'
 import {SECTORS,habitStreak,monthlyHabitCompletion,type KnightfallWorkspace,type SectorId,type TaskPriority,type ProjectStatus} from '../../knightfall'
 type Props={view:string;workspace:KnightfallWorkspace;setWorkspace:React.Dispatch<React.SetStateAction<KnightfallWorkspace>>;sector?:SectorId|null}
 const uid=()=>crypto.randomUUID()
@@ -7,7 +7,6 @@ const today=()=>dateKey(new Date())
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return dateKey(d)}
 const sectorName=(id:SectorId)=>SECTORS.find(s=>s.id===id)?.name||id
 const priorityOrder:TaskPriority[]=['CRITICAL','HIGH','MEDIUM']
-const blankDate=today()
 function SectorSelect({value,onChange}:{value:SectorId;onChange:(v:SectorId)=>void}){return <select value={value} onChange={e=>onChange(e.target.value as SectorId)}>{SECTORS.map(s=><option key={s.id} value={s.id}>{s.name}</option>)}</select>}
 function HabitMatrix({workspace,setWorkspace}:{workspace:KnightfallWorkspace;setWorkspace:Props['setWorkspace']}) {
  const [month,setMonth]=useState(()=>new Date(new Date().getFullYear(),new Date().getMonth(),1)),[title,setTitle]=useState(''),[sector,setSector]=useState<SectorId>(SECTORS[0].id)
