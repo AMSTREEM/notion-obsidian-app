@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import type { PersonalInsight } from '../lib/personal-intelligence'
 import { motion } from 'motion/react'
-import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles, BookOpen, Dumbbell, Brain, BriefcaseBusiness, Wallet, ShieldCheck } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, Check, Circle, Inbox, Plus, Sparkles, BookOpen, Brain, ShieldCheck } from 'lucide-react'
 
 type Task = { id:string; title:string; area:string; date:string; done:boolean; priority:'Low'|'Normal'|'High' }
 type Goal = { id:string; title:string; area:string; target:string; done:boolean }
