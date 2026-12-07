@@ -75,3 +75,11 @@
  .kf-sanctum .kf-active-energy{display:none}
  .kf-sanctum .kf-panel{padding:20px}
 }
+
+.kf-sanctum .kf-command-grid,.kf-sanctum .kf-chart-grid{gap:24px}
+.kf-sanctum .kf-content{max-width:1600px}
+.kf-sanctum .kf-panel{padding:28px}
+.kf-sanctum .kf-section-head{margin-bottom:20px}
+.kf-sanctum .kf-project-board,.kf-sanctum .kf-op-grid,.kf-sanctum .kf-goal-grid{gap:20px}
+.kf-sanctum .kf-page-head p{font-size:13px;line-height:1.6}
+@media(max-width:680px){.kf-sanctum .kf-panel{padding:20px}.kf-sanctum .kf-command-grid,.kf-sanctum .kf-chart-grid{gap:14px}}
