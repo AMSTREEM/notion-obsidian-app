@@ -301,3 +301,45 @@ html body .forma-v3 :is(.v3-content, .v3-main, .v3-topbar, .v3-top-actions, .v3-
     animation-iteration-count: 1 !important;
   }
 }
+
+/* Phase 03 — Personal OS dashboard surfaces share the Vader shell tokens. */
+html body .forma-v3 .kf-home-header { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-home-header h1 { color:var(--kf-ink)!important; font-family:Manrope,'DM Sans',sans-serif!important; font-weight:750!important; letter-spacing:-.065em!important; }
+html body .forma-v3 .kf-home-header h1 em { color:var(--kf-accent-hot)!important; }
+html body .forma-v3 .kf-home-header p,
+html body .forma-v3 .kf-life-areas>header>span { color:var(--kf-muted)!important; }
+html body .forma-v3 .kf-quick-cycle { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-quick-cycle button { color:#d2d6db!important; }
+html body .forma-v3 .kf-quick-cycle button b { color:var(--kf-accent-hot)!important; }
+html body .forma-v3 .kf-quick-cycle>i { background:var(--kf-line-strong)!important; }
+html body .forma-v3 .kf-status-row,
+html body .forma-v3 .kf-panel,
+html body .forma-v3 .kf-area-grid button { background:var(--kf-panel)!important; border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-status-row>div { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-status-row span,
+html body .forma-v3 .kf-panel p,
+html body .forma-v3 .kf-panel small { color:var(--kf-muted)!important; }
+html body .forma-v3 .kf-status-row b,
+html body .forma-v3 .kf-panel h2,
+html body .forma-v3 .kf-panel b,
+html body .forma-v3 .kf-life-areas h2 { color:var(--kf-ink)!important; }
+html body .forma-v3 .kf-panel>header { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-panel>header>button,
+html body .forma-v3 .kf-text-action,
+html body .forma-v3 .kf-home-footer button { color:var(--kf-accent-hot)!important; }
+html body .forma-v3 .kf-task,
+html body .forma-v3 .kf-timeline-row,
+html body .forma-v3 .kf-project,
+html body .forma-v3 .kf-note,
+html body .forma-v3 .kf-habit { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-task>button,
+html body .forma-v3 .kf-habit>span { color:var(--kf-muted)!important; }
+html body .forma-v3 .kf-task.is-done,
+html body .forma-v3 .kf-habit.is-done { opacity:.68; }
+html body .forma-v3 .kf-area-grid { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-area-grid button { border-color:var(--kf-line)!important; }
+html body .forma-v3 .kf-area-grid button>svg:first-of-type { color:var(--kf-accent-hot)!important; }
+html body .forma-v3 .kf-area-grid button:hover { background:var(--kf-panel-raised)!important; }
+html body .forma-v3 .kf-home-footer { border-color:var(--kf-line)!important; color:var(--kf-muted)!important; }
+html body .forma-v3 .kf-week-strip button.is-today { background:var(--kf-accent-wash)!important; }
+html body .forma-v3 .kf-home-actions .kf-primary-action { border-color:var(--kf-accent)!important; background:var(--kf-accent)!important; color:#fff!important; }
