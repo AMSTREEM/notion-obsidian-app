@@ -363,3 +363,13 @@ html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid but
 .ei-route-form input,.ei-route-form select{width:100%;background:var(--kn-surface);color:var(--kn-ink);border:1px solid var(--kn-line);padding:8px;border-radius:3px;font:inherit;font-size:11px}
 .ei-route-form button{justify-content:center;background:var(--kn-ink);color:var(--kn-bg)}
 .ei-route>label input{width:100%;background:var(--kn-bg);color:var(--kn-ink);border:1px solid var(--kn-line);padding:8px;border-radius:3px;font:inherit;font-size:11px}
+
+.ei-equilibrium{display:flex;align-items:center;gap:10px;margin-top:8px}
+.ei-ring,.ei-mix-donut{width:48px;height:48px;flex:0 0 48px;border-radius:50%;display:grid;place-items:center;position:relative}
+.ei-ring:before,.ei-mix-donut:before{content:"";position:absolute;inset:5px;border-radius:50%;background:var(--kn-surface)}
+.ei-ring span,.ei-mix-donut span{position:relative;font:10px ui-monospace,monospace;color:var(--kn-ink)}
+.ei-equilibrium small{max-width:105px;font-size:9px;line-height:1.4;color:var(--kn-muted)}
+.ei-mix-donut{margin:9px 0 4px;width:58px;height:58px}
+.ei-mix-donut:before{inset:7px}
+.ei-mix-donut span{font-size:11px}
+.ei-mix-label{display:block}
