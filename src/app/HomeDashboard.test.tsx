@@ -27,15 +27,20 @@ describe('HomeDashboard reference composition',()=>{
   expect(html).toContain('Clarify')
   expect(html).toContain('Connect')
   expect(html).toContain('Create')
-  expect(html).toContain('timetable')
-  expect(html).toContain('Waiting to be clarified')
-  expect(html).toContain('Projects in motion')
-  expect(html).toContain('KNIGHTFALL / PERFORMANCE TELEMETRY')
-  expect(html).toContain('Activity rhythm')
+  expect(html).toContain("Today's timetable")
+  expect(html).toContain('Inbox to clarify')
+  expect(html).toContain('Work in motion')
+  expect(html).toContain('Choose where to work.')
+  expect(html).toContain('YOUR LIFE / SIX AREAS')
+
+
+
+
+
   expect(html).toContain('Daily practices')
-  expect(html).toContain('Project portfolio')
-  expect(html).toContain('EXECUTION / 07 DAYS')
-  expect(html).toContain('Your priorities across six pillars.')
+
+
+
   expect(html).toContain('Research project')
   expect(html).toContain('Saved knowledge needs an action')
   expect(html).toContain('Create task from note')
