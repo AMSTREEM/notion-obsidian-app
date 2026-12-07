@@ -22,6 +22,7 @@ export function loadWorkspace(): KnightfallWorkspace {
 export function saveWorkspace(workspace: KnightfallWorkspace): void {
   if (!isBrowser) return
   window.localStorage.setItem(KNIGHTFALL_STORAGE_KEY, JSON.stringify(workspace))
+  window.dispatchEvent(new Event('forma:local-change'))
 }
 export function resetWorkspace(): KnightfallWorkspace {
   const fresh = createWorkspace()
