@@ -38,7 +38,8 @@ export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSes
  const [decisionDraft,setDecisionDraft]=useState({title:'',hypothesis:'',assumptions:'',reviewDate:shift(today,90)})
  const [ledgerDraft,setLedgerDraft]=useState({label:'',amount:'',kind:'Income' as LedgerItem['kind'],date:today})
  const [reviewStep,setReviewStep]=useState(0)
- const daily=privateData.daily.find(item=>item.date===today)||blankDaily(today)
+ const previousDaily=privateData.daily.find(item=>item.date===shift(today,-1))
+ const daily=privateData.daily.find(item=>item.date===today)||{...blankDaily(today),tomorrowPriority:previousDaily?.tomorrowPriority||''}
  const savePrivate=(next:PrivateData)=>{setPrivateData(next);if(unlocked)void encryptPrivate(next,pin)}
  useEffect(()=>{setHasVault(Boolean(localStorage.getItem(storageKey)))},[])
  const unlock=async()=>{if(pin.length<6){setPinError('Use at least 6 characters for your vault PIN.');return}setBusy(true);setPinError('');try{if(hasVault){const value=await decryptPrivate(pin);setPrivateData(value)}else{if(pin!==confirmPin){setPinError('The PIN entries do not match.');setBusy(false);return}const value=emptyPrivate();setPrivateData(value);await encryptPrivate(value,pin);setHasVault(true)}setUnlocked(true)}catch{setPinError('Could not unlock this local vault. Check the PIN and try again.')}finally{setBusy(false)}}
@@ -46,7 +47,7 @@ export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSes
  const updateDaily=(patch:Partial<DailyLog>)=>{const next={...daily,...patch};savePrivate({...privateData,daily:[...privateData.daily.filter(x=>x.date!==today),next]})}
  const overdue=tasks.filter(t=>!t.done&&t.date<today)
  const queue=tasks.filter(t=>!t.done&&(t.date===today||t.priority==='High')).sort((a,b)=>Number(b.priority==='High')-Number(a.priority==='High')||a.date.localeCompare(b.date))
- const nonNegotiable=queue.find(t=>t.id===daily.tomorrowPriority)||queue[0]
+ const nonNegotiable=queue.find(t=>t.id===daily.tomorrowPriority)||queue.find(t=>['Venture','Academics'].includes(t.pillar||mapArea(t.area)))||queue[0]
  const weekStart=shift(today,-((new Date(today+'T12:00:00').getDay()+6)%7))
  const weekDates=Array.from({length:7},(_,i)=>shift(weekStart,i))
  const weekTasks=tasks.filter(t=>weekDates.includes(t.date))
@@ -87,7 +88,7 @@ export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSes
     <section className="lifeos-habit-matrix"><div><b>CORE PRACTICES</b><small>{habits.filter(h=>h.days.includes(today)).length}/{habits.length} checked today</small></div>{habits.slice(0,6).map(h=><button type="button" key={h.id} aria-pressed={h.days.includes(today)} onClick={()=>onToggleHabit(h.id)}><span>{h.days.includes(today)?<Check size={12}/>:<Circle size={12}/>}</span>{h.title}</button>)}{!habits.length&&<p>No habits configured yet. Add them in Character.</p>}</section>
     <div className="lifeos-toggles"><button type="button" aria-pressed={daily.training} onClick={()=>updateDaily({training:!daily.training})}><span>{daily.training?<Check size={13}/>:<Circle size={13}/>}</span>Physical training</button><button type="button" aria-pressed={daily.zeroDistraction} onClick={()=>updateDaily({zeroDistraction:!daily.zeroDistraction})}><span>{daily.zeroDistraction?<Check size={13}/>:<Circle size={13}/>}</span>Zero-distraction block</button></div>
     <label>COGNITIVE ENERGY · {daily.energy}/10<input type="range" min="1" max="10" value={daily.energy} onChange={e=>updateDaily({energy:Number(e.target.value)})}/></label>
-    <details className="lifeos-evening"><summary>EVENING EXECUTIVE AUDIT</summary><label>KEY LESSON LEARNED<textarea value={daily.lesson} onChange={e=>updateDaily({lesson:e.target.value})}/></label><label>DECISION QUALITY<textarea value={daily.decisionQuality} onChange={e=>updateDaily({decisionQuality:e.target.value})}/></label><label>TOMORROW'S #1 PRIORITY<input value={daily.tomorrowPriority} onChange={e=>updateDaily({tomorrowPriority:e.target.value})} placeholder="Task title or ID"/></label></details>
+    <details className="lifeos-evening"><summary>EVENING EXECUTIVE AUDIT</summary><label>KEY LESSON LEARNED<textarea value={daily.lesson} onChange={e=>updateDaily({lesson:e.target.value})}/></label><label>DECISION QUALITY<textarea value={daily.decisionQuality} onChange={e=>updateDaily({decisionQuality:e.target.value})}/></label><label>TOMORROW'S #1 PRIORITY<select value={daily.tomorrowPriority} onChange={e=>updateDaily({tomorrowPriority:e.target.value})}><option value="">Choose an open task</option>{tasks.filter(t=>!t.done).map(t=><option key={t.id} value={t.id}>{t.title}</option>)}</select></label></details>
    </aside></div>
   </>}
   {view==='Overview'&&<><section className="lifeos-section-intro"><div><span>EXECUTIVE TELEMETRY / SIX-PILLAR BALANCE</span><h2>See the whole system.</h2><p>Scores are self-assessments, not diagnoses or objective measures of personal worth.</p></div></section>
