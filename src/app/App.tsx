@@ -225,7 +225,7 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
  const workloadScheduledHours=studentWorkload.reduce((n,x)=>n+x.hours,0)
  const workloadAssessmentCount=studentWorkload.reduce((n,x)=>n+x.dueCount,0)
 
- // FORMA is organised around the six pillars of the user's ideal life, supported by shared utilities.
+ // Knightfall presents one connected operating system through five focused workspaces.
  // Internal page keys stay stable so existing records, links and saved navigation remain compatible.
  const primaryNav=[['Personal OS','Home',Target],['Life Planner','Planner',CalendarDays],['Student OS','Student',Brain],['Second Brain','Second Brain',LibraryBig],['Growth OS','Growth',ShieldCheck],['Today','LifeOS',House],['Focus Room','Focus Room',Timer],['Review','Insights & Review',ChartNoAxesCombined],['Deen','Deen',BookOpen],['Physique','Physique',Dumbbell],['Agency','Workroom',BriefcaseBusiness],['Wealth','Finance',Wallet]] as const
  const renderNavItem=([label,target,Icon]:typeof primaryNav[number])=><button key={target} type="button" aria-current={page===target?'page':undefined} className={'v3-nav '+(page===target?'active':'')} onClick={()=>{setPage(target);setSidebarOpen(false)}}><span aria-hidden="true"><Icon size={16} strokeWidth={1.7}/></span>{label}</button>
