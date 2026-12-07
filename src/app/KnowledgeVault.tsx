@@ -4,7 +4,8 @@ import { buildKnowledgeGraph } from '../lib/knowledge-graph'
 
 type Level='Raw'|'Highlighted'|'Synthesized'|'Applied'
 type Note={id:string;title:string;body:string;space:string;updated:string;capturedAt?:string;area?:string;projectId?:string;topic?:string;relatedNoteIds?:string[];tags?:string[];sourceAttribution?:string;parentId?:string;executiveThesis?:string;keySignals?:string[];distillationLevel?:Level;archivedFromSpace?:string;archivedAt?:string}
-type Resource={id:string;title:string;url:string;kind:string;note:string;saved:string;archived?:boolean}\ntype Project={id:string;title:string;area?:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done';targetDate?:string}
+type Resource={id:string;title:string;url:string;kind:string;note:string;saved:string;archived?:boolean}
+type Project={id:string;title:string;area?:string;context:string;next:string;status:'Planning'|'Active'|'Paused'|'Done';targetDate?:string}
 type Props={notes:Note[];resources:Resource[];projects:Project[];today:string;onUpdateNote:(id:string,patch:Partial<Note>)=>void;onUpdateProject:(id:string,patch:Partial<Project>)=>void;onConnect:(id:string,otherId:string)=>void;onOpenProject:(id:string)=>void;onArchiveResource:(id:string,archived:boolean)=>void}
 const spaces=['Projects','Areas','Resources','Archive']
 const levels:Level[]=['Raw','Highlighted','Synthesized','Applied']
@@ -13,7 +14,8 @@ const dayLabel=(s:string)=>s?new Date(s+'T12:00:00').toLocaleDateString(undefine
 const tagsOf=(n:Note)=>[...(n.tags||[]),...(n.topic?[n.topic]:[]),...(n.area?[n.area]:[])].filter(Boolean)
 export default function KnowledgeVault({notes,resources,projects,today,onUpdateNote,onUpdateProject,onConnect,onOpenProject,onArchiveResource}:Props){
  const [container,setContainer]=useState('All'),[view,setView]=useState<'List'|'Grid'|'Graph'>('List'),[query,setQuery]=useState(''),[selectedId,setSelectedId]=useState(''),[compareId,setCompareId]=useState(''),[orphansOnly,setOrphansOnly]=useState(false),[linkSearch,setLinkSearch]=useState('')
- const active=notes.filter(n=>spaces.includes(n.space))\n const activeResources=resources.filter(r=>!r.archived),archivedResources=resources.filter(r=>r.archived)
+ const active=notes.filter(n=>spaces.includes(n.space))
+ const activeResources=resources.filter(r=>!r.archived),archivedResources=resources.filter(r=>r.archived)
  const graph=useMemo(()=>buildKnowledgeGraph(active.map(n=>({...n,space:n.space}))),[active])
  const backlinks=(id:string)=>notes.filter(n=>(n.relatedNoteIds||[]).includes(id))
  const linked=(id:string)=>notes.filter(n=>(notes.find(x=>x.id===id)?.relatedNoteIds||[]).includes(n.id))
@@ -26,7 +28,8 @@ export default function KnowledgeVault({notes,resources,projects,today,onUpdateN
  const stages=levels.map((level,i)=>({level,count:active.filter(n=>levels.indexOf(n.distillationLevel||'Raw')===i).length}))
  const days=Array.from({length:30},(_,i)=>{const d=new Date(Date.now()-(29-i)*86400000),key=stamp(d);return {key,created:notes.filter(n=>(n.capturedAt||n.updated||'').slice(0,10)===key).length,refined:notes.filter(n=>n.updated?.slice(0,10)===key&&(n.relatedNoteIds||[]).length>0).length}})
  const dayMax=Math.max(1,...days.flatMap(d=>[d.created,d.refined]))
- const clusters=Object.entries(active.flatMap(tagsOf).reduce<Record<string,number>>((acc,t)=>{const k=t.trim();if(k)acc[k]=(acc[k]||0)+1;return acc},{})).sort((a,b)=>b[1]-a[1]).slice(0,8)\n const clusterLinks=Object.fromEntries(clusters.map(([name])=>[name,active.filter(n=>tagsOf(n).includes(name)&&(n.relatedNoteIds||[]).length>0).length]))
+ const clusters=Object.entries(active.flatMap(tagsOf).reduce<Record<string,number>>((acc,t)=>{const k=t.trim();if(k)acc[k]=(acc[k]||0)+1;return acc},{})).sort((a,b)=>b[1]-a[1]).slice(0,8)
+ const clusterLinks=Object.fromEntries(clusters.map(([name])=>[name,active.filter(n=>tagsOf(n).includes(name)&&(n.relatedNoteIds||[]).length>0).length]))
  const linkMatches=selected&&linkSearch!==''?active.filter(n=>n.id!==selected.id&&n.title.toLowerCase().includes(linkSearch.trim().toLowerCase())).slice(0,6):[]
  const patch=(p:Partial<Note>)=>{if(selected)onUpdateNote(selected.id,{...p,updated:today})}
  const writeLink=(other:Note)=>{if(!selected)return;onConnect(selected.id,other.id);patch({body:selected.body.replace(/\[\[[^\]]*$/,'[['+other.title+']]')});setLinkSearch('')}
