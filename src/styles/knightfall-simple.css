@@ -479,3 +479,7 @@ html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid but
 .ei-classification button{padding:6px 10px;background:transparent;border:1px solid var(--kn-line);color:var(--kn-muted);font-size:9px}
 .ei-classification button.active{background:var(--kn-bg);color:var(--kn-ink);border-color:#8aa6bd}
 .ei-route .ei-purge{justify-content:center;color:#d17a76;border:1px solid rgba(209,122,118,.35);background:transparent}
+
+
+.kv-node.dim{opacity:.18;filter:saturate(.35)}.kv-node.related{opacity:1;box-shadow:0 0 0 2px rgba(138,166,189,.2)}
+.kv-graph line.is-dim{stroke-opacity:.08}.kv-graph line.is-active{stroke-opacity:.95;stroke-width:2}
