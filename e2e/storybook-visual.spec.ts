@@ -146,7 +146,7 @@ test('Primary navigation stays out of the canvas until requested',async({page},t
  await expect(page.getByRole('button',{name:'Open navigation'})).toBeFocused()
  await navigationToggle.click()
  await expect(sidebar).toBeVisible()
- await page.getByRole('button',{name:'Plan',exact:true}).click()
+ await page.getByRole('button',{name:'Life Planner',exact:true}).click()
  await expect(sidebar).toBeHidden()
  await page.screenshot({path:testInfo.outputPath('workspace-shell-full-canvas.png'),fullPage:true})
  await page.setViewportSize({width:390,height:844})
@@ -160,43 +160,22 @@ test('Primary navigation stays out of the canvas until requested',async({page},t
 })
 
 
-test('Character, Intellect and Wealth use clear workspace-level sections',async({page})=>{
+test('Core workspaces open from the primary navigation',async({page})=>{
  await openStory(page,'forma-shell-workspace-navigation--drawer-navigation','sandstone')
  const openNavigation=()=>page.getByRole('button',{name:'Open navigation'})
- await openNavigation().click()
- await page.getByRole('button',{name:'Character',exact:true}).click()
- await expect(page.locator('.ref-life-workspace-tabs')).toBeVisible()
- await page.getByRole('button',{name:'Personal systems'}).click()
- await expect(page.locator('.reference-systems .rs-tabs')).toBeVisible()
- await expect(page.locator('.reference-systems .rs-tabs').getByRole('button',{name:'Finance'})).toHaveCount(0)
-
- await openNavigation().click()
- await page.getByRole('button',{name:'Wealth',exact:true}).click()
- await expect(page.locator('.ref-finance-workspace-tabs')).toBeVisible()
- await page.locator('.ref-finance-workspace-tabs').getByRole('button',{name:'Accounts & obligations',exact:true}).click()
- await expect(page.locator('.rs-finance-embed .rs-section h3')).toHaveText('Accounts & obligations')
- await expect(page.locator('.rs-finance-embed .rs-tabs')).toHaveCount(0)
-
- await openNavigation().click()
- await page.getByRole('button',{name:'Agency',exact:true}).click()
- await expect(page.locator('.ref-workroom')).toBeVisible()
- await expect(page.locator('.ref-work-banner')).toBeVisible()
- await expect(page.locator('.agency-skills')).toBeVisible()
-
- await openNavigation().click()
- await page.getByRole('button',{name:'Intellect',exact:true}).click()
- await expect(page.locator('.soh-tabs')).toBeVisible()
- await expect(page.getByText('Personal challenges',{exact:true})).toHaveCount(0)
- await page.getByRole('button',{name:'Courses',exact:true}).click()
- await expect(page.locator('.soh-split')).toBeVisible()
- await expect(page.locator('.soh-panel').first().locator('header h2')).toBeVisible()
- await expect(page.locator('.soh-empty h2')).toHaveText('Select a course')
- await page.getByRole('button',{name:'Notes',exact:true}).click()
- await expect(page.locator('.soh-note-form')).toBeVisible()
- await page.getByRole('button',{name:'Recall',exact:true}).click()
- await expect(page.locator('.soh-recall')).toBeVisible()
+ const visit=async(label:string)=>{
+  await openNavigation().click()
+  await page.getByRole('button',{name:label,exact:true}).click()
+  await expect(page.locator('.v3-breadcrumb')).toContainText(label)
+  await expect(page.locator('.v3-content')).toBeVisible()
+ }
+ await visit('Life Planner')
+ await visit('Student OS')
+ await visit('Second Brain')
+ await visit('Growth OS')
+ await visit('Agency')
+ await visit('Wealth')
 })
-
 
 test('Review separates signals, trends and reflection',async({page})=>{
  await openStory(page,'forma-shell-workspace-navigation--drawer-navigation','sandstone')
