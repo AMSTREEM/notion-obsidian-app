@@ -1,7 +1,7 @@
-import {useMemo,useState} from 'react'
+import {useState} from 'react'
 import {SECTORS,financeBalance,type Account,type KnightfallWorkspace,type SectorId,type TransactionType} from '../../knightfall'
 type Props={view:string;workspace:KnightfallWorkspace;setWorkspace:React.Dispatch<React.SetStateAction<KnightfallWorkspace>>;sector?:SectorId|null}
-const uid=()=>crypto.randomUUID(),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+const uid=()=>crypto.randomUUID(),dayKey=(d:Date)=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const money=(n:number)=>new Intl.NumberFormat('en-NG',{style:'currency',currency:'NGN',maximumFractionDigits:2}).format(n)
 const name=(id:SectorId)=>SECTORS.find(s=>s.id===id)?.name||id
 function SectorHub({workspace,setWorkspace,sector}:{workspace:KnightfallWorkspace;setWorkspace:Props['setWorkspace'];sector:SectorId}){
