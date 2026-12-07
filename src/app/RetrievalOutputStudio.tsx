@@ -26,7 +26,7 @@ export default function RetrievalOutputStudio({notes,resources,projects,today,on
  useEffect(()=>{localStorage.setItem('forma.v3.output-blocks',JSON.stringify(blocks));window.dispatchEvent(new Event('forma:local-change'))},[blocks])
  const activeNotes=useMemo(()=>notes.filter(n=>n.space!=='Archive'),[notes])
  const searchIndex=useMemo(()=>notes.map(note=>({note,title:note.title.toLowerCase(),hay:[note.title,note.executiveThesis,note.body,(note.keySignals||[]).join(' '),(note.tags||[]).join(' '),note.topic,note.area,note.sourceAttribution].filter(Boolean).join(' ').toLowerCase()})),[notes])
- const noteById=useMemo(()=>new Map(notes.map(note=>[note.id,note])),[notes])
+ const noteById=useMemo(()=>new Map<string,Note>(notes.map(note=>[note.id,note] as const)),[notes])
  const allTags=Array.from(new Set(activeNotes.flatMap(n=>[...(n.tags||[]),n.topic,n.area].filter((x):x is string=>Boolean(x))))).sort()
  const matches=useMemo(()=>{const terms=expand(query),cutoff=range==='all'?0:new Date(today+'T12:00:00').getTime()-Number(range)*86400000
   return searchIndex.map(({note,title,hay})=>{let score=0
