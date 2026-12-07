@@ -21,8 +21,12 @@ export default function ExecutiveInbox({notes,resources,areas,today,query,onCrea
  const waiting=notes.filter(n=>n.space==='Inbox'&&!n.processed),processed=notes.filter(n=>n.processed&&n.space!=='Archive')
  const days=Array.from({length:14},(_,i)=>{const d=new Date(Date.now()-(13-i)*86400000),k=d.toISOString().slice(0,10);return {k,c:notes.filter(n=>(n.capturedAt||n.updated).slice(0,10)===k).length,p:notes.filter(n=>n.processedAt?.slice(0,10)===k).length}})
  const max=Math.max(1,...days.flatMap(d=>[d.c,d.p]))
+ const clearedPercent=waiting.length+processed.length?Math.round(processed.length/(waiting.length+processed.length)*100):0
  const buckets=[0,0,0,0];waiting.forEach(n=>{const d=Math.max(0,(Date.now()-new Date(n.updated+'T12:00:00').getTime())/86400000);buckets[d<1?0:d<3?1:d<7?2:3]++})
  const mix=[notes.filter(n=>Boolean(getUrl(n.body))).length+resources.filter(r=>!r.archived&&r.url).length,notes.filter(n=>!getUrl(n.body)&&n.kind!=='Highlight').length,notes.filter(n=>n.kind==='Highlight').length,resources.filter(r=>!r.archived&&!r.url).length]
+ const mixTotal=mix.reduce((a,b)=>a+b,0),mixColors=['#8aa6bd','#aaa39a','#c18b5b','#70a88d']
+ let mixOffset=0
+ const mixGradient='conic-gradient('+mix.map((n,i)=>{const start=mixOffset;mixOffset+=n/Math.max(1,mixTotal)*100;return mixColors[i]+' '+start+'% '+mixOffset+'%'}).join(',')+')'
  const hours=Array.from({length:24},(_,h)=>notes.filter(n=>n.capturedAt&&new Date(n.capturedAt).getHours()===h).length)
  const peak=Math.max(1,...hours)
  const duplicate=useMemo(()=>{if(!url.trim())return null;const key=norm(url);const n=notes.find(x=>getUrl(x.body)&&norm(getUrl(x.body))===key);const r=resources.find(x=>x.url&&norm(x.url)===key);return n?{id:n.id,title:n.title,date:n.updated,type:'note'}:r?{id:r.id,title:r.title,date:r.saved,type:'resource'}:null},[url,notes,resources])
@@ -47,10 +51,10 @@ export default function ExecutiveInbox({notes,resources,areas,today,query,onCrea
  return <section className="ei-shell">
   <header className="ei-heading"><div><span className="ei-eyebrow">INTELLIGENCE / TRIAGE</span><h2>Executive inbox</h2><p>Review incoming signal. Route what matters. Keep the queue deliberate.</p></div><button className="ei-capture" onClick={()=>setCaptureOpen(true)}><Plus size={15}/> Capture <kbd>Ctrl / ⌘ K</kbd></button></header>
   <div className="ei-metrics">
-   <article><span>QUEUE EQUILIBRIUM</span><strong>{waiting.length.toString().padStart(2,'0')}</strong><small>{processed.length} processed knowledge items</small><div className="ei-meter"><i style={{width:(waiting.length+processed.length?processed.length/(waiting.length+processed.length)*100:0)+'%'}}/></div></article>
+   <article><span>QUEUE EQUILIBRIUM</span><strong>{waiting.length.toString().padStart(2,'0')}</strong><small>{processed.length} processed knowledge items</small><div className="ei-equilibrium"><div className="ei-ring" style={{background:'conic-gradient(#70a88d '+clearedPercent+'%,var(--kn-line) 0)'}}><span>{clearedPercent}%</span></div><small>Processed share of recorded items</small></div></article>
    <article><span>CAPTURED / 14 DAYS</span><strong>{days.reduce((a,d)=>a+d.c,0).toString().padStart(2,'0')}</strong><small>Captured vs processed · recorded events</small><div className="ei-bars">{days.map(d=><i key={d.k} title={d.k+' · '+d.c+' captured / '+d.p+' processed'}><b style={{height:Math.max(2,d.c/max*100)+'%'}}/><em style={{height:Math.max(2,d.p/max*100)+'%'}}/></i>)}</div></article>
    <article><span>QUEUE LATENCY</span><strong>{waiting.length?(waiting.reduce((a,n)=>a+Math.max(0,(Date.now()-new Date(n.updated+'T12:00:00').getTime())/86400000),0)/waiting.length).toFixed(1)+'d':'—'}</strong><small>Average age · unprocessed</small><div className="ei-age">{['<24h','1–3d','4–7d','>7d'].map((x,i)=><span key={x}>{x}<b>{buckets[i]}</b></span>)}</div></article>
-   <article><span>INTELLIGENCE MIX</span><strong>{mix.reduce((a,b)=>a+b,0).toString().padStart(2,'0')}</strong><small>Links · notes · excerpts · references</small><div className="ei-mix">{mix.map((n,i)=><i key={i} style={{width:(n/Math.max(1,mix.reduce((a,b)=>a+b,0))*100)+'%'}} />)}</div><small className="ei-mix-label">Web links / Notes / Excerpts / References</small></article>
+   <article><span>INTELLIGENCE MIX</span><strong>{mix.reduce((a,b)=>a+b,0).toString().padStart(2,'0')}</strong><small>Links · notes · excerpts · references</small><div className="ei-mix-donut" style={{background:mixGradient}}><span>{mixTotal}</span></div><small className="ei-mix-label">Links / Notes / Excerpts / References</small></article>
   </div>
   <div className="ei-hour-strip"><span>CAPTURE ACTIVITY / 24 HOURS</span><div>{hours.map((n,h)=><i key={h} title={h+':00 · '+n+' captures'} style={{height:Math.max(3,n/peak*100)+'%'}}/>)}</div></div>
   <div className="ei-toolbar"><div><span className="ei-eyebrow">INCOMING SIGNAL</span><b>{inbox.length} awaiting a decision</b></div><div className="ei-filters">{['All','Ideas','Links','Highlights','Over 7d'].map(x=><button key={x} className={filter===x?'active':''} onClick={()=>setFilter(x)}>{x}</button>)}</div></div>
