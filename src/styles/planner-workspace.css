@@ -1,0 +1,47 @@
+/* Planner — theme-adaptive calendar and commitment rail */
+.ref-planner-banner{background:var(--theme-surface);border-color:var(--theme-line)}
+.ref-planner-banner:after{display:none}
+.ref-planner-banner h2 em{color:var(--theme-accent)}
+.ref-planner-total{border-color:var(--theme-line);background:var(--theme-soft)}
+.ref-planner-total b{color:var(--theme-ink)}
+.ref-planner-board,.ref-planner-controls,.ref-calendar-wrap,.ref-task-rail{background:var(--theme-surface)}
+.ref-planner-controls,.ref-calendar-wrap,.ref-task-rail,.ref-weekdays,.ref-month-days button,.ref-week-columns>button,.ref-task-rail .ref-register-head{border-color:var(--theme-line)}
+.ref-tabs{border:1px solid var(--theme-line);background:var(--theme-soft)}
+.ref-tabs button{color:var(--theme-muted)}
+.ref-tabs button.active{background:var(--theme-soft);color:var(--theme-ink);box-shadow:inset 0 0 0 1px var(--theme-accent)}
+.ref-date-controls button{color:var(--theme-accent)}
+.ref-date-controls b{color:var(--theme-ink)}
+.ref-weekdays span,.ref-week-columns>button>span,.ref-week-columns>button>b small{color:var(--theme-muted)}
+.ref-month-days button{border-color:var(--theme-line)}
+.ref-month-days button span{color:var(--theme-muted)}
+.ref-month-days button:hover,.ref-week-columns>button:hover{background:var(--theme-soft)}
+.ref-month-days button.selected,.ref-week-columns>button.selected{background:var(--theme-soft);box-shadow:inset 0 0 0 1px var(--theme-accent)}
+.ref-month-days button.today b{background:var(--theme-soft);color:var(--theme-ink);border:1px solid var(--theme-accent)}
+.ref-month-dots em{background:var(--theme-accent)}
+.ref-month-dots em.high{background:#bd735b}.ref-month-dots em.low{background:var(--theme-muted)}
+.ref-week-columns>button{background:var(--theme-surface)}
+.ref-week-columns>button.today{background:var(--theme-soft)}
+.ref-week-columns>button>b{color:var(--theme-ink);border-color:var(--theme-line)}
+.ref-week-task-stack i{background:var(--theme-soft);border-left-color:var(--theme-accent);color:var(--theme-ink)}
+.ref-week-task-stack i.high{border-left-color:#bd735b;background:color-mix(in srgb,#bd735b 12%,var(--theme-surface))}
+.ref-week-task-stack i.low{border-left-color:var(--theme-muted);background:var(--theme-soft)}
+.ref-more-tasks,.ref-task-rail .ref-section-head h2{color:var(--theme-ink)}
+.ref-day-focus{background:var(--theme-soft);border-color:var(--theme-line)}
+.ref-day-focus-count b{color:var(--theme-accent)}
+.ref-day-focus-count span,.ref-day-focus-list button>b,.ref-day-focus-list button>small{color:var(--theme-muted)}
+.ref-day-focus-track{background:var(--theme-surface)}
+.ref-day-focus-track i{background:var(--theme-accent)}
+.ref-day-focus-list button{border-color:var(--theme-line)}
+.ref-day-focus-list button>span{color:var(--theme-accent)}
+.ref-search,.ref-task-form input,.ref-task-form select{border-color:var(--theme-line);background:var(--theme-surface);color:var(--theme-ink)}
+.ref-action-button{background:var(--theme-soft);color:var(--theme-ink);border:1px solid var(--theme-accent)}
+.ref-month-days button[data-drag-over="true"],.ref-week-columns>button[data-drag-over="true"]{background:var(--theme-soft);outline:1px solid var(--theme-accent);outline-offset:-2px}
+.ref-planner-kanban-column{border-color:var(--theme-line);background:var(--theme-surface)}
+.ref-planner-kanban-column header{border-color:var(--theme-line)}
+.ref-planner-kanban-column article{border-color:var(--theme-line);background:var(--theme-soft)}
+.ref-planner-kanban-column article>div b{color:var(--theme-ink)}
+.planner-publishing-schedule{border-color:var(--theme-line);background:var(--theme-surface)}
+.planner-publishing-schedule article{border-color:var(--theme-line)}
+.planner-publishing-schedule article time,.planner-publishing-schedule article small{color:var(--theme-muted)}
+@media(max-width:1050px){.ref-planner-content{grid-template-columns:minmax(0,1fr) minmax(250px,.75fr)}}
+@media(max-width:700px){.ref-planner-content{grid-template-columns:1fr}.ref-calendar-wrap{border-right:0;border-bottom:1px solid var(--theme-line)}.ref-task-rail{padding:13px}.ref-planner-controls{flex-wrap:wrap;padding:12px}.ref-planner-controls .ref-tabs{width:100%;justify-content:space-between}.ref-planner-controls .ref-tabs button{flex:1}}

@@ -1,0 +1,107 @@
+/* Growth — habit matrix and weekly rhythm adapt to every material theme */
+.ref-growth{--v3-accent:var(--theme-accent)}
+.ref-growth-intro{background:var(--theme-surface);border-color:var(--theme-line)}
+.ref-growth-intro h2 em{color:var(--theme-accent)}
+.ref-growth-number{border-color:var(--theme-line)}
+.ref-heatmap-labels span{color:var(--theme-muted)}
+.ref-heatmap-grid>div{border-color:var(--theme-line);background:var(--theme-soft)}
+.ref-heatmap-grid .heat-1{background:color-mix(in srgb,var(--theme-accent) 18%,var(--theme-surface));border-color:var(--theme-line)}
+.ref-heatmap-grid .heat-2{background:color-mix(in srgb,var(--theme-accent) 42%,var(--theme-surface));border-color:var(--theme-line)}
+.ref-heatmap-grid .heat-3{background:var(--theme-accent);border-color:var(--theme-accent)}
+.ref-heatmap-grid .heat-3 small{color:var(--theme-surface)}
+.growth-week-panel{background:var(--theme-surface);border:1px solid var(--theme-line)}
+.growth-week-total{border-color:var(--theme-line)}
+.growth-week-total b{color:var(--theme-accent)}
+.growth-week-total span,.growth-week-day>span,.growth-week-day>small,.growth-week-foot{color:var(--theme-muted)}
+.growth-week-chart{border-color:var(--theme-line)}
+.growth-week-bar{background:var(--theme-soft);border-color:var(--theme-line)}
+.growth-week-bar i{background:var(--theme-accent)}
+.growth-week-day>b{color:var(--theme-ink)}
+.growth-week-day.is-today>span{color:var(--theme-accent)}
+.growth-week-day.is-today .growth-week-bar{outline-color:var(--theme-accent)}
+.growth-habit-form select{border-color:var(--theme-line);background:var(--theme-surface);color:var(--theme-ink)}
+.growth-habit-target span{color:var(--theme-muted)}
+.growth-habit-meter{background:var(--theme-soft)}
+.growth-habit-meter i{background:var(--theme-accent)}
+.ref-growth .ref-habit-row,.ref-growth .ref-habit-checks button{border-color:var(--theme-line)}
+.ref-growth .ref-habit-row{background:var(--theme-surface)}
+.ref-growth .ref-habit-row:hover{background:var(--theme-soft)}
+.ref-growth .ref-habit-checks button{background:var(--theme-soft);color:var(--theme-ink)}
+.ref-growth .ref-habit-checks button.checked{background:var(--theme-accent);color:var(--theme-surface)}
+.ref-growth .ref-goal-row{border-color:var(--theme-line)}.ref-growth .ref-goal-row>button.checked{background:var(--theme-accent);border-color:var(--theme-accent);color:var(--theme-surface)}.ref-growth .ref-goal-form input,.ref-growth .ref-goal-form select{border-color:var(--theme-line);background:var(--theme-surface);color:var(--theme-ink)}
+
+/* KNIGHTFALL / PHASE 03 — practice, habit intelligence and goal architecture */
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth{display:grid;gap:18px;min-width:0}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-intro{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:205px;padding:clamp(24px,4vw,40px);border:1px solid #75402c66;border-radius:12px;background:radial-gradient(ellipse at 80% 50%,#c4512826,transparent 42%),linear-gradient(120deg,#100906,#070504 70%,#170a06)}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-intro h2{margin:12px 0;color:#f4e9df;font-size:clamp(34px,4.8vw,56px);line-height:.98;letter-spacing:-.065em}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-intro h2 em{color:#e47b4b}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-intro p{max-width:450px;color:#ae9988;font-size:11px;line-height:1.7}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-number{min-width:125px;padding:17px;border:1px solid #b65b3766;border-radius:10px;background:#0b0705d9;text-align:center}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-number b{color:#f0a071;font:500 34px ui-monospace,monospace}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-number span{color:#a58d7b;font:7px ui-monospace,monospace;letter-spacing:.12em;line-height:1.6}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-panel,html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-paper,html[data-forma-theme="mustafar"] .forma-v3 .ref-goals-column>.ref-paper{padding:22px;border:1px solid #563827;border-radius:10px;background:linear-gradient(145deg,#130d09,#090605)}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-panel h2,html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-paper h2{color:#f0e5db}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-chart{min-height:170px;padding:16px 10px 10px;border-color:#563827}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-bar{background:#291a12;border-color:#513222}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-bar i{background:linear-gradient(180deg,#f09a68,#8e321d);box-shadow:0 0 12px #e77b4930}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-day.is-today .growth-week-bar{outline-color:#e77b49}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-day.is-today>span{color:#f0a071}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-total{border-color:#69402d}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-week-total b{color:#f0a071}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced{border:1px solid #563827;border-radius:10px;background:#0d0806}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced>summary{display:flex;align-items:center;gap:14px;padding:16px 19px;color:#e9dcd0;cursor:pointer;list-style:none;font-size:12px}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced>summary:before{content:"＋";color:#e77b49;font:16px ui-monospace,monospace}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced[open]>summary:before{content:"−"}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced>summary span{color:#9d8777;font-size:9px}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-practice-grid{padding:0 14px 14px}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(125px,auto) 28px;gap:14px;align-items:center;padding:16px 0;border-top:1px solid #563827;background:transparent}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-info{display:grid;gap:6px;min-width:0}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-info>b{color:#f0e5db;font-size:12px}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-info>small{color:#a58d7b;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-meter{height:5px;background:#302016;border-radius:8px}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-meter i{background:linear-gradient(90deg,#96371f,#ef9461);box-shadow:0 0 9px #e77b4933}
+html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-target span{color:#a58d7b;font:8px ui-monospace,monospace}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-checks{display:flex;gap:5px;justify-content:flex-end}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-checks button{width:22px;height:22px;padding:0;border:1px solid #62402f;border-radius:5px;background:#120b07;color:#e8a078;font-size:10px}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-checks button.checked{border-color:#e77b49;background:#b64b29;color:#fff}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-goal-row{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;gap:12px;align-items:start;padding:16px 0;border-top:1px solid #563827}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-goal-row>button:first-child{width:25px;height:25px;border:1px solid #805039;border-radius:7px;background:#100906;color:#f3a171}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-goal-row>div{display:grid;gap:7px;min-width:0}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-goal-row>div>b{color:#f0e5db;font-size:12px;line-height:1.4}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-goal-row>div>small{color:#a58d7b;font-size:9px;line-height:1.5;overflow-wrap:anywhere}
+html[data-forma-theme="mustafar"] .forma-v3 .goal-evidence-progress{display:grid;gap:6px}
+html[data-forma-theme="mustafar"] .forma-v3 .goal-evidence-progress>i{height:5px;overflow:hidden;border-radius:8px;background:#302016}
+html[data-forma-theme="mustafar"] .forma-v3 .goal-evidence-progress>i>i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#96371f,#ef9461);box-shadow:0 0 10px #e77b4940}
+html[data-forma-theme="mustafar"] .forma-v3 .goal-evidence-progress>span{color:#a58d7b;font:8px ui-monospace,monospace}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth :is(input,select,textarea){min-height:38px;padding:10px 12px;border:1px solid #563827;border-radius:7px;background:#090705;color:#f0e5db;line-height:1.45}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth :is(input,select,textarea)::placeholder{color:#806e60}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth :is(button,input,select,textarea):focus-visible{outline:2px solid #e77b49;outline-offset:3px}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-eyebrow{color:#bd805e}
+@media(max-width:850px){html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-row{grid-template-columns:minmax(0,1fr) 28px}html[data-forma-theme="mustafar"] .forma-v3 .ref-habit-checks{grid-column:1/-1;justify-content:flex-start}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-intro{align-items:flex-start;flex-direction:column}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-number{display:flex;align-items:center;gap:12px;text-align:left}}
+@media(max-width:560px){html[data-forma-theme="mustafar"] .forma-v3 .growth-week-panel,html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-paper{padding:15px}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-advanced>summary{align-items:flex-start;flex-direction:column;gap:5px}html[data-forma-theme="mustafar"] .forma-v3 .ref-growth-practice-grid{padding:0 8px 10px}}
+@media(prefers-reduced-motion:reduce){html[data-forma-theme="mustafar"] .forma-v3 .growth-week-bar i,html[data-forma-theme="mustafar"] .forma-v3 .growth-habit-meter i{transition:none}}
+
+
+/* KNIGHTFALL / GOAL ARCHITECTURE — independent, measurable milestones */
+.kn-goal-milestones{display:grid;gap:6px;margin-top:12px;padding-top:11px;border-top:1px solid var(--theme-line);min-width:0}
+.kn-goal-milestones-head{display:flex;justify-content:space-between;gap:8px;color:var(--theme-muted);font:8px ui-monospace,monospace;letter-spacing:.1em}
+.kn-goal-milestone{display:grid;grid-template-columns:20px minmax(0,1fr) 20px;gap:8px;align-items:center;min-width:0}
+.kn-goal-milestone>button{width:19px;height:19px;display:grid;place-items:center;padding:0;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-soft);color:var(--theme-accent);cursor:pointer}
+.kn-goal-milestone>button.is-done{background:var(--theme-accent);color:var(--theme-surface);border-color:var(--theme-accent)}
+.kn-goal-milestone>span{min-width:0;color:var(--theme-ink);font-size:10px;overflow-wrap:anywhere}
+.kn-goal-milestone>span.is-done{text-decoration:line-through;color:var(--theme-muted)}
+.kn-goal-milestone>button.remove{border-color:transparent;background:transparent;color:var(--theme-muted)}
+.kn-goal-milestones form{display:flex;gap:6px;margin-top:3px}
+.kn-goal-milestones form input{flex:1;min-width:0;height:31px;padding:0 9px;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-surface);color:var(--theme-ink);font:10px inherit}
+.kn-goal-milestones form button{width:31px;height:31px;display:grid;place-items:center;border:1px solid var(--theme-line);border-radius:5px;background:var(--theme-soft);color:var(--theme-accent);cursor:pointer}
+.kn-goal-milestones form button:disabled{opacity:.4;cursor:not-allowed}
+
+
+/* KNIGHTFALL / HABIT REGISTER — explicit daily states and keyboard clarity */
+.ref-growth .ref-habit-checks button{position:relative;display:grid;place-items:center;flex:0 0 22px;min-width:22px;min-height:22px;cursor:pointer;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+.ref-growth .ref-habit-checks button.is-today{border-color:var(--theme-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme-accent) 20%,transparent)}
+.ref-growth .ref-habit-checks button[aria-pressed="true"]{font-weight:700}
+.ref-growth .ref-habit-checks button:focus-visible{outline:2px solid var(--theme-accent);outline-offset:3px;z-index:1}
+html[data-forma-theme="mustafar"] .forma-v3 .ref-growth .ref-habit-checks button.is-today{border-color:#f0a071;box-shadow:0 0 0 2px #e77b4933}
+@media(max-width:560px){.ref-growth .ref-habit-checks{flex-wrap:wrap;gap:7px}.ref-growth .ref-habit-checks button{flex-basis:25px;min-width:25px;min-height:25px}}
+@media(prefers-reduced-motion:reduce){.ref-growth .ref-habit-checks button{transition:none}}

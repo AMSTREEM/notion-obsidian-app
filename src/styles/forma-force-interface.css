@@ -1,0 +1,146 @@
+/* FORMA — The Presence
+   A quieter, more mythic interface: ancient cosmic atmosphere, precise modern controls.
+   Overrides the previous burgundy/cinematic treatment without changing application data or behavior. */
+.forma-v3{
+  --force-void:#070b13;--force-deep:#0b1220;--force-panel:#101a2a;--force-panel-2:#142033;
+  --force-ink:#edf1f5;--force-muted:#9aa9ba;--force-dim:#718197;
+  --force-blue:#9fc8e8;--force-blue-bright:#c7e5fa;--force-gold:#c6ad79;
+  --force-line:rgba(174,198,222,.15);--force-glow:rgba(111,167,213,.16);
+  color:var(--force-ink)!important;
+  background:
+    radial-gradient(ellipse at 72% 0%,rgba(57,104,151,.17),transparent 34%),
+    radial-gradient(ellipse at 8% 65%,rgba(67,88,122,.08),transparent 38%),
+    linear-gradient(145deg,#070b13 0%,#0a111d 48%,#080d16 100%)!important;
+  --theme-accent:var(--force-blue);--theme-line:var(--force-line);
+}
+.forma-v3 .v3-main{background:transparent!important}
+.forma-v3 .v3-topbar{
+  background:rgba(7,11,19,.76)!important;border-bottom:1px solid var(--force-line)!important;
+  backdrop-filter:blur(24px) saturate(125%);box-shadow:0 8px 32px rgba(0,0,0,.16)!important;
+}
+.forma-v3 .v3-sidebar{
+  background:linear-gradient(180deg,rgba(8,13,23,.98),rgba(11,19,32,.98))!important;
+  border-right:1px solid var(--force-line)!important;
+}
+.forma-v3 .v3-brand{color:#edf5fb!important;letter-spacing:.12em;text-shadow:0 0 28px rgba(141,190,227,.16)}
+.forma-v3 .v3-brand:after{content:"THE PRESENCE";display:block;margin-top:7px;color:#8199b1;font:8px var(--fi-font-mono,monospace);letter-spacing:.24em}
+.forma-v3 .v3-nav{border-radius:7px!important;transition:background .25s ease,color .25s ease,transform .25s ease!important}
+.forma-v3 .v3-nav:hover{background:rgba(135,177,211,.08)!important;transform:translateX(2px)!important}
+.forma-v3 .v3-nav.active{background:linear-gradient(90deg,rgba(113,164,205,.16),rgba(113,164,205,.025))!important;box-shadow:inset 2px 0 #a8c9e4!important;color:#eaf5ff!important}
+.forma-v3 .v3-content{position:relative;isolation:isolate}
+.forma-v3 .v3-content:before{content:"";position:fixed;inset:58px 0 0 auto;width:46vw;max-width:720px;pointer-events:none;z-index:-1;opacity:.38;background:radial-gradient(ellipse at 82% 5%,rgba(104,155,202,.13),transparent 60%)}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.pillar-practice,.deen-hifz,.physique-log,.physique-principles>div){
+  background:linear-gradient(145deg,rgba(18,29,45,.91),rgba(10,17,28,.96))!important;
+  border:1px solid var(--force-line)!important;box-shadow:0 18px 48px rgba(0,0,0,.17),inset 0 1px rgba(255,255,255,.025)!important;
+}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card){border-radius:13px!important;overflow:hidden;transition:border-color .25s ease,background .25s ease,transform .25s ease}
+.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card):hover{border-color:rgba(164,199,228,.27)!important;box-shadow:0 22px 55px rgba(0,0,0,.23),0 0 35px rgba(91,145,191,.055)!important}
+.forma-v3 .forma-home-desk{gap:clamp(22px,2.4vw,36px)!important}
+.forma-v3 .fh-welcome{
+  min-height:390px!important;position:relative;isolation:isolate;overflow:hidden;align-items:flex-end!important;
+  padding:clamp(30px,5vw,68px)!important;border:1px solid rgba(173,203,229,.19)!important;border-radius:18px!important;
+  background:
+    radial-gradient(ellipse at 76% 44%,rgba(113,169,214,.20),transparent 4%,transparent 28%),
+    radial-gradient(ellipse at 77% 44%,rgba(113,169,214,.12),transparent 42%),
+    linear-gradient(90deg,rgba(6,11,19,.98) 0%,rgba(7,13,22,.83) 46%,rgba(7,13,22,.22) 100%),
+    linear-gradient(135deg,#17283a,#0b1422 62%,#101c2d)!important;
+  box-shadow:0 28px 85px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.05)!important;
+}
+.forma-v3 .fh-welcome:before{
+  content:"";position:absolute;z-index:-1;right:8%;top:-22%;width:min(39vw,470px);aspect-ratio:1;border-radius:50%;
+  border:1px solid rgba(183,215,239,.28);
+  background:radial-gradient(circle at 43% 43%,rgba(201,226,244,.19),rgba(101,157,203,.12) 23%,rgba(21,42,64,.08) 48%,transparent 68%);
+  box-shadow:0 0 90px rgba(99,157,204,.15),inset 0 0 75px rgba(112,171,215,.08),0 0 0 36px rgba(167,204,232,.025),0 0 0 82px rgba(167,204,232,.018);
+}
+.forma-v3 .fh-welcome:after{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:.22;pointer-events:none;
+  background-image:radial-gradient(rgba(216,233,247,.72) .7px,transparent .9px);
+  background-size:43px 43px;mask-image:linear-gradient(90deg,transparent 8%,#000 100%);
+}
+.forma-v3 .fh-welcome>div{max-width:790px}
+.forma-v3 .fh-welcome h1{max-width:790px!important;font-family:var(--fi-font-display,Georgia,serif)!important;font-size:clamp(46px,6.5vw,88px)!important;line-height:.99!important;letter-spacing:-.055em!important;color:#f1f5f8!important;text-shadow:0 8px 38px rgba(0,0,0,.4)}
+.forma-v3 .fh-welcome h1 em{color:#b8d5eb!important;font-family:inherit;font-weight:400}
+.forma-v3 .fh-welcome p{color:#b2c0ce!important;font-size:13px!important}
+.forma-v3 .fh-eyebrow{color:#9dbbd4!important;letter-spacing:.18em!important}
+.forma-v3 .fh-capture{border:1px solid rgba(178,208,233,.28)!important;border-radius:7px!important;background:rgba(13,26,41,.72)!important;color:#edf6fc!important;backdrop-filter:blur(14px);box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.forma-v3 .fh-signal-line{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(190px,1.2fr);gap:1px!important;padding:1px!important;overflow:hidden;border:1px solid var(--force-line)!important;border-radius:12px!important;background:rgba(174,198,222,.13)!important}
+.forma-v3 .fh-signal-line>div,.forma-v3 .fh-signal-line>button{min-height:82px;padding:16px 19px!important;background:linear-gradient(145deg,#142238,#0d1726)!important;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:7px;color:#e7eff6!important;border:0!important}
+.forma-v3 .fh-signal-line>div span{font:9px var(--fi-font-mono,monospace);letter-spacing:.12em;color:#8fa4b8}
+.forma-v3 .fh-signal-line>div b{font-size:25px;line-height:1;color:#f0f5f9;letter-spacing:-.05em}
+.forma-v3 .fh-signal-line>div i{font-size:12px;color:#91a6ba;font-style:normal}
+.forma-v3 .fh-signal-line>button{color:#b7cadd!important;font-size:10px}
+.forma-v3 .fh-signal-line>button strong{font-size:26px;color:#d0e6f7}
+.forma-v3 .fh-pillars{display:grid;gap:16px;margin:4px 0}
+.forma-v3 .fh-pillars-heading{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+.forma-v3 .fh-pillars-heading p{margin:0;color:#91a3b7;font-size:12px}
+.forma-v3 .fh-pillars-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.forma-v3 .fh-pillar-tile{
+  --pillar-ink:#b9d7ed;position:relative;isolation:isolate;display:grid;grid-template-columns:52px minmax(0,1fr) 18px;align-items:center;gap:15px;
+  min-width:0;min-height:104px;padding:17px 19px!important;text-align:left;color:#edf3f8!important;
+  border:1px solid var(--force-line)!important;border-radius:11px!important;
+  background:linear-gradient(110deg,rgba(21,35,53,.94),rgba(12,21,34,.97))!important;
+  box-shadow:inset 0 1px rgba(255,255,255,.025),0 12px 32px rgba(0,0,0,.13)!important;
+  transition:transform .25s ease,border-color .25s ease,background .25s ease;
+}
+.forma-v3 .fh-pillar-tile:before{content:"";position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 0% 50%,color-mix(in srgb,var(--pillar-ink) 12%,transparent),transparent 60%);opacity:.8}
+.forma-v3 .fh-pillar-tile:after{content:"";position:absolute;left:0;top:18%;bottom:18%;width:2px;background:var(--pillar-ink);opacity:.55}
+.forma-v3 .fh-pillar-tile:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--pillar-ink) 38%,transparent)!important;background:linear-gradient(110deg,rgba(25,43,64,.98),rgba(13,24,39,.98))!important}
+.forma-v3 .fh-pillar-number{position:absolute;right:14px;top:10px;display:flex;gap:5px;align-items:center;color:#8295a9;font:8px var(--fi-font-mono,monospace);letter-spacing:.1em}
+.forma-v3 .fh-pillar-number svg{display:none}
+.forma-v3 .fh-pillar-art{display:grid;place-items:center;width:48px;height:48px;border:1px solid color-mix(in srgb,var(--pillar-ink) 30%,transparent);border-radius:50%;background:rgba(7,15,25,.55);color:var(--pillar-ink);box-shadow:0 0 24px color-mix(in srgb,var(--pillar-ink) 12%,transparent)}
+.forma-v3 .fh-pillar-copy{display:grid;gap:5px;min-width:0}
+.forma-v3 .fh-pillar-copy b{font-family:var(--fi-font-display,Georgia,serif);font-size:21px;font-weight:500;letter-spacing:-.025em;color:#eff4f8}
+.forma-v3 .fh-pillar-copy small{color:#9aabbd;font-size:10px;line-height:1.45}
+.forma-v3 .fh-pillar-tile[data-pillar="deen"]{--pillar-ink:#b9d5c9}
+.forma-v3 .fh-pillar-tile[data-pillar="physique"]{--pillar-ink:#d4b995}
+.forma-v3 .fh-pillar-tile[data-pillar="intellect"]{--pillar-ink:#a9c9e5}
+.forma-v3 .fh-pillar-tile[data-pillar="agency"]{--pillar-ink:#c6b8dc}
+.forma-v3 .fh-pillar-tile[data-pillar="wealth"]{--pillar-ink:#b5c9a8}
+.forma-v3 .fh-pillar-tile[data-pillar="character"]{--pillar-ink:#d1c3a0}
+.forma-v3 .fh-today-grid{gap:14px!important}
+.forma-v3 .fh-next-move{min-height:220px;padding:clamp(22px,2.5vw,34px)!important;background:radial-gradient(ellipse at 100% 0%,rgba(109,161,204,.13),transparent 42%),linear-gradient(135deg,#17283b,#101b2b 70%)!important}
+.forma-v3 .fh-next-move:after{content:"";position:absolute;z-index:-1;right:-55px;bottom:-145px;width:280px;height:280px;border:1px solid rgba(175,207,232,.16);border-radius:50%;box-shadow:0 0 0 30px rgba(175,207,232,.025),0 0 0 65px rgba(175,207,232,.018)}
+.forma-v3 .fh-next-content h2{font-family:var(--fi-font-display,Georgia,serif)!important;font-size:clamp(30px,3.4vw,47px)!important;line-height:1.05;max-width:720px}
+.forma-v3 .fh-next-content>button,.forma-v3 .fh-next-content button{border-radius:6px!important;background:linear-gradient(135deg,#789fbe,#466b8b)!important;border:1px solid rgba(205,228,246,.23)!important;color:#fff!important;box-shadow:0 8px 25px rgba(34,74,108,.23)}
+.forma-v3 .fh-week-rail{padding:24px!important;border:1px solid var(--force-line)!important;border-radius:13px!important;background:linear-gradient(110deg,rgba(21,36,55,.9),rgba(11,19,31,.96))!important}
+.forma-v3 .fh-week-strip button{border:1px solid var(--force-line)!important;border-radius:8px!important;background:rgba(255,255,255,.025)!important;min-height:86px}
+.forma-v3 .fh-week-strip button.is-today{border-color:rgba(168,205,235,.5)!important;background:linear-gradient(160deg,rgba(107,157,198,.2),rgba(17,31,48,.7))!important;box-shadow:inset 0 0 24px rgba(120,174,215,.07)}
+.forma-v3 .fh-footer{border-top-color:var(--force-line)!important;color:#8294a8}
+.forma-v3 .pillar-workspace{max-width:none!important;gap:clamp(26px,3vw,44px)!important}
+.forma-v3 .pillar-hero{position:relative;isolation:isolate;overflow:hidden;min-height:280px;padding:clamp(30px,4vw,60px)!important;border:1px solid var(--force-line)!important;border-radius:16px!important;background:radial-gradient(ellipse at 80% 42%,rgba(117,170,211,.16),transparent 42%),linear-gradient(120deg,#15263a,#0b1422 72%)!important;box-shadow:0 22px 60px rgba(0,0,0,.25)!important}
+.forma-v3 .pillar-hero:after{content:"";position:absolute;z-index:-1;right:9%;top:-44%;width:min(32vw,390px);aspect-ratio:1;border:1px solid rgba(178,211,237,.24);border-radius:50%;background:radial-gradient(circle,rgba(177,213,240,.12),transparent 68%);box-shadow:0 0 90px rgba(101,160,207,.12),0 0 0 30px rgba(178,211,237,.025),0 0 0 70px rgba(178,211,237,.015)}
+.forma-v3 .pillar-hero h1{font-family:var(--fi-font-display,Georgia,serif)!important;color:#f0f5f8!important;font-size:clamp(48px,7vw,96px)!important;letter-spacing:-.06em}
+.forma-v3 .pillar-hero h1 em{color:#b8d5eb!important}
+.forma-v3 .pillar-hero p{color:#b2c1d0!important}
+.forma-v3 .pillar-practice,.forma-v3 .deen-hifz,.forma-v3 .physique-log{border-radius:12px!important;padding:clamp(20px,2.5vw,34px)!important}
+.forma-v3 .deen-prayer-list label{border:1px solid var(--force-line)!important;border-radius:9px!important;background:linear-gradient(145deg,rgba(255,255,255,.04),rgba(255,255,255,.01))}
+.forma-v3 .deen-prayer-list label.is-checked{border-color:rgba(162,204,185,.48)!important;background:linear-gradient(145deg,rgba(104,159,133,.14),rgba(255,255,255,.015))}
+.forma-v3 .deen-foundation-grid article{border:1px solid var(--force-line)!important;border-radius:9px!important;background:rgba(255,255,255,.025)!important}
+.forma-v3 .deen-surah-row{border-bottom-color:var(--force-line)!important}
+.forma-v3 .physique-principles>div{border-radius:10px!important}
+.forma-v3 :is(.ref-planner-banner,.ref-growth-intro,.ref-student-banner,.ref-work-banner,.ref-finance-banner,.ref-insight-banner,.rs-hero){border:1px solid var(--force-line)!important;border-radius:14px!important;background:radial-gradient(ellipse at 85% 25%,rgba(105,158,203,.16),transparent 40%),linear-gradient(120deg,#17283b,#101b2b 72%)!important;box-shadow:0 18px 48px rgba(0,0,0,.22)!important}
+.forma-v3 :is(.ref-calendar-wrap,.ref-task-rail,.ref-growth .growth-week-panel,.ref-student .student-semester,.ref-student .student-study-desk,.ref-student .student-study-planning,.ref-student .student-workload-intelligence,.finance-month-card,.finance-category-card,.finance-income-card,.finance-trend-card,.forma-finance-budgets,.ref-insights .ref-paper,.insight-momentum-panel){background:linear-gradient(145deg,#142238,#0e1929)!important;border:1px solid var(--force-line)!important;border-radius:12px!important}
+.forma-v3 :is(.fh-task-row,.fh-schedule-row,.fh-habit-row,.fh-note-row,.fh-project-row,.fh-deadline){border-color:var(--force-line)!important}
+.forma-v3 :is(.fh-task-row,.fh-habit-row,.fh-note-row,.fh-project-row):hover{background:rgba(124,171,209,.07)!important}
+.forma-v3 :is(button,a){-webkit-tap-highlight-color:transparent}
+@media(max-width:1180px){.forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-v3 .fh-pillar-tile{min-height:96px}}
+@media(max-width:1000px){.forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))}.forma-v3 .fh-signal-line>button{grid-column:1/-1}}
+@media(max-width:760px){
+ .forma-v3 .fh-welcome{min-height:310px!important;padding:24px!important;align-items:flex-start!important;flex-direction:column}
+ .forma-v3 .fh-welcome:before{right:-26%;top:1%;width:72vw}
+ .forma-v3 .fh-welcome h1{font-size:clamp(40px,11vw,60px)!important}
+ .forma-v3 .fh-signal-line{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .fh-signal-line>div,.forma-v3 .fh-signal-line>button{min-height:72px;padding:13px!important}
+ .forma-v3 .fh-pillars-heading{align-items:flex-start;flex-direction:column;gap:4px}
+ .forma-v3 .fh-pillars-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .forma-v3 .fh-pillar-tile{grid-template-columns:38px minmax(0,1fr);min-height:90px;padding:13px!important;gap:10px}
+ .forma-v3 .fh-pillar-art{width:36px;height:36px}
+ .forma-v3 .fh-pillar-copy b{font-size:17px}
+ .forma-v3 .fh-pillar-copy small{font-size:9px}
+ .forma-v3 .pillar-hero{min-height:230px;padding:24px!important}
+ .forma-v3 .pillar-hero:after{right:-25%;top:0;width:66vw}
+ .forma-v3 .deen-prayer-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .deen-foundation-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .forma-v3 .physique-principles{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){.forma-v3 :is(.fh-card,.fh-panel,.ref-paper,.rs-section,.sb-card,.sb-note-card,.sb-book-card,.v3-nav,.fh-pillar-tile,.fh-pillar-tile:before){transition:none!important}}
