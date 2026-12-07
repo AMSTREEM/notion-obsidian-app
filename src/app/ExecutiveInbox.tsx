@@ -5,7 +5,7 @@ type Note={id:string;title:string;body:string;space:string;updated:string;kind?:
 type Resource={id:string;title:string;url:string;kind:string;note:string;saved:string;archived?:boolean}
 type Props={notes:Note[];resources:Resource[];areas:string[];today:string;query:string;onCreateNote:(draft:{title:string;body:string;space:string;area:string;topic:string;capturedAt?:string})=>void;onUpdateNote:(id:string,patch:Partial<Note>)=>void;onCreateTask:(note:Note)=>void;onConnect:(id:string,otherId:string)=>void}
 type SpeechRecognitionLike={continuous:boolean;interimResults:boolean;onresult:((event:{results:ArrayLike<{isFinal:boolean;0:{transcript:string}}>})=>void)|null;onerror:((event:unknown)=>void)|null;onend:(()=>void)|null;start:()=>void;stop:()=>void}
-const speechWindow=window as Window&{SpeechRecognition?:new()=>SpeechRecognitionLike;webkitSpeechRecognition?:new()=>SpeechRecognitionLike}
+const speechWindow=(typeof window==='undefined'?{}:window) as Window&{SpeechRecognition?:new()=>SpeechRecognitionLike;webkitSpeechRecognition?:new()=>SpeechRecognitionLike}
 const dateLabel=(s:string)=>s?new Date(s.length===10?s+'T12:00:00':s).toLocaleDateString(undefined,{month:'short',day:'numeric'}):'—'
 const norm=(s:string)=>{try{const u=new URL(s);u.hash='';['utm_source','utm_medium','utm_campaign','utm_term','utm_content','fbclid','gclid'].forEach(k=>u.searchParams.delete(k));u.searchParams.sort();return u.toString().replace(/\/$/,'').toLowerCase()}catch{return s.trim().toLowerCase()}}
 const getUrl=(body:string)=>body.match(/https?:\/\/[^\s)]+/i)?.[0]||''
