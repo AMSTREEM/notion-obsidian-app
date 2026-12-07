@@ -19,3 +19,59 @@
 .kf-sanctum .kf-active-energy{position:absolute;left:-14px;top:9px;bottom:9px;width:2px;background:#ef4444;box-shadow:0 0 14px #ef4444;border-radius:3px}
 .kf-sanctum .kf-habit-matrix{display:block;min-width:0;border-collapse:separate}.kf-sanctum .kf-habit-matrix thead{display:none}.kf-sanctum .kf-habit-matrix tbody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.kf-sanctum .kf-habit-matrix tbody tr{display:block;min-width:0;padding:14px;border:1px solid #292d38;border-radius:10px;background:linear-gradient(145deg,#11141b,#0a0c12)}.kf-sanctum .kf-habit-matrix tbody th{position:static;display:block;min-width:0;width:100%;padding:0 0 10px;border:0;background:transparent;text-align:left}.kf-sanctum .kf-habit-matrix tbody th b{font:600 12px Manrope;color:#eef0f5}.kf-sanctum .kf-habit-matrix tbody th small{font:8px 'DM Mono',monospace;color:#858d9c}.kf-sanctum .kf-habit-matrix tbody td{display:inline-block;width:auto;padding:2px;border:0}.kf-sanctum .kf-habit-matrix tbody td:nth-last-child(-n+2){display:none}.kf-sanctum .kf-day-cell{width:13px;height:13px;border:0;border-radius:3px;background:#282c36;font-size:0;transition:background .18s,box-shadow .18s}.kf-sanctum .kf-day-cell.done{background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,.35)}.kf-sanctum .kf-matrix-wrap{overflow:visible;border:0}.kf-sanctum .kf-matrix-progress{height:3px;background:#272b35;margin-top:9px}.kf-sanctum .kf-matrix-progress i{background:#ef4444;box-shadow:0 0 8px rgba(239,68,68,.5)}
 @media(max-width:720px){.kf-sanctum .kf-habit-matrix tbody{grid-template-columns:1fr}}
+
+/* Executive cockpit refinement */
+:root{--kf-void:#08090b;--kf-panel:#111318;--kf-line:rgba(255,255,255,.08);--kf-muted:#858990;--kf-ink:#f4f4f5;--kf-red:#dc2626;--kf-cyan:#a1a1aa}
+.knightfall-root.kf-sanctum{background:#08090b;color:#f4f4f5}
+.kf-sanctum .kf-rail{background:#090a0c;border-color:rgba(255,255,255,.08)}
+.kf-sanctum .kf-brand{margin:2px 0 34px}
+.kf-sanctum .kf-brand b{width:36px;height:36px;transform:none;border:1px solid rgba(255,255,255,.14);border-radius:8px;box-shadow:none;color:#f4f4f5;font-size:12px}
+.kf-sanctum .kf-brand b span{transform:none}
+.kf-sanctum .kf-nav-group{gap:8px}
+.kf-sanctum .kf-nav-item{height:64px;gap:7px;flex-direction:column;border-radius:9px;color:#777b84}
+.kf-sanctum .kf-nav-item>span:first-child{display:grid;place-items:center;font-size:0}
+.kf-sanctum .kf-nav-item>span:first-child:before{content:none!important}
+.kf-sanctum .kf-nav-item svg{width:18px;height:18px;stroke-width:1.7}
+.kf-sanctum .kf-nav-item:before{content:attr(aria-label);font:9px Inter,Arial,sans-serif;letter-spacing:.01em;color:inherit}
+.kf-sanctum .kf-nav-item.active{background:#15161a;border-color:rgba(255,255,255,.09);color:#f4f4f5;box-shadow:inset 2px 0 #dc2626}
+.kf-sanctum .kf-nav-item.active:after{display:none}
+.kf-sanctum .kf-active-energy{left:0;top:12px;bottom:12px;width:2px;background:#dc2626;box-shadow:none}
+.kf-sanctum .kf-topbar{background:rgba(8,9,11,.94);border-color:rgba(255,255,255,.08)}
+.kf-sanctum .kf-topbar>div>span{color:#e4e4e7;letter-spacing:.12em}
+.kf-sanctum .kf-topbar>div>small{color:#777b84}
+.kf-sanctum .kf-cmd{background:#111318;border:1px solid rgba(255,255,255,.09);border-radius:7px;color:#a1a1aa}
+.kf-sanctum .kf-cmd kbd{border-color:rgba(255,255,255,.12);color:#e4e4e7}
+.kf-sanctum .kf-content{padding-top:32px}
+.kf-sanctum .kf-page-head{margin-bottom:30px}
+.kf-sanctum .kf-page-head h1{font-weight:650;letter-spacing:-.045em}
+.kf-sanctum .kf-eyebrow{color:#a1a1aa;letter-spacing:.13em}
+.kf-sanctum .kf-panel{background:#111318;border:1px solid rgba(255,255,255,.08);border-radius:10px;box-shadow:none;padding:26px;backdrop-filter:none}
+.kf-sanctum .kf-section-head h2,.kf-sanctum .kf-panel h2{font-weight:600;letter-spacing:-.025em}
+.kf-sanctum .kf-chart{height:290px}
+.kf-sanctum .kf-ring-copy b{font-weight:600}
+.kf-sanctum .kf-capture-tabs button,.kf-sanctum .kf-form input,.kf-sanctum .kf-form textarea,.kf-sanctum .kf-form select{background:#0b0c0f;border-color:rgba(255,255,255,.1);border-radius:6px}
+.kf-sanctum .kf-capture-tabs button.active{border-color:#dc2626;color:#fff}
+.kf-sanctum .kf-submit,.kf-sanctum .kf-drawer-save{background:#dc2626;border:1px solid #dc2626;border-radius:6px;color:#fff}
+.kf-sanctum .kf-submit-cyan{background:#202126;border-color:rgba(255,255,255,.15);color:#e4e4e7}
+.kf-sanctum .kf-search-box,.kf-sanctum .kf-modal,.kf-sanctum .kf-drawer-panel{background:#111318;border-color:rgba(255,255,255,.1);border-radius:10px;box-shadow:0 28px 90px rgba(0,0,0,.55)}
+.kf-sanctum .kf-search-box [cmdk-item][aria-selected=true]{background:#202126}
+.kf-sanctum .kf-search-box [cmdk-group-heading]{color:#a1a1aa}
+.kf-sanctum .kf-drawer-panel{border-left-color:rgba(255,255,255,.1)}
+.kf-sanctum .kf-drawer-panel input,.kf-sanctum .kf-drawer-panel textarea,.kf-sanctum .kf-drawer-panel select{background:#090a0d;border-color:rgba(255,255,255,.1);border-radius:6px}
+.kf-sanctum .kf-settings-menu{background:#111318;border-color:rgba(255,255,255,.1);border-radius:8px;box-shadow:0 18px 60px rgba(0,0,0,.5)}
+.kf-sanctum .kf-settings-menu button.danger{color:#f87171}
+.kf-sanctum .kf-habit-matrix tbody tr{background:#111318;border-color:rgba(255,255,255,.08);border-radius:8px}
+.kf-sanctum .kf-day-cell.done{background:#dc2626;box-shadow:none}
+.kf-sanctum .kf-matrix-progress i{background:#dc2626;box-shadow:none}
+.kf-sanctum .kf-project-card,.kf-sanctum .kf-goal-card,.kf-sanctum .kf-op-card,.kf-sanctum .kf-account-card{border-radius:8px;box-shadow:none}
+.kf-sanctum .kf-task-line:hover,.kf-sanctum .kf-op-line:hover{background:rgba(255,255,255,.025)}
+.kf-sanctum .kf-toast{background:#111318;border-color:rgba(255,255,255,.12);border-radius:8px}
+@media(max-width:680px){
+ .kf-sanctum .kf-rail{height:76px;padding:7px 10px;background:rgba(10,11,14,.97);border-top:1px solid rgba(255,255,255,.1)}
+ .kf-sanctum .kf-nav-group{max-width:560px;gap:4px}
+ .kf-sanctum .kf-nav-item{height:60px;max-width:none;flex:1;gap:5px;border:0!important;background:transparent!important;box-shadow:none!important}
+ .kf-sanctum .kf-nav-item:before{font-size:9px}
+ .kf-sanctum .kf-nav-item.active:after{display:block;inset:auto 24% -7px;width:auto;height:2px;background:#dc2626}
+ .kf-sanctum .kf-active-energy{display:none}
+ .kf-sanctum .kf-panel{padding:20px}
+}
