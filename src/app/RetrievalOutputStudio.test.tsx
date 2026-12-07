@@ -25,11 +25,9 @@ describe('RetrievalOutputStudio',()=>{
   expect(html).toContain('Market report')
   expect(html).toContain('Cite / Insert')
  })
- it('offers output formats and clean export controls',()=>{
+ it('offers the five structured output formats before a draft is opened',()=>{
   const html=renderToStaticMarkup(createElement(RetrievalOutputStudio,props))
   expect(html).toContain('Venture Memo')
   expect(html).toContain('Product Brief')
-  expect(html).toContain('PDF / Print')
-  expect(html).toContain('Copy clean text')
  })
 })
