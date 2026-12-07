@@ -70,8 +70,6 @@ export default function CloudApp() {
   const [mode, setMode] = useState<'signin'|'signup'>('signin')
   const [busy, setBusy] = useState(false)
   const [message, setMessage] = useState('')
-  const [syncState, setSyncState] = useState<'saved'|'saving'|'offline'|'error'|'conflict'>('saved')
-  const [hasConflict, setHasConflict] = useState(false)
   const cloudVersion = useRef<number | null>(null)
   const conflictRef = useRef(false)
   const syncInFlight = useRef(false)
@@ -320,51 +318,6 @@ export default function CloudApp() {
       if (retryQueuedForNextAccount && navigator.onLine) window.dispatchEvent(new Event('online'))
     }
   }, [session?.user?.id, workspaceId, workspaceReady])
-
-  const downloadLocalCopy = useCallback(() => {
-    const backup = {
-      format: 'forma-conflict-backup',
-      exportedAt: new Date().toISOString(),
-      workspaceId,
-      reason: 'Unsynced local workspace preserved after a cloud version conflict',
-      payload: readLocal()
-    }
-    const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' })
-    const url = URL.createObjectURL(blob)
-    const anchor = document.createElement('a')
-    anchor.href = url
-    anchor.download = `forma-local-backup-${new Date().toISOString().replace(/[:.]/g, '-')}.json`
-    document.body.appendChild(anchor)
-    anchor.click()
-    anchor.remove()
-    URL.revokeObjectURL(url)
-  }, [workspaceId])
-
-  const reloadCloudVersion = useCallback(async () => {
-    if (!supabase || !workspaceId || !session?.user) return
-    const requestedUserId = session.user.id
-    const requestedWorkspaceId = workspaceId
-    const { data, error } = await supabase.from('workspace_state').select('payload,version').eq('workspace_id', requestedWorkspaceId).maybeSingle()
-    if (sessionUserId.current !== requestedUserId) return
-    if (error || !data) { setMessage(error?.message || 'Could not retrieve the latest cloud version.'); return }
-    const localBackup = {
-      format: 'forma-conflict-backup',
-      exportedAt: new Date().toISOString(),
-      workspaceId: requestedWorkspaceId,
-      reason: 'Automatic safety copy created before loading the latest cloud version',
-      payload: readLocal()
-    }
-    localStorage.setItem('forma.conflict-backup', JSON.stringify(localBackup))
-    localStorage.removeItem(pendingKey(workspaceId))
-    applyPayload(data.payload as WorkspacePayload)
-    cloudVersion.current = Number(data.version)
-    localStorage.setItem(baseKey(workspaceId), JSON.stringify(data.payload))
-    localStorage.setItem(versionKey(workspaceId), String(data.version))
-    conflictRef.current = false
-    setHasConflict(false)
-    setSyncState('saved')
-    window.location.reload()
-  }, [session?.user?.id, workspaceId])
 
   useLayoutEffect(() => {
     if (!workspaceReady) return
