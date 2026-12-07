@@ -24,16 +24,17 @@ export default function RetrievalOutputStudio({notes,resources,projects,today,on
  const editor=useRef<HTMLTextAreaElement>(null)
  useEffect(()=>{localStorage.setItem('forma.v3.outputs',JSON.stringify(outputs));window.dispatchEvent(new Event('forma:local-change'))},[outputs])
  useEffect(()=>{localStorage.setItem('forma.v3.output-blocks',JSON.stringify(blocks));window.dispatchEvent(new Event('forma:local-change'))},[blocks])
- const activeNotes=notes.filter(n=>n.space!=='Archive')
- const searchableNotes=notes
+ const activeNotes=useMemo(()=>notes.filter(n=>n.space!=='Archive'),[notes])
+ const searchIndex=useMemo(()=>notes.map(note=>({note,title:note.title.toLowerCase(),hay:[note.title,note.executiveThesis,note.body,(note.keySignals||[]).join(' '),(note.tags||[]).join(' '),note.topic,note.area,note.sourceAttribution].filter(Boolean).join(' ').toLowerCase()})),[notes])
+ const noteById=useMemo(()=>new Map(notes.map(note=>[note.id,note])),[notes])
  const allTags=Array.from(new Set(activeNotes.flatMap(n=>[...(n.tags||[]),n.topic,n.area].filter((x):x is string=>Boolean(x))))).sort()
  const matches=useMemo(()=>{const terms=expand(query),cutoff=range==='all'?0:new Date(today+'T12:00:00').getTime()-Number(range)*86400000
-  return searchableNotes.map(note=>{const title=note.title.toLowerCase(),hay=[note.title,note.executiveThesis,note.body,(note.keySignals||[]).join(' '),(note.tags||[]).join(' '),note.topic,note.area,note.sourceAttribution].filter(Boolean).join(' ').toLowerCase();let score=0
+  return searchIndex.map(({note,title,hay})=>{let score=0
    for(const t of terms)if(hay.includes(t))score+=title.includes(t)?7:note.executiveThesis?.toLowerCase().includes(t)?5:(note.tags||[]).some(x=>x.toLowerCase().includes(t))?4:1
-   if((note.relatedNoteIds||[]).some(id=>{const linked=searchableNotes.find(n=>n.id===id);return linked&&terms.some(t=>(linked.title+' '+(linked.executiveThesis||'')).toLowerCase().includes(t))}))score+=2
+   if((note.relatedNoteIds||[]).some(id=>{const linked=noteById.get(id);return linked&&terms.some(t=>(linked.title+' '+(linked.executiveThesis||'')).toLowerCase().includes(t))}))score+=2
    return {note,score,snippet:excerpt([note.executiveThesis||'',(note.keySignals||[]).join('\n'),note.body].filter(Boolean).join('\n\n'),query)}
   }).filter(x=>(!query.trim()||x.score>0)&&(para==='All'||x.note.space===para)&&(depth==='All'||(x.note.distillationLevel||'Raw')===depth)&&(tag==='All'||[...(x.note.tags||[]),x.note.topic,x.note.area].includes(tag))&&(projectSearch==='All'||x.note.projectId===projectSearch)&&(range==='all'||new Date((x.note.capturedAt||x.note.updated||today).slice(0,10)+'T12:00:00').getTime()>=cutoff)).sort((a,b)=>b.score-a.score||b.note.updated.localeCompare(a.note.updated)).slice(0,50)
- },[activeNotes,query,para,depth,range,tag,projectSearch,today])
+ },[searchIndex,noteById,query,para,depth,range,tag,projectSearch,today])
  const resourceMatches=resources.filter(r=>!r.archived&&[r.title,r.kind,r.note,r.url].join(' ').toLowerCase().includes(query.toLowerCase()))
  const current=outputs.find(o=>o.id===activeId)||null
  const sources=current?current.sourceIds.map(id=>activeNotes.find(n=>n.id===id)).filter(Boolean) as Note[]:[]
