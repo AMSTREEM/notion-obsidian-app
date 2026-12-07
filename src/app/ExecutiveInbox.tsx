@@ -18,7 +18,7 @@ export default function ExecutiveInbox({notes,resources,areas,today,query,onCrea
  const recorderRef=useRef<MediaRecorder|null>(null),streamRef=useRef<MediaStream|null>(null),chunksRef=useRef<Blob[]>([]),recognitionRef=useRef<SpeechRecognitionLike|null>(null)
  const inbox=useMemo(()=>notes.filter(n=>n.space==='Inbox'&&!n.processed).filter(n=>{const t=[n.title,n.body,n.area,n.topic].join(' ').toLowerCase();if(query.trim()&&!t.includes(query.trim().toLowerCase()))return false;if(filter==='Links')return Boolean(getUrl(n.body));if(filter==='Highlights')return n.kind==='Highlight';if(filter==='Ideas')return !getUrl(n.body)&&n.kind!=='Highlight';if(filter==='Over 7d')return Date.now()-new Date(n.capturedAt||n.updated+'T12:00:00').getTime()>604800000;return true}).sort((a,b)=>(b.capturedAt||b.updated).localeCompare(a.capturedAt||a.updated)),[notes,query,filter])
  const selected=inbox.find(n=>n.id===selectedId)||inbox[0]||null
- const waiting=notes.filter(n=>n.space==='Inbox'&&!n.processed),processed=notes.filter(n=>n.processed&&n.space!=='Archive')
+ const waiting=notes.filter(n=>n.space==='Inbox'&&!n.processed),processed=notes.filter(n=>n.processed)
  const days=Array.from({length:14},(_,i)=>{const d=new Date(Date.now()-(13-i)*86400000),k=d.toISOString().slice(0,10);return {k,c:notes.filter(n=>(n.capturedAt||n.updated).slice(0,10)===k).length,p:notes.filter(n=>n.processedAt?.slice(0,10)===k).length}})
  const max=Math.max(1,...days.flatMap(d=>[d.c,d.p]))
  const clearedPercent=waiting.length+processed.length?Math.round(processed.length/(waiting.length+processed.length)*100):0
