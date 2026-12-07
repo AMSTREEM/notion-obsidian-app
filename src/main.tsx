@@ -43,6 +43,8 @@ import './styles/knightfall-simple.css'
 import './lib/scroll-reveal'
 import './lib/interaction-layer'
 
+if(import.meta.env.PROD&&'serviceWorker' in navigator){window.addEventListener('load',()=>{void navigator.serviceWorker.register('/sw.js').catch(()=>undefined)})}
+
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode><CloudApp /></React.StrictMode>,
 )
