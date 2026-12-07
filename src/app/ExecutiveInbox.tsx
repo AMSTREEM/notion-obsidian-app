@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Archive, ArrowRight, AudioLines, Check, FileText, Image as ImageIcon, Link2, Plus, RotateCcw, Search, Send, Upload, X } from 'lucide-react'
+import { Archive, ArrowRight, AudioLines, Check, FileText, Link2, Plus, RotateCcw, Search, Send, Upload, X } from 'lucide-react'
 import { getCaptureAttachment, saveCaptureAttachment } from '../lib/capture-attachments'
 type Note={id:string;title:string;body:string;space:string;updated:string;kind?:'Note'|'Highlight';area?:string;topic?:string;processed?:boolean;capturedAt?:string;processedAt?:string;archivedAt?:string}
 type Resource={id:string;title:string;url:string;kind:string;note:string;saved:string;archived?:boolean}
