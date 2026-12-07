@@ -21,7 +21,7 @@ const props:ComponentProps<typeof HomeDashboard>={
 describe('HomeDashboard reference composition',()=>{
  it('renders the daily desk and real record sections',()=>{
   const html=renderToStaticMarkup(createElement(HomeDashboard,props))
-  expect(html).toContain("Coming up")
+  expect(html).toContain('UPCOMING ASSESSMENTS')
   expect(html).toContain('THE OPERATING CYCLE / 4C')
   expect(html).toContain('Capture')
   expect(html).toContain('Clarify')
