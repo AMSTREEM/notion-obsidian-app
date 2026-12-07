@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Activity, ArrowRight, Check, ChevronRight, Circle, Clock3, LockKeyhole, Plus, ShieldCheck, Target, Users, Wallet, X } from 'lucide-react'
+import '../styles/lifeos.css'
+import { Activity, ArrowRight, Check, ChevronRight, Circle, LockKeyhole, Plus, ShieldCheck, Target, Users, Wallet, X } from 'lucide-react'
 import { ResponsiveContainer, RadarChart, PolarGrid, PolarAngleAxis, Radar, BarChart, Bar, LineChart, Line, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts'
 
 type Pillar = 'Venture' | 'Capital' | 'Health' | 'Academics' | 'Network' | 'Mindset'
@@ -9,13 +10,12 @@ type Project = { id:string; title:string; area?:string; status:string; targetDat
 type Habit = { id:string; title:string; area:string; days:string[] }
 type Note = { id:string; title:string; body:string; space:string; processed?:boolean }
 type FocusSession = { id:string; date:string; durationMinutes:number; projectId?:string }
-type Transaction = { id:string; title:string; amount:number; kind:'Income'|'Expense'; date:string; category:string }
 type Contact = { id:string; name:string; role:string; domain:string; lastContact:string; cadence:number; brief:string }
 type Decision = { id:string; title:string; hypothesis:string; assumptions:string; reviewDate:string; createdAt:string }
 type LedgerItem = { id:string; label:string; amount:number; kind:'Income'|'Essential'|'Reinvestment'|'Discretionary'; date:string }
 type DailyLog = { date:string; primaryMove:string; risk:string; sleepHours:string; deepWorkHours:string; training:boolean; zeroDistraction:boolean; energy:number; lesson:string; decisionQuality:string; tomorrowPriority:string }
 type PrivateData = { contacts:Contact[]; decisions:Decision[]; ledger:LedgerItem[]; daily:DailyLog[]; scores:Record<Pillar,number>; objectives:Array<{id:string;title:string;quarter:string;pillar:Pillar}>; standard:string; subscriptions:Array<{id:string;name:string;amount:number;cadence:string}> }
-type Props = { today:string; tasks:Task[]; goals:Goal[]; projects:Project[]; habits:Habit[]; notes:Note[]; focusSessions:FocusSession[]; inboxCount:number; transactions:Transaction[]; onToggleTask:(task:Task)=>void; onCreateTask:(title:string,pillar:Pillar,date:string,priority:string,energyTag:Task['energyTag'],sourceNoteId?:string)=>void; onOpenNote:(id:string)=>void; onToggleHabit:(id:string)=>void; onArchiveProject?:(id:string)=>void }
+type Props = { today:string; tasks:Task[]; goals:Goal[]; projects:Project[]; habits:Habit[]; notes:Note[]; focusSessions:FocusSession[]; inboxCount:number; onToggleTask:(task:Task)=>void; onCreateTask:(title:string,pillar:Pillar,date:string,priority:string,energyTag:Task['energyTag'],sourceNoteId?:string)=>void; onOpenNote:(id:string)=>void; onToggleHabit:(id:string)=>void }
 const pillars:Pillar[]=['Venture','Capital','Health','Academics','Network','Mindset']
 const descriptions:Record<Pillar,string>={Venture:'Build, validate and operate ventures',Capital:'Cash flow, savings and financial stewardship',Health:'Recovery, movement and cognitive energy',Academics:'Coursework and deliberate skill mastery',Network:'Relationships, mentors and collaborators',Mindset:'Principles, reflection and personal governance'}
 const blankDaily=(date:string):DailyLog=>({date,primaryMove:'',risk:'',sleepHours:'',deepWorkHours:'',training:false,zeroDistraction:false,energy:5,lesson:'',decisionQuality:'',tomorrowPriority:''})
@@ -28,7 +28,7 @@ async function encryptPrivate(data:PrivateData,pin:string){const salt=crypto.get
 async function decryptPrivate(pin:string){const raw=localStorage.getItem(storageKey);if(!raw)return emptyPrivate();const envelope=JSON.parse(raw) as {salt:number[];iv:number[];cipher:number[]};const key=await deriveKey(pin,new Uint8Array(envelope.salt));const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:new Uint8Array(envelope.iv)},key,new Uint8Array(envelope.cipher));return JSON.parse(new TextDecoder().decode(plain)) as PrivateData}
 const money=(value:number)=>new Intl.NumberFormat(undefined,{style:'currency',currency:'NGN',maximumFractionDigits:0}).format(value)
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.toISOString().slice(0,10)}
-export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSessions,inboxCount,transactions,onToggleTask,onCreateTask,onOpenNote,onToggleHabit,onArchiveProject}:Props){
+export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSessions,inboxCount,onToggleTask,onCreateTask,onOpenNote,onToggleHabit,onArchiveProject}:Props){
  const [view,setView]=useState<'Today'|'Overview'|'Pillars'|'Weekly Review'|'Private Vault'>('Today')
  const [privateData,setPrivateData]=useState<PrivateData>(emptyPrivate),[unlocked,setUnlocked]=useState(false),[pin,setPin]=useState(''),[confirmPin,setConfirmPin]=useState(''),[pinError,setPinError]=useState(''),[busy,setBusy]=useState(false),[hasVault,setHasVault]=useState(()=>Boolean(localStorage.getItem(storageKey)))
  const [taskTitle,setTaskTitle]=useState(''),[taskPillar,setTaskPillar]=useState<Pillar>('Venture'),[taskDate,setTaskDate]=useState(today),[taskEnergy,setTaskEnergy]=useState<Task['energyTag']>('Deep Work'),[sourceNoteId,setSourceNoteId]=useState('')
@@ -52,7 +52,6 @@ export default function LifeOS({today,tasks,goals,projects,habits,notes,focusSes
  const weekDone=weekTasks.filter(t=>t.done).length
  const weekFocus=focusSessions.filter(s=>weekDates.includes(s.date)).reduce((n,s)=>n+s.durationMinutes,0)/60
  const weekHabitRate=habits.length?Math.round(habits.reduce((n,h)=>n+h.days.filter(d=>weekDates.includes(d)).length,0)/(habits.length*7)*100):0
- const overdueNoteCount=notes.filter(n=>n.space==='Inbox'||!n.processed).length
  const radarData=pillars.map(p=>({pillar:p,score:privateData.scores[p]}))
  const last30=Array.from({length:30},(_,i)=>shift(today,i-29))
  const velocity=last30.map(date=>({date:date.slice(5),deepWork:Number((privateData.daily.find(d=>d.date===date)?.deepWorkHours||0)),completed:tasks.filter(t=>t.date===date&&t.done&&t.priority==='High').length}))
