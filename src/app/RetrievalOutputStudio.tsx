@@ -30,7 +30,7 @@ export default function RetrievalOutputStudio({notes,resources,projects,study,to
  const noteById=useMemo(()=>new Map<string,Note>(notes.map(note=>[note.id,note] as const)),[notes])
  const allTags=Array.from(new Set(activeNotes.flatMap(n=>[...(n.tags||[]),n.topic,n.area].filter((x):x is string=>Boolean(x))))).sort()
  const matches=useMemo(()=>{const terms=expand(query),cutoff=range==='all'?0:new Date(today+'T12:00:00').getTime()-Number(range)*86400000
-  return searchIndex.map(({note,title,hay})=>{let score=0
+  return searchIndex.map(({note,title,hay,courseLabel})=>{let score=0
    for(const t of terms)if(hay.includes(t))score+=title.includes(t)?7:note.executiveThesis?.toLowerCase().includes(t)?5:(note.tags||[]).some(x=>x.toLowerCase().includes(t))?4:1
    if((note.relatedNoteIds||[]).some(id=>{const linked=noteById.get(id);return linked&&terms.some(t=>(linked.title+' '+(linked.executiveThesis||'')).toLowerCase().includes(t))}))score+=2
    return {note,score,snippet:excerpt([note.executiveThesis||'',(note.keySignals||[]).join('\n'),note.body].filter(Boolean).join('\n\n'),query)}
