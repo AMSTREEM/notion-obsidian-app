@@ -7,6 +7,8 @@ type Project = { id: string; title: string; context: string; status: string }
 type Resource = { id: string; title: string; kind: string; note: string }
 type Goal = { id: string; title: string; area: string; done: boolean }
 type Study = { id: string; title: string; course: string; status: string }
+type Assignment = { id: string; title: string; course: string; kind: string; dueDate: string; status: string }
+type Course = { id: string; name: string; code: string }
 type Habit = { id: string; title: string; area: string; days: string[]; targetPerWeek?: number }
 type Skill = { id: string; title: string; stage: string; next: string }
 
@@ -36,6 +38,8 @@ type Props = {
   resources: Resource[]
   goals: Goal[]
   study: Study[]
+  assignments: Assignment[]
+  courses: Course[]
   habits: Habit[]
   skills: Skill[]
   today: string
@@ -190,6 +194,22 @@ export default function CommandCentre(props: Props) {
             {props.skills.map(skill => (
               <Command.Item key={skill.id} value={'skill capability learning ' + skill.title + ' ' + skill.stage + ' ' + skill.next} onSelect={() => run(() => props.onNavigate('Growth'))}>
                 <span className="forma-command-icon">◇</span><span><b>{skill.title}</b><small>{skill.stage} · {skill.next || 'Next step not defined'}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.assignments.length > 0 && <Command.Group heading="Assessments & deadlines">
+            {props.assignments.map(item => (
+              <Command.Item key={item.id} value={'assessment deadline ' + item.title + ' ' + item.course + ' ' + item.kind + ' ' + item.dueDate + ' ' + item.status} onSelect={() => run(() => props.onNavigate('Student'))}>
+                <span className="forma-command-icon">▤</span><span><b>{item.title}</b><small>{item.course || 'Unassigned course'} · {item.kind} · {item.dueDate} · {item.status}</small></span>
+              </Command.Item>
+            ))}
+          </Command.Group>}
+
+          {props.courses.length > 0 && <Command.Group heading="Courses">
+            {props.courses.map(course => (
+              <Command.Item key={course.id} value={'course class subject ' + course.name + ' ' + course.code} onSelect={() => run(() => props.onNavigate('Student'))}>
+                <span className="forma-command-icon">⌘</span><span><b>{course.name}</b><small>{course.code || 'Course'} · Student OS</small></span>
               </Command.Item>
             ))}
           </Command.Group>}
