@@ -19,6 +19,8 @@ describe('KnowledgeVault',()=>{
     expect(html).toContain('Market thesis')
     expect(html).toContain('Industry report')
     expect(html).toContain('Launch project')
+    const donut=html.match(/class=\"kv-donut\" style=\"background:conic-gradient\\(([^\"]+)\\)\"/)?.[1]||''
+    expect(donut).not.toContain('200%')
   })
   it('renders the executive distillation editor for a selected note',()=>{
     const html=renderToStaticMarkup(createElement(KnowledgeVault,baseProps))
