@@ -92,3 +92,28 @@ The application is not yet using that relational model as its primary data sourc
 - Preserve the current JSONB snapshot and browser backups until record parity is proven.
 - Add relational writes behind a tested adapter with idempotent IDs, workspace scoping, conflict handling, and rollback-safe reads.
 - Never sync decrypted LifeOS private records; only the PIN-encrypted envelope is included in the workspace payload.
+
+
+## Closure update — 2026-12-07
+
+The following follow-up fixes are now in the staging branch:
+
+- Inbox promotion now marks the capture processed, preventing promoted items from remaining in the pending queue.
+- Triage supports 1/2/3/4 routing shortcuts and arrow-key queue navigation.
+- The visual QA assertions now target the current StudentOS course workspace instead of the retired legacy screen.
+- The Founder OS neutral graphite executive token layer is imported after the legacy Knightfall theme layers.
+- LifeOS now includes a monthly strategic reset view with encrypted point-in-time pillar/objective snapshots.
+- Private Vault wording now accurately describes PIN-encrypted workspace sync; plaintext records remain decrypted only in the browser session.
+- StudentOS course workspaces display an explicit countdown to the next upcoming deadline.
+
+## Remaining external-service / architecture constraints
+
+These are intentionally not represented as completed:
+
+1. **Captured media cross-device sync:** image/PDF/audio blobs remain in browser IndexedDB. The note metadata syncs, but the actual file does not. The current connected toolset does not expose Supabase Storage bucket provisioning. Creating a bucket and per-user storage policies requires a deliberate Storage setup; it must not be simulated by embedding large binary files in the workspace JSONB snapshot.
+2. **OCR and PDF extraction:** the UI supports local previews and text-file import, but image OCR and PDF text extraction need a client-side document engine or a configured document service.
+3. **URL enrichment:** domain and reading-time estimates are available, but publication title, cover image, and article text are not fetched. A safe metadata proxy is needed to avoid browser CORS failures and arbitrary server-side URL fetching.
+4. **Semantic retrieval:** current search is exact/token/metadata plus local concept expansion. True embedding-based semantic retrieval requires a configured embedding model and vector index. Exact search remains available without that dependency.
+5. **Relational record adoption:** the active app uses one account-scoped JSONB workspace snapshot with cross-record IDs. The existing relational record/link schema is present but not yet the primary app write path. A staged, idempotent dual-write migration is still required before claiming relational FK enforcement.
+
+No production service, production data, or destructive database migration was changed.
