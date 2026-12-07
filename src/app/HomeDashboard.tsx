@@ -20,12 +20,11 @@ type Props = {
 const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.setDate(d.getDate()+days);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 const dateText=(date:string,opts:Intl.DateTimeFormatOptions)=>new Date(date+'T12:00:00').toLocaleDateString(undefined,opts)
 const pillars=[
- {number:'01',name:'Deen',line:'Faith, worship & remembrance',page:'Deen',Icon:BookOpen},
- {number:'02',name:'Physique',line:'Strength, size & recovery',page:'Physique',Icon:Dumbbell},
- {number:'03',name:'Intellect',line:'Learning, thought & mastery',page:'Student',Icon:Brain},
- {number:'04',name:'Agency',line:'Skills, creation & execution',page:'Workroom',Icon:BriefcaseBusiness},
- {number:'05',name:'Wealth',line:'Enterprise, capital & freedom',page:'Finance',Icon:Wallet},
- {number:'06',name:'Character',line:'Self-command, integrity & presence',page:'Growth',Icon:ShieldCheck},
+ {number:'01',name:'Personal OS',line:'Your central command and life overview',page:'Home',Icon:ShieldCheck},
+ {number:'02',name:'Life Planner',line:'Tasks, time, projects and goals',page:'Planner',Icon:CalendarDays},
+ {number:'03',name:'Student OS',line:'Courses, classes and assessments',page:'Student',Icon:Brain},
+ {number:'04',name:'Second Brain',line:'Knowledge, notes and useful resources',page:'Second Brain',Icon:BookOpen},
+ {number:'05',name:'Growth OS',line:'Habits, reflection and personal progress',page:'Growth',Icon:ShieldCheck},
 ]
 export default function HomeDashboard({today,tasks,goals,habits,notes,projects,assignments,courses,classes,studySessions,onNavigate,onToggleTask,onToggleHabit,onCapture}:Props){
  const week=useMemo(()=>Array.from({length:7},(_,i)=>shift(today,i-((new Date(today+'T12:00:00').getDay()+6)%7))),[today])
@@ -40,16 +39,16 @@ export default function HomeDashboard({today,tasks,goals,habits,notes,projects,a
  const todayTasks=tasks.filter(t=>t.date===today), completion=todayTasks.length?Math.round(todayTasks.filter(t=>t.done).length/todayTasks.length*100):0
  return <motion.div className="forma-home-desk kf-home" initial={false}>
   <header className="kf-home-header">
-   <div><span className="kf-eyebrow">KNIGHTFALL / COMMAND BRIDGE</span><h1>Today, <em>under control.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})} <span>·</span> Your life, in one place.</p></div>
+   <div><span className="kf-eyebrow">KNIGHTFALL / PERSONAL OPERATING SYSTEM</span><h1>Your life, <em>in one system.</em></h1><p>{dateText(today,{weekday:'long',month:'long',day:'numeric',year:'numeric'})} <span>·</span> One command centre. Five connected workspaces.</p></div>
    <div className="kf-home-actions"><button type="button" className="kf-primary-action" onClick={onCapture}><Plus size={15}/> Quick capture</button><button type="button" onClick={()=>onNavigate('Planner')}>Plan the week <ArrowUpRight size={14}/></button></div>
   </header>
 
   <section className="kf-quick-cycle" aria-label="Capture clarify connect create">
-   <span className="kf-eyebrow">THE 4C METHOD</span>
-   <button onClick={onCapture}><b>01</b> Capture</button><i/>
-   <button onClick={()=>onNavigate('Second Brain')}><b>02</b> Clarify</button><i/>
-   <button onClick={()=>onNavigate('Growth')}><b>03</b> Connect</button><i/>
-   <button onClick={()=>onNavigate('Workroom')}><b>04</b> Create</button>
+   <span className="kf-eyebrow">CONNECTED WORKSPACES</span>
+   <button onClick={onCapture}><b>01</b> Personal OS</button><i/>
+   <button onClick={()=>onNavigate('Second Brain')}><b>02</b> Plan</button><i/>
+   <button onClick={()=>onNavigate('Growth')}><b>03</b> Study</button><i/>
+   <button onClick={()=>onNavigate('Workroom')}><b>04</b> Knowledge</button>
   </section>
 
   <section className="kf-status-row" aria-label="Current status">
