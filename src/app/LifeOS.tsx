@@ -32,7 +32,7 @@ const shift=(date:string,days:number)=>{const d=new Date(date+'T12:00:00');d.set
 export default function LifeOS({accountEmail,today,tasks,goals,projects,habits,notes,focusSessions,inboxCount,onToggleTask,onCreateTask,onOpenNote,onToggleHabit}:Props){
  const privateStorageKey=storageKeyFor(accountEmail)
  const [view,setView]=useState<'Today'|'Overview'|'Pillars'|'Weekly Review'|'Private Vault'>('Today')
- const [privateData,setPrivateData]=useState<PrivateData>(emptyPrivate),[unlocked,setUnlocked]=useState(false),[pin,setPin]=useState(''),[confirmPin,setConfirmPin]=useState(''),[pinError,setPinError]=useState(''),[busy,setBusy]=useState(false),[hasVault,setHasVault]=useState(()=>Boolean(localStorage.getItem(storageKey)))
+ const [privateData,setPrivateData]=useState<PrivateData>(emptyPrivate),[unlocked,setUnlocked]=useState(false),[pin,setPin]=useState(''),[confirmPin,setConfirmPin]=useState(''),[pinError,setPinError]=useState(''),[busy,setBusy]=useState(false),[hasVault,setHasVault]=useState(()=>Boolean(localStorage.getItem(privateStorageKey)))
  const [taskTitle,setTaskTitle]=useState(''),[taskPillar,setTaskPillar]=useState<Pillar>('Venture'),[taskDate,setTaskDate]=useState(today),[taskEnergy,setTaskEnergy]=useState<Task['energyTag']>('Deep Work'),[sourceNoteId,setSourceNoteId]=useState('')
  const [objectiveTitle,setObjectiveTitle]=useState(''),[objectivePillar,setObjectivePillar]=useState<Pillar>('Venture')
  const [contactDraft,setContactDraft]=useState({name:'',role:'',domain:'',lastContact:today,cadence:'30',brief:'',noteId:''})
