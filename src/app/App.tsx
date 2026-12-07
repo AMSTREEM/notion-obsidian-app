@@ -114,7 +114,7 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
   const handleShortcut=(event:KeyboardEvent)=>{
    const target=event.target
    const editing=target instanceof HTMLElement&&(target.isContentEditable||['INPUT','TEXTAREA','SELECT'].includes(target.tagName))
-   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'){
+   if((event.metaKey||event.ctrlKey)&&event.key.toLowerCase()==='k'&&page!=='Second Brain'){
     event.preventDefault()
     setShowCommandCentre(true)
    }
@@ -138,7 +138,7 @@ export default function App({accountEmail,accessToken,syncState,hasConflict,onRe
   }
   window.addEventListener('keydown',handleShortcut)
   return ()=>window.removeEventListener('keydown',handleShortcut)
- },[showCapture])
+ },[showCapture,page])
  useEffect(()=>{for(const [k,v] of [[key.tasks,tasks],[key.goals,goals],[key.habits,habits],[key.notes,notes],[key.resources,resources],[key.study,study],[key.courses,courses],[key.classes,classes],[key.studySessions,studySessions],[key.courseTargets,courseTargets],[key.examPrep,examPrep],[key.semester,semester],[key.assignments,assignments],[key.projects,projects],[key.money,transactions],[key.review,review],[key.reviewRecords,reviewRecords],[key.badHabits,badHabits],[key.challenges,challenges],[key.skills,skills],[key.focusSessions,focusSessions],[key.budgets,budgets],['forma.v3.brain-views',savedBrainViews]] as [string,unknown][])localStorage.setItem(k,JSON.stringify(v));window.dispatchEvent(new Event('forma:local-change'))},[tasks,goals,habits,notes,resources,study,courses,classes,studySessions,courseTargets,examPrep,semester,assignments,projects,transactions,review,reviewRecords,badHabits,challenges,skills,focusSessions,budgets,savedBrainViews])
  const dateShift=(value:string,amount:number,unit:'day'|'month'='day')=>{const d=new Date(value+'T12:00:00');if(unit==='month'){const day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+amount);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()))}else d.setDate(d.getDate()+amount);return localDateKey(d)}
  const weekStart=(value:string)=>{const d=new Date(value+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return localDateKey(d)}
