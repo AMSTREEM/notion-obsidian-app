@@ -483,3 +483,11 @@ html body .forma-v3 :is(.fh-pillar-tile,.fh-week-strip button,.fh-today-grid but
 
 .kv-node.dim{opacity:.18;filter:saturate(.35)}.kv-node.related{opacity:1;box-shadow:0 0 0 2px rgba(138,166,189,.2)}
 .kv-graph line.is-dim{stroke-opacity:.08}.kv-graph line.is-active{stroke-opacity:.95;stroke-width:2}
+
+
+.kv-project-list>div{grid-template-columns:minmax(0,1fr) 22px;gap:5px;padding:7px 0;border-bottom:1px solid var(--kn-line)}
+.kv-project-list>div>button:first-child{grid-column:1;grid-row:1;text-align:left}
+.kv-project-list>div small{grid-column:1;grid-row:2}
+.kv-project-list>div input,.kv-project-list>div select{grid-column:1;width:100%;min-width:0;background:var(--kn-bg);border:1px solid var(--kn-line);color:var(--kn-ink);padding:5px;font-size:8px}
+.kv-project-list>div input{grid-row:3}.kv-project-list>div select{grid-row:4}
+.kv-project-list>div .kv-archive-project{grid-column:2;grid-row:1/5;align-self:center}
